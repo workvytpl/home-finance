@@ -29,12 +29,15 @@ const PATHS = {
   bank: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
   cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
   wallet: '<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+  chevL: '<polyline points="15 18 9 12 15 6"/>',
+  chevR: '<polyline points="9 18 15 12 9 6"/>',
+  close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
   loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
 };
 export const icon = (name: keyof typeof PATHS): Raw =>
   new Raw(`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`);
 
-export const wordmark = `<span class="wm"><span style="color:#0B2A55">vteam</span><span style="color:#6BBF59">tech</span></span>`;
+export const wordmark = `<span class="wm"><span style="color:#0B2A55">House</span><span style="color:#6BBF59">er</span></span>`;
 
 export type Me = { userId: string; memberId: string; name: string; isAdmin: boolean };
 
@@ -43,19 +46,23 @@ const css = `
 .wm{font-weight:800;letter-spacing:-.5px;font-size:1.4rem}
 header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1}
 .shell{flex:1;display:flex;align-items:stretch}
-aside{width:230px;background:#fff;border-right:1px solid #E5E7EB;padding:.8rem .7rem;flex-shrink:0}
+aside{width:200px;background:#fff;border-right:1px solid #E5E7EB;padding:.8rem .7rem;flex-shrink:0}
 aside a{display:flex;align-items:center;gap:.75rem;color:#374151;font-weight:500;font-size:.95rem;text-decoration:none;padding:.6rem .75rem;border-radius:8px;margin-bottom:2px}
 aside a svg{color:#6B7280}
 aside a:hover{background:#F3F4F6}
 aside a.on{background:#ECF8E9;color:#0B2A55;font-weight:600}aside a.on svg{color:#0B2A55}
 aside .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:1.2rem .75rem .4rem}
 .scrim{display:none}
+.ahead{display:flex;justify-content:flex-end;margin-bottom:.4rem}.ahead label{cursor:pointer;color:#6B7280;display:flex;padding:.35rem;border-radius:8px}.ahead label:hover{background:#F3F4F6}
+.ahead .x,.ahead .open{display:none}
+#collapse{display:none}
+@media(min-width:761px){#collapse:checked~.shell aside{width:62px}#collapse:checked~.shell .lb,#collapse:checked~.shell .sec{display:none}#collapse:checked~.shell aside a{justify-content:center;padding:.6rem}#collapse:checked~.shell .ahead{justify-content:center}#collapse:checked~.shell .ahead .shut{display:none}#collapse:checked~.shell .ahead .open{display:flex}}
 #nav,.burger{display:none}.burger{font-size:1.6rem;color:#0B2A55;cursor:pointer;line-height:1}
 details.me{position:relative}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 .av{width:38px;height:38px;border-radius:50%;background:#0B2A55;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #6BBF59}
 .menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;min-width:200px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
 .menu button{margin-top:.6rem;width:100%}
-@media(max-width:760px){.burger{display:block}aside{display:none;position:fixed;top:62px;left:0;bottom:0;width:260px;z-index:4;box-shadow:2px 0 12px rgba(0,0,0,.15)}#nav:checked~.shell aside{display:block}#nav:checked~.shell .scrim{display:block;position:fixed;inset:62px 0 0 260px;background:rgba(0,0,0,.25);z-index:3}}
+@media(max-width:760px){.ahead .tog{display:none}.ahead .x{display:flex}.burger{display:block}aside{display:none;position:fixed;top:62px;left:0;bottom:0;width:260px;z-index:4;box-shadow:2px 0 12px rgba(0,0,0,.15)}#nav:checked~.shell aside{display:block}#nav:checked~.shell .scrim{display:block;position:fixed;inset:62px 0 0 260px;background:rgba(0,0,0,.25);z-index:3}}
 main{flex:1;min-width:0;max-width:680px;margin:0 auto;padding:1rem}
 h1{color:#0B2A55;font-size:1.3rem}h2{color:#0B2A55;font-size:1.05rem;margin-top:1.5rem}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
@@ -83,12 +90,12 @@ form.inline{display:inline}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
   const link = (href: string, label: string, ic: keyof typeof PATHS) =>
-    html`<a href="${href}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${icon(ic)}${label}</a>`;
+    html`<a href="${href}" title="${label}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${icon(ic)}<span class="lb">${label}</span></a>`;
   const [kind, ...msg] = (flash ?? '').split(':');
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · HMS</title>
 <style>${new Raw(css)}</style></head><body>
-<input type="checkbox" id="nav"><header><div class="bar">${me ? new Raw('<label for="nav" class="burger">☰</label>') : ''}${new Raw(wordmark)}${
+<input type="checkbox" id="nav"><input type="checkbox" id="collapse"><header><div class="bar">${me ? new Raw('<label for="nav" class="burger">☰</label>') : ''}${new Raw(wordmark)}${
     me
       ? html`<details class="me"><summary><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
 <div class="menu"><b>${me.name}</b><div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>
@@ -97,11 +104,12 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   }</div></header>
 <div class="shell">${
     me
-      ? html`<aside>${link('/', 'Home', 'home')}${
+      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }</aside><label for="nav" class="scrim"></label>`
       : ''
   }<main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>
+<script>var c=document.getElementById('collapse');if(c){c.checked=localStorage.menu==='c';c.onchange=function(){localStorage.menu=c.checked?'c':'o'}}</script>
 <footer>Developed by <b>VTeamTech</b></footer></body></html>`.s;
 }
 
