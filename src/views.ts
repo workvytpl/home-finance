@@ -84,6 +84,13 @@ aside a:hover{background:#F3F4F6}
 aside a.on{background:#ECF8E9;color:#0B2A55;font-weight:600}aside a.on svg{color:#0B2A55}
 aside .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:1.2rem .75rem .4rem}
 .scrim{display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}.stat{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.7rem .9rem;border-left:4px solid var(--c)}
+.stat .k{display:flex;align-items:center;gap:.4rem;color:#6B7280;font-size:.85rem;font-weight:600}.stat b{display:block;font-size:1.15rem;color:#1F2937;margin-top:.2rem}.stat small{color:#9CA3AF;font-size:.72rem}
+.donut{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.card .donut svg{width:150px;flex-shrink:0}
+.legend{list-style:none;padding:0;margin:.3rem 0;flex:1;min-width:150px;font-size:.88rem}.legend li{display:flex;align-items:center;gap:.5rem;padding:.2rem 0}.legend b{margin-left:auto}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.row-legend{display:flex;gap:1rem}.card svg{width:100%;height:auto}
+.hbar{margin:.55rem 0}.hbar .t{display:flex;align-items:center;gap:.5rem;font-size:.9rem}.hbar .t b{margin-left:auto}.hbar .t svg{width:18px;height:18px;color:#6B7280}
+.hbar .tr{height:8px;background:#F3F4F6;border-radius:4px;margin-top:.25rem}.hbar .tr i{display:block;height:100%;background:#0B2A55;border-radius:4px}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.4rem}
 label.pk{margin:0;font-weight:500;font-size:.75rem;color:#6B7280}.pk input{display:none}
 .pk span{display:flex;align-items:center;justify-content:center;height:42px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;cursor:pointer}

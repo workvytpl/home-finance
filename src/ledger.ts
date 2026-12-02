@@ -138,3 +138,42 @@ export async function canViewEntry(pool: Pool, a: Actor, id: string): Promise<bo
     [id, a.isAdmin, a.memberId],
   ).catch(() => null))?.rowCount;
 }
+
+/** "2026-12" + n months -> "2027-03" etc. */
+export function addMonths(ym: string, n: number): string {
+  const [y, m] = ym.split('-').map(Number) as [number, number];
+  const t = y * 12 + (m - 1) + n;
+  return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`;
+}
+
+// Entries this person may see: owner all; member = ones they added, or on their own wallet / an account they have View on. Voided never counts.
+const VISIBLE = `t.voided_at is null and ($3 or t.created_by = $4 or exists (
+  select 1 from ledger_entries e join accounts a on a.id = e.account_id
+    left join account_access x on x.account_id = a.id and x.member_id = $4
+   where e.transaction_id = t.id and (a.member_id = $4 or x.role = 'view')))`;
+
+export type Dashboard = {
+  income: number; expense: number;
+  investment: number; loan: number; // 0 until the Investments and Loans modules exist
+  series: { month: string; income: number; expense: number }[]; // last 6 months, oldest first
+  categories: { name: string; icon: string | null; total: number }[]; // expense by category, biggest first
+};
+
+/** Month totals from entries only. Transfers never count; income/expense only. */
+export async function dashboard(pool: Pool, a: Actor, month: string): Promise<Dashboard> {
+  const months = Array.from({ length: 6 }, (_, i) => addMonths(month, i - 5));
+  const args = [`${months[0]}-01`, `${addMonths(month, 1)}-01`, a.isAdmin, a.memberId];
+  const rows = (await pool.query(
+    `select to_char(t.txn_date, 'YYYY-MM') m, t.type, sum(t.amount_paise) total from transactions t
+      where t.type in ('income', 'expense') and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE} group by 1, 2`, args)).rows;
+  const sum = (m: string, type: string) => Number(rows.find((r) => r.m === m && r.type === type)?.total ?? 0);
+  const cats = (await pool.query(
+    `select c.name, c.icon, sum(t.amount_paise) total from transactions t join categories c on c.id = t.category_id
+      where t.type = 'expense' and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE} group by c.id, c.name, c.icon order by total desc, c.name`,
+    [`${month}-01`, args[1], a.isAdmin, a.memberId])).rows;
+  return {
+    income: sum(month, 'income'), expense: sum(month, 'expense'), investment: 0, loan: 0,
+    series: months.map((m) => ({ month: m, income: sum(m, 'income'), expense: sum(m, 'expense') })),
+    categories: cats.map((c) => ({ name: c.name, icon: c.icon, total: Number(c.total) })),
+  };
+}

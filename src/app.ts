@@ -5,7 +5,8 @@ import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
 import { createMember, sendInvite, today } from './people.ts';
 import { formatPaise, parseRupees } from './money.ts';
-import { balances, canSee, myAccounts } from './ledger.ts';
+import { balances, canSee, dashboard, myAccounts } from './ledger.ts';
+import { bars, COLORS, donut } from './charts.ts';
 import { registerEntries } from './entries.ts';
 import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import type { Me } from './views.ts';
@@ -137,11 +138,26 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   });
 
   // ---------- home: accounts I can see ----------
-  app.get('/', needLogin, async (_req, res) => {
+  app.get('/', needLogin, async (req, res) => {
     const me: Me = res.locals.me;
+    const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(String(req.query.month)) ? String(req.query.month) : today().slice(0, 7);
+    const d = await dashboard(pool, me, month);
     const accs = (await myAccounts(pool, me)).filter((a) => a.status === 'active');
     const bal = await balances(pool, accs.map((a) => a.id));
-    page(res, `Hello, ${me.name}`, html`${accs.map((a) => {
+    const stat = (label: string, ic: 'income' | 'expense' | 'investment' | 'loan', v: number, color: string, soon = '') =>
+      html`<div class="stat" style="--c:${color}"><span class="k">${icon(ic)}${label}</span><b>${formatPaise(v)}</b>${soon ? html`<small>${soon}</small>` : ''}</div>`;
+    const topCat = d.categories[0]?.total ?? 1;
+    page(res, `Hello, ${me.name}`, html`<form method="get" action="/"><input type="month" name="month" value="${month}" onchange="this.form.submit()"></form>
+<div class="stats">${stat('Income', 'income', d.income, COLORS.income)}${stat('Expense', 'expense', d.expense, COLORS.expense)}
+${stat('Investment', 'investment', d.investment, COLORS.investment, 'Not tracked yet (Investments module)')}${stat('Loan', 'loan', d.loan, COLORS.loan, 'Not tracked yet (Loans module)')}</div>
+<p class="muted">Totals come from entries you can see. Transfers are not counted as income or expense.</p>
+<h2>Where the month went</h2><div class="card">${donut([
+      { label: 'Income', value: d.income, color: COLORS.income }, { label: 'Expense', value: d.expense, color: COLORS.expense },
+      { label: 'Investment', value: d.investment, color: COLORS.investment }])}</div>
+<h2>Last 6 months</h2><div class="card">${bars(d.series)}</div>
+<h2>Expense by category</h2><div class="card">${d.categories.length ? d.categories.map((c) => html`<div class="hbar"><div class="t">${catIcon({ icon: c.icon, type: 'expense' })}${c.name}<b>${formatPaise(c.total)}</b></div>
+<div class="tr"><i style="width:${Math.max(2, Math.round((c.total / topCat) * 100))}%"></i></div></div>`) : html`<p class="muted">No expenses in this month.</p>`}</div>
+<h2>Accounts</h2>${accs.map((a) => {
       const b = bal.get(a.id) ?? 0;
       return html`<div class="card row"><div class="lead">${icon(a.kind as 'bank')}<div><b>${a.name}</b>
 <div class="muted">${a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
