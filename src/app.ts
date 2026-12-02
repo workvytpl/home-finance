@@ -9,6 +9,7 @@ import { balances, canSee, dashboard, myAccounts } from './ledger.ts';
 import { bars, COLORS, donut } from './charts.ts';
 import { registerEntries } from './entries.ts';
 import { registerWallets } from './wallets.ts';
+import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
 import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
@@ -355,6 +356,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
 
   registerInvestments(app, { pool, page, flash, needLogin });
   registerLoans(app, { pool, page, flash, needLogin });
+  registerSummary(app, { pool, page, needLogin });
   registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

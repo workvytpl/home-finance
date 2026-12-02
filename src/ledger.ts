@@ -183,7 +183,7 @@ export function addMonths(ym: string, n: number): string {
 }
 
 // Entries this person may see: owner all; member = ones they added, or on their own wallet / an account they have View on. Voided never counts.
-const VISIBLE = `t.voided_at is null and ($3 or t.created_by = $4 or exists (
+export const VISIBLE = `t.voided_at is null and ($3 or t.created_by = $4 or exists (
   select 1 from ledger_entries e join accounts a on a.id = e.account_id
     left join account_access x on x.account_id = a.id and x.member_id = $4
    where e.transaction_id = t.id and (a.member_id = $4 or x.role = 'view')))`;

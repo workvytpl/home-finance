@@ -149,7 +149,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   }</div></header>
 <div class="shell">${
     me
-      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}${
+      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}${link('/summary', 'Summary', 'categories')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }</aside><label for="nav" class="scrim"></label>`
       : ''
