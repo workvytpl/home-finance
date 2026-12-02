@@ -31,7 +31,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string }) {
   const flash = (res: Response, kind: 'ok' | 'err', msg: string) =>
     res.cookie('flash', `${kind}:${msg}`, { ...cookieOpts, maxAge: 60_000 });
   const page = (res: Response, title: string, body: Raw) =>
-    res.send(layout(res.locals.me, title, body, res.locals.flash));
+    res.send(layout(res.locals.me, title, body, res.locals.flash, res.req.path));
   const bad = (res: Response, back: string, msg: string) => {
     flash(res, 'err', msg);
     res.redirect(back);

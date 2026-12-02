@@ -21,9 +21,19 @@ export type Me = { userId: string; memberId: string; name: string; isAdmin: bool
 const css = `
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;background:#F9FAFB;line-height:1.4}
 .wm{font-weight:800;letter-spacing:-.5px;font-size:1.4rem}
-header{background:#fff;border-bottom:3px solid #6BBF59}.bar{max-width:640px;margin:0 auto;padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
-nav{display:flex;gap:1rem;flex:1;flex-wrap:wrap}nav a{color:#0B2A55;font-weight:600;text-decoration:none}
-main{width:100%;max-width:640px;margin:0 auto;padding:1rem;flex:1}
+header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1}
+.shell{flex:1;display:flex;align-items:stretch}
+aside{width:220px;background:#fff;border-right:1px solid #E5E7EB;padding:1rem .6rem;flex-shrink:0}
+aside a{display:block;color:#0B2A55;font-weight:600;text-decoration:none;padding:.55rem .8rem;border-radius:8px}
+aside a.on{background:#ECF8E9;box-shadow:inset 3px 0 0 #6BBF59}
+aside .sec{color:#6B7280;font-size:.72rem;font-weight:700;letter-spacing:.08em;margin:1.2rem .8rem .3rem}
+#nav,.burger{display:none}.burger{font-size:1.6rem;color:#0B2A55;cursor:pointer;line-height:1}
+details.me{position:relative}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.av{width:38px;height:38px;border-radius:50%;background:#0B2A55;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #6BBF59}
+.menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;min-width:200px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.menu button{margin-top:.6rem;width:100%}
+@media(max-width:760px){.burger{display:block}aside{display:none;position:fixed;top:62px;left:0;bottom:0;z-index:4;box-shadow:2px 0 8px rgba(0,0,0,.15)}#nav:checked~.shell aside{display:block}}
+main{flex:1;min-width:0;max-width:680px;margin:0 auto;padding:1rem}
 h1{color:#0B2A55;font-size:1.3rem}h2{color:#0B2A55;font-size:1.05rem;margin-top:1.5rem}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
 .row{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}
@@ -38,21 +48,27 @@ button.link{background:none;color:#0B2A55;padding:0;margin:0;text-decoration:und
 footer{background:#0B2A55;color:#fff;text-align:center;font-size:.85rem;padding:1rem}footer b{color:#6BBF59}
 form.inline{display:inline}`;
 
-export function layout(me: Me | undefined, title: string, body: Raw, flash?: string): string {
+export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
+  const link = (href: string, label: string) =>
+    html`<a href="${href}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${label}</a>`;
   const [kind, ...msg] = (flash ?? '').split(':');
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · HMS</title>
 <style>${new Raw(css)}</style></head><body>
-<header><div class="bar">${new Raw(wordmark)}${
+<input type="checkbox" id="nav"><header><div class="bar">${me ? new Raw('<label for="nav" class="burger">☰</label>') : ''}${new Raw(wordmark)}${
     me
-      ? html`<nav><a href="/">Home</a>${
-          me.isAdmin
-            ? html`<a href="/accounts">Accounts</a><a href="/members">Members</a><a href="/categories">Categories</a>`
-            : ''
-        }</nav><form class="inline" method="post" action="/logout"><button class="link">Log out (${me.name})</button></form>`
+      ? html`<details class="me"><summary><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
+<div class="menu"><b>${me.name}</b><div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>
+<form method="post" action="/logout"><button>Log out</button></form></div></details>`
       : ''
   }</div></header>
-<main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main>
+<div class="shell">${
+    me
+      ? html`<aside>${link('/', 'Home')}${
+          me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts')}${link('/members', 'Members')}${link('/categories', 'Categories')}` : ''
+        }</aside>`
+      : ''
+  }<main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>
 <footer>Developed by <b>VTeamTech</b></footer></body></html>`.s;
 }
 
