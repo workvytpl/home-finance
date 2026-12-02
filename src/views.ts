@@ -14,6 +14,23 @@ export function html(strings: TemplateStringsArray, ...vals: unknown[]): Raw {
   return new Raw(strings.reduce((out, s, i) => out + s + (i < vals.length ? part(vals[i]) : ''), ''));
 }
 
+
+const PATHS = {
+  home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  accounts: '<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+  members: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  categories: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+  income: '<line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/>',
+  expense: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+  investment: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+  loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
+};
+export const icon = (name: keyof typeof PATHS): Raw =>
+  new Raw(`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`);
+
 export const wordmark = `<span class="wm"><span style="color:#0B2A55">vteam</span><span style="color:#6BBF59">tech</span></span>`;
 
 export type Me = { userId: string; memberId: string; name: string; isAdmin: boolean };
@@ -24,7 +41,7 @@ const css = `
 header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1}
 .shell{flex:1;display:flex;align-items:stretch}
 aside{width:220px;background:#fff;border-right:1px solid #E5E7EB;padding:1rem .6rem;flex-shrink:0}
-aside a{display:block;color:#0B2A55;font-weight:600;text-decoration:none;padding:.55rem .8rem;border-radius:8px}
+aside a{display:flex;align-items:center;gap:.7rem;color:#0B2A55;font-weight:600;text-decoration:none;padding:.55rem .8rem;border-radius:8px}
 aside a.on{background:#ECF8E9;box-shadow:inset 3px 0 0 #6BBF59}
 aside .sec{color:#6B7280;font-size:.72rem;font-weight:700;letter-spacing:.08em;margin:1.2rem .8rem .3rem}
 #nav,.burger{display:none}.burger{font-size:1.6rem;color:#0B2A55;cursor:pointer;line-height:1}
@@ -42,9 +59,14 @@ label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.9rem}
 input,select{width:100%;padding:.6rem;border:1px solid #E5E7EB;border-radius:8px;font:inherit;background:#fff}
 button{background:#0B2A55;color:#fff;border:0;border-radius:8px;padding:.6rem 1rem;font:inherit;font-weight:600;cursor:pointer;margin-top:.8rem}
 button.link{background:none;color:#0B2A55;padding:0;margin:0;text-decoration:underline}
-main form button:not(.link){width:100%;padding:.75rem 1rem;font-size:1rem}
+main form button:not(.link):not(.ib){width:100%;padding:.75rem 1rem;font-size:1rem}
 button.danger{background:#fff;color:#B91C1C;border:1px solid #B91C1C}
 form.card button{margin-top:1rem}
+svg.ic{width:20px;height:20px;flex-shrink:0}
+.ib{background:none;color:#0B2A55;padding:.4rem;margin:0;display:inline-flex;border-radius:8px}.ib:hover{background:#ECF8E9}
+.acts{display:flex;align-items:center}.lead{display:flex;align-items:center;gap:.6rem}.off{opacity:.5;text-decoration:line-through}
+.actions{display:flex;gap:.6rem;margin-top:1rem}.actions>*{flex:1;margin:0!important}
+a.cancel{display:flex;align-items:center;justify-content:center;border:1px solid #E5E7EB;border-radius:8px;padding:.75rem 1rem;color:#0B2A55;font-weight:600;text-decoration:none;background:#fff}
 a.icon{color:#0B2A55;display:inline-flex;padding:.4rem;border-radius:8px}a.icon:hover{background:#ECF8E9}
 .fab{position:fixed;right:1.2rem;bottom:3.4rem;width:56px;height:56px;border-radius:50%;background:#6BBF59;color:#0B2A55;font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .tag{background:#6BBF59;color:#0B2A55;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:600}
@@ -54,8 +76,8 @@ footer{background:#0B2A55;color:#fff;text-align:center;font-size:.8rem;padding:.
 form.inline{display:inline}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
-  const link = (href: string, label: string) =>
-    html`<a href="${href}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${label}</a>`;
+  const link = (href: string, label: string, ic: keyof typeof PATHS) =>
+    html`<a href="${href}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${icon(ic)}${label}</a>`;
   const [kind, ...msg] = (flash ?? '').split(':');
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · HMS</title>
@@ -69,8 +91,8 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   }</div></header>
 <div class="shell">${
     me
-      ? html`<aside>${link('/', 'Home')}${
-          me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts')}${link('/members', 'Members')}${link('/categories', 'Categories')}` : ''
+      ? html`<aside>${link('/', 'Home', 'home')}${
+          me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }</aside>`
       : ''
   }<main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>

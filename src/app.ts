@@ -5,7 +5,7 @@ import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
 import { createMember, sendInvite, today } from './people.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
-import { html, layout, Raw } from './views.ts';
+import { html, icon, layout, Raw } from './views.ts';
 import type { Me } from './views.ts';
 
 const ROLES = { view: 'View only', add: 'Add entries', add_own_edit: 'Add and edit own' } as const;
@@ -198,7 +198,8 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
   });
 
   // ---------- accounts (owner) ----------
-  const pencil = new Raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>');
+  const pencil = icon('edit');
+  const actions = (cancel: string) => html`<div class="actions"><a class="cancel" href="${cancel}">Cancel</a><button>Save</button></div>`;
   app.get('/accounts', needAdmin, async (_req, res) => {
     const rows = (await pool.query('select id, name, kind, opening_balance_paise p, status from accounts order by kind, name')).rows;
     page(res, 'Accounts', html`${rows.map((a) => html`<div class="card row"><div><b>${a.name}</b> ${a.status === 'closed' ? html`<span class="muted">(closed)</span>` : ''}
@@ -211,7 +212,7 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
     page(res, 'New account', html`<form method="post" action="/accounts"><label>Name</label><input name="name" maxlength="80" required autofocus>
 <label>Type</label><select name="kind"><option value="bank">Bank account</option><option value="cash">Cash</option></select>
 <label>Opening balance (₹, can be negative)</label><input name="opening" inputmode="decimal" value="0" required>
-<button>Save</button></form>`));
+${actions('/accounts')}</form>`));
 
   app.post('/accounts', needAdmin, async (req, res) => {
     const name = String(req.body.name ?? '').trim().slice(0, 80);
@@ -279,12 +280,22 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
   // ---------- categories (owner) ----------
   app.get('/categories', needAdmin, async (_req, res) => {
     const rows = (await pool.query('select id, name, type, active from categories order by type, name')).rows;
-    page(res, 'Categories', html`${TYPES.map((t) => html`<h2>${t[0]!.toUpperCase() + t.slice(1)}</h2>${
-      rows.filter((c) => c.type === t).map((c) => html`<div class="card row">
-<form class="inline" method="post" action="/categories/${c.id}/rename"><input name="name" value="${c.name}" maxlength="80" style="width:12rem" ${new Raw(c.active ? '' : 'disabled')}> <button class="link">Rename</button></form>
-<form class="inline" method="post" action="/categories/${c.id}/toggle"><button class="link">${c.active ? 'Hide' : 'Show again'}</button></form></div>`)}`)}
-<h2>Add a category</h2><form method="post" action="/categories"><label>Type</label><select name="type">${TYPES.map((t) => html`<option>${t}</option>`)}</select>
-<label>Name</label><input name="name" maxlength="80" required><button>Add</button></form>`);
+    page(res, 'Categories', html`${TYPES.map((t) => html`<h2 class="lead">${icon(t)}${t[0]!.toUpperCase() + t.slice(1)}</h2>${
+      rows.filter((c) => c.type === t).map((c) => html`<div class="card row"><div class="lead ${c.active ? '' : 'off'}">${icon(t)}${c.name}</div>
+<div class="acts"><a class="icon" href="/categories/${c.id}" aria-label="Rename ${c.name}" title="Rename">${icon('edit')}</a>
+<form class="inline" method="post" action="/categories/${c.id}/toggle"><button class="ib" aria-label="${c.active ? 'Hide' : 'Show'} ${c.name}" title="${c.active ? 'Hide' : 'Show again'}">${icon(c.active ? 'eye' : 'eyeoff')}</button></form></div></div>`)}`)}
+<a class="fab" href="/categories/new" aria-label="New category" title="New category">+</a>`);
+  });
+
+  app.get('/categories/new', needAdmin, (_req, res) =>
+    page(res, 'New category', html`<form method="post" action="/categories"><label>Type</label><select name="type">${TYPES.map((t) => html`<option>${t}</option>`)}</select>
+<label>Name</label><input name="name" maxlength="80" required autofocus>${actions('/categories')}</form>`));
+
+  app.get('/categories/:id', needAdmin, async (req, res) => {
+    const c = (await pool.query('select id, name, type from categories where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
+    if (!c) return void res.status(404).send(layout(res.locals.me, 'Not found', html`<p>No such category.</p>`));
+    page(res, 'Rename category', html`<p class="muted lead">${icon(c.type)}${c.type}</p><form method="post" action="/categories/${c.id}/rename">
+<label>Name</label><input name="name" value="${c.name}" maxlength="80" required autofocus>${actions('/categories')}</form>`);
   });
 
   const catErr = (res: Response, e: unknown) =>
