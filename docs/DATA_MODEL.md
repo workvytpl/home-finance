@@ -1,0 +1,180 @@
+# Home Management System (HMS): Data Model (DRAFT v0.3)
+
+Status: draft for review. No database exists yet. Any change after approval needs your OK.
+Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = question for you (also in PRD.md section 11).
+
+## 1. Core rules
+
+| Rule | How it is kept |
+|---|---|
+| Money = whole paise (₹1 = 100) | Stored as Postgres `bigint`, named `*_paise`. Never decimal or float. The screen converts to ₹ only for display |
+| Balances never stored | Always opening balance + sum of ledger entries |
+| Every transaction balances | A transfer has two entries that add to zero. Other types have one entry (money entering or leaving the household) |
+| Nothing hard-deleted | Edits and removals "void" a transaction (`voided_at`). Voided ones are ignored in every total |
+| Dates | `date` for the day the money moved (India time); `timestamptz` for when it was typed in |
+| Rates | Stored in basis points: 10.5% a year = `1050` |
+| Primary keys | `uuid` |
+
+## 2. Tables
+
+(Short names. `pk` = primary key, `fk` = points to another table, `?` = optional.)
+
+### People and login
+
+| Table | Columns | Notes |
+|---|---|---|
+| `users` | id, email (unique), password_hash, email_verified_at?, created_at | One per login |
+| `members` | id, name, is_admin, user_id? (unique, fk users), active | A person in the household. user_id is empty only until the invite is accepted; every member has a login (DECIDED). Exactly one admin (DECIDED) |
+| `invites` | id, email, member_id (fk), token_hash, expires_at, accepted_at?, invited_by (fk members) | Sign-up only works with a valid invite. Token stored hashed |
+| `sessions` | handled by the login library | Details decided in the Setup module |
+
+### Accounts and access
+
+| Table | Columns | Notes |
+|---|---|---|
+| `accounts` | id, name, kind (`bank`/`cash`/`wallet`), member_id? (fk, only for wallet), opening_balance_paise, opening_date, status (`active`/`closed`) | Wallet = one per member, auto-created with the member. Opening balance may be negative; accounts may go negative with a warning (DECIDED). Closed accounts keep history |
+| `account_access` | member_id, account_id, role (`view`/`add`/`add_own_edit`) — pk (member_id, account_id) | The admin needs no rows (sees all). A member's own wallet needs no row either |
+
+### Categories
+
+| Table | Columns | Notes |
+|---|---|---|
+| `categories` | id, name, type (`income`/`expense`/`investment`/`loan`), active | Admin-managed. Unique (type, name). Hide with active=false, never delete once used. Starter list seeded, e.g. Salary, Rent, Fuel, Tax, Groceries |
+
+### Transactions and ledger
+
+| Table | Columns | Notes |
+|---|---|---|
+| `transactions` | id, type (`income`/`expense`/`transfer`/`investment`/`loan`), subtype?, txn_date, amount_paise (> 0), category_id?, member_id, note?, receipt_path?, investment_id?, loan_id?, client_id (unique), created_by, created_at, voided_at?, voided_by?, void_reason? | `member_id` = who spent / received / handed over. `subtype`: investment → `put_in`/`take_out`; loan → `disburse`/`repayment`. `client_id` is made by the phone for each save, so a double-tap or retry cannot create two entries |
+| `ledger_entries` | id, transaction_id (fk), account_id (fk), amount_paise (signed, not 0) | The only thing balances are added up from. Plus = money in, minus = money out |
+| `audit_log` | id, at, by_member_id, table_name, row_id, action, before (json), after (json) | (GUESS) Written on every edit or void, so you can see who changed what |
+
+### Allowances and cash counts
+
+| Table | Columns | Notes |
+|---|---|---|
+| `allowance_rules` | member_id (pk), amount_paise, day_of_month (1–28), from_account_id, active | Monthly allowance |
+| `allowance_confirmations` | member_id, month (e.g. 2026-12), transaction_id — pk (member_id, month) | Created when the owner taps Confirm; the pk stops paying twice in a month |
+| `cash_counts` | id, member_id, counted_on, amount_paise, created_by | The member's "count cash in hand" entries (DECIDED). Does not change any balance; only used for the leakage gap |
+
+### Investments
+
+| Table | Columns | Notes |
+|---|---|---|
+| `investments` | id, name, kind (e.g. fd/mutual_fund/stock/gold/ppf/other), status (`active`/`closed`), note? | |
+| `investment_values` | investment_id, as_of (date), value_paise — pk (investment_id, as_of) | Value typed in by hand. Latest row = current value |
+
+Money in or out of an investment is a normal `transactions` row (type `investment`, with investment_id).
+
+### Loans
+
+| Table | Columns | Notes |
+|---|---|---|
+| `loans` | id, direction (`taken`/`given`), counterparty, total_paise (> 0), paid_before_paise (default 0), start_date, end_date, status (`active`/`closed`), note? | Simple loan (DECIDED): no interest, no EMI. `paid_before_paise` = amount repaid before the app was used (GUESS). Interest/EMI columns can be added later |
+
+## 3. How each transaction writes the ledger
+
+"Account" below can be a bank, cash or wallet account.
+
+| Type / subtype | Entries written | Counts as |
+|---|---|---|
+| Income | +amount on the account | Income |
+| Expense | −amount on the account or wallet. `member_id` = who spent | Expense |
+| Transfer | −amount on "from", +amount on "to" (different accounts) | Neither |
+| Investment `put_in` | −amount on the account | Investment, not expense |
+| Investment `take_out` | +amount on the account | Investment, not income |
+| Loan taken, `disburse` | +amount on the account (optional: skip it for a loan that started before the app) | Neither |
+| Loan taken, `repayment` | −amount on the account | Neither |
+| Loan given, `disburse` | −amount on the account | Neither |
+| Loan given, `repayment` | +amount on the account | Neither |
+
+Checks the database enforces (constraints, not just app code)
+- `amount_paise > 0` on transactions; entries are never 0.
+- Transfer: exactly 2 entries summing to 0, different accounts.
+- Every other type: exactly 1 entry, correct sign per the table.
+- Expense and income need a category of the matching type. Transfer needs none.
+- Wallet accounts only take entries from: expense (by the wallet's owner), transfer in/out, (GUESS) owner may also record an expense on a member's behalf.
+- Voided transactions are excluded by every balance/report query.
+- Editing amount, account or type after the fact: the entry is voided and a new one is written (so history stays intact). Changing only note or category edits in place and is logged in `audit_log`.
+
+Who may write (checked in the server for every request)
+- Admin: everything.
+- Member: on an account only if their `account_access` role allows it (`add`, `add_own_edit`). Own wallet: always add; edit own. `view` and no row = read only / nothing.
+
+## 4. How balances and reports are derived
+
+Balance of an account or wallet = `opening_balance_paise` + sum of its non-voided `ledger_entries`.
+Balance on a past date = the same, only counting entries with `txn_date` up to that date.
+
+Household total money = sum of all account and wallet balances. Transfers cancel out, so they never change it.
+
+| Report | How |
+|---|---|
+| Monthly spend by category | Sum `amount_paise` of non-voided `expense` transactions in the month, grouped by category. Excludes transfers, investments and loan money |
+| Spend by member | Same, grouped by `member_id` |
+| Spend by account | Same, grouped by the account of the entry |
+| Income for the month | Non-voided `income` transactions |
+| Investment vs expense | Month's `put_in` minus `take_out` shown beside month's expenses; never added together |
+| Savings (simple) | Income − expenses (investments and loan repayments shown on separate lines) |
+| Wallet balance | As above, for the member's wallet account |
+| Cash given to member | Sum of transfers into that wallet in the period |
+| Cash logged | Sum of expenses from that wallet in the period |
+| Cash returned | Sum of transfers out of that wallet back to an account |
+| Leakage | Given − logged − returned (= wallet balance for the period). Latest cash count versus wallet balance; the difference is shown as the gap |
+
+Illustrative SQL (not final):
+
+```sql
+-- balance of one account
+select a.opening_balance_paise + coalesce(sum(e.amount_paise), 0)
+from accounts a
+left join ledger_entries e on e.account_id = a.id
+left join transactions t on t.id = e.transaction_id and t.voided_at is null
+where a.id = $1
+group by a.id;   -- (final version filters voided rows inside the join)
+```
+
+## 5. Investments
+
+- Put in / take out are normal transactions with `investment_id`.
+- Invested = sum of put_in. Withdrawn = sum of take_out.
+- Current value = latest `investment_values` row (if none: invested − withdrawn, shown as "not updated").
+- Gain/loss ₹ = current value + withdrawn − invested.
+- Gain/loss % = gain ÷ invested × 100, rounded to 2 places for display only.
+- Closing an investment = taking out everything and setting status closed; final gain stays on record.
+- (GUESS) Interest/dividends received that are not reinvested are recorded as a `take_out`, so they appear in the returns. Say if you want them as income instead.
+
+## 6. Loans (simple)
+
+Taken = you owe. Given = someone owes you. Same table, `direction` tells which.
+
+- Create: counterparty, total, start date, end date, optional amount already repaid before the app.
+- Each repayment is a normal transaction (type loan, subtype repayment, loan_id) and writes the ledger entry per section 3.
+- Paid so far = `paid_before_paise` + sum of non-voided repayments.
+- Remaining = total − paid so far. Never stored.
+- Overdue = end date has passed and remaining > 0. Closed when remaining = 0 (the app proposes closing).
+- Overpaying is blocked with a warning (GUESS).
+- Later (not now): interest rate, EMI and a due-date schedule can be added as new columns/tables without changing the above.
+
+## 7. Money tests planned (written during the build)
+
+| Test | Expectation |
+|---|---|
+| Opening + income − expense | Balance equals hand-calculated paise |
+| Transfer between accounts | Both balances change, household total unchanged, spend report unchanged |
+| Transfer to wallet, then wallet expense | Wallet balance goes down by the expense; bank balance not touched again |
+| Wallet below zero | Allowed, warning flag returned |
+| Void a transaction | Balance and reports revert |
+| Double submit with same `client_id` | Only one entry |
+| Loan: total ₹1,00,000, paid before ₹20,000, repayments ₹30,000 | Paid ₹50,000, remaining ₹50,000; voiding a repayment restores remaining; repayments do not appear in spend reports |
+| Investment put-in | Not in spend report; gain formula right |
+| Large amounts | ₹99,99,99,999.99 survives without rounding |
+
+## 8. Decided and still open
+
+Decided: cash counts included; loans are simple (total, paid, remaining, period; no interest or EMI); bank/cash accounts may go negative with a warning; investments and loans both in MVP (investments first); only the owner records loans/investments (re-confirm later); one admin; every member has a login.
+
+Still open
+1. Investment interest/dividends: as a take-out (assumed) or as income? (Not sure yet; assumption stays.)
+
+Future (not in MVP): a recurring-expense reminder module. It would add a table of reminders (name, amount, repeat rule, next due date, completed dates) with no ledger entries of its own.
