@@ -145,8 +145,8 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string }) {
         order by a.kind, a.name`,
       [me.memberId, me.isAdmin],
     )).rows;
-    page(res, `Hello, ${me.name}`, html`${rows.map((a) => html`<div class="card row"><div><b>${a.name}</b>
-<div class="muted">${a.kind}${a.role && a.role !== 'own' ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''} · opening ${formatDate(a.d)}</div></div>
+    page(res, `Hello, ${me.name}`, html`${rows.map((a) => html`<div class="card row"><div class="lead">${icon(a.kind)}<div><b>${a.name}</b>
+<div class="muted">${a.kind}${a.role && a.role !== 'own' ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''} · opening ${formatDate(a.d)}</div></div></div>
 <div class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</div></div>`)}
 <p class="muted">Amounts shown are opening balances. Adding income, expenses and transfers comes in the next module.</p>`);
   });
@@ -202,8 +202,8 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
   const actions = (cancel: string) => html`<div class="actions"><a class="cancel" href="${cancel}">Cancel</a><button>Save</button></div>`;
   app.get('/accounts', needAdmin, async (_req, res) => {
     const rows = (await pool.query('select id, name, kind, opening_balance_paise p, status from accounts order by kind, name')).rows;
-    page(res, 'Accounts', html`${rows.map((a) => html`<div class="card row"><div><b>${a.name}</b> ${a.status === 'closed' ? html`<span class="muted">(closed)</span>` : ''}
-<div class="muted">${a.kind}</div></div><div class="row"><span class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span>
+    page(res, 'Accounts', html`${rows.map((a) => html`<div class="card row"><div class="lead">${icon(a.kind)}<div><b>${a.name}</b> ${a.status === 'closed' ? html`<span class="muted">(closed)</span>` : ''}
+<div class="muted">${a.kind}</div></div></div><div class="row"><span class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span>
 <a class="icon" href="/accounts/${a.id}" aria-label="Edit ${a.name}" title="Edit">${pencil}</a></div></div>`)}
 <a class="fab" href="/accounts/new" aria-label="New account" title="New account">+</a>`);
   });
