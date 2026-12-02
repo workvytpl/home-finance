@@ -32,6 +32,9 @@ const PATHS = {
   chevL: '<polyline points="15 18 9 12 15 6"/>',
   chevR: '<polyline points="9 18 15 12 9 6"/>',
   close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  transfer: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+  ban: '<circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/>',
   loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
 };
 export const icon = (name: keyof typeof PATHS): Raw =>
@@ -53,6 +56,8 @@ aside a:hover{background:#F3F4F6}
 aside a.on{background:#ECF8E9;color:#0B2A55;font-weight:600}aside a.on svg{color:#0B2A55}
 aside .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:1.2rem .75rem .4rem}
 .scrim{display:none}
+.seg{display:flex;gap:.4rem;margin-bottom:.8rem}.seg a{flex:1;text-align:center;padding:.55rem;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;text-decoration:none;font-weight:600;font-size:.9rem}.seg a.on{background:#0B2A55;color:#fff;border-color:#0B2A55}
+.amt{font-size:1.6rem;font-weight:700}.pos{color:#2F7D1F}.filters{display:flex;gap:.5rem}.filters>*{flex:1}
 .ahead{display:flex;justify-content:flex-end;margin-bottom:.4rem}.ahead label{cursor:pointer;color:#6B7280;display:flex;padding:.35rem;border-radius:8px}.ahead label:hover{background:#F3F4F6}
 .ahead .x,.ahead .open{display:none}
 #collapse{display:none}
@@ -104,7 +109,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   }</div></header>
 <div class="shell">${
     me
-      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${
+      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }</aside><label for="nav" class="scrim"></label>`
       : ''

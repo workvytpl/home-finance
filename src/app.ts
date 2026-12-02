@@ -4,7 +4,9 @@ import type { Pool } from './db.ts';
 import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
 import { createMember, sendInvite, today } from './people.ts';
-import { formatDate, formatPaise, parseRupees } from './money.ts';
+import { formatPaise, parseRupees } from './money.ts';
+import { balances, canSee, myAccounts } from './ledger.ts';
+import { registerEntries } from './entries.ts';
 import { html, icon, layout, Raw } from './views.ts';
 import type { Me } from './views.ts';
 
@@ -137,18 +139,15 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string }) {
   // ---------- home: accounts I can see ----------
   app.get('/', needLogin, async (_req, res) => {
     const me: Me = res.locals.me;
-    const rows = (await pool.query(
-      `select a.name, a.kind, a.opening_balance_paise p, a.opening_date d,
-              case when a.member_id = $1 then 'own' else ac.role end role
-         from accounts a left join account_access ac on ac.account_id = a.id and ac.member_id = $1
-        where a.status = 'active' and ($2 or a.member_id = $1 or ac.member_id is not null)
-        order by a.kind, a.name`,
-      [me.memberId, me.isAdmin],
-    )).rows;
-    page(res, `Hello, ${me.name}`, html`${rows.map((a) => html`<div class="card row"><div class="lead">${icon(a.kind)}<div><b>${a.name}</b>
-<div class="muted">${a.kind}${a.role && a.role !== 'own' ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''} · opening ${formatDate(a.d)}</div></div></div>
-<div class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</div></div>`)}
-<p class="muted">Amounts shown are opening balances. Adding income, expenses and transfers comes in the next module.</p>`);
+    const accs = (await myAccounts(pool, me)).filter((a) => a.status === 'active');
+    const bal = await balances(pool, accs.map((a) => a.id));
+    page(res, `Hello, ${me.name}`, html`${accs.map((a) => {
+      const b = bal.get(a.id) ?? 0;
+      return html`<div class="card row"><div class="lead">${icon(a.kind as 'bank')}<div><b>${a.name}</b>
+<div class="muted">${a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
+<div class="${canSee(a.role) && b < 0 ? 'neg' : ''}">${canSee(a.role) ? formatPaise(b) : '—'}</div></div>`;
+    })}
+<a class="fab" href="/add" aria-label="Add entry" title="Add entry">+</a>`);
   });
 
   // ---------- members (owner) ----------
@@ -201,7 +200,9 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
   const pencil = icon('edit');
   const actions = (cancel: string) => html`<div class="actions"><a class="cancel" href="${cancel}">Cancel</a><button>Save</button></div>`;
   app.get('/accounts', needAdmin, async (_req, res) => {
-    const rows = (await pool.query('select id, name, kind, opening_balance_paise p, status from accounts order by kind, name')).rows;
+    const rows = (await pool.query('select id, name, kind, status from accounts order by kind, name')).rows;
+    const bal = await balances(pool);
+    for (const r of rows) r.p = bal.get(r.id) ?? 0;
     page(res, 'Accounts', html`${rows.map((a) => html`<div class="card row"><div class="lead">${icon(a.kind)}<div><b>${a.name}</b> ${a.status === 'closed' ? html`<span class="muted">(closed)</span>` : ''}
 <div class="muted">${a.kind}</div></div></div><div class="row"><span class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span>
 <a class="icon" href="/accounts/${a.id}" aria-label="Edit ${a.name}" title="Edit">${pencil}</a></div></div>`)}
@@ -327,6 +328,8 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
     await pool.query('update categories set active = not active where id = $1', [String(req.params.id)]);
     res.redirect('/categories');
   });
+
+  registerEntries(app, { pool, page, flash, bad, needLogin });
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error(err);
