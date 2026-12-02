@@ -7,7 +7,7 @@ import { createMember, sendInvite, today } from './people.ts';
 import { formatPaise, parseRupees } from './money.ts';
 import { balances, canSee, myAccounts } from './ledger.ts';
 import { registerEntries } from './entries.ts';
-import { html, icon, layout, Raw } from './views.ts';
+import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import type { Me } from './views.ts';
 
 const ROLES = { view: 'View only', add: 'Add entries', add_own_edit: 'Add and edit own' } as const;
@@ -280,9 +280,9 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
 
   // ---------- categories (owner) ----------
   app.get('/categories', needAdmin, async (_req, res) => {
-    const rows = (await pool.query('select id, name, type, active from categories order by type, name')).rows;
+    const rows = (await pool.query('select id, name, type, icon, active from categories order by type, name')).rows;
     page(res, 'Categories', html`${TYPES.map((t) => html`<h2 class="lead">${icon(t)}${t[0]!.toUpperCase() + t.slice(1)}</h2>${
-      rows.filter((c) => c.type === t).map((c) => html`<div class="card row"><div class="lead ${c.active ? '' : 'off'}">${icon(t)}${c.name}</div>
+      rows.filter((c) => c.type === t).map((c) => html`<div class="card row"><div class="lead ${c.active ? '' : 'off'}">${catIcon(c)}${c.name}</div>
 <div class="acts"><a class="icon" href="/categories/${c.id}" aria-label="Rename ${c.name}" title="Rename">${icon('edit')}</a>
 <form class="inline" method="post" action="/categories/${c.id}/toggle"><button class="ib" aria-label="${c.active ? 'Hide' : 'Show'} ${c.name}" title="${c.active ? 'Hide' : 'Show again'}">${icon(c.active ? 'eye' : 'eyeoff')}</button></form></div></div>`)}`)}
 <a class="fab" href="/categories/new" aria-label="New category" title="New category">+</a>`);
@@ -290,15 +290,16 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
 
   app.get('/categories/new', needAdmin, (_req, res) =>
     page(res, 'New category', html`<form method="post" action="/categories"><label>Type</label><select name="type">${TYPES.map((t) => html`<option>${t}</option>`)}</select>
-<label>Name</label><input name="name" maxlength="80" required autofocus>${actions('/categories')}</form>`));
+<label>Name</label><input name="name" maxlength="80" required autofocus>${iconPicker(null)}${actions('/categories')}</form>`));
 
   app.get('/categories/:id', needAdmin, async (req, res) => {
-    const c = (await pool.query('select id, name, type from categories where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
+    const c = (await pool.query('select id, name, type, icon from categories where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
     if (!c) return void res.status(404).send(layout(res.locals.me, 'Not found', html`<p>No such category.</p>`));
-    page(res, 'Rename category', html`<p class="muted lead">${icon(c.type)}${c.type}</p><form method="post" action="/categories/${c.id}/rename">
-<label>Name</label><input name="name" value="${c.name}" maxlength="80" required autofocus>${actions('/categories')}</form>`);
+    page(res, 'Rename category', html`<p class="muted lead">${catIcon(c)}${c.type}</p><form method="post" action="/categories/${c.id}/rename">
+<label>Name</label><input name="name" value="${c.name}" maxlength="80" required autofocus>${iconPicker(c.icon)}${actions('/categories')}</form>`);
   });
 
+  const pickIcon = (v: unknown) => ((PICKABLE as readonly string[]).includes(String(v)) ? String(v) : null);
   const catErr = (res: Response, e: unknown) =>
     bad(res, '/categories', (e as { code?: string }).code === '23505' ? 'That category already exists.' : 'Could not save.');
 
@@ -306,7 +307,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
     const name = String(req.body.name ?? '').trim().slice(0, 80);
     if (!name || !(TYPES as readonly string[]).includes(req.body.type)) return bad(res, '/categories', 'Enter a name and type.');
     try {
-      await pool.query('insert into categories (type, name) values ($1, $2)', [req.body.type, name]);
+      await pool.query('insert into categories (type, name, icon) values ($1, $2, $3)', [req.body.type, name, pickIcon(req.body.icon)]);
     } catch (e) {
       return catErr(res, e);
     }
@@ -317,7 +318,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
     const name = String(req.body.name ?? '').trim().slice(0, 80);
     if (!name) return bad(res, '/categories', 'Name cannot be empty.');
     try {
-      await pool.query('update categories set name = $1 where id = $2', [name, String(req.params.id)]);
+      await pool.query('update categories set name = $1, icon = $2 where id = $3', [name, pickIcon(req.body.icon), String(req.params.id)]);
     } catch (e) {
       return catErr(res, e);
     }

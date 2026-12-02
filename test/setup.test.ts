@@ -101,6 +101,10 @@ test('categories: starter list, add, duplicate refused, hide', async () => {
   await owner('/categories', { type: 'expense', name: 'Tuition' }); // duplicate
   const n = await pool.query(`select count(*)::int n from categories where name = 'Tuition'`);
   assert.equal(n.rows[0].n, 1);
+  await owner('/categories', { type: 'expense', name: 'Pets', icon: 'gift' });
+  await owner('/categories', { type: 'expense', name: 'Games', icon: '<script>' }); // not in the built-in set
+  const icons = (await pool.query(`select name, icon from categories where name in ('Pets', 'Games', 'Fuel') order by name`)).rows;
+  assert.deepEqual(icons, [{ name: 'Fuel', icon: 'fuel' }, { name: 'Games', icon: null }, { name: 'Pets', icon: 'gift' }]);
   const id = (await pool.query(`select id from categories where name = 'Fuel'`)).rows[0].id;
   await owner(`/categories/${id}/toggle`, {});
   assert.equal((await pool.query(`select active from categories where id = $1`, [id])).rows[0].active, false);

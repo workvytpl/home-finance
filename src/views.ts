@@ -35,10 +35,37 @@ const PATHS = {
   transfer: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
   list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
   ban: '<circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/>',
+  fuel: '<path d="M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M3 22h12"/><path d="M14 10h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-3-3"/><rect x="6" y="6" width="6" height="4"/>',
+  tax: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/>',
+  cart: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+  bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  medical: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+  dots: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  percent: '<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  car: '<path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>',
+  food: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  bag: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  plane: '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  film: '<rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>',
+  phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
   loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
 };
 export const icon = (name: keyof typeof PATHS): Raw =>
   new Raw(`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`);
+
+/** Icons the owner can pick for a category. */
+export const PICKABLE = ['fuel', 'home', 'tax', 'cart', 'bolt', 'medical', 'dots', 'briefcase', 'percent', 'cash', 'bank', 'investment',
+  'car', 'food', 'book', 'bag', 'plane', 'film', 'phone', 'shield', 'gift', 'categories'] as const;
+/** A category's own icon, or its type icon when none is set. */
+export const catIcon = (c: { icon?: string | null; type: string }): Raw =>
+  icon(((PICKABLE as readonly string[]).includes(c.icon ?? '') ? c.icon : c.type) as keyof typeof PATHS);
+export const iconPicker = (current: string | null): Raw => html`<label>Icon</label><div class="picker">
+<label class="pk" title="Default"><input type="radio" name="icon" value="" ${new Raw(current ? '' : 'checked')}><span>Auto</span></label>${
+  PICKABLE.map((k) => html`<label class="pk" title="${k}"><input type="radio" name="icon" value="${k}" ${new Raw(current === k ? 'checked' : '')}><span>${icon(k)}</span></label>`)}</div>`;
 
 export const wordmark = `<span class="wm"><span style="color:#0B2A55">House</span><span style="color:#6BBF59">er</span></span>`;
 
@@ -56,6 +83,10 @@ aside a:hover{background:#F3F4F6}
 aside a.on{background:#ECF8E9;color:#0B2A55;font-weight:600}aside a.on svg{color:#0B2A55}
 aside .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:1.2rem .75rem .4rem}
 .scrim{display:none}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.4rem}
+label.pk{margin:0;font-weight:500;font-size:.75rem;color:#6B7280}.pk input{display:none}
+.pk span{display:flex;align-items:center;justify-content:center;height:42px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;cursor:pointer}
+.pk input:checked+span{border:2px solid #6BBF59;background:#ECF8E9;color:#0B2A55}
 .seg{display:flex;gap:.4rem;margin-bottom:.8rem}.seg a{flex:1;text-align:center;padding:.55rem;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;text-decoration:none;font-weight:600;font-size:.9rem}.seg a.on{background:#0B2A55;color:#fff;border-color:#0B2A55}
 .amt{font-size:1.6rem;font-weight:700}.pos{color:#2F7D1F}.filters{display:flex;gap:.5rem}.filters>*{flex:1}
 .ahead{display:flex;justify-content:flex-end;margin-bottom:.4rem}.ahead label{cursor:pointer;color:#6B7280;display:flex;padding:.35rem;border-radius:8px}.ahead label:hover{background:#F3F4F6}

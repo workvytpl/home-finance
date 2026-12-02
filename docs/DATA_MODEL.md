@@ -39,7 +39,7 @@ Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = 
 
 | Table | Columns | Notes |
 |---|---|---|
-| `categories` | id, name, type (`income`/`expense`/`investment`/`loan`), active | Admin-managed. Unique (type, name). Hide with active=false, never delete once used. Starter list seeded, e.g. Salary, Rent, Fuel, Tax, Groceries |
+| `categories` | id, name, type (`income`/`expense`/`investment`/`loan`), active, icon? (key from a built-in icon set; empty = type icon) | Admin-managed. Unique (type, name). Hide with active=false, never delete once used. Starter list seeded, e.g. Salary, Rent, Fuel, Tax, Groceries |
 
 ### Transactions and ledger
 

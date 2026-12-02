@@ -6,7 +6,7 @@ import { addEntry, canAdd, canSee, myAccounts, UserError, voidEntry } from './le
 import type { Actor, NewEntry } from './ledger.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
-import { html, icon, Raw } from './views.ts';
+import { catIcon, html, icon, Raw } from './views.ts';
 
 type Ctx = {
   pool: Pool;
@@ -73,7 +73,7 @@ ${members.length ? html`<label>Spent by</label><select name="member">${members.m
     const role = new Map(accs.map((a) => [a.id, a.role]));
     const account = role.has(String(req.query.account)) ? String(req.query.account) : null;
     const rows = (await pool.query(
-      `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, m.name who,
+      `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who,
               (select json_agg(json_build_object('id', e.account_id, 'name', a.name, 'amt', e.amount_paise) order by e.amount_paise)
                  from ledger_entries e join accounts a on a.id = e.account_id where e.transaction_id = t.id) lines
          from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id
@@ -95,7 +95,7 @@ ${rows.map((r) => {
       const L = r.lines as { name: string; amt: number }[];
       const sign = r.type === 'income' ? '+' : r.type === 'expense' ? '-' : '';
       const where = r.type === 'transfer' ? `${L[0]!.name} → ${L[1]!.name}` : L[0]!.name;
-      return html`<div class="card row ${r.voided_at ? 'off' : ''}"><div class="lead">${icon(r.type)}<div><b>${r.type === 'transfer' ? 'Transfer' : r.cat}</b>
+      return html`<div class="card row ${r.voided_at ? 'off' : ''}"><div class="lead">${r.type === 'transfer' ? icon('transfer') : catIcon({ icon: r.cat_icon, type: r.type })}<div><b>${r.type === 'transfer' ? 'Transfer' : r.cat}</b>
 <div class="muted">${formatDate(r.d)} · ${where}${r.type === 'expense' ? ` · ${r.who}` : ''}${r.note ? ` · ${r.note}` : ''}${r.voided_at ? ' · voided' : ''}</div></div></div>
 <div class="acts"><b class="${r.type === 'income' ? 'pos' : r.type === 'expense' ? 'neg' : ''}">${sign}${formatPaise(r.amt)}</b>
 ${canVoid(r) ? html`<form class="inline" method="post" action="/entries/${r.id}/void" onsubmit="return confirm('Void this entry? It will stop counting in balances.')"><input type="hidden" name="month" value="${month}"><button class="ib" aria-label="Void entry" title="Void">${icon('ban')}</button></form>` : ''}</div></div>`;
