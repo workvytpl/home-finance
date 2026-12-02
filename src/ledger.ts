@@ -44,6 +44,7 @@ export type NewEntry = {
   categoryId?: string;
   memberId?: string; // expense: who spent (admin only, bank/cash accounts)
   note?: string;
+  receiptPath?: string; // file name only, already saved by the caller
   clientId: string;
 };
 
@@ -90,9 +91,9 @@ export async function addEntry(pool: Pool, actor: Actor, e: NewEntry): Promise<{
   try {
     await c.query('begin');
     const r = await c.query(
-      `insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by)
-       values ($1, $2, $3, $4, $5, $6, $7, $8) on conflict (client_id) do nothing returning id`,
-      [e.type, e.date, e.amountPaise, categoryId, memberId, e.note?.trim().slice(0, 200) || null, e.clientId, actor.memberId],
+      `insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, receipt_path)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9) on conflict (client_id) do nothing returning id`,
+      [e.type, e.date, e.amountPaise, categoryId, memberId, e.note?.trim().slice(0, 200) || null, e.clientId, actor.memberId, e.receiptPath ?? null],
     );
     if (!r.rowCount) { // same client_id again: a double tap or retry. Nothing new is written.
       await c.query('rollback');
@@ -125,4 +126,15 @@ export async function voidEntry(pool: Pool, actor: Actor, id: string, reason?: s
     if (t.created_by !== actor.memberId || !accIds.every((a) => canVoidOwn(mine.get(a) ?? null))) throw new UserError('You cannot void this entry.');
   }
   await pool.query('update transactions set voided_at = now(), voided_by = $2, void_reason = $3 where id = $1', [id, actor.memberId, reason?.slice(0, 200) || null]);
+}
+
+/** Who may see an entry (and its receipt): owner, its creator, or someone with view access to / own wallet among its accounts. */
+export async function canViewEntry(pool: Pool, a: Actor, id: string): Promise<boolean> {
+  return !!(await pool.query(
+    `select 1 from transactions t where t.id = $1 and ($2 or (t.voided_at is null and (t.created_by = $3 or exists (
+       select 1 from ledger_entries e join accounts ac on ac.id = e.account_id
+         left join account_access x on x.account_id = ac.id and x.member_id = $3
+        where e.transaction_id = t.id and (ac.member_id = $3 or x.role = 'view')))))`,
+    [id, a.isAdmin, a.memberId],
+  ).catch(() => null))?.rowCount;
 }

@@ -6,6 +6,10 @@ import { createApp } from '../src/app.ts';
 import { ensureAdmin } from '../src/people.ts';
 import type { Pool } from '../src/db.ts';
 
+import { mkdtempSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+const receiptsDir = mkdtempSync(path.join(tmpdir(), 'receipts-'));
 let pool: Pool, server: Server, base: string;
 const mails: { to: string; html: string }[] = [];
 const send = async (to: string, _s: string, h: string) => void mails.push({ to, html: h });
@@ -14,7 +18,7 @@ const linkIn = (h: string) => /href="([^"]*\/invite\/[^"]+)"/.exec(h)![1]!;
 before(async () => {
   pool = await testPool();
   await ensureAdmin(pool, send, 'http://x.test', 'Owner', 'Owner@Example.com');
-  server = createApp({ pool, send, appUrl: 'http://x.test' }).listen(0);
+  server = createApp({ pool, send, appUrl: 'http://x.test', receiptsDir }).listen(0);
   base = `http://localhost:${(server.address() as { port: number }).port}`;
 });
 after(async () => {
@@ -25,11 +29,11 @@ after(async () => {
 /** Tiny browser: keeps cookies, does not follow redirects. */
 function browser() {
   const jar = new Map<string, string>();
-  return async (path: string, form?: Record<string, string>) => {
-    const r = await fetch(path.startsWith('http') ? path : base + path, {
+  return async (url: string, form?: Record<string, string> | FormData) => {
+    const r = await fetch(url.startsWith('http') ? url : base + url, {
       method: form ? 'POST' : 'GET', redirect: 'manual',
-      headers: { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; '), ...(form && { 'content-type': 'application/x-www-form-urlencoded' }) },
-      body: form && new URLSearchParams(form),
+      headers: { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; '), ...(form && !(form instanceof FormData) && { 'content-type': 'application/x-www-form-urlencoded' }) },
+      body: form instanceof FormData ? form : form && new URLSearchParams(form),
     });
     for (const c of r.headers.getSetCookie()) {
       const [kv] = c.split(';');
@@ -108,4 +112,34 @@ test('categories: starter list, add, duplicate refused, hide', async () => {
   const id = (await pool.query(`select id from categories where name = 'Fuel'`)).rows[0].id;
   await owner(`/categories/${id}/toggle`, {});
   assert.equal((await pool.query(`select active from categories where id = $1`, [id])).rows[0].active, false);
+});
+
+test('receipt photo: saved, viewable by those who can see the entry, bad files refused', async () => {
+  const owner = browser();
+  await owner('/login', { email: 'owner@example.com', password: 'owner-pass-1' });
+  const asha = browser();
+  await asha('/login', { email: 'asha@example.com', password: 'asha-pass-1' });
+  const accId = (await pool.query(`select id from accounts where name = 'Cash box'`)).rows[0].id;
+  const catId = (await pool.query(`select id from categories where name = 'Groceries'`)).rows[0].id;
+  const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(20)]);
+  const submit = (file: Blob | null, name = 'r.png') => {
+    const f = new FormData();
+    for (const [k, v] of Object.entries({ type: 'expense', amount: '10', account: accId, category: catId, date: '2026-12-02', client_id: crypto.randomUUID() })) f.set(k, v);
+    if (file) f.set('receipt', file, name);
+    return owner('/add', f);
+  };
+  const files = () => readdirSync(receiptsDir).length;
+
+  await submit(new Blob([png], { type: 'image/png' }));
+  const row = (await pool.query(`select id, receipt_path from transactions where receipt_path is not null`)).rows[0];
+  assert.match(row.receipt_path, /\.png$/);
+  assert.equal(files(), 1);
+  assert.equal((await fetch(`${base}/receipts/${row.id}`, { redirect: 'manual' })).status, 302); // not logged in -> login
+  assert.equal((await owner(`/receipts/${row.id}`)).status, 200);
+  assert.equal((await asha(`/receipts/${row.id}`)).status, 404); // Asha cannot see Cash box entries
+
+  await submit(new Blob(['<html>not an image</html>'], { type: 'image/png' }), 'fake.png'); // wrong content
+  await submit(new Blob([Buffer.concat([png, Buffer.alloc(3 * 1024 * 1024)])], { type: 'image/png' })); // over 2 MB
+  assert.equal(files(), 1);
+  assert.equal((await pool.query(`select count(*)::int n from transactions where receipt_path is not null`)).rows[0].n, 1);
 });

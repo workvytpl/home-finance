@@ -14,4 +14,4 @@ const appUrl = env('APP_URL', 'http://localhost:3000');
 
 await migrate(pool);
 await ensureAdmin(pool, send, appUrl, env('ADMIN_NAME', 'Owner'), env('ADMIN_EMAIL'));
-createApp({ pool, send, appUrl }).listen(3000, () => console.log(`HMS running at ${appUrl}`));
+createApp({ pool, send, appUrl, receiptsDir: env('RECEIPTS_DIR', './receipts') }).listen(3000, () => console.log(`HMS running at ${appUrl}`));

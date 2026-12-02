@@ -1,8 +1,11 @@
 import { randomUUID } from 'node:crypto';
+import { mkdir, unlink, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import multer from 'multer';
 import type { Express, Response } from 'express';
 import type { RequestHandler } from 'express';
 import type { Pool } from './db.ts';
-import { addEntry, canAdd, canSee, myAccounts, UserError, voidEntry } from './ledger.ts';
+import { addEntry, canAdd, canSee, canViewEntry, myAccounts, UserError, voidEntry } from './ledger.ts';
 import type { Actor, NewEntry } from './ledger.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
@@ -14,11 +17,23 @@ type Ctx = {
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => void;
   needLogin: RequestHandler;
+  receiptsDir: string;
 };
 const TYPES = ['expense', 'income', 'transfer'] as const;
 const sel = (a: boolean) => new Raw(a ? 'selected' : '');
 
-export function registerEntries(app: Express, { pool, page, flash, bad, needLogin }: Ctx) {
+const MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' } as const;
+/** Real file type from the first bytes, never from the name the browser claims. */
+function sniff(b: Buffer): keyof typeof MIME | null {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
+  if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
+  if (b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP') return 'webp';
+  return null;
+}
+const MAX_RECEIPT = 2 * 1024 * 1024;
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_RECEIPT, files: 1 } }).single('receipt');
+
+export function registerEntries(app: Express, { pool, page, flash, bad, needLogin, receiptsDir }: Ctx) {
   // ---------- add ----------
   app.get('/add', needLogin, async (req, res) => {
     const me: Actor = res.locals.me;
@@ -30,7 +45,7 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
     const members = me.isAdmin && type === 'expense' ? (await pool.query('select id, name from members where active order by name')).rows : [];
     const opts = (skipFirstOnly = false) => accs.map((a, i) => html`<option value="${a.id}" ${sel(skipFirstOnly ? i === 1 : a.id === last)}>${a.name}</option>`);
     page(res, 'Add entry', html`<div class="seg">${TYPES.map((t) => html`<a href="/add?type=${t}" class="${t === type ? 'on' : ''}">${t[0]!.toUpperCase() + t.slice(1)}</a>`)}</div>
-<form method="post" action="/add"><input type="hidden" name="type" value="${type}"><input type="hidden" name="client_id" value="${randomUUID()}">
+<form method="post" action="/add" enctype="multipart/form-data"><input type="hidden" name="type" value="${type}"><input type="hidden" name="client_id" value="${randomUUID()}">
 <label>Amount (₹)</label><input class="amt" name="amount" inputmode="decimal" placeholder="0" required autofocus autocomplete="off">
 ${type === 'transfer'
     ? html`<label>From</label><select name="account">${opts()}</select><label>To</label><select name="to">${opts(accs.length > 1)}</select>`
@@ -39,10 +54,14 @@ ${type === 'transfer'
 ${members.length ? html`<label>Spent by</label><select name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select><div class="muted">Wallet spends are always recorded for the wallet's owner.</div>` : ''}
 <label>Date</label><input name="date" type="date" value="${today()}" required>
 <label>Note (optional)</label><input name="note" maxlength="200">
+<label>Receipt photo (optional)</label><input name="receipt" type="file" accept="image/*">
+${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async function(){var f=this.files[0];if(!f||!f.type.startsWith('image/'))return;var b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);c.toBlob(function(x){var d=new DataTransfer();d.items.add(new File([x],'receipt.jpg',{type:'image/jpeg'}));this.files=d.files}.bind(this),'image/jpeg',.7)}</script>`)}
 <div class="actions"><a class="cancel" href="/entries">Cancel</a><button>Save</button></div></form>`);
   });
 
-  app.post('/add', needLogin, async (req, res) => {
+  app.post('/add', needLogin, (req, res, next) =>
+    upload(req, res, (err) => (err ? bad(res, '/add', err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 2 MB).' : 'Could not read the upload.') : next())),
+  async (req, res) => {
     const b = req.body;
     const type = String(b.type);
     const back = `/add?type=${encodeURIComponent(type)}`;
@@ -54,15 +73,34 @@ ${members.length ? html`<label>Spent by</label><select name="member">${members.m
       toAccountId: String(b.to ?? ''), categoryId: String(b.category ?? ''), memberId: b.member ? String(b.member) : undefined,
       note: String(b.note ?? ''), clientId: String(b.client_id ?? ''),
     };
+    let saved: string | null = null;
+    if (req.file) {
+      const kind = sniff(req.file.buffer);
+      if (!kind) return bad(res, back, 'The photo must be a JPEG, PNG or WebP image.');
+      saved = `${randomUUID()}.${kind}`;
+      await mkdir(receiptsDir, { recursive: true });
+      await writeFile(path.join(receiptsDir, saved), req.file.buffer);
+      entry.receiptPath = saved;
+    }
     try {
       const r = await addEntry(pool, res.locals.me, entry);
+      if (saved && r.duplicate) await unlink(path.join(receiptsDir, saved)).catch(() => {}); // double tap: keep the first photo only
       res.cookie('lastacc', entry.accountId, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 86400_000 });
       flash(res, 'ok', r.duplicate ? 'Already saved.' : ['Saved.', ...r.warnings].join(' '));
       res.redirect('/entries');
     } catch (e) {
+      if (saved) await unlink(path.join(receiptsDir, saved)).catch(() => {});
       if (!(e instanceof UserError)) throw e;
       bad(res, back, e.message);
     }
+  });
+
+  app.get('/receipts/:id', needLogin, async (req, res) => {
+    const id = String(req.params.id);
+    const file = (await pool.query('select receipt_path from transactions where id = $1', [id]).catch(() => null))?.rows[0]?.receipt_path;
+    if (!file || !(await canViewEntry(pool, res.locals.me, id))) return void res.status(404).send('Not found');
+    res.set({ 'Content-Type': MIME[path.extname(file).slice(1) as keyof typeof MIME], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=3600' });
+    res.sendFile(path.resolve(receiptsDir, path.basename(file)));
   });
 
   // ---------- list ----------
@@ -73,7 +111,7 @@ ${members.length ? html`<label>Spent by</label><select name="member">${members.m
     const role = new Map(accs.map((a) => [a.id, a.role]));
     const account = role.has(String(req.query.account)) ? String(req.query.account) : null;
     const rows = (await pool.query(
-      `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who,
+      `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who, t.receipt_path is not null has_receipt,
               (select json_agg(json_build_object('id', e.account_id, 'name', a.name, 'amt', e.amount_paise) order by e.amount_paise)
                  from ledger_entries e join accounts a on a.id = e.account_id where e.transaction_id = t.id) lines
          from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id
@@ -97,7 +135,7 @@ ${rows.map((r) => {
       const where = r.type === 'transfer' ? `${L[0]!.name} → ${L[1]!.name}` : L[0]!.name;
       return html`<div class="card row ${r.voided_at ? 'off' : ''}"><div class="lead">${r.type === 'transfer' ? icon('transfer') : catIcon({ icon: r.cat_icon, type: r.type })}<div><b>${r.type === 'transfer' ? 'Transfer' : r.cat}</b>
 <div class="muted">${formatDate(r.d)} · ${where}${r.type === 'expense' ? ` · ${r.who}` : ''}${r.note ? ` · ${r.note}` : ''}${r.voided_at ? ' · voided' : ''}</div></div></div>
-<div class="acts"><b class="${r.type === 'income' ? 'pos' : r.type === 'expense' ? 'neg' : ''}">${sign}${formatPaise(r.amt)}</b>
+<div class="acts">${r.has_receipt ? html`<a class="icon" href="/receipts/${r.id}" target="_blank" aria-label="View receipt" title="View receipt">${icon('paperclip')}</a>` : ''}<b class="${r.type === 'income' ? 'pos' : r.type === 'expense' ? 'neg' : ''}">${sign}${formatPaise(r.amt)}</b>
 ${canVoid(r) ? html`<form class="inline" method="post" action="/entries/${r.id}/void" onsubmit="return confirm('Void this entry? It will stop counting in balances.')"><input type="hidden" name="month" value="${month}"><button class="ib" aria-label="Void entry" title="Void">${icon('ban')}</button></form>` : ''}</div></div>`;
     })}
 <a class="fab" href="/add" aria-label="Add entry" title="Add entry">+</a>`);

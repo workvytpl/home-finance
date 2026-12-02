@@ -22,7 +22,7 @@ const cookies = (req: Request): Record<string, string> =>
     }),
   );
 
-export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string }) {
+export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; receiptsDir: string }) {
   const { pool, send, appUrl } = deps;
   const secure = appUrl.startsWith('https');
   const app = express();
@@ -330,7 +330,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
     res.redirect('/categories');
   });
 
-  registerEntries(app, { pool, page, flash, bad, needLogin });
+  registerEntries(app, { pool, page, flash, bad, needLogin, receiptsDir: deps.receiptsDir });
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error(err);

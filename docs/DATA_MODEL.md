@@ -49,7 +49,7 @@ Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = 
 | `ledger_entries` | id, transaction_id (fk), account_id (fk), amount_paise (signed, not 0) | The only thing balances are added up from. Plus = money in, minus = money out |
 | `audit_log` | id, at, by_member_id, table_name, row_id, action, before (json), after (json) | (GUESS) Written on every edit or void, so you can see who changed what |
 
-Built in the Entries module: `transactions` without `subtype`, `receipt_path`, `investment_id`, `loan_id` yet (added by the modules that need them), and `audit_log` not yet (no in-place edits exist; only void). A database trigger checks at commit that entries add up per type.
+Built in the Entries module: `transactions` with `receipt_path` (file name of the photo kept in the receipts folder, a Docker volume; 2 MB max, JPEG/PNG/WebP) but without `subtype`, `investment_id`, `loan_id` yet (added by the modules that need them), and `audit_log` not yet (no in-place edits exist; only void). A database trigger checks at commit that entries add up per type.
 
 ### Allowances and cash counts
 

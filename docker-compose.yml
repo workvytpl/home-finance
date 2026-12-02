@@ -27,14 +27,17 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       APP_URL: http://localhost:3000
+      RECEIPTS_DIR: /data/receipts
       ADMIN_NAME: ${ADMIN_NAME:-Owner}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-owner@example.com}
     volumes:
       - ./src:/app/src
       - ./migrations:/app/migrations
       - ./test:/app/test
+      - receipts:/data/receipts
     depends_on:
       db:
         condition: service_healthy
 volumes:
   pgdata:
+  receipts:
