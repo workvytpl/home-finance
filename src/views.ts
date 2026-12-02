@@ -42,10 +42,15 @@ label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.9rem}
 input,select{width:100%;padding:.6rem;border:1px solid #E5E7EB;border-radius:8px;font:inherit;background:#fff}
 button{background:#0B2A55;color:#fff;border:0;border-radius:8px;padding:.6rem 1rem;font:inherit;font-weight:600;cursor:pointer;margin-top:.8rem}
 button.link{background:none;color:#0B2A55;padding:0;margin:0;text-decoration:underline}
+main form button:not(.link){width:100%;padding:.75rem 1rem;font-size:1rem}
+button.danger{background:#fff;color:#B91C1C;border:1px solid #B91C1C}
+form.card button{margin-top:1rem}
+a.icon{color:#0B2A55;display:inline-flex;padding:.4rem;border-radius:8px}a.icon:hover{background:#ECF8E9}
+.fab{position:fixed;right:1.2rem;bottom:3.4rem;width:56px;height:56px;border-radius:50%;background:#6BBF59;color:#0B2A55;font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .tag{background:#6BBF59;color:#0B2A55;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:600}
 .ok{background:#ECF8E9;border:1px solid #6BBF59;padding:.6rem 1rem;border-radius:8px}
 .err{background:#FEF2F2;border:1px solid #B91C1C;color:#B91C1C;padding:.6rem 1rem;border-radius:8px}
-footer{background:#0B2A55;color:#fff;text-align:center;font-size:.85rem;padding:1rem}footer b{color:#6BBF59}
+footer{background:#0B2A55;color:#fff;text-align:center;font-size:.8rem;padding:.4rem}footer b{color:#6BBF59}
 form.inline{display:inline}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {

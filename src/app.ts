@@ -198,28 +198,27 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
   });
 
   // ---------- accounts (owner) ----------
+  const pencil = new Raw('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>');
   app.get('/accounts', needAdmin, async (_req, res) => {
-    const rows = (await pool.query('select id, name, kind, opening_balance_paise p, opening_date d, status from accounts order by kind, name')).rows;
+    const rows = (await pool.query('select id, name, kind, opening_balance_paise p, status from accounts order by kind, name')).rows;
     page(res, 'Accounts', html`${rows.map((a) => html`<div class="card row"><div><b>${a.name}</b> ${a.status === 'closed' ? html`<span class="muted">(closed)</span>` : ''}
-<div class="muted">${a.kind} · opening ${formatDate(a.d)}</div></div><div>${formatPaise(a.p)} ·
-<a href="/accounts/${a.id}">Manage</a></div></div>`)}
-<h2>New account</h2><form method="post" action="/accounts"><label>Name</label><input name="name" maxlength="80" required>
+<div class="muted">${a.kind}</div></div><div class="row"><span class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span>
+<a class="icon" href="/accounts/${a.id}" aria-label="Edit ${a.name}" title="Edit">${pencil}</a></div></div>`)}
+<a class="fab" href="/accounts/new" aria-label="New account" title="New account">+</a>`);
+  });
+
+  app.get('/accounts/new', needAdmin, (_req, res) =>
+    page(res, 'New account', html`<form method="post" action="/accounts"><label>Name</label><input name="name" maxlength="80" required autofocus>
 <label>Type</label><select name="kind"><option value="bank">Bank account</option><option value="cash">Cash</option></select>
 <label>Opening balance (₹, can be negative)</label><input name="opening" inputmode="decimal" value="0" required>
-<label>Opening date</label><input name="date" type="date" value="${today()}" required><button>Create account</button></form>`);
-  });
+<button>Save</button></form>`));
 
   app.post('/accounts', needAdmin, async (req, res) => {
     const name = String(req.body.name ?? '').trim().slice(0, 80);
     const opening = parseRupees(String(req.body.opening ?? ''));
-    const date = String(req.body.date ?? '');
-    if (!name || !['bank', 'cash'].includes(req.body.kind) || opening === null || !/^\d{4}-\d\d-\d\d$/.test(date))
-      return bad(res, '/accounts', 'Check the name, amount (like 1,25,000.50) and date.');
-    try {
-      await pool.query('insert into accounts (name, kind, opening_balance_paise, opening_date) values ($1, $2, $3, $4)', [name, req.body.kind, opening, date]);
-    } catch {
-      return bad(res, '/accounts', 'That date is not valid.');
-    }
+    if (!name || !['bank', 'cash'].includes(req.body.kind) || opening === null)
+      return bad(res, '/accounts/new', 'Enter a name and an amount like 1,25,000.50.');
+    await pool.query('insert into accounts (name, kind, opening_balance_paise, opening_date) values ($1, $2, $3, $4)', [name, req.body.kind, opening, today()]);
     flash(res, 'ok', 'Account created.');
     res.redirect('/accounts');
   });
@@ -230,15 +229,27 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
     const members = (await pool.query(
       `select m.id, m.name, ac.role from members m left join account_access ac on ac.member_id = m.id and ac.account_id = $1
         where not m.is_admin order by m.name`, [acc.id])).rows;
-    page(res, acc.name, html`<p class="muted">${acc.kind} · opening ${formatPaise(acc.opening_balance_paise)} on ${formatDate(acc.opening_date)} · ${acc.status}</p>
-${acc.kind === 'wallet' ? html`<p>This is a member's own wallet. Only that member (and you) can use it.</p>` : html`
-<h2>Who can use this account</h2><form method="post" action="/accounts/${acc.id}/access">
+    page(res, acc.name, html`${acc.kind === 'wallet' ? html`<p>This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>` : html`
+<form class="card" method="post" action="/accounts/${acc.id}/edit"><label>Name</label><input name="name" value="${acc.name}" maxlength="80" required>
+<label>Opening balance (₹, can be negative)</label><input name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required>
+<button>Save</button></form>
+<h2>Who can use this account</h2><form class="card" method="post" action="/accounts/${acc.id}/access">
 ${members.length ? members.map((m) => html`<label>${m.name}</label><select name="role_${m.id}"><option value="">No access</option>${
   Object.entries(ROLES).map(([k, v]) => html`<option value="${k}" ${m.role === k ? new Raw('selected') : ''}>${v}</option>`)}</select>`)
   : html`<p class="muted">No members yet. Invite someone first.</p>`}<button>Save access</button></form>
 <form method="post" action="/accounts/${acc.id}/status"><input type="hidden" name="status" value="${acc.status === 'active' ? 'closed' : 'active'}">
-<button>${acc.status === 'active' ? 'Close account' : 'Reopen account'}</button></form>`}
+<button class="danger">${acc.status === 'active' ? 'Close account' : 'Reopen account'}</button></form>`}
 <p><a href="/accounts">← All accounts</a></p>`);
+  });
+
+  app.post('/accounts/:id/edit', needAdmin, async (req, res) => {
+    const id = String(req.params.id);
+    const name = String(req.body.name ?? '').trim().slice(0, 80);
+    const opening = parseRupees(String(req.body.opening ?? ''));
+    if (!(await walletGuard(id)) || !name || opening === null) return bad(res, `/accounts/${id}`, 'Enter a name and an amount like 1,25,000.50.');
+    await pool.query('update accounts set name = $1, opening_balance_paise = $2 where id = $3', [name, opening, id]);
+    flash(res, 'ok', 'Account saved.');
+    res.redirect(`/accounts/${id}`);
   });
 
   const walletGuard = async (id: string) =>

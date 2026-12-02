@@ -59,6 +59,10 @@ test('login needs an invite; invited admin and member work; roles are enforced',
   // owner creates a bank account with a big opening balance and invites a member
   await owner('/accounts', { name: 'HDFC', kind: 'bank', opening: '99,99,99,999.99', date: '2026-04-01' });
   assert.equal((await pool.query(`select opening_balance_paise p from accounts where name = 'HDFC'`)).rows[0].p, 99999999999);
+  await owner('/accounts', { name: 'Box', kind: 'cash', opening: '0' });
+  const boxId = (await pool.query(`select id from accounts where name = 'Box'`)).rows[0].id;
+  await owner(`/accounts/${boxId}/edit`, { name: 'Cash box', opening: '-50.5' }); // opening balance editable after create
+  assert.deepEqual((await pool.query(`select name, opening_balance_paise p from accounts where id = $1`, [boxId])).rows[0], { name: 'Cash box', p: -5050 });
   await owner('/members/invite', { name: 'Asha', email: 'asha@example.com' });
   assert.equal((await pool.query(`select count(*)::int n from accounts where kind = 'wallet'`)).rows[0].n, 2); // wallet per member
   const asha = browser();
