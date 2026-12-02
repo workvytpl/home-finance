@@ -78,6 +78,8 @@ Built in the Investments module, differences from the draft: `investments.kind` 
 |---|---|---|
 | `loans` | id, direction (`taken`/`given`), counterparty, total_paise (> 0), paid_before_paise (default 0), start_date, end_date, status (`active`/`closed`), note? | Simple loan (DECIDED): no interest, no EMI. `paid_before_paise` = amount repaid before the app was used (GUESS). Interest/EMI columns can be added later |
 
+Built in the Loans module, differences from the draft: `loans.created_by` and `created_at` added; `end_date` is required; `paid_before_paise` must not exceed the total; `transactions.loan_id` added (set together with `subtype` for loan entries, empty otherwise); loan entries have no category. Loan money in/out and repayments are written per section 3. Who sees a loan: same rule as investments (owner all; a member sees loans they created or recorded money on, or paid through an account they have View on).
+
 ## 3. How each transaction writes the ledger
 
 "Account" below can be a bank, cash or wallet account.
@@ -160,7 +162,7 @@ Taken = you owe. Given = someone owes you. Same table, `direction` tells which.
 - Paid so far = `paid_before_paise` + sum of non-voided repayments.
 - Remaining = total − paid so far. Never stored.
 - Overdue = end date has passed and remaining > 0. Closed when remaining = 0 (the app proposes closing).
-- Overpaying is blocked with a warning (GUESS).
+- Overpaying a repayment is blocked with a message (built). Closed loans take no new entries; closing is a button, not automatic.
 - Later (not now): interest rate, EMI and a due-date schedule can be added as new columns/tables without changing the above.
 
 ## 7. Money tests planned (written during the build)
@@ -179,7 +181,7 @@ Taken = you owe. Given = someone owes you. Same table, `direction` tells which.
 
 ## 8. Decided and still open
 
-Decided: cash counts included; loans are simple (total, paid, remaining, period; no interest or EMI); bank/cash accounts may go negative with a warning; investments and loans both in MVP (investments first); investments may be recorded by anyone with add access to the account (changed from owner-only; loans still to be confirmed); one admin; every member has a login.
+Decided: cash counts included; loans are simple (total, paid, remaining, period; no interest or EMI); bank/cash accounts may go negative with a warning; investments and loans both in MVP (investments first); investments may be recorded by anyone with add access to the account (changed from owner-only; loans follow the same rule); one admin; every member has a login.
 
 Still open
 1. Investment interest/dividends: as a take-out (assumed) or as income? (Not sure yet; assumption stays.)

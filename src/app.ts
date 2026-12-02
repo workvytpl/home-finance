@@ -10,6 +10,7 @@ import { bars, COLORS, donut } from './charts.ts';
 import { registerEntries } from './entries.ts';
 import { registerWallets } from './wallets.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
+import { listLoans, outstanding, registerLoans } from './loans.ts';
 import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import type { Me } from './views.ts';
 
@@ -147,12 +148,13 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     const accs = (await myAccounts(pool, me)).filter((a) => a.status === 'active');
     const bal = await balances(pool, accs.map((a) => a.id));
     const invTotal = totalReturns(await listInvestments(pool, me));
+    const loans = outstanding(await listLoans(pool, me));
     const stat = (label: string, ic: 'income' | 'expense' | 'investment' | 'loan', v: number, color: string, soon = '') =>
       html`<div class="stat" style="--c:${color}"><span class="k">${icon(ic)}${label}</span><b>${formatPaise(v)}</b>${soon ? html`<small>${soon}</small>` : ''}</div>`;
     const topCat = d.categories[0]?.total ?? 1;
     page(res, `Hello, ${me.name}`, html`<form method="get" action="/"><input type="month" name="month" value="${month}" onchange="this.form.submit()"></form>
 <div class="stats">${stat('Income', 'income', d.income, COLORS.income)}${stat('Expense', 'expense', d.expense, COLORS.expense)}
-${stat('Investment', 'investment', d.investment, COLORS.investment, `Value now ${formatPaise(invTotal.current)}`)}${stat('Loan', 'loan', d.loan, COLORS.loan, 'Not tracked yet (Loans module)')}</div>
+${stat('Investment', 'investment', d.investment, COLORS.investment, `Value now ${formatPaise(invTotal.current)}`)}${stat('Loan', 'loan', loans.taken, COLORS.loan, `You owe. Owed to you ${formatPaise(loans.given)}`)}</div>
 <p class="muted">Totals come from entries you can see. Transfers are not counted as income or expense.</p>
 <h2>Where the month went</h2><div class="card">${donut([
       { label: 'Income', value: d.income, color: COLORS.income }, { label: 'Expense', value: d.expense, color: COLORS.expense },
@@ -352,6 +354,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
   registerEntries(app, { pool, page, flash, bad, needLogin, receiptsDir: deps.receiptsDir });
 
   registerInvestments(app, { pool, page, flash, needLogin });
+  registerLoans(app, { pool, page, flash, needLogin });
   registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

@@ -9,7 +9,7 @@ import { addEntry, canAdd, canSee, canViewEntry, myAccounts, UserError, voidEntr
 import type { Actor, NewEntry } from './ledger.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
-import { INV_MINE } from './ledger.ts';
+import { INV_MINE, LOAN_MINE } from './ledger.ts';
 import { catIcon, html, icon, Raw } from './views.ts';
 
 type Ctx = {
@@ -20,8 +20,8 @@ type Ctx = {
   needLogin: RequestHandler;
   receiptsDir: string;
 };
-const TYPES = ['expense', 'income', 'transfer', 'investment'] as const;
-const LABEL = { expense: 'Expense', income: 'Income', transfer: 'Transfer', investment: 'Invest' } as const;
+const TYPES = ['expense', 'income', 'transfer', 'investment', 'loan'] as const;
+const LABEL = { expense: 'Expense', income: 'Income', transfer: 'Transfer', investment: 'Invest', loan: 'Loan' } as const;
 const sel = (a: boolean) => new Raw(a ? 'selected' : '');
 
 const MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' } as const;
@@ -40,11 +40,13 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
   app.get('/add', needLogin, async (req, res) => {
     const me: Actor = res.locals.me;
     const type = (TYPES as readonly string[]).includes(String(req.query.type)) ? String(req.query.type) as (typeof TYPES)[number] : 'expense';
-    const accs = (await myAccounts(pool, me)).filter((a) => a.status === 'active' && canAdd(a.role) && ((type !== 'income' && type !== 'investment') || a.kind !== 'wallet'));
+    const accs = (await myAccounts(pool, me)).filter((a) => a.status === 'active' && canAdd(a.role) && ((type !== 'income' && type !== 'investment' && type !== 'loan') || a.kind !== 'wallet'));
     if (!accs.length) return page(res, 'Add entry', html`<p>You have no account to add entries to. Ask the owner for access.</p>`);
     const last = /^[0-9a-f-]{36}$/.test(String(req.headers.cookie?.match(/lastacc=([^;]+)/)?.[1])) ? req.headers.cookie!.match(/lastacc=([^;]+)/)![1] : '';
-    const cats = type === 'transfer' ? [] : (await pool.query('select id, name from categories where type = $1 and active order by name', [type])).rows;
+    const cats = type === 'transfer' || type === 'loan' ? [] : (await pool.query('select id, name from categories where type = $1 and active order by name', [type])).rows;
     const invs = type !== 'investment' ? [] : (await pool.query(`select i.id, i.name from investments i where $1::text is null and i.status = 'active' and ${INV_MINE} order by i.name`, [null, me.isAdmin, me.memberId])).rows;
+    const loans = type !== 'loan' ? [] : (await pool.query(`select l.id, l.counterparty, l.direction from loans l where $1::text is null and l.status = 'active' and ${LOAN_MINE} order by l.counterparty`, [null, me.isAdmin, me.memberId])).rows;
+    const wantLoan = String(req.query.loan ?? '');
     const wantInv = String(req.query.inv ?? '');
     const members = me.isAdmin && type === 'expense' ? (await pool.query('select id, name from members where active order by name')).rows : [];
     const want = String(req.query.to ?? '');
@@ -57,8 +59,11 @@ ${type === 'transfer'
     : html`${type === 'investment' ? (invs.length
       ? html`<label>Investment</label><select name="investment">${invs.map((i) => html`<option value="${i.id}" ${sel(i.id === wantInv)}>${i.name}</option>`)}</select>
 <label>What happened</label><select name="subtype"><option value="put_in">Put in (money leaves the account)</option><option value="take_out" ${sel(String(req.query.sub) === 'take_out')}>Take out (maturity, interest, dividend)</option></select>`
-      : html`<p class="err">No investment yet. <a href="/investments/new">Add one first</a>.</p>`) : ''}<label>${type === 'income' ? 'Into account' : type === 'investment' ? 'Account' : 'Paid from'}</label><select name="account">${opts()}</select>
-<label>Category</label><select name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`}
+      : html`<p class="err">No investment yet. <a href="/investments/new">Add one first</a>.</p>`) : ''}${type === 'loan' ? (loans.length
+      ? html`<label>Loan</label><select name="loan">${loans.map((l) => html`<option value="${l.id}" ${sel(l.id === wantLoan)}>${l.counterparty} (${l.direction === 'taken' ? 'you owe' : 'owes you'})</option>`)}</select>
+<label>What happened</label><select name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(String(req.query.sub) === 'repayment')}>Repayment</option></select>`
+      : html`<p class="err">No loan yet. <a href="/loans/new">Add one first</a>.</p>`) : ''}<label>${type === 'income' ? 'Into account' : type === 'investment' || type === 'loan' ? 'Account' : 'Paid from'}</label><select name="account">${opts()}</select>
+${type === 'loan' ? '' : html`<label>Category</label><select name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`}`}
 ${members.length ? html`<label>Spent by</label><select name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select><div class="muted">Wallet spends are always recorded for the wallet's owner.</div>` : ''}
 <label>Date</label><input name="date" type="date" value="${today()}" required>
 <label>Note (optional)</label><input name="note" maxlength="200">
@@ -78,7 +83,8 @@ ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async funct
     if (amount === null || amount <= 0) return bad(res, back, 'Enter an amount like 450 or 1,250.50.');
     const entry: NewEntry = {
       type: type as NewEntry['type'], date: String(b.date ?? ''), amountPaise: amount, accountId: String(b.account ?? ''),
-      toAccountId: String(b.to ?? ''), investmentId: String(b.investment ?? ''), subtype: b.subtype === 'take_out' ? 'take_out' : 'put_in', categoryId: String(b.category ?? ''), memberId: b.member ? String(b.member) : undefined,
+      toAccountId: String(b.to ?? ''), investmentId: String(b.investment ?? ''), loanId: String(b.loan ?? ''),
+      subtype: type === 'loan' ? (b.subtype === 'repayment' ? 'repayment' : 'disburse') : b.subtype === 'take_out' ? 'take_out' : 'put_in', categoryId: String(b.category ?? ''), memberId: b.member ? String(b.member) : undefined,
       note: String(b.note ?? ''), clientId: String(b.client_id ?? ''),
     };
     let saved: string | null = null;
@@ -119,7 +125,7 @@ ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async funct
     const role = new Map(accs.map((a) => [a.id, a.role]));
     const account = role.has(String(req.query.account)) ? String(req.query.account) : null;
     const rows = (await pool.query(
-      `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who, (select name from investments where id = t.investment_id) inv, t.receipt_path is not null has_receipt,
+      `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who, (select name from investments where id = t.investment_id) inv, (select counterparty from loans where id = t.loan_id) loan, t.subtype, t.receipt_path is not null has_receipt,
               (select json_agg(json_build_object('id', e.account_id, 'name', a.name, 'amt', e.amount_paise) order by e.amount_paise)
                  from ledger_entries e join accounts a on a.id = e.account_id where e.transaction_id = t.id) lines
          from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id
@@ -139,9 +145,9 @@ ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async funct
 ${rows.length ? '' : html`<p class="muted">No entries this month.</p>`}
 ${rows.map((r) => {
       const L = r.lines as { name: string; amt: number }[];
-      const sign = r.type === 'income' || (r.type === 'investment' && L[0]!.amt > 0) ? '+' : r.type === 'expense' || r.type === 'investment' ? '-' : '';
+      const sign = r.type === 'income' || ((r.type === 'investment' || r.type === 'loan') && L[0]!.amt > 0) ? '+' : r.type === 'expense' || r.type === 'investment' || r.type === 'loan' ? '-' : '';
       const where = r.type === 'transfer' ? `${L[0]!.name} → ${L[1]!.name}` : L[0]!.name;
-      return html`<div class="card row ${r.voided_at ? 'off' : ''}"><div class="lead">${r.type === 'transfer' ? icon('transfer') : catIcon({ icon: r.cat_icon, type: r.type })}<div><b>${r.type === 'transfer' ? 'Transfer' : r.cat}</b>${r.inv ? html` <span class="tag">${r.inv}</span>` : ''}
+      return html`<div class="card row ${r.voided_at ? 'off' : ''}"><div class="lead">${r.type === 'transfer' ? icon('transfer') : catIcon({ icon: r.cat_icon, type: r.type })}<div><b>${r.type === 'transfer' ? 'Transfer' : r.type === 'loan' ? (r.subtype === 'repayment' ? 'Loan repayment' : 'Loan money') : r.cat}</b>${r.inv || r.loan ? html` <span class="tag">${r.inv ?? r.loan}</span>` : ''}
 <div class="muted">${formatDate(r.d)} · ${where}${r.type === 'expense' ? ` · ${r.who}` : ''}${r.note ? ` · ${r.note}` : ''}${r.voided_at ? ' · voided' : ''}</div></div></div>
 <div class="acts">${r.has_receipt ? html`<a class="icon" href="/receipts/${r.id}" target="_blank" aria-label="View receipt" title="View receipt">${icon('paperclip')}</a>` : ''}<b class="${r.type === 'income' ? 'pos' : r.type === 'expense' ? 'neg' : ''}">${sign}${formatPaise(r.amt)}</b>
 ${canVoid(r) ? html`<form class="inline" method="post" action="/entries/${r.id}/void" onsubmit="return confirm('Void this entry? It will stop counting in balances.')"><input type="hidden" name="month" value="${month}"><button class="ib" aria-label="Void entry" title="Void">${icon('ban')}</button></form>` : ''}</div></div>`;

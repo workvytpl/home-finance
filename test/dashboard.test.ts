@@ -44,7 +44,7 @@ test('month totals: income and expense only; transfers, voided and other months 
   const d = await dashboard(pool, owner, '2026-12');
   assert.equal(d.income, 10000000);
   assert.equal(d.expense, 2650050);
-  assert.deepEqual([d.investment, d.loan], [0, 0]);
+  assert.equal(d.investment, 0);
   assert.deepEqual(d.categories.map((c) => [c.name, c.total]), [['Rent', 2500000], ['Fuel', 150050]]);
   assert.equal(d.series.length, 6);
   assert.deepEqual(d.series.at(-1), { month: '2026-12', income: 10000000, expense: 2650050 });
