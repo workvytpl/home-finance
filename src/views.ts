@@ -19,11 +19,11 @@ export const wordmark = `<span class="wm"><span style="color:#0B2A55">vteam</spa
 export type Me = { userId: string; memberId: string; name: string; isAdmin: boolean };
 
 const css = `
-*{box-sizing:border-box}body{margin:0;font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;background:#F9FAFB;line-height:1.4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;background:#F9FAFB;line-height:1.4}
 .wm{font-weight:800;letter-spacing:-.5px;font-size:1.4rem}
-header{background:#fff;border-bottom:1px solid #E5E7EB;padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+header{background:#fff;border-bottom:3px solid #6BBF59}.bar{max-width:640px;margin:0 auto;padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
 nav{display:flex;gap:1rem;flex:1;flex-wrap:wrap}nav a{color:#0B2A55;font-weight:600;text-decoration:none}
-main{max-width:640px;margin:0 auto;padding:1rem}
+main{width:100%;max-width:640px;margin:0 auto;padding:1rem;flex:1}
 h1{color:#0B2A55;font-size:1.3rem}h2{color:#0B2A55;font-size:1.05rem;margin-top:1.5rem}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
 .row{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}
@@ -35,7 +35,7 @@ button.link{background:none;color:#0B2A55;padding:0;margin:0;text-decoration:und
 .tag{background:#6BBF59;color:#0B2A55;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:600}
 .ok{background:#ECF8E9;border:1px solid #6BBF59;padding:.6rem 1rem;border-radius:8px}
 .err{background:#FEF2F2;border:1px solid #B91C1C;color:#B91C1C;padding:.6rem 1rem;border-radius:8px}
-footer{text-align:center;color:#6B7280;font-size:.8rem;padding:1.5rem}
+footer{background:#0B2A55;color:#fff;text-align:center;font-size:.85rem;padding:1rem}footer b{color:#6BBF59}
 form.inline{display:inline}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string): string {
@@ -43,7 +43,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · HMS</title>
 <style>${new Raw(css)}</style></head><body>
-<header>${new Raw(wordmark)}${
+<header><div class="bar">${new Raw(wordmark)}${
     me
       ? html`<nav><a href="/">Home</a>${
           me.isAdmin
@@ -51,9 +51,9 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
             : ''
         }</nav><form class="inline" method="post" action="/logout"><button class="link">Log out (${me.name})</button></form>`
       : ''
-  }</header>
+  }</div></header>
 <main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main>
-<footer>Developed by VTeamTech</footer></body></html>`.s;
+<footer>Developed by <b>VTeamTech</b></footer></body></html>`.s;
 }
 
 export function inviteEmail(name: string, link: string): string {
