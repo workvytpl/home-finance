@@ -26,7 +26,7 @@ Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = 
 | `users` | id, email (unique), password_hash, email_verified_at?, created_at | One per login |
 | `members` | id, name, is_admin, user_id? (unique, fk users), active | A person in the household. user_id is empty only until the invite is accepted; every member has a login (DECIDED). Exactly one admin (DECIDED) |
 | `invites` | id, email, member_id (fk), token_hash, expires_at, accepted_at?, invited_by (fk members) | Sign-up only works with a valid invite. Token stored hashed |
-| `sessions` | handled by the login library | Details decided in the Setup module |
+| `sessions` | token_hash (pk), user_id (fk), expires_at, created_at | Decided in Setup: random cookie token, only its hash is stored, 30 days. No login library; passwords use scrypt |
 
 ### Accounts and access
 

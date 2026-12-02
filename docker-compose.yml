@@ -1,0 +1,40 @@
+# Local testing only. node_modules live inside the image and the database in a
+# Docker volume, so neither is stored in the OneDrive folder.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hms
+      POSTGRES_PASSWORD: hms
+      POSTGRES_DB: hms
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hms"]
+      interval: 2s
+      retries: 30
+  mailpit:            # catches all outgoing mail; read it at http://localhost:8025
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"
+  app:
+    build: .
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://hms:hms@db:5432/hms
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      APP_URL: http://localhost:3000
+      ADMIN_NAME: ${ADMIN_NAME:-Owner}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-owner@example.com}
+    volumes:
+      - ./src:/app/src
+      - ./migrations:/app/migrations
+      - ./test:/app/test
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
