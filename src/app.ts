@@ -8,6 +8,7 @@ import { formatPaise, parseRupees } from './money.ts';
 import { balances, canSee, dashboard, myAccounts } from './ledger.ts';
 import { bars, COLORS, donut } from './charts.ts';
 import { registerEntries } from './entries.ts';
+import { registerWallets } from './wallets.ts';
 import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import type { Me } from './views.ts';
 
@@ -347,6 +348,8 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
   });
 
   registerEntries(app, { pool, page, flash, bad, needLogin, receiptsDir: deps.receiptsDir });
+
+  registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error(err);

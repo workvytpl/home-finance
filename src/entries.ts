@@ -43,12 +43,13 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
     const last = /^[0-9a-f-]{36}$/.test(String(req.headers.cookie?.match(/lastacc=([^;]+)/)?.[1])) ? req.headers.cookie!.match(/lastacc=([^;]+)/)![1] : '';
     const cats = type === 'transfer' ? [] : (await pool.query('select id, name from categories where type = $1 and active order by name', [type])).rows;
     const members = me.isAdmin && type === 'expense' ? (await pool.query('select id, name from members where active order by name')).rows : [];
-    const opts = (skipFirstOnly = false) => accs.map((a, i) => html`<option value="${a.id}" ${sel(skipFirstOnly ? i === 1 : a.id === last)}>${a.name}</option>`);
+    const want = String(req.query.to ?? '');
+    const opts = (isTo = false) => accs.map((a, i) => html`<option value="${a.id}" ${sel(isTo ? (accs.some((x) => x.id === want) ? a.id === want : i === 1) : a.id === last)}>${a.name}</option>`);
     page(res, 'Add entry', html`<div class="seg">${TYPES.map((t) => html`<a href="/add?type=${t}" class="${t === type ? 'on' : ''}">${t[0]!.toUpperCase() + t.slice(1)}</a>`)}</div>
 <form method="post" action="/add" enctype="multipart/form-data"><input type="hidden" name="type" value="${type}"><input type="hidden" name="client_id" value="${randomUUID()}">
 <label>Amount (₹)</label><input class="amt" name="amount" inputmode="decimal" placeholder="0" required autofocus autocomplete="off">
 ${type === 'transfer'
-    ? html`<label>From</label><select name="account">${opts()}</select><label>To</label><select name="to">${opts(accs.length > 1)}</select>`
+    ? html`<label>From</label><select name="account">${opts()}</select><label>To</label><select name="to">${opts(true)}</select>`
     : html`<label>${type === 'income' ? 'Into account' : 'Paid from'}</label><select name="account">${opts()}</select>
 <label>Category</label><select name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`}
 ${members.length ? html`<label>Spent by</label><select name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select><div class="muted">Wallet spends are always recorded for the wallet's owner.</div>` : ''}

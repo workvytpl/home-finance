@@ -57,7 +57,9 @@ Built in the Entries module: `transactions` with `receipt_path` (file name of th
 |---|---|---|
 | `allowance_rules` | member_id (pk), amount_paise, day_of_month (1–28), from_account_id, active | Monthly allowance |
 | `allowance_confirmations` | member_id, month (e.g. 2026-12), transaction_id — pk (member_id, month) | Created when the owner taps Confirm; the pk stops paying twice in a month |
-| `cash_counts` | id, member_id, counted_on, amount_paise, created_by | The member's "count cash in hand" entries (DECIDED). Does not change any balance; only used for the leakage gap |
+| `cash_counts` | id, member_id, counted_on, amount_paise, created_by, created_at | The member's "count cash in hand" entries (DECIDED). Does not change any balance; only used for the leakage gap |
+
+Built in the Wallets module: all three tables as above. One addition to the draft: `cash_counts.created_at` (so two counts on the same day have an order; the latest wins). The monthly confirmation is a normal transfer made with a client_id derived from member + month, so a double tap cannot pay twice. Leakage gap = wallet balance as of the count's date minus the counted cash (positive = money missing). Given/logged/returned on the Wallets page are all-time totals.
 
 ### Investments
 
