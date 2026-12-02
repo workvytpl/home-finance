@@ -35,8 +35,15 @@ export async function balances(pool: Pool, ids?: string[]): Promise<Map<string, 
   return new Map(rows.map((r) => [r.id, Number(r.bal)]));
 }
 
+// Investments: $2 = actor is owner, $3 = actor's member id. Owner sees all; a member sees ones they made or put money in, or paid from an account they have View on.
+export const INV_MINE = `($2 or i.created_by = $3 or exists (select 1 from transactions x where x.investment_id = i.id and x.created_by = $3 and x.voided_at is null))`;
+export const INV_SEE = `(${INV_MINE} or exists (select 1 from transactions x join ledger_entries e on e.transaction_id = x.id
+  join account_access ac on ac.account_id = e.account_id and ac.member_id = $3 and ac.role = 'view' where x.investment_id = i.id and x.voided_at is null))`;
+
 export type NewEntry = {
-  type: 'income' | 'expense' | 'transfer';
+  type: 'income' | 'expense' | 'transfer' | 'investment';
+  investmentId?: string;
+  subtype?: 'put_in' | 'take_out';
   date: string;
   amountPaise: number;
   accountId: string; // income/expense: the account; transfer: the "from" account
@@ -73,6 +80,13 @@ export async function addEntry(pool: Pool, actor: Actor, e: NewEntry): Promise<{
     lines.push([from.id, -e.amountPaise], [to.id, e.amountPaise]);
   } else {
     if (e.type === 'income' && from.kind === 'wallet') throw new UserError('Income cannot go into a wallet. Transfer it there instead.');
+    if (e.type === 'investment') {
+      if (from.kind === 'wallet') throw new UserError('Investments are paid from a bank or cash account.');
+      if (e.subtype !== 'put_in' && e.subtype !== 'take_out') throw new UserError('Choose put in or take out.');
+      const inv = (await pool.query(`select i.status from investments i where i.id = $1 and ${INV_MINE}`, [e.investmentId ?? null, actor.isAdmin, actor.memberId]).catch(() => null))?.rows[0];
+      if (!inv) throw new UserError('Choose an investment.');
+      if (inv.status !== 'active' && e.subtype === 'put_in') throw new UserError('That investment is closed.');
+    }
     const cat = (await pool.query('select type, active from categories where id = $1', [e.categoryId ?? null]).catch(() => null))?.rows[0];
     if (!cat || cat.type !== e.type || !cat.active) throw new UserError('Choose a category.');
     categoryId = e.categoryId!;
@@ -83,7 +97,7 @@ export async function addEntry(pool: Pool, actor: Actor, e: NewEntry): Promise<{
         memberId = e.memberId;
       }
     }
-    lines.push([from.id, e.type === 'income' ? e.amountPaise : -e.amountPaise]);
+    lines.push([from.id, e.type === 'income' || e.subtype === 'take_out' ? e.amountPaise : -e.amountPaise]);
   }
 
   const c = await pool.connect();
@@ -91,9 +105,10 @@ export async function addEntry(pool: Pool, actor: Actor, e: NewEntry): Promise<{
   try {
     await c.query('begin');
     const r = await c.query(
-      `insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, receipt_path)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9) on conflict (client_id) do nothing returning id`,
-      [e.type, e.date, e.amountPaise, categoryId, memberId, e.note?.trim().slice(0, 200) || null, e.clientId, actor.memberId, e.receiptPath ?? null],
+      `insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, receipt_path, subtype, investment_id)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) on conflict (client_id) do nothing returning id`,
+      [e.type, e.date, e.amountPaise, categoryId, memberId, e.note?.trim().slice(0, 200) || null, e.clientId, actor.memberId, e.receiptPath ?? null,
+        e.type === 'investment' ? e.subtype : null, e.type === 'investment' ? e.investmentId : null],
     );
     if (!r.rowCount) { // same client_id again: a double tap or retry. Nothing new is written.
       await c.query('rollback');
@@ -154,7 +169,8 @@ const VISIBLE = `t.voided_at is null and ($3 or t.created_by = $4 or exists (
 
 export type Dashboard = {
   income: number; expense: number;
-  investment: number; loan: number; // 0 until the Investments and Loans modules exist
+  investment: number; // month's put in minus take out (not an expense)
+  loan: number; // 0 until the Loans module exists
   series: { month: string; income: number; expense: number }[]; // last 6 months, oldest first
   categories: { name: string; icon: string | null; total: number }[]; // expense by category, biggest first
 };
@@ -167,12 +183,15 @@ export async function dashboard(pool: Pool, a: Actor, month: string): Promise<Da
     `select to_char(t.txn_date, 'YYYY-MM') m, t.type, sum(t.amount_paise) total from transactions t
       where t.type in ('income', 'expense') and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE} group by 1, 2`, args)).rows;
   const sum = (m: string, type: string) => Number(rows.find((r) => r.m === m && r.type === type)?.total ?? 0);
+  const inv = Number((await pool.query(
+    `select coalesce(sum(case t.subtype when 'put_in' then t.amount_paise else -t.amount_paise end), 0) n from transactions t
+      where t.type = 'investment' and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE}`, [`${month}-01`, args[1], a.isAdmin, a.memberId])).rows[0].n);
   const cats = (await pool.query(
     `select c.name, c.icon, sum(t.amount_paise) total from transactions t join categories c on c.id = t.category_id
       where t.type = 'expense' and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE} group by c.id, c.name, c.icon order by total desc, c.name`,
     [`${month}-01`, args[1], a.isAdmin, a.memberId])).rows;
   return {
-    income: sum(month, 'income'), expense: sum(month, 'expense'), investment: 0, loan: 0,
+    income: sum(month, 'income'), expense: sum(month, 'expense'), investment: inv, loan: 0,
     series: months.map((m) => ({ month: m, income: sum(m, 'income'), expense: sum(m, 'expense') })),
     categories: cats.map((c) => ({ name: c.name, icon: c.icon, total: Number(c.total) })),
   };

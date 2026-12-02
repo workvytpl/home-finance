@@ -68,7 +68,9 @@ Built in the Wallets module: all three tables as above. One addition to the draf
 | `investments` | id, name, kind (e.g. fd/mutual_fund/stock/gold/ppf/other), status (`active`/`closed`), note? | |
 | `investment_values` | investment_id, as_of (date), value_paise — pk (investment_id, as_of) | Value typed in by hand. Latest row = current value |
 
-Money in or out of an investment is a normal `transactions` row (type `investment`, with investment_id).
+Money in or out of an investment is a normal `transactions` row (type `investment`, with `subtype` and `investment_id`).
+
+Built in the Investments module, differences from the draft: `investments.kind` is one of fd/mutual_fund/stock/gold/ppf/insurance/other; `investments.created_by` and `created_at`, `investment_values.created_by` and `created_at` added; `transactions.subtype` and `investment_id` added (both set together for investments, both empty otherwise). Seeded investment categories: Insurance policy (maturity), Fixed deposit, Mutual fund, Gold, PPF / NPS (plus the old "Investment"). Same date typed twice replaces that day's value; other dates stay as history.
 
 ### Loans
 
@@ -142,11 +144,12 @@ group by a.id;   -- (final version filters voided rows inside the join)
 
 - Put in / take out are normal transactions with `investment_id`.
 - Invested = sum of put_in. Withdrawn = sum of take_out.
-- Current value = latest `investment_values` row (if none: invested − withdrawn, shown as "not updated").
+- Current value = latest `investment_values` row, plus money put in (minus taken out) after that row's date (so a premium paid after the last update is not shown as a loss). If no value yet: invested − withdrawn, shown as "not updated".
 - Gain/loss ₹ = current value + withdrawn − invested.
-- Gain/loss % = gain ÷ invested × 100, rounded to 2 places for display only.
+- Gain/loss % = gain ÷ invested × 100, rounded half away from zero to 2 places (computed in whole integers: 12.35% = 1235).
 - Closing an investment = taking out everything and setting status closed; final gain stays on record.
 - (GUESS) Interest/dividends received that are not reinvested are recorded as a `take_out`, so they appear in the returns. Say if you want them as income instead.
+- Who sees and records (built): the owner everything. A member sees an investment they created or put money into, or one paid from an account they have View on. Recording money in/out needs add access to the paying account (bank or cash, not a wallet) and an investment of theirs. Closed investments take no new put-in.
 
 ## 6. Loans (simple)
 
@@ -176,7 +179,7 @@ Taken = you owe. Given = someone owes you. Same table, `direction` tells which.
 
 ## 8. Decided and still open
 
-Decided: cash counts included; loans are simple (total, paid, remaining, period; no interest or EMI); bank/cash accounts may go negative with a warning; investments and loans both in MVP (investments first); only the owner records loans/investments (re-confirm later); one admin; every member has a login.
+Decided: cash counts included; loans are simple (total, paid, remaining, period; no interest or EMI); bank/cash accounts may go negative with a warning; investments and loans both in MVP (investments first); investments may be recorded by anyone with add access to the account (changed from owner-only; loans still to be confirmed); one admin; every member has a login.
 
 Still open
 1. Investment interest/dividends: as a take-out (assumed) or as income? (Not sure yet; assumption stays.)

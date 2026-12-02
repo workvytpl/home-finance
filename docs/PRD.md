@@ -68,7 +68,7 @@ The owner gives each member, per account, one of:
 Rules for members
 - A member always has their own wallet: they can add expenses against it and see its balance and entries, without needing account access.
 - A member sees only their own wallet and own expenses, unless given View access to an account.
-- Only the owner can: create/close accounts, manage categories, invite, change roles, record loans and investments (DECIDED: owner only in MVP; to be confirmed again before those modules). One admin only (DECIDED). Every member has a login (DECIDED).
+- Only the owner can: create/close accounts, manage categories, invite, change roles, record loans (DECIDED: owner only in MVP; to be confirmed before that module). Investments: anyone with add access to the paying account (DECIDED). One admin only (DECIDED). Every member has a login (DECIDED).
 - (GUESS) Nothing is ever hard-deleted. "Delete" means void: the entry stays visible to the owner, greyed out, and stops counting.
 
 ## 5. Transaction types
@@ -156,7 +156,7 @@ Every module ends with a small test of the money logic and a report of what chan
 |---|---|---|
 | 1 | Email service | Zoho Mail via its API |
 | 2 | Cash-in-hand count button | Yes |
-| 3 | Members record loans/investments | Owner only for now; confirm again later |
+| 3 | Members record loans/investments | Investments: anyone with add access to the account. Loans: owner only for now; confirm before that module |
 | 4 | Loan interest | Not tracked for now; loans are total / paid / remaining / period only |
 | 5 | Investments and loans | Both in MVP, investments first |
 | 6 | Bank/cash accounts negative | Yes, with warning |

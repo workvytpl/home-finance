@@ -53,6 +53,7 @@ const PATHS = {
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
   paperclip: '<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>',
   loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
 };
 export const icon = (name: keyof typeof PATHS): Raw =>
@@ -60,7 +61,7 @@ export const icon = (name: keyof typeof PATHS): Raw =>
 
 /** Icons the owner can pick for a category. */
 export const PICKABLE = ['fuel', 'home', 'tax', 'cart', 'bolt', 'medical', 'dots', 'briefcase', 'percent', 'cash', 'bank', 'investment',
-  'car', 'food', 'book', 'bag', 'plane', 'film', 'phone', 'shield', 'gift', 'categories'] as const;
+  'car', 'food', 'book', 'bag', 'plane', 'film', 'phone', 'shield', 'gift', 'coins', 'categories'] as const;
 /** A category's own icon, or its type icon when none is set. */
 export const catIcon = (c: { icon?: string | null; type: string }): Raw =>
   icon(((PICKABLE as readonly string[]).includes(c.icon ?? '') ? c.icon : c.type) as keyof typeof PATHS);
@@ -148,7 +149,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   }</div></header>
 <div class="shell">${
     me
-      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${
+      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }</aside><label for="nav" class="scrim"></label>`
       : ''
