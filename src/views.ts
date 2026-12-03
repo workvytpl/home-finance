@@ -78,13 +78,9 @@ const css = `
 .wm{font-weight:800;letter-spacing:-.5px;font-size:1.4rem}
 header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1}
 .shell{flex:1;display:flex;align-items:stretch}
-aside{width:200px;background:#fff;border-right:1px solid #E5E7EB;padding:.8rem .7rem;flex-shrink:0}
-aside a{display:flex;align-items:center;gap:.75rem;color:#374151;font-weight:500;font-size:.95rem;text-decoration:none;padding:.6rem .75rem;border-radius:8px;margin-bottom:2px}
-aside a svg{color:#6B7280}
-aside a:hover{background:#F3F4F6}
-aside a.on{background:#ECF8E9;color:#0B2A55;font-weight:600}aside a.on svg{color:#0B2A55}
-aside .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:1.2rem .75rem .4rem}
-.scrim{display:none}
+.tabs{position:sticky;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:#6B7280;font-size:.7rem;font-weight:500;text-decoration:none;border-top:3px solid transparent}
+.tabs a svg{width:24px;height:24px}.tabs a.on{color:#0B2A55;font-weight:700;border-top-color:#6BBF59;background:#ECF8E9}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}.stat{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.7rem .9rem;border-left:4px solid var(--c)}
 .stat .k{display:flex;align-items:center;gap:.4rem;color:#6B7280;font-size:.85rem;font-weight:600}.stat b{display:block;font-size:1.15rem;color:#1F2937;margin-top:.2rem}.stat small{color:#9CA3AF;font-size:.72rem}
 .donut{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.card .donut svg{width:150px;flex-shrink:0}
@@ -98,16 +94,10 @@ label.pk{margin:0;font-weight:500;font-size:.75rem;color:#6B7280}.pk input{displ
 .pk input:checked+span{border:2px solid #6BBF59;background:#ECF8E9;color:#0B2A55}
 .seg{display:flex;gap:.4rem;margin-bottom:.8rem}.seg a{flex:1;text-align:center;padding:.55rem;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;text-decoration:none;font-weight:600;font-size:.9rem}.seg a.on{background:#0B2A55;color:#fff;border-color:#0B2A55}
 .amt{font-size:1.6rem;font-weight:700}.pos{color:#2F7D1F}.filters{display:flex;gap:.5rem}.filters>*{flex:1}
-.ahead{display:flex;justify-content:flex-end;margin-bottom:.4rem}.ahead label{cursor:pointer;color:#6B7280;display:flex;padding:.35rem;border-radius:8px}.ahead label:hover{background:#F3F4F6}
-.ahead .x,.ahead .open{display:none}
-#collapse{display:none}
-@media(min-width:761px){#collapse:checked~.shell aside{width:62px}#collapse:checked~.shell .lb,#collapse:checked~.shell .sec{display:none}#collapse:checked~.shell aside a{justify-content:center;padding:.6rem}#collapse:checked~.shell .ahead{justify-content:center}#collapse:checked~.shell .ahead .shut{display:none}#collapse:checked~.shell .ahead .open{display:flex}}
-#nav,.burger{display:none}.burger{font-size:1.6rem;color:#0B2A55;cursor:pointer;line-height:1}
 details.me{position:relative}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 .av{width:38px;height:38px;border-radius:50%;background:#0B2A55;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #6BBF59}
 .menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;min-width:200px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.menu button{margin-top:.6rem;width:100%}
-@media(max-width:760px){.ahead .tog{display:none}.ahead .x{display:flex}.burger{display:block}aside{display:none;position:fixed;top:62px;left:0;bottom:0;width:260px;z-index:4;box-shadow:2px 0 12px rgba(0,0,0,.15)}#nav:checked~.shell aside{display:block}#nav:checked~.shell .scrim{display:block;position:fixed;inset:62px 0 0 260px;background:rgba(0,0,0,.25);z-index:3}}
+.menu button{margin-top:.6rem;width:100%}.menu a{display:flex;align-items:center;gap:.6rem;min-height:44px;color:#374151;font-weight:500;text-decoration:none}.menu a.on{color:#0B2A55;font-weight:700}.menu .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:.6rem 0 0}.menu hr{border:0;border-top:1px solid #E5E7EB;margin:.5rem 0}
 main{flex:1;min-width:0;max-width:680px;margin:0 auto;padding:1rem}
 h1{color:#0B2A55;font-size:1.3rem}h2{color:#0B2A55;font-size:1.05rem;margin-top:1.5rem}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
@@ -126,7 +116,7 @@ svg.ic{width:20px;height:20px;flex-shrink:0}
 .actions{display:flex;gap:.6rem;margin-top:1rem}.actions>*{flex:1;margin:0!important}
 a.cancel{display:flex;align-items:center;justify-content:center;border:1px solid #E5E7EB;border-radius:8px;padding:.75rem 1rem;color:#0B2A55;font-weight:600;text-decoration:none;background:#fff}
 a.icon{color:#0B2A55;display:inline-flex;padding:.4rem;border-radius:8px}a.icon:hover{background:#ECF8E9}
-.fab{z-index:1;position:fixed;right:1.2rem;bottom:3.4rem;width:56px;height:56px;border-radius:50%;background:#6BBF59;color:#0B2A55;font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.fab{z-index:1;position:fixed;right:1.2rem;bottom:5.6rem;width:56px;height:56px;border-radius:50%;background:#6BBF59;color:#0B2A55;font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .tag{background:#6BBF59;color:#0B2A55;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:600}
 .ok{background:#ECF8E9;border:1px solid #6BBF59;padding:.6rem 1rem;border-radius:8px}
 .err{background:#FEF2F2;border:1px solid #B91C1C;color:#B91C1C;padding:.6rem 1rem;border-radius:8px}
@@ -135,26 +125,22 @@ form.inline{display:inline}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
   const link = (href: string, label: string, ic: keyof typeof PATHS) =>
-    html`<a href="${href}" title="${label}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${icon(ic)}<span class="lb">${label}</span></a>`;
+    html`<a href="${href}" title="${label}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${icon(ic)}<span>${label}</span></a>`;
   const [kind, ...msg] = (flash ?? '').split(':');
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · HMS</title>
 <style>${new Raw(css)}</style></head><body>
-<input type="checkbox" id="nav"><input type="checkbox" id="collapse"><header><div class="bar">${me ? new Raw('<label for="nav" class="burger">☰</label>') : ''}${new Raw(wordmark)}${
+<header><div class="bar">${new Raw(wordmark)}${
     me
-      ? html`<details class="me"><summary><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
-<div class="menu"><b>${me.name}</b><div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>
-<form method="post" action="/logout"><button>Log out</button></form></div></details>`
+      ? html`<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
+<div class="menu"><b>${me.name}</b><div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div><hr>
+${link('/summary', 'Summary', 'categories')}${
+          me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
+        }<hr><form method="post" action="/logout"><button>Log out</button></form></div></details>`
       : ''
   }</div></header>
-<div class="shell">${
-    me
-      ? html`<aside><div class="ahead"><label for="collapse" class="tog shut" title="Collapse menu">${icon('chevL')}</label><label for="collapse" class="tog open" title="Expand menu">${icon('chevR')}</label><label for="nav" class="x" title="Close menu">${icon('close')}</label></div>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}${link('/summary', 'Summary', 'categories')}${
-          me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
-        }</aside><label for="nav" class="scrim"></label>`
-      : ''
-  }<main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>
-<script>var c=document.getElementById('collapse');if(c){c.checked=localStorage.menu==='c';c.onchange=function(){localStorage.menu=c.checked?'c':'o'}}</script>
+<div class="shell"><main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>
+${me ? html`<nav class="tabs">${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}</nav>` : ''}
 <footer>Developed by <b>VTeamTech</b></footer></body></html>`.s;
 }
 
