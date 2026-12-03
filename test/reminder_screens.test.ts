@@ -86,16 +86,27 @@ test('every frequency can be created, monthly by day and month', async () => {
   assert.equal(m.start_date.slice(0, 7), month);
 });
 
-test('bad forms go back with a message and create nothing', async () => {
+test('bad forms show the form again with the message and what was typed, and create nothing', async () => {
   const before = (await rows('select count(*)::int n from reminders'))[0].n;
   for (const bad of [{ name: ' ' }, { name: 'x'.repeat(81) }, { amount: 'abc' }, { amount: '0' }, { frequency: 'custom', n: '366', unit: 'day' }, { frequency: 'custom', n: '0', unit: 'day' },
     { frequency: 'nope' }, { start: addDays(T, -400) }, { start: 'junk' }, { end: addDays(T, 1), start: addDays(T, 10), frequency: 'weekly' }, { scope: 'everyone' }, { client_id: 'x' },
     { scope: 'selected', ['m_' + ids.asha]: 'on' }, { scope: 'selected', ['m_' + ids.bob]: 'on' }, { scope: 'selected', 'm_not-an-id': 'on' }] as Record<string, string>[]) {
-    const r = await who.asha!.post('/reminders', form(bad));
-    assert.equal(r.status, 302, JSON.stringify(bad));
-    assert.equal(r.loc, '/reminders/new', JSON.stringify(bad));
+    const r = await who.asha!.post('/reminders', form({ name: 'Keep me', amount: '123', ...bad }));
+    assert.equal(r.status, 200, JSON.stringify(bad));
+    assert.match(r.text, /<p class="err">/, JSON.stringify(bad));
+    assert.match(r.text, /<form method="post" action="\/reminders" id="rf">/);
+    assert.match(r.text, bad.name === undefined ? /value="Keep me"/ : /id="name"/, JSON.stringify(bad));
+    if (!bad.amount) assert.match(r.text, /name="amount"[^>]*value="123"/);
   }
   assert.equal((await rows('select count(*)::int n from reminders'))[0].n, before);
+  // the edit form keeps typed values too (and a person who cannot edit still gets 404 / 403, not the form)
+  const mine = await make('asha', { name: 'Edit me' });
+  const e = await who.asha!.post(`/reminders/${mine}/edit`, { name: 'Typed name', amount: 'abc', frequency: 'yearly', start: addDays(T, 20) });
+  assert.equal(e.status, 200);
+  assert.match(e.text, /Enter the amount like/);
+  assert.match(e.text, /value="Typed name"/);
+  assert.equal((await who.ben!.post(`/reminders/${mine}/edit`, { name: 'x', amount: 'abc', frequency: 'yearly', start: addDays(T, 20) })).status, 404);
+  assert.equal((await rows('select name from reminders where id = $1', [mine]))[0].name, 'Edit me');
 });
 
 test('backdated first date up to 12 months is kept and creates overdue items; the preview says how many', async () => {

@@ -16,6 +16,7 @@ import { registerSignup } from './signup.ts';
 import { myFamilies, registerFamilies } from './families.ts';
 import { LimitError } from './limits.ts';
 import { registerReminders } from './reminder_screens.ts';
+import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
@@ -82,7 +83,12 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
         res.locals.sessionHash = hashToken(c.sid);
         if (r) {
           const families = await myFamilies(raw, s.user_id);
-          res.locals.me = { userId: s.user_id, familyId: fid!, memberId: r.id, name: r.name, isAdmin: r.is_admin, familyName: families.find((f) => f.family_id === fid)?.name ?? '', families } satisfies Me;
+          const me: Me = { userId: s.user_id, familyId: fid!, memberId: r.id, name: r.name, isAdmin: r.is_admin, familyName: families.find((f) => f.family_id === fid)?.name ?? '', families };
+          // Page loads only (not form posts, receipt files or the live preview): top up reminder dates and count this person's pending ones for the bell and Home.
+          if (req.method === 'GET' && !/^\/(receipts\/|reminders\/preview)/.test(req.path)) {
+            try { me.reminders = await refresh(familyDb(raw, fid!), me, today()); } catch (e) { console.error('reminder check failed', e); }
+          }
+          res.locals.me = me;
           return inFamily(fid!, next);
         }
       }
@@ -178,7 +184,10 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     const stat = (label: string, ic: 'income' | 'expense' | 'investment' | 'loan', v: number, color: string, soon = '') =>
       html`<div class="stat" style="--c:${color}"><span class="k">${icon(ic)}${label}</span><b>${formatPaise(v)}</b>${soon ? html`<small>${soon}</small>` : ''}</div>`;
     const topCat = d.categories[0]?.total ?? 1;
-    page(res, `Hello, ${me.name}`, html`<form method="get" action="/"><input type="month" name="month" value="${month}" onchange="this.form.submit()"></form>
+    const rem = me.reminders;
+    page(res, `Hello, ${me.name}`, html`${rem ? html`<div class="card"><b>Reminders</b><div class="stats">
+<a class="stat ${rem.overdue ? 'late' : ''}" href="/notifications?tab=overdue"><span class="k">Overdue</span><b>${rem.overdue}</b></a>
+<a class="stat" href="/notifications?tab=upcoming"><span class="k">Upcoming (Next 15 Days)</span><b>${rem.upcoming}</b></a></div></div>` : ''}<form method="get" action="/"><input type="month" name="month" value="${month}" onchange="this.form.submit()"></form>
 <div class="stats">${stat('Income', 'income', d.income, COLORS.income)}${stat('Expense', 'expense', d.expense, COLORS.expense)}
 ${stat('Investment', 'investment', d.investment, COLORS.investment, `Value now ${formatPaise(invTotal.current)}`)}${stat('Loan', 'loan', loans.taken, COLORS.loan, `You owe. Owed to you ${formatPaise(loans.given)}`)}</div>
 <p class="muted">Totals come from entries you can see. Transfers are not counted as income or expense.</p>

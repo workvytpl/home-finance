@@ -212,11 +212,20 @@ export async function actOnNotification(db: Db, me: Me, id: string, action: 'com
   });
 }
 
-/** This person's pending items in this family: overdue (before today, no limit) and upcoming (today up to today + 15). Skipped dates are hidden. */
-export async function counts(db: Db, me: Me, today: string): Promise<{ overdue: number; upcoming: number }> {
-  const r = (await db.query(
-    `select count(*) filter (where o.due_date < $2)::int overdue, count(*) filter (where o.due_date >= $2)::int upcoming
+/** This person's pending items in this family: overdue (before today, no limit) and upcoming (today up to today + 15). Skipped dates are hidden. $1 member, $2 today, $3 today + 15. */
+const PENDING = `select count(*) filter (where o.due_date < $2)::int overdue, count(*) filter (where o.due_date >= $2)::int upcoming
        from reminder_notifications n join reminder_occurrences o on o.id = n.occurrence_id
-      where n.member_id = $1 and n.status = 'pending' and o.skipped_at is null and o.due_date <= $3`, [me.memberId, today, addDays(today, WINDOW_DAYS)])).rows[0];
-  return r;
+      where n.member_id = $1 and n.status = 'pending' and o.skipped_at is null and o.due_date <= $3`;
+const args = (me: Me, today: string) => [me.memberId, today, addDays(today, WINDOW_DAYS)];
+export async function counts(db: Db, me: Me, today: string): Promise<{ overdue: number; upcoming: number }> {
+  return (await db.query(PENDING, args(me, today))).rows[0];
+}
+
+/** Runs on every page request: the top-up check and this person's counts in one round trip. Writes only when a reminder is behind (then it tops up and counts again). */
+export async function refresh(db: Db, me: Me, today: string): Promise<{ overdue: number; upcoming: number }> {
+  const r = (await db.query(`select (select row_to_json(p) from (${PENDING}) p) c,
+    exists (select 1 from reminders where status = 'active' and generated_through < $3 and (end_date is null or generated_through < end_date)) behind`, args(me, today))).rows[0];
+  if (!r.behind) return r.c;
+  await topUp(db, today);
+  return counts(db, me, today);
 }

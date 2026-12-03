@@ -4,9 +4,9 @@ import type { Express, Request, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
-import { addDays, datesBetween, describe, FREQUENCIES, nextDue } from './recurrence.ts';
+import { addDays, datesBetween, describe, nextDue, WINDOW_DAYS } from './recurrence.ts';
 import type { Rule } from './recurrence.ts';
-import { access, can, createReminder, editReminder, Forbidden, listVisible, NotFound, ReminderError, rule, setSharing, setStatus, topUp, validate } from './reminders.ts';
+import { access, actOnNotification, can, createReminder, editReminder, Forbidden, listVisible, NotFound, ReminderError, rule, setSharing, setStatus, validate } from './reminders.ts';
 import type { NewReminder, Row, Share } from './reminders.ts';
 import { html, icon, Raw } from './views.ts';
 
@@ -67,11 +67,12 @@ f.addEventListener('input',sync);f.addEventListener('change',sync);sync()})()</s
 
 export function registerReminders(app: Express, { pool, page, flash, needLogin }: Ctx) {
   /** Runs a handler; "not found" and "not allowed" become 404 / 403 pages, a bad form goes back with a message. */
-  const h = (back: (req: Request) => string, fn: (req: Request, res: Response) => Promise<unknown>): RequestHandler => async (req, res) => {
+  const h = (back: (req: Request) => string, fn: (req: Request, res: Response) => Promise<unknown>, redo?: (req: Request, res: Response) => Promise<unknown>): RequestHandler => async (req, res) => {
     try { await fn(req, res); } catch (e) {
       if (e instanceof NotFound) return void (res.status(404), page(res, 'Not found', html`<p>We could not find this reminder.</p><a class="alt" href="/reminders">Back to reminders</a>`));
       if (e instanceof Forbidden) return void (res.status(403), page(res, 'Not allowed', html`<p>You do not have permission to do this.</p><a class="alt" href="/reminders">Back to reminders</a>`));
       if (!(e instanceof ReminderError)) throw e;
+      if (redo) { res.locals.flash = `err:${e.message}`; return h(back, redo)(req, res, () => {}); } // show the form again with what was typed
       flash(res, 'err', e.message);
       res.redirect(back(req));
     }
@@ -105,7 +106,6 @@ export function registerReminders(app: Express, { pool, page, flash, needLogin }
   // ---------- list ----------
   app.get('/reminders', needLogin, h(() => '/reminders', async (req, res) => {
     const t = today();
-    await topUp(pool, t);
     const tab = ['active', 'paused', 'archived'].includes(String(req.query.status)) ? String(req.query.status) : 'active';
     const list = await listVisible(pool, me(res), tab);
     const seg = (k: string, l: string) => html`<a href="/reminders?status=${k}" class="${tab === k ? 'on' : ''}">${l}</a>`;
@@ -137,11 +137,13 @@ ${list.length ? list.map((r) => {
   });
 
   // ---------- create ----------
-  app.get('/reminders/new', needLogin, h(() => '/reminders', async (_req, res) => {
-    page(res, 'New reminder', html`<form method="post" action="/reminders" id="rf"><input type="hidden" name="client_id" value="${randomUUID()}">
-${detailFields({})}${shareFields(await members(res), { scope: 'private', all_permission: 'view', perms: new Map() })}${summaryBox}
+  const typed = (b: Record<string, unknown>) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, str(v)]));
+  const shareOf = (b: Record<string, unknown>) => ({ scope: str(b.scope) || 'private', all_permission: b.all_permission === 'edit' ? 'edit' : 'view',
+    perms: new Map(Object.keys(b).filter((k) => k.startsWith('m_')).map((k) => [k.slice(2), b[`p_${k.slice(2)}`] === 'edit' ? 'edit' : 'view'] as [string, string])) });
+  const newForm = async (res: Response, v: Record<string, string> = {}) => page(res, 'New reminder', html`<form method="post" action="/reminders" id="rf"><input type="hidden" name="client_id" value="${UUID.test(v.client_id ?? '') ? v.client_id : randomUUID()}">
+${detailFields(v)}${shareFields(await members(res), shareOf(v))}${summaryBox}
 <div class="actions"><a class="cancel" href="/reminders">Cancel</a><button>Save</button></div></form>${FORM_JS}`);
-  }));
+  app.get('/reminders/new', needLogin, h(() => '/reminders', (_req, res) => newForm(res)));
 
   app.post('/reminders', needLogin, h(() => '/reminders/new', async (req, res) => {
     const clientId = str(req.body.client_id);
@@ -149,12 +151,11 @@ ${detailFields({})}${shareFields(await members(res), { scope: 'private', all_per
     const id = await createReminder(pool, me(res), { ...readSchedule(req.body), ...readShare(req.body), clientId }, today());
     flash(res, 'ok', 'Reminder saved.');
     res.redirect(`/reminders/${id}`);
-  }));
+  }, (req, res) => newForm(res, typed(req.body))));
 
   // ---------- details ----------
   app.get('/reminders/:id', needLogin, h((req) => `/reminders`, async (req, res) => {
     const t = today();
-    await topUp(pool, t);
     const id = String(req.params.id);
     const { row, role } = await access(pool, me(res), id);
     const who = (await pool.query(`select m.name, rm.permission from reminder_members rm join members m on m.id = rm.member_id where rm.reminder_id = $1 order by m.name`, [id])).rows;
@@ -181,23 +182,24 @@ ${can(role, 'status') && row.status !== 'archived' ? html`<form method="post" ac
   }));
 
   // ---------- edit ----------
-  app.get('/reminders/:id/edit', needLogin, h((req) => `/reminders/${req.params.id}`, async (req, res) => {
-    const id = String(req.params.id);
+  const editForm = async (res: Response, id: string, over?: Record<string, string>) => {
     const { row, role } = await access(pool, me(res), id);
     if (!can(role, 'edit')) throw new Forbidden('Not allowed');
     if (row.status === 'archived') throw new ReminderError('This reminder is archived.');
     const r = row as Row & { name: string; amount_paise: number | null; frequency: string };
+    const v = over ?? { name: r.name, amount: r.amount_paise ? String(r.amount_paise / 100) : '', frequency: r.frequency, day: String(r.day_of_month), month: r.start_date.slice(0, 7), n: String(r.interval_n), unit: r.interval_unit ?? 'day', start: r.start_date, end: r.end_date ?? '' };
     page(res, 'Edit reminder', html`<form method="post" action="/reminders/${id}/edit" id="rf" data-edit="1">
-${detailFields({ name: r.name, amount: r.amount_paise ? String(r.amount_paise / 100) : '', frequency: r.frequency, day: String(r.day_of_month), month: r.start_date.slice(0, 7), n: String(r.interval_n), unit: r.interval_unit ?? 'day', start: r.start_date, end: r.end_date ?? '' })}
+${detailFields(v)}
 <p class="muted">Changes to the schedule apply from tomorrow. Earlier and today's dates stay as they are.</p>${summaryBox}
 <div class="actions"><a class="cancel" href="/reminders/${id}">Cancel</a><button>Save</button></div></form>${FORM_JS}`);
-  }));
+  };
+  app.get('/reminders/:id/edit', needLogin, h((req) => `/reminders/${req.params.id}`, (req, res) => editForm(res, String(req.params.id))));
 
   app.post('/reminders/:id/edit', needLogin, h((req) => `/reminders/${req.params.id}/edit`, async (req, res) => {
     await editReminder(pool, me(res), String(req.params.id), readSchedule(req.body), today());
     flash(res, 'ok', 'Saved.');
     res.redirect(`/reminders/${req.params.id}`);
-  }));
+  }, (req, res) => editForm(res, String(req.params.id), typed(req.body))));
 
   // ---------- sharing (creator only) ----------
   app.get('/reminders/:id/sharing', needLogin, h((req) => `/reminders/${req.params.id}`, async (req, res) => {
@@ -239,4 +241,69 @@ ${detailFields({ name: r.name, amount: r.amount_paise ? String(r.amount_paise / 
     flash(res, 'ok', action === 'pause' ? 'Paused.' : action === 'resume' ? 'Resumed.' : 'Archived.');
     res.redirect(`/reminders/${id}`);
   }));
+
+  // ---------- Notification Centre: the signed-in person's own notifications only ----------
+  const dt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const when = (d: Date) => dt.format(d).replace(',', ''); // 03/12/2026 16:38
+  const TABS = ['overdue', 'upcoming', 'done'] as const;
+  type Tab = typeof TABS[number];
+  const tabOf = (v: unknown): Tab | null => (TABS as readonly string[]).includes(String(v)) ? String(v) as Tab : null;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const DOUBLE_TAP = new Raw(`<script>document.addEventListener('submit',function(e){var b=e.target.querySelector('button');if(b)setTimeout(function(){b.disabled=true},0)});window.addEventListener('pageshow',function(){document.querySelectorAll('button:disabled').forEach(function(b){b.disabled=false})})</script>`);
+  const act = (id: string, what: 'complete' | 'clear' | 'undo', tab: Tab, label: string, cls = '') =>
+    html`<form method="post" action="/notifications/${id}/${what}"><input type="hidden" name="tab" value="${tab}"><button class="${cls}">${label}</button></form>`;
+
+  app.get('/notifications', needLogin, h(() => '/', async (req, res) => {
+    const t = today(), mid = me(res).memberId, c = res.locals.me.reminders ?? { overdue: 0, upcoming: 0 };
+    const tab = tabOf(req.query.tab) ?? (c.overdue || !c.upcoming ? 'overdue' : 'upcoming');
+    const seg = (k: Tab, l: string) => html`<a href="/notifications?tab=${k}" class="${tab === k ? 'on' : ''}">${l}</a>`;
+    const head = html`<a class="alt" href="/reminders">Manage Reminders</a>
+<div class="seg">${seg('overdue', `Overdue ${c.overdue}`)}${seg('upcoming', `Upcoming ${c.upcoming}`)}${seg('done', 'Completed')}</div>`;
+    const status = (r: string) => r === 'paused' ? html`<span class="tag g">Paused</span>` : r === 'archived' ? html`<span class="tag g">Archived</span>` : '';
+    const top = (x: { name: string; amount_paise: number | null }) => html`<div class="row"><b class="nm">${x.name}</b>${x.amount_paise ? html`<b>${formatPaise(x.amount_paise)}</b>` : ''}</div>`;
+
+    if (tab === 'done') {
+      const list = (await pool.query(
+        `select n.id, n.status, n.acted_at, o.due_date, o.skipped_at is null can_undo, r.name, r.amount_paise
+           from reminder_notifications n join reminder_occurrences o on o.id = n.occurrence_id join reminders r on r.id = o.reminder_id
+          where n.member_id = $1 and n.status in ('completed', 'cleared') order by n.acted_at desc, n.id limit 50`, [mid])).rows;
+      return void page(res, 'Notifications', html`${head}<p class="muted">Your latest 50. <b>Completed</b> means you did the task. <b>Cleared</b> means you only hid the notification.</p>
+${list.length ? list.map((x) => html`<div class="card">${top(x)}<div class="muted">Due ${formatDate(x.due_date)}</div>
+<div class="tags"><span class="tag ${x.status === 'completed' ? '' : 'g'}">${x.status === 'completed' ? 'Completed' : 'Cleared'}</span></div>
+<p class="note">${x.status === 'completed' ? 'Completed' : 'Cleared'} on ${when(x.acted_at)}</p>
+${x.can_undo ? html`<div class="actions">${act(x.id, 'undo', 'done', 'Undo', 'ghost')}</div>` : ''}</div>`)
+      : html`<div class="card"><p>No completed or cleared reminders yet.</p></div>`}${DOUBLE_TAP}`);
+    }
+
+    const list = (await pool.query(
+      `select n.id, n.occurrence_id, o.due_date, ($2::date - o.due_date)::int days, r.name, r.amount_paise, r.status rstatus
+         from reminder_notifications n join reminder_occurrences o on o.id = n.occurrence_id join reminders r on r.id = o.reminder_id
+        where n.member_id = $1 and n.status = 'pending' and o.skipped_at is null and o.due_date <= $3 and o.due_date ${tab === 'overdue' ? '<' : '>='} $2
+        order by o.due_date, r.name, n.id`, [mid, t, addDays(t, WINDOW_DAYS)])).rows;
+    // what the others who share each date did: completions only (their cleared items stay theirs)
+    const theirs = list.length ? (await pool.query(
+      `select n.occurrence_id, m.name, n.acted_at from reminder_notifications n join members m on m.id = n.member_id
+        where n.occurrence_id = any($1::uuid[]) and n.member_id <> $2 and n.status = 'completed' order by n.acted_at`, [list.map((x) => x.occurrence_id), mid])).rows : [];
+    page(res, 'Notifications', html`${head}<p class="muted"><b>Mark as completed</b> means the task is done. <b>Clear</b> only hides the notification for you. Nobody else is affected.</p>
+${list.length ? list.map((x) => html`<div class="card">${top(x)}
+<div class="muted">Due ${formatDate(x.due_date)}${tab === 'upcoming' && x.days < 0 ? ` · In ${plural(-x.days, 'day')}` : ''}</div>
+<div class="tags">${tab === 'overdue' ? html`<span class="tag red">Overdue · ${plural(x.days, 'day')} overdue</span>` : html`<span class="tag navy">${x.days === 0 ? 'Due today' : 'Upcoming'}</span>`}${status(x.rstatus)}</div>
+${theirs.filter((o) => o.occurrence_id === x.occurrence_id).map((o) => html`<p class="note">${o.name} marked this as completed on ${when(o.acted_at)}</p>`)}
+<div class="actions">${act(x.id, 'complete', tab, 'Mark as completed')}${act(x.id, 'clear', tab, 'Clear', 'ghost')}</div></div>`)
+      : html`<div class="card"><p>${tab === 'overdue' ? 'No overdue reminders.' : 'No upcoming reminders in the next 15 days.'}</p></div>`}${DOUBLE_TAP}`);
+  }));
+
+  for (const what of ['complete', 'clear', 'undo'] as const) {
+    app.post(`/notifications/:id/${what}`, needLogin, h(() => '/notifications', async (req, res) => {
+      const id = String(req.params.id), t = today();
+      const r = await actOnNotification(pool, me(res), id, what);
+      let msg = r === 'already' ? 'That was already done.' : what === 'complete' ? 'Marked as completed. You can undo it under Completed.' : what === 'clear' ? 'Cleared. You can undo it under Completed.' : 'Restored.';
+      if (what === 'undo' && r === 'done') {
+        const due: string = (await pool.query('select o.due_date from reminder_notifications n join reminder_occurrences o on o.id = n.occurrence_id where n.id = $1 and n.member_id = $2', [id, me(res).memberId])).rows[0].due_date;
+        msg = due < t ? 'Restored to Overdue.' : due <= addDays(t, WINDOW_DAYS) ? 'Restored to Upcoming.' : `Restored. It will show under Upcoming from ${formatDate(addDays(due, -WINDOW_DAYS))}.`;
+      }
+      flash(res, 'ok', msg);
+      res.redirect(`/notifications?tab=${tabOf(req.body.tab) ?? 'overdue'}`);
+    }));
+  }
 }

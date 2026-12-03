@@ -76,7 +76,7 @@ export const iconPicker = (current: string | null): Raw => html`<label>Icon</lab
 
 export const wordmark = `<span class="wm"><span style="color:#0B2A55">Veedu</span><span style="color:#6BBF59">Pay</span></span>`;
 
-export type Me = { userId: string; familyId: string; memberId: string; name: string; isAdmin: boolean; familyName?: string; families?: { family_id: string; name: string; is_admin: boolean }[] };
+export type Me = { userId: string; familyId: string; memberId: string; name: string; isAdmin: boolean; familyName?: string; families?: { family_id: string; name: string; is_admin: boolean }[]; reminders?: { overdue: number; upcoming: number } };
 
 const css = `
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
@@ -85,7 +85,7 @@ const css = `
 @font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format('woff2')}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;background:#F9FAFB;line-height:1.4}
 .wm{font-weight:800;letter-spacing:-.5px;font-size:1.4rem}
-header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1}.fam{max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;font-weight:600;color:#0B2A55;background:#ECF8E9;border-radius:999px;padding:.25rem .7rem}
+header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1 0 auto;white-space:nowrap}.fam{min-width:0;flex:0 1 auto;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;font-weight:600;color:#0B2A55;background:#ECF8E9;border-radius:999px;padding:.25rem .7rem}
 .shell{flex:1;display:flex;align-items:stretch}
 .tabs{position:sticky;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:#6B7280;font-size:.7rem;font-weight:500;text-decoration:none;border-top:3px solid transparent}
@@ -101,7 +101,7 @@ header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-i
 label.pk{margin:0;font-weight:500;font-size:.75rem;color:#6B7280}.pk input{display:none}
 .pk span{display:flex;align-items:center;justify-content:center;height:42px;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;cursor:pointer}
 .pk input:checked+span{border:2px solid #6BBF59;background:#ECF8E9;color:#0B2A55}
-.seg{display:flex;gap:.4rem;margin-bottom:.8rem}.seg a{flex:1;text-align:center;padding:.55rem;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;text-decoration:none;font-weight:600;font-size:.9rem}.seg a.on{background:#0B2A55;color:#fff;border-color:#0B2A55}
+.seg{display:flex;gap:.4rem;margin-bottom:.8rem}.seg a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:.55rem;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;text-decoration:none;font-weight:600;font-size:.9rem}.seg a.on{background:#0B2A55;color:#fff;border-color:#0B2A55}
 .amt{font-size:1.6rem;font-weight:700}.pos{color:#2F7D1F}.filters{display:flex;gap:.5rem}.filters>*{flex:1}
 details.me{position:relative}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 .av{width:38px;height:38px;border-radius:50%;background:#0B2A55;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #6BBF59}
@@ -139,7 +139,14 @@ a.rem{display:block;color:inherit;text-decoration:none}a.rem .row{flex-wrap:nowr
 input[type=checkbox],input[type=radio]{width:22px;height:22px;padding:0;margin:0;flex-shrink:0}
 label.opt{display:flex;align-items:center;gap:.6rem;min-height:44px;margin:0;font-weight:500}label.grow{flex:1}.mrow{display:flex;align-items:center;gap:.5rem}.mrow select{width:auto;min-height:44px;max-width:45%}
 [hidden]{display:none!important}.actions.col{flex-direction:column}a.danger-link{color:#B91C1C}
+.bell{position:relative;flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#0B2A55;border-radius:50%;margin-right:-.4rem}.bell:hover{background:#ECF8E9}.bell svg{width:24px;height:24px}
+.bell b{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#B91C1C;color:#fff;font-size:.7rem;font-weight:700;line-height:18px;text-align:center}
+@media(max-width:380px){.bar{padding:.6rem .6rem;gap:.4rem}.bar .wm{font-size:1.2rem}.fam{max-width:30vw;padding:.25rem .5rem;font-size:.78rem}.bell{width:40px;margin-right:-.2rem}}
+a.stat{--c:#0B2A55;display:block;color:inherit;text-decoration:none;min-height:44px}a.stat.late{--c:#B91C1C}a.stat.late b{color:#B91C1C}.stat .k{flex-wrap:wrap}
+.tag.red{background:#FEE2E2;color:#B91C1C}.tag.navy{background:#E0E7F2;color:#0B2A55}button.ghost{background:#fff;color:#0B2A55;border:1px solid #0B2A55}.card .actions{margin-top:.6rem}.card .actions button{margin-top:0}.note{font-size:.85rem;color:#374151;margin:.4rem 0 0}
 .hint{text-align:center;font-size:.8rem;color:#9CA3AF;margin-top:1.2rem}`;
+
+const bell = (n: number) => html`<a class="bell" href="/notifications" aria-label="Notifications, ${n} pending" title="Notifications">${icon('bell')}${n ? html`<b>${n > 99 ? '99+' : n}</b>` : ''}</a>`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
   const link = (href: string, label: string, ic: keyof typeof PATHS) =>
@@ -150,7 +157,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
 <style>${new Raw(css)}</style></head><body>
 <header><div class="bar">${new Raw(wordmark)}${me?.familyName ? html`<span class="fam" title="Active family">${me.familyName}</span>` : ''}${
     me
-      ? html`<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
+      ? html`${me.reminders ? bell(me.reminders.overdue + me.reminders.upcoming) : ''}<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
 <div class="menu"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>`}<hr>
 ${me.families?.length ? html`<div class="sec">FAMILY</div>${me.families.map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me.familyId ? 'on' : ''}"${f.family_id === me.familyId ? ' disabled' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me.familyId ? ' ✓' : ''}</small></button></form>`)}${link('/families', 'Manage / create family', 'accounts')}<hr>` : ''}
 ${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'bell')}${link('/summary', 'Summary', 'chart')}${
