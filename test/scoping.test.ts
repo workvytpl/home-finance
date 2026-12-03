@@ -12,11 +12,12 @@ import { createMember, sendInvite } from '../src/people.ts';
 import { addEntry } from '../src/ledger.ts';
 import { createInvestment, setValue } from '../src/investments.ts';
 import { createLoan } from '../src/loans.ts';
+import { access, actOnNotification, NotFound, createReminder } from '../src/reminders.ts';
 import { addCashCount, confirmAllowance, saveAllowance } from '../src/wallets.ts';
 
 // Families A and B, each with some data in every table. A is the family the migration made ("My Family").
 let pool: TestDb, server: Server, base: string, A: string, B: string;
-type Fam = { id: string; tag: string; owner: string; member: string; bank: string; cat: string; inv: string; loan: string; txn: string; invite: string };
+type Fam = { reminder: string; id: string; tag: string; owner: string; member: string; bank: string; cat: string; inv: string; loan: string; txn: string; invite: string };
 const fam: Record<'A' | 'B', Fam> = {} as never;
 const one = async (db: Db, sql: string, p: unknown[] = []) => (await db.query(sql, p)).rows[0];
 
@@ -39,7 +40,10 @@ async function seed(db: Db, id: string, tag: string): Promise<Fam> {
   const pending = await createMember(db, `${tag}Pending`, false);
   await sendInvite(db, async () => {}, 'http://x.test', pending, `${tag.toLowerCase()}@x.test`.replace('@', 'pending@'), owner);
   const invite = (await one(db, 'select id from invites limit 1')).id;
-  return { id, tag, owner, member, bank, cat, inv, loan, txn, invite };
+  // a reminder shared with the member, with one due date, one notification each, and one completed (so every reminder table has a row)
+  const reminder = await createReminder(db, o, { name: `${tag}Reminder`, frequency: 'once', start: '2026-12-05', scope: 'selected', members: [{ memberId: member, permission: 'edit' }], clientId: randomUUID() }, '2026-12-03');
+  await actOnNotification(db, o, (await one(db, 'select id from reminder_notifications where member_id = $1', [owner])).id, 'complete');
+  return { reminder, id, tag, owner, member, bank, cat, inv, loan, txn, invite };
 }
 
 before(async () => {
@@ -57,7 +61,8 @@ after(async () => {
 });
 
 const TABLES = ['members', 'invites', 'accounts', 'account_access', 'categories', 'transactions', 'ledger_entries', 'allowance_rules',
-  'allowance_confirmations', 'cash_counts', 'investments', 'investment_values', 'loans'];
+  'allowance_confirmations', 'cash_counts', 'investments', 'investment_values', 'loans',
+  'reminders', 'reminder_members', 'reminder_occurrences', 'reminder_notifications', 'reminder_actions'];
 const NOT_FAMILY_DATA = ['users', 'sessions', 'password_resets', 'schema_migrations', 'email_verifications', 'email_log', 'starter_categories']; // the short approved list
 
 /** Logs a person in for one family directly (a session row), then fetches pages as them. */
@@ -122,6 +127,15 @@ test('two-family test: each family sees only its own rows in every table, and ca
     await assert.rejects(db.query(`update families set name = 'hacked' where id = $1`, [other]), /permission denied/); // families are read-only for the app until step 8.4
   }
   assert.equal((await one(pool.owner, `select count(*)::int n from accounts where name = 'hacked'`)).n, 0);
+});
+
+test('reminders of another family answer not found, even with the right id and a real member id', async () => {
+  const mine = { memberId: fam.A.owner };
+  await assert.rejects(access(pool.inFamily(A), mine, fam.B.reminder), NotFound);
+  await assert.rejects(access(pool.inFamily(A), { memberId: fam.B.owner }, fam.A.reminder), NotFound); // a member of B acting inside A
+  const theirs = (await one(pool.inFamily(B), 'select id from reminder_notifications limit 1')).id;
+  await assert.rejects(actOnNotification(pool.inFamily(A), mine, theirs, 'undo'), NotFound);
+  assert.equal((await access(pool.inFamily(A), mine, fam.A.reminder)).role, 'creator');
 });
 
 test('wrong-link check: an entry in one family cannot point at an account of another', async () => {

@@ -4,8 +4,8 @@ import { hashToken, newToken } from './auth.ts';
 import type { Mailer } from './mail.ts';
 import { addedEmail, inviteEmail } from './views.ts';
 
-export const today = (): string =>
-  new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); // YYYY-MM-DD
+export const today = (now = new Date()): string =>
+  now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); // YYYY-MM-DD
 
 /** Creates a member and their wallet account (one per member). Returns member id. */
 export async function createMember(pool: Db, name: string, isAdmin: boolean): Promise<string> {
