@@ -1,4 +1,4 @@
-# Home Management System (HMS): Data Model (v0.4: families, built)
+# VeeduPay (earlier name: Home Management System, HMS): Data Model (v0.4: families, built)
 
 Status: sections 1 to 8 describe the single-family base. **Section 9 is the families change, now fully built**: 9.1 to 9.10 are the design, 9.11 to 9.16 say what was actually built in each step (where they differ, the "as built" sections win).
 Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = question for you (also in PRD.md section 11).

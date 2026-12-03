@@ -1,4 +1,4 @@
-# Home Management System (HMS)
+# VeeduPay (earlier name: Home Management System, HMS)
 
 Developed by VTeamTech. Specs: `docs/PRD.md`, `docs/DATA_MODEL.md`.
 

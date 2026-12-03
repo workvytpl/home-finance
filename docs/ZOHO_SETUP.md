@@ -10,7 +10,7 @@ Without these settings the app sends to the local test inbox (http://localhost:8
 4. Open the **Generate Code** tab:
    - Scope: `ZohoMail.messages.CREATE,ZohoMail.accounts.READ`
    - Time duration: 10 minutes
-   - Description: `HMS email`
+   - Description: `VeeduPay email`
    - Click **Create** and copy the code. It works once and expires fast, so do step 5 straight away.
 5. In Terminal, in the project folder, run this (replace the three placeholders; the code goes at the end):
    ```bash

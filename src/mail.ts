@@ -37,7 +37,7 @@ export function smtpMailer(host: string, port: number): Mailer {
         const body = Buffer.from(html).toString('base64').replace(/(.{76})/g, '$1\r\n');
         await say(
           [
-            'From: HMS <no-reply@hms.local>',
+            'From: VeeduPay <no-reply@hms.local>',
             `To: ${to}`,
             `Subject: =?UTF-8?B?${Buffer.from(subject).toString('base64')}?=`,
             'MIME-Version: 1.0',

@@ -42,7 +42,7 @@ export async function updateProfile(pool: Db, memberId: string, name: string, ph
 }
 
 async function sendResetLink(send: Mailer, to: string, link: string): Promise<void> {
-  await send(to, 'Reset your HMS password', html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
+  await send(to, 'Reset your VeeduPay password', html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
 <p>${new Raw(wordmark)}</p><p>Open the link to choose a new password. It works once and expires in ${settings().linkMinutes} minutes. If you did not ask for this, ignore this email.</p>
 <p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Reset password</a></p></div>`.s);
 }

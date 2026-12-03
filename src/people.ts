@@ -45,7 +45,7 @@ export async function sendInvite(
     );
   });
   const name = (await pool.query('select name from members where id = $1', [memberId])).rows[0].name;
-  await send(email, 'Your HMS invite', inviteEmail(name, `${appUrl}/invite/${token}`));
+  await send(email, 'Your VeeduPay invite', inviteEmail(name, `${appUrl}/invite/${token}`));
 }
 
 /** Account access chosen on the invite form: one entry per account the person may use. */

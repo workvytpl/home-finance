@@ -73,7 +73,7 @@ export const iconPicker = (current: string | null): Raw => html`<label>Icon</lab
 <label class="pk" title="Default"><input type="radio" name="icon" value="" ${new Raw(current ? '' : 'checked')}><span>Auto</span></label>${
   PICKABLE.map((k) => html`<label class="pk" title="${k}"><input type="radio" name="icon" value="${k}" ${new Raw(current === k ? 'checked' : '')}><span>${icon(k)}</span></label>`)}</div>`;
 
-export const wordmark = `<span class="wm"><span style="color:#0B2A55">House</span><span style="color:#6BBF59">er</span></span>`;
+export const wordmark = `<span class="wm"><span style="color:#0B2A55">Veedu</span><span style="color:#6BBF59">Pay</span></span>`;
 
 export type Me = { userId: string; familyId: string; memberId: string; name: string; isAdmin: boolean; familyName?: string; families?: { family_id: string; name: string; is_admin: boolean }[] };
 
@@ -136,7 +136,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
     html`<a href="${href}" title="${label}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${icon(ic)}<span>${label}</span></a>`;
   const [kind, ...msg] = (flash ?? '').split(':');
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · HMS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · VeeduPay</title>
 <style>${new Raw(css)}</style></head><body>
 <header><div class="bar">${new Raw(wordmark)}${me?.familyName ? html`<span class="fam" title="Active family">${me.familyName}</span>` : ''}${
     me
@@ -164,7 +164,7 @@ export function addedEmail(name: string, family: string, link: string): string {
 export function inviteEmail(name: string, link: string): string {
   return html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
 <p>${new Raw(wordmark)}</p><p>Hi ${name},</p>
-<p>You have been invited to the Home Management System. Open the link to verify your email and set a password. It works for 7 days.</p>
+<p>You have been invited to VeeduPay. Open the link to verify your email and set a password. It works for 7 days.</p>
 <p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Accept invite</a></p>
 <p style="color:#6B7280;font-size:12px">Developed by VTeamTech</p></div>`.s;
 }

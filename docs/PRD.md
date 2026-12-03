@@ -1,4 +1,4 @@
-# Home Management System (HMS): Product Requirements (v0.4: families, built)
+# VeeduPay (earlier name: Home Management System, HMS): Product Requirements (v0.4: families, built)
 
 Developed by: VTeamTech
 Production URL: hms.vteamtech.in
@@ -246,7 +246,7 @@ Every module ends with a small test of the money logic and a report of what chan
 | 5 | Investments and loans | Both in MVP, investments first |
 | 6 | Bank/cash accounts negative | Yes, with warning |
 | 7 | Daily backups on Coolify | Yes |
-| 8 | App name / URL | Home Management System, hms.vteamtech.in |
+| 8 | App name / URL | **VeeduPay** (renamed from "Home Management System", HMS; the wordmark was briefly "Houseer"). Address stays hms.vteamtech.in for now |
 | 9 | Families (v0.4) | Decisions 1 to 7 in section 4A: one login, owner per family, anyone can create families, existing data into the first family, invite adds existing users without password, families fully separate, open sign-up with email verification. This replaces invite-only sign-up |
 
 ## 11. Still open
@@ -291,7 +291,7 @@ Decided since: invite links stay valid 7 days; email limits are 60 per hour and 
 | Muted text | `#6B7280` |
 | Borders / dividers | `#E5E7EB` |
 | Font | Inter (fallback Segoe UI, Arial, sans-serif) |
-| Logo | Bold wordmark: "vteam" in navy, "tech" in green, tight letter spacing |
+| Logo | Bold wordmark: "vteam" in navy, "tech" in green, tight letter spacing. The app itself shows "Veedu" in navy and "Pay" in green (VeeduPay) |
 
 Where used
 - App header and login screen show the wordmark; the PWA icon and splash use navy with the green accent.

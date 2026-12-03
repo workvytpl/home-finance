@@ -33,7 +33,7 @@ export async function requestSignup(db: Db, send: Mailer, appUrl: string, email:
       [u.id, hashToken(token), settings().linkMinutes]);
     return true;
   });
-  if (ok) await send(email, 'Confirm your email for HMS', verifyEmail(`${appUrl}/verify/${token}`, settings().linkMinutes));
+  if (ok) await send(email, 'Confirm your email for VeeduPay', verifyEmail(`${appUrl}/verify/${token}`, settings().linkMinutes));
 }
 
 export const verificationValid = async (db: Db, token: string): Promise<boolean> =>

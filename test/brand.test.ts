@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../src/app.ts';
+import { testPool } from './helpers.ts';
+import { inviteEmail } from '../src/views.ts';
+
+test('the app is called VeeduPay on the login page and in email subjects and bodies', async () => {
+  const pool = await testPool();
+  const sent: { subject: string; html: string }[] = [];
+  const server = createApp({ pool: pool.app, send: async (_to, subject, html) => { sent.push({ subject, html }); }, appUrl: 'http://x.test', receiptsDir: '.' }).listen(0);
+  try {
+    const base = `http://localhost:${(server.address() as { port: number }).port}`;
+    const login = await (await fetch(`${base}/login`)).text();
+    assert.match(login, /<title>Log in · VeeduPay<\/title>/);
+    assert.match(login, /#0B2A55">Veedu<\/span><span style="color:#6BBF59">Pay</);
+    await fetch(`${base}/signup`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: 'new@x.test' }) });
+    assert.equal(sent[0]?.subject, 'Confirm your email for VeeduPay');
+    assert.match(sent[0]!.html, /Veedu/);
+    assert.match(inviteEmail('A', 'http://x'), /VeeduPay/);
+    assert.doesNotMatch(login + sent[0]!.html, /HMS|Houseer|Home Management/);
+  } finally {
+    server.close();
+    await pool.end();
+  }
+});
