@@ -1,6 +1,6 @@
 # VeeduPay Budget Module V1: pre-build plan
 
-Status: **BUILT (03/12/2026), awaiting owner review.** This is the pre-build plan, kept as written; what was actually built, tested and decided is in `docs/BUDGET_MODULE_HANDOVER.md`. Approved: plan and section 11 decisions, migration 015, phases 1 to 4. Built on `budget-final` (from `ui-phase-11`); Phase 5 (final hardening, migration 016) in `docs/BUDGET_PHASE5_PLAN.md`. The original plan note follows. It was written on throw-away branch `budget-plan` (docs only), in a separate git worktree so the redesign work in the main folder was not touched.
+Status: **DEVELOPMENT COMPLETE (03/12/2026); owner acceptance on staging and production approval pending.** This is the pre-build plan, kept as written; what was actually built, tested and decided is in `docs/BUDGET_MODULE_HANDOVER.md`. Approved: plan and section 11 decisions, migration 015, phases 1 to 4. Built on `budget-final` (from `ui-phase-11`); Phase 5 (final hardening, migration 016) in `docs/BUDGET_PHASE5_PLAN.md`. The original plan note follows. It was written on throw-away branch `budget-plan` (docs only), in a separate git worktree so the redesign work in the main folder was not touched.
 Source brief: `VEEDUPAY_BUDGET_MODULE_DEVELOPMENT_SPEC.md` (sections 1 and 16 of it define this document). Approvals were given as listed above.
 
 ---

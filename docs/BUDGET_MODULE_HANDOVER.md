@@ -1,18 +1,20 @@
 # VeeduPay Budget Module V1: handover
 
-Written 03/12/2026, **updated after Phase 5 (final hardening)**. **Owner review pending; production approval pending.** Nothing has been pushed, merged or deployed.
+Written 03/12/2026, updated after Phase 5 and at closure.
+
+**Status: DEVELOPMENT COMPLETE. Owner acceptance (on staging) and production approval are pending.** Nothing has been pushed, merged or deployed. No further Budget module development is planned.
 
 ## 1. Executive summary
 
 | Item | Value |
 |---|---|
-| Branch | `budget-final`, created from `ui-phase-11` (`18a3ecb`, the finished redesign). Local only. Phase 4 commit `1dbe413`, Phase 5 plan `d36e3c9`, Phase 5 build is the tip of the branch (see `git log`). |
-| Budget commits | `4d76a0c` plan, `e918086` phase 1, `dc099a5` phase 2, `f2e675a` phase 3, then the phase 4 commit (tip of the branch). Original branches `budget-plan`, `budget-phase-1/2/3` are untouched. |
+| Branch | `budget-final`, created from `ui-phase-11` (`18a3ecb`, the finished redesign). Local only. Last code commit `9585bf4`; closure commits on top are documentation only (exact tip: `git log -1 budget-final`). Release, migration, backup and rollback: `docs/BUDGET_RELEASE_AND_ROLLBACK.md`. |
+| Budget commits | `4d76a0c` plan, `e918086` phase 1, `dc099a5` phase 2, `f2e675a` phase 3, `1dbe413` phase 4, `d36e3c9` phase 5 plan, `9585bf4` phase 5 build (last code commit); later commits are documentation only. Original branches `budget-plan`, `budget-phase-1/2/3` are untouched. |
 | Conflicts moving onto the redesign | None. The four commits applied cleanly. |
-| Scope | Optional family budget with three areas (expenses, investments, loan repayments), set per category, carry-forward per category, coverage against income, Home card, Budget page, owner setup, "budget left" on Add entry. |
+| Scope | Optional family budget with three areas (expenses, investments, loan repayments), set per category, carry-forward per category, coverage against income, Home card, Budget page, owner setup, cancel a scheduled budget, and a budget block under the category (or loan repayment) on Add entry. |
 | Requirement status | BUD-01 to BUD-16: 15 Implemented, 1 Partial (BUD-06, the one-month override UI, deferred and not built in Phase 5 by instruction). AT-01 to AT-26: 23 Implemented, 3 Partial (AT-23 and AT-26 wait for the owner's review; AT-24 has named gaps). Phase 5 requirements P5-01 to P5-16: see section 2C. |
-| Blockers | None. Two items wait for the owner: visual/functional review, and approval to merge the design instruction into `CLAUDE.md`. |
-| Approvals on record | Plan and section 11 decisions ("approve plan"); schema 015 ("approve schema and start phase 1"); "start budget phase 2", "start budget phase 3", "start budget phase 4". Relayed by the coordinator, quoting the owner. |
+| Blockers | None for development. Waiting for the owner: acceptance testing on staging (`docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md`) and production approval. |
+| Approvals on record | Plan and section 11 decisions ("approve plan"); schema 015 ("approve schema and start phase 1"); "start budget phase 2", "start budget phase 3", "start budget phase 4"; Phase 5 plan, migration 016 and `CLAUDE.md` ("approve phase 5 plan, schema and CLAUDE.md"); development accepted for staging and closure. Relayed by the coordinator, quoting the owner. |
 | Tests | **220 of 220 pass**, typecheck clean (section 6). |
 | Phase 5 | Done: loan-repayment budget, put-in-only investment indicator, cancel a scheduled budget (migration 016, approved), contextual budget block replacing dropdown text (live update plus no-JS fallback), collapsible setup groups, bar contrast, single menu highlight, 11 new tests, `CLAUDE.md` updated (approved). See sections 2C and 9. |
 
@@ -35,7 +37,7 @@ Test files: `B` = `test/budgets.test.ts`, `Sc` = `test/budget_screens.test.ts`, 
 | BUD-06 | **Partial** | Design only: a one-month row can be added to the versions table later without rebuilding | none | UI deferred as the spec allows; approved in plan section 11 #4. |
 | BUD-07 | Implemented | S `owner()` guard on every write; P `needAdmin` | AT-02/AT-15 (B); before setup... 403s for a member on every setup route (Sc) | Direct POSTs by a member get 403. |
 | BUD-08 | Implemented | S returns sums only; P never loads accounts or people | AT-17/AT-16 (B, inspects response HTML for account and person names); Home: coverage and the three areas (H) | |
-| BUD-09 | Implemented | Add entry code only reads; never blocks | Add entry: budget left... never blocks saving (H); AT-11/AT-12 mapping (B) | |
+| BUD-09 | Implemented | Add entry code only reads; never blocks | Add entry: the budget block sits under the category... never blocks saving (H); AT-11/AT-12 mapping (B) | |
 | BUD-10 | Implemented | S unbudgeted lists per area; totals include them | the Budget page: ... not budgeted (Sc); AT-11/AT-12 mapping (B) | |
 | BUD-11 | Implemented | S `carryOut` and per-category carry mode | AT-06/07/08 (B); pure rules (B) | Default reset. |
 | BUD-12 | Implemented | Derived on demand, so nothing to recompute | AT-10 (B) | |
@@ -69,7 +71,7 @@ Test files: `B` = `test/budgets.test.ts`, `Sc` = `test/budget_screens.test.ts`, 
 | AT-19 | Implemented | AT-19 (B); double submit of the same save (X) | Parallel saves and a stale form. |
 | AT-20 | Implemented | AT-20 (B) | |
 | AT-21 | Implemented | AT-21 (B); the hint line and the card never write money (H) | |
-| AT-22 | Implemented | AT-03/AT-05/AT-22 (X); Add entry: ... never blocks saving (H) | |
+| AT-22 | Implemented | AT-03/AT-05/AT-22 (X); Add entry: the budget block ... never blocks saving (H) | |
 | AT-23 | **Partial** | Screens reviewed in a real browser at 7 widths (section 4); screen tests (Sc, H, P5) | Owner visual review pending. |
 | AT-24 | **Partial** | Measured at 7 widths: no horizontal overflow, 44px targets, focus ring, contrast; 200% zoom at 640 px passes; keyboard walk, bottom-navigation overlap (including a short viewport for the on-screen keyboard), no-script path (section 4) | Not run: Safari/WebKit (not installed here), real phones, screen readers. **Finding:** at 195 px and 160 px wide (a phone at 200% zoom) the shared header menu is 20 px and 55 px wider than the screen on every page including Home; not changed (outside the budget module). |
 | AT-25 | Implemented | Full suite (220) and typecheck pass (section 6); no assertion weakened; docs and `CLAUDE.md` updated (owner-approved) | One existing assertion was changed because the approved behaviour changed (section 7). |
@@ -177,7 +179,7 @@ Real browser (Google Chrome via Playwright) against a synthetic database. Reprod
 ## 5. Technical implementation
 
 **Added:** `migrations/015_budgets.sql`, `src/budgets.ts`, `src/budget_screens.ts`, three test files plus `test/budget_hardening.test.ts`, `docs/screenshots-budget/`.
-**Changed:** `src/app.ts` (register routes; Home card), `src/entries.ts` (hint beside categories; budget sentence in Saved), `src/loans.ts` (loan category), `src/views.ts` (two menu links), `src/ui_css.ts` (7 lines), `test/scoping.test.ts` (seeds the new tables).
+**Changed:** `src/app.ts` (register routes; Home card), `src/entries.ts` (budget block under the category, plus budget sentence in Saved), `src/loans.ts` (loan category), `src/views.ts` (two menu links), `src/ui_css.ts` (progress bar, coverage, block and group styles), `test/scoping.test.ts` (seeds the new tables).
 
 **Routes:** `GET /budgets` and `GET /budgets/hint` (everyone signed in; sums only); `GET/POST /budgets/settings`, `GET/POST /budgets/disable` (switch off, or cancel when not started), `POST /loans/:id/category` (owner, 403 otherwise).
 
@@ -191,7 +193,7 @@ Real browser (Google Chrome via Playwright) against a synthetic database. Reprod
 
 **Performance.** Synthetic five years (60 months) and about 1,800 entries: the month computes in under the 2 s limit asserted by the test (the whole test including seeding takes about 3 s; the calculation alone was not timed separately). A year of real use is far smaller. No index was added.
 
-**Rollback.** Script in `docs/BUDGET_MODULE_PLAN.md` section 6 (drop the new tables and the loans column, in order). Take a database backup before applying 015 in production.
+**Rollback.** `docs/BUDGET_ROLLBACK.sql` (016 and 015 together, tested on a throw-away database) and the procedure in `docs/BUDGET_RELEASE_AND_ROLLBACK.md`. Take a database backup before applying 015 in production.
 
 **Phase 5 changes (files):** `migrations/016_budget_cancel.sql` (new); `src/budgets.ts` (`cancelScheduledBudget`; every period read ignores cancelled periods; the unused `categoryLeft` removed); `src/budget_screens.ts` (`budgetLine`, `entryBudgetHtml`, `/budgets/hint`, cancel confirmation, collapsible groups); `src/entries.ts` (names-only dropdown, block, `BIND_JS`, no-script button, selections kept, Saved sentence also for loan repayments); `src/views.ts` (single current link); `src/ui_css.ts` (bar contrast, block, group rows); `test/budget_phase5.test.ts` (new, 11 tests); `test/budget_home_add.test.ts` (Add entry assertions updated to the new design); `CLAUDE.md`; docs; `docs/screenshots-budget/` scripts and `final-phase5/`.
 
@@ -241,22 +243,26 @@ Browser coverage: Google Chrome (Chromium engine) via Playwright, scripts reprod
 
 Resolved in Phase 5 (were limitations in Phase 4): hint in option text, hint on investment take-out, no loan hint, refusal to switch off a not-yet-started budget, double menu highlight, long setup form, bar contrast, untested voided income and valuations.
 
-Outside scope: nothing. No existing business rule, route, or dependency was changed. Loans gained one nullable column (approved in the schema approval).
+Outside scope: nothing. No existing business rule or dependency was changed. Loans gained one nullable column (approved with 015); migration 016 was approved separately.
 
 ## 8. Documentation and delivery checklist
 
 | Item | State |
 |---|---|
-| `docs/BUDGET_MODULE_HANDOVER.md` | Done (this file) |
-| `docs/BUDGET_MODULE_PLAN.md` | Updated: status line now says built; plan text kept for the record |
-| `docs/PRD.md`, `docs/DATA_MODEL.md`, `docs/PROJECT_HANDOVER.md` | Updated (budgets no longer out of scope) |
-| `CLAUDE.md` design instruction merge | **Done in Phase 5 after the owner's approval.** Final wording is in `CLAUDE.md`; the earlier proposal file is kept for the record. |
-| Migration approval | 015 given ("approve schema and start phase 1"); 016 given ("approve phase 5 plan, schema and CLAUDE.md"). Backup before production: still to do by the owner. |
-| Git | Local branch `budget-final`, committed, nothing pushed, no PR, no deploy. Untracked `.DS_Store`, `screenshots-step2/`, `screenshots-step3/` in the main folder belong to the redesign thread and were left alone. |
-| Superseded screenshots | The phase 2 and 3 captures (`after/`, `phase3/`, taken before the redesign finished) were removed from the branch tip because `final/` replaces them. They stay in the git history of commits `dc099a5` and `f2e675a`. |
-| Owner visual and functional review | **Pending** |
-
-Deliverable paths (relative to the repository): `docs/BUDGET_MODULE_HANDOVER.md`, `docs/BUDGET_MODULE_PLAN.md`, `docs/screenshots-budget/` (`seed-and-serve.ts`, `shots.mjs`, `final/`, `CLAUDE_MD_PROPOSAL.md`), `migrations/015_budgets.sql`, `src/budgets.ts`, `src/budget_screens.ts`, `test/budget*.test.ts`.
+| `docs/BUDGET_MODULE_HANDOVER.md` | Done (this file), corrected at closure |
+| `docs/BUDGET_MODULE_PLAN.md`, `docs/BUDGET_PHASE5_PLAN.md` | Done (kept as the pre-build and Phase 5 plans) |
+| `docs/PRD.md`, `docs/DATA_MODEL.md`, `docs/PROJECT_HANDOVER.md` | Updated; Budget marked development complete, owner acceptance and production approval pending |
+| `CLAUDE.md` design standard | Done (owner-approved). Lives in the `budget-final` branch; it reaches the main folder when the branch is merged |
+| Separate security task | `docs/SECURITY_TASK_CSRF.md` (not started) |
+| Separate UI framework task | `docs/UI_FRAMEWORK_TASK_HEADER_OVERFLOW.md` (not started) |
+| Deferred enhancement | `docs/BUDGET_DEFERRED_ONE_MONTH_OVERRIDE.md` (not built) |
+| Staging acceptance checklist | `docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md` |
+| Release, migration order, backup, rollback | `docs/BUDGET_RELEASE_AND_ROLLBACK.md`, `docs/BUDGET_ROLLBACK.sql` |
+| Migration approval | 015 ("approve schema and start phase 1"); 016 ("approve phase 5 plan, schema and CLAUDE.md"). Backup before staging and production: still to do |
+| Git | Local branch `budget-final`, committed; nothing pushed, no PR, no deploy. Untracked `.DS_Store`, `screenshots-step2/`, `screenshots-step3/` in the main folder belong to the redesign thread and were left alone |
+| Superseded screenshots | Phase 2 and 3 captures (`after/`, `phase3/`) were removed from the branch tip because `final/` replaces them; they stay in git history (`dc099a5`, `f2e675a`) |
+| Owner acceptance on staging | **Pending** |
+| Production approval | **Pending** |
 
 ## 9. Production-readiness assessment (after Phase 5)
 
@@ -268,6 +274,6 @@ Deliverable paths (relative to the repository): `docs/BUDGET_MODULE_HANDOVER.md`
 | Usability | Good. Contextual block, no-script fallback, collapsible setup. Needs the owner's hands-on review. |
 | Accessibility | Reasonable, not proven. Contrast, targets, keyboard, zoom 200% on desktop and bottom-navigation overlap pass in Chromium. Open: shell header at phone 200% zoom, WebKit, real devices, screen readers. |
 | Performance | Fine at synthetic five years (about 1,800 entries) under 2 s per month; real data is smaller. |
-| Verdict | **Ready for the owner's review and a staging trial. Not yet recommended for production** until: the owner signs off the screens; a real iPhone and Android pass is done; a backup is taken; and the CSRF task is scheduled (it is app-wide, so it need not block the budget alone, but it should be decided). |
+| Verdict | **Development complete. Ready for owner acceptance testing on staging. Not yet recommended for production** until: the owner signs off the screens; a real iPhone and Android pass is done; a backup is taken; and the CSRF task is scheduled (it is app-wide, so it need not block the budget alone, but it should be decided). |
 
-Deliverable paths (relative to the repository): `docs/BUDGET_MODULE_HANDOVER.md`, `docs/BUDGET_PHASE5_PLAN.md`, `docs/BUDGET_MODULE_PLAN.md`, `docs/SECURITY_TASK_CSRF.md`, `docs/screenshots-budget/` (`seed-and-serve.ts`, `shots.mjs`, `checks5.mjs`, `final/`, `final-phase5/`), `migrations/015_budgets.sql`, `migrations/016_budget_cancel.sql`, `src/budgets.ts`, `src/budget_screens.ts`, `test/budget*.test.ts`, `CLAUDE.md`.
+Deliverable paths (relative to the repository): `docs/BUDGET_MODULE_HANDOVER.md`, `docs/BUDGET_PHASE5_PLAN.md`, `docs/BUDGET_MODULE_PLAN.md`, `docs/BUDGET_RELEASE_AND_ROLLBACK.md`, `docs/BUDGET_ROLLBACK.sql`, `docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md`, `docs/BUDGET_DEFERRED_ONE_MONTH_OVERRIDE.md`, `docs/SECURITY_TASK_CSRF.md`, `docs/UI_FRAMEWORK_TASK_HEADER_OVERFLOW.md`, `docs/screenshots-budget/` (`seed-and-serve.ts`, `shots.mjs`, `checks5.mjs`, `final/`, `final-phase5/`), `migrations/015_budgets.sql`, `migrations/016_budget_cancel.sql`, `src/budgets.ts`, `src/budget_screens.ts`, `test/budget*.test.ts`, `CLAUDE.md`.

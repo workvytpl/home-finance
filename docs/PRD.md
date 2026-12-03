@@ -162,7 +162,7 @@ Notification only. A reminder never creates an entry, never touches an account, 
 
 Known limitations are listed in docs/REMINDERS_MODULE_HANDOVER.md section G.
 
-## 4D. Family budget (BUILT, branch `budget-final`, awaiting owner review)
+## 4D. Family budget (DEVELOPMENT COMPLETE, branch `budget-final`; owner acceptance on staging and production approval pending)
 
 Optional per family; only the owner sets it up. Detail and evidence: `docs/BUDGET_MODULE_HANDOVER.md`.
 
@@ -177,7 +177,7 @@ Optional per family; only the owner sets it up. Detail and evidence: `docs/BUDGE
 | Entries | Never blocked, even when over budget. Add entry shows "left" beside each category |
 | Switch off and on | History stays; on again starts a new period, no back-fill, no carry across the gap. A scheduled budget that has not started can be cancelled |
 | On Add entry | A block under the category (or loan repayment) shows allocated, used and left for the entry's month; put-ins only for investments; loans taken only. Works without JavaScript |
-| Not built | Alerts or notifications, one-month override screen, weekly or yearly budgets, per-account or per-member budgets |
+| Not built | Alerts or notifications, one-month override screen (deferred: `docs/BUDGET_DEFERRED_ONE_MONTH_OVERRIDE.md`), weekly or yearly budgets, per-account or per-member budgets |
 
 ## 5. Transaction types
 
