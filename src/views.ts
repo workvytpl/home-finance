@@ -29,6 +29,7 @@ const PATHS = {
   bank: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
   cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
   wallet: '<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+  chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
   chevL: '<polyline points="15 18 9 12 15 6"/>',
   chevR: '<polyline points="9 18 15 12 9 6"/>',
   close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
@@ -96,8 +97,8 @@ label.pk{margin:0;font-weight:500;font-size:.75rem;color:#6B7280}.pk input{displ
 .amt{font-size:1.6rem;font-weight:700}.pos{color:#2F7D1F}.filters{display:flex;gap:.5rem}.filters>*{flex:1}
 details.me{position:relative}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 .av{width:38px;height:38px;border-radius:50%;background:#0B2A55;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #6BBF59}
-.menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;min-width:200px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.menu button{margin-top:.6rem;width:100%}.menu a{display:flex;align-items:center;gap:.6rem;min-height:44px;color:#374151;font-weight:500;text-decoration:none}.menu a.on{color:#0B2A55;font-weight:700}.menu .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:.6rem 0 0}.menu hr{border:0;border-top:1px solid #E5E7EB;margin:.5rem 0}
+.menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;width:min(260px,calc(100vw - 1.5rem));z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.menu button{margin-top:.6rem;width:100%}.menu a{display:flex;align-items:center;gap:.75rem;min-height:44px;padding:0 .4rem;border-radius:8px;color:#374151;font-weight:500;text-decoration:none}.menu a.on{color:#0B2A55;font-weight:700}.menu .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:.6rem 0 0}.menu hr{border:0;border-top:1px solid #E5E7EB;margin:.5rem 0}
 main{flex:1;min-width:0;max-width:680px;margin:0 auto;padding:1rem}
 h1{color:#0B2A55;font-size:1.3rem}h2{color:#0B2A55;font-size:1.05rem;margin-top:1.5rem}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
@@ -120,7 +121,6 @@ a.icon{color:#0B2A55;display:inline-flex;padding:.4rem;border-radius:8px}a.icon:
 .tag{background:#6BBF59;color:#0B2A55;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:600}
 .ok{background:#ECF8E9;border:1px solid #6BBF59;padding:.6rem 1rem;border-radius:8px}
 .err{background:#FEF2F2;border:1px solid #B91C1C;color:#B91C1C;padding:.6rem 1rem;border-radius:8px}
-footer{background:#0B2A55;color:#fff;text-align:center;font-size:.8rem;padding:.4rem}footer b{color:#6BBF59}
 form.inline{display:inline}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
@@ -133,15 +133,15 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
 <header><div class="bar">${new Raw(wordmark)}${
     me
       ? html`<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
-<div class="menu"><b>${me.name}</b><div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div><hr>
-${link('/summary', 'Summary', 'categories')}${
+<div class="menu"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>`}<hr>
+${link('/summary', 'Summary', 'chart')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }<hr><form method="post" action="/logout"><button>Log out</button></form></div></details>`
       : ''
   }</div></header>
 <div class="shell"><main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>
 ${me ? html`<nav class="tabs">${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}</nav>` : ''}
-<footer>Developed by <b>VTeamTech</b></footer></body></html>`.s;
+</body></html>`.s;
 }
 
 export function inviteEmail(name: string, link: string): string {
