@@ -1,3 +1,6 @@
+// Tests do not wait 60 seconds between links, and the sign-up address limit stays out of the way; tests of those limits set their own.
+process.env.RESEND_SECONDS ??= '0';
+process.env.MAX_SIGNUPS_PER_IP_HOUR ??= '1000';
 import { familyDb, makePool, migrate } from '../src/db.ts';
 import type { Db, Pool } from '../src/db.ts';
 
@@ -24,7 +27,9 @@ export async function testPool(stopBefore?: string): Promise<TestDb | Pool> {
   url.username = 'hms_app';
   url.password = 'hms_app';
   const app = makePool(url.toString());
-  const familyId = (await owner.query('select id from families')).rows[0].id;
+  // A new install has no family; tests work inside one called My Family with the starter categories.
+  const familyId = (await owner.query(`insert into families (name) values ('My Family') returning id`)).rows[0].id;
+  await owner.query('insert into categories (family_id, type, name, icon) select $1, type, name, icon from starter_categories', [familyId]);
   return Object.assign(familyDb(app, familyId), {
     owner, app, familyId,
     inFamily: (id: string) => familyDb(app, id),

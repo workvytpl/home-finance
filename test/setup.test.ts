@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { Server } from 'node:http';
 import { testPool } from './helpers.ts';
 import { createApp } from '../src/app.ts';
-import { ensureAdmin } from '../src/people.ts';
+import { createMember, sendInvite } from '../src/people.ts';
 import type { TestDb } from './helpers.ts';
 
 import { mkdtempSync, readdirSync } from 'node:fs';
@@ -17,7 +17,8 @@ const linkIn = (h: string) => /href="([^"]*\/invite\/[^"]+)"/.exec(h)![1]!;
 
 before(async () => {
   pool = await testPool();
-  await ensureAdmin(pool.owner, send, 'http://x.test', 'Owner', 'Owner@Example.com');
+  const ownerId = await createMember(pool, 'Owner', true);
+  await sendInvite(pool, send, 'http://x.test', ownerId, 'owner@example.com', ownerId);
   server = createApp({ pool: pool.app, send, appUrl: 'http://x.test', receiptsDir }).listen(0);
   base = `http://localhost:${(server.address() as { port: number }).port}`;
 });

@@ -1,7 +1,6 @@
 import pg from 'pg';
 import { makePool, migrate } from './db.ts';
 import { chooseMailer } from './mail.ts';
-import { ensureAdmin } from './people.ts';
 import { createApp } from './app.ts';
 
 const env = (k: string, d?: string): string => {
@@ -14,7 +13,6 @@ const send = chooseMailer(process.env);
 const appUrl = env('APP_URL', 'http://localhost:3000');
 
 await migrate(owner);
-await ensureAdmin(owner, send, appUrl, env('ADMIN_NAME', 'Owner'), env('ADMIN_EMAIL'));
 
 // The app itself connects as hms_app (created by migration 010), which obeys the family row-level security.
 const appPassword = env('APP_DB_PASSWORD', 'hms_app'); // set a real one in production

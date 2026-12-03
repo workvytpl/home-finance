@@ -216,7 +216,7 @@ Families (v0.4, PROPOSED, only after you approve): added as step 8 after the exi
 |---|---|---|---|
 | 8.1 | Data move | Back up. Add family and membership tables, move all existing data into "My Family", add the family column to every table | None |
 | 8.2 | Scope every query | Every screen and query only sees the active family. Add database row-level security as a second lock, and the two-family leakage tests. **BUILT** (DATA_MODEL 9.12) | None (still one family) |
-| 8.3 | Open sign-up | Public sign-up, email verification (10-minute one-time link), the link rules in section 4B (this also changes the existing password reset), spam limits, "no family yet" screen. Remove `ADMIN_EMAIL` | Sign-up page; reset link now expires in 10 minutes |
+| 8.3 | Open sign-up | Public sign-up, email verification (10-minute one-time link), the link rules in section 4B (this also changes the existing password reset), spam limits, "no family yet" screen. Remove `ADMIN_EMAIL`. **BUILT** (DATA_MODEL 9.13) | Sign-up page; reset link now expires in 10 minutes |
 | 8.4 | Create and switch | Create a family, Switch family menu, family name in header | New menu items |
 | 8.5 | Invite existing users | Invite adds someone who already has a login, no password step; per-family names; profile split | Invite behaves differently |
 | 8.6 | Wrap-up | Docs, README, Zoho sending limits check, full leakage test pass | None |

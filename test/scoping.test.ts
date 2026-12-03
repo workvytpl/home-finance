@@ -58,7 +58,7 @@ after(async () => {
 
 const TABLES = ['members', 'invites', 'accounts', 'account_access', 'categories', 'transactions', 'ledger_entries', 'allowance_rules',
   'allowance_confirmations', 'cash_counts', 'investments', 'investment_values', 'loans'];
-const NOT_FAMILY_DATA = ['users', 'sessions', 'password_resets', 'schema_migrations']; // the short approved list
+const NOT_FAMILY_DATA = ['users', 'sessions', 'password_resets', 'schema_migrations', 'email_verifications', 'email_log', 'starter_categories']; // the short approved list
 
 /** Logs a person in for one family directly (a session row), then fetches pages as them. */
 async function visit(userId: string, familyId: string) {

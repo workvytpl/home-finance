@@ -328,3 +328,20 @@ Done: `migrations/010_family_scope.sql`, `src/db.ts`, `src/app.ts`, `test/scopin
 | Also changed | `transactions.client_id` is now unique per family (`unique (family_id, client_id)`), so one family can never clash with, or learn about, another's ids |
 | Needs | The owner role must be a superuser (it is in Docker) so the two functions can read across families. A managed database without that needs a role with `bypassrls` for them |
 | Tests | `test/scoping.test.ts`: schema check (every table has a family column and a forced policy, or is on the approved list), code check (only db.ts and server.ts touch the raw driver), no-family sees nothing, two-family read and write test on every table, wrong-link refusal, same client_id in two families, guess-the-id and every screen as A and as B, one person in two families, last-family login, removed member. All earlier tests run unchanged inside a family as `hms_app` |
+
+### 9.13 Step 3 as built (open sign-up, links, limits)
+
+Done: `migrations/011_signup.sql`, `src/signup.ts`, `src/limits.ts`, changes in `src/app.ts`, `src/people.ts`, `src/profile.ts`, `test/signup.test.ts`.
+
+| Point | What was built |
+|---|---|
+| Sign-up | Email only first. A link (10 minutes, once) opens a page to choose the password, so nobody can claim an address they do not own. The answer is the same whether or not the address is registered, and nothing is sent for a registered one. The not-yet-verified account has an unusable password (`!`) and is purged after 7 days |
+| Links | `email_verifications` (new). Verification and reset links: `LINK_MINUTES` (10), once only; a newer link voids older ones. Invite links stay 7 days. The old reset code (60 minutes, no wait) now follows the same rules |
+| 60-second wait | `RESEND_SECONDS` (60), checked against the newest link of that person (sign-up, reset) or member (invite) inside a lock, so two quick taps cannot both send. Too soon: no email, no new link |
+| Email caps | `email_log` (new). `MAX_EMAILS_PER_HOUR` (60) and `MAX_EMAILS_PER_DAY` (500) count every verification, reset and invite email. Past a cap nothing is sent or created. Sign-up and reset say nothing about it; invites tell the owner. Rows older than 30 days are purged. Sign-up attempts per IP: `MAX_SIGNUPS_PER_IP_HOUR` (10), in memory |
+| No family yet | A verified person with no family can log in and sees "Welcome" with Create a family (their first name here becomes their name in that family). `sessions.family_id` is now allowed to be empty; if an invite later puts them in a family the session picks it up |
+| Create a family | `create_family()` (owner role function, one transaction): family, owner member, own wallet, starter categories (copied from `starter_categories`). `MAX_FAMILIES_PER_USER` (3). The session switches to the new family. The menu and Switch family come in step 4 |
+| Existing invites | When an address verifies, open invites to that address are attached to the person (`link_pending()`). An invite to an address with an unverified sign-up replaces it; to a verified login still says "already has a login" (step 5) |
+| Removed | `ADMIN_EMAIL` and `ADMIN_NAME` (code, compose, `.env.example`, README). The empty family made by migration 009 on a new install is deleted by 011; a family with members or accounts is never touched. The existing family got its owner recorded in `created_by` |
+| Not built | CAPTCHA (v3, as decided). Per-address limits beyond the 60-second wait and the caps. A visible "Create a family" link for people who already have one (step 4) |
+

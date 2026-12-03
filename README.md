@@ -15,7 +15,7 @@ docker compose up -d --build
 
 Real email through Zoho: see `docs/ZOHO_SETUP.md`. Without it, mail goes to the test inbox.
 
-First start: the owner invite is emailed to `ADMIN_EMAIL` (default `owner@example.com`, see `.env.example`). Open Mailpit, click the link in the email, set a password, you are logged in as owner. Invite more members from **Members**.
+First start: open the app and choose **Sign up**. Enter your email, open the link from the test inbox, choose a password, then **Create family**: you become its owner. Invite more members from **Members**.
 
 ```bash
 docker compose run --rm app npm test        # automated tests

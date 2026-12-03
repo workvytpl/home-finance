@@ -11,6 +11,8 @@ import { bars, COLORS, donut } from './charts.ts';
 import { registerEntries } from './entries.ts';
 import { registerWallets } from './wallets.ts';
 import { registerProfile } from './profile.ts';
+import { registerSignup } from './signup.ts';
+import { LimitError } from './limits.ts';
 import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
@@ -46,7 +48,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     flash(res, 'err', msg);
     res.redirect(back);
   };
-  const startSession = async (res: Response, userId: string, familyId: string) => {
+  const startSession = async (res: Response, userId: string, familyId: string | null) => {
     const token = newToken();
     await raw.query(`insert into sessions (token_hash, user_id, family_id, expires_at) values ($1, $2, $3, now() + interval '30 days')`, [hashToken(token), userId, familyId]);
     res.cookie('sid', token, { ...cookieOpts, maxAge: 30 * 86400_000 });
@@ -62,31 +64,40 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     if (c.sid) {
       // The session says which family is active. The member row is read inside that family only.
       const s = (await raw.query('select user_id, family_id from sessions where token_hash = $1 and expires_at > now()', [hashToken(c.sid)])).rows[0];
-      const r = s && (await familyDb(raw, s.family_id).query('select id, name, is_admin from members where user_id = $1 and active', [s.user_id])).rows[0];
+      // A person in no family yet has a session with no family; if an invite has since put them in one, it is picked up here.
+      const fid: string | null = s && (s.family_id ?? (await raw.query('select login_family($1) id', [s.user_id])).rows[0].id);
+      if (s && fid && !s.family_id) await raw.query('update sessions set family_id = $1 where token_hash = $2', [fid, hashToken(c.sid)]);
+      const r = fid && (await familyDb(raw, fid).query('select id, name, is_admin from members where user_id = $1 and active', [s.user_id])).rows[0];
       if (r) {
-        res.locals.me = { userId: s.user_id, familyId: s.family_id, memberId: r.id, name: r.name, isAdmin: r.is_admin } satisfies Me;
-        return inFamily(s.family_id, next);
+        res.locals.user = { userId: s.user_id };
+        res.locals.sessionHash = hashToken(c.sid);
+        res.locals.me = { userId: s.user_id, familyId: fid, memberId: r.id, name: r.name, isAdmin: r.is_admin } satisfies Me;
+        return inFamily(fid, next);
+      }
+      if (s && !fid) { // logged in, no family yet
+        res.locals.user = { userId: s.user_id };
+        res.locals.sessionHash = hashToken(c.sid);
       }
     }
     next();
   });
-  const needLogin = (_: Request, res: Response, next: NextFunction) => (res.locals.me ? next() : res.redirect('/login'));
+  const needLogin = (_: Request, res: Response, next: NextFunction) => (res.locals.me ? next() : res.redirect(res.locals.user ? '/welcome' : '/login'));
+  const needUser = (_: Request, res: Response, next: NextFunction) => (res.locals.user ? next() : res.redirect('/login'));
   const needAdmin = (req: Request, res: Response, next: NextFunction) =>
-    !res.locals.me ? res.redirect('/login') : res.locals.me.isAdmin ? next()
+    !res.locals.me ? res.redirect(res.locals.user ? '/welcome' : '/login') : res.locals.me.isAdmin ? next()
       : void res.status(403).send(layout(res.locals.me, 'Not allowed', html`<p>Only the owner can open this page.</p>`));
 
   // ---------- login / invite ----------
   app.get('/login', (req, res) =>
-    res.locals.me ? res.redirect('/') : page(res, 'Log in', html`
+    res.locals.user ? res.redirect('/') : page(res, 'Log in', html`
 <form method="post" action="/login"><label>Email</label><input name="email" type="email" required autocomplete="username">
 <label>Password</label><input name="password" type="password" required autocomplete="current-password"><button>Log in</button></form>
 <a class="alt" href="/forgot">Forgot password?</a>
-<p class="hint">Sign-up is by invite only. Ask the owner to invite you.</p>`));
+<a class="alt" href="/signup">New here? Sign up</a>`));
 
   app.post('/login', async (req, res) => {
     const row = (await raw.query(
-      `select u.id, u.password_hash, login_family(u.id) family_id from users u
-        where u.email = $1 and u.email_verified_at is not null and login_family(u.id) is not null`,
+      `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`,
       [String(req.body.email ?? '').trim().toLowerCase()],
     )).rows[0];
     if (!row || !(await verifyPassword(String(req.body.password ?? ''), row.password_hash))) return bad(res, '/login', 'Wrong email or password.');
@@ -128,7 +139,11 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
         [hashToken(String(req.params.token))],
       )).rows[0];
       if (!inv) { await c.query('rollback'); return bad(res, back, 'This invite is no longer valid.'); }
-      userId = (await c.query(`insert into users (email, password_hash, email_verified_at) values ($1, $2, now()) returning id`, [inv.email, hash])).rows[0].id;
+      // an abandoned, unverified sign-up for this address is taken over; a verified login is not (that person logs in instead)
+      const u = await c.query(`insert into users (email, password_hash, email_verified_at) values ($1, $2, now())
+        on conflict (email) do update set password_hash = excluded.password_hash, email_verified_at = now() where users.email_verified_at is null returning id`, [inv.email, hash]);
+      if (!u.rowCount) { await c.query('rollback'); return bad(res, back, 'This email already has a login.'); }
+      userId = u.rows[0].id;
       await c.query('update members set user_id = $1 where id = $2', [userId, inv.member_id]);
       await c.query('update invites set accepted_at = now() where id = $1', [inv.id]);
       await c.query('commit');
@@ -194,13 +209,13 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
     const email = String(req.body.email ?? '').trim().toLowerCase();
     if (!name || !EMAIL.test(email)) return bad(res, '/members', 'Enter a name and a valid email.');
     const taken = await pool.query(
-      `select 1 from users where email = $1 union all select 1 from invites where email = $1 and accepted_at is null and expires_at > now()`, [email]);
+      `select 1 from users where email = $1 and email_verified_at is not null union all select 1 from invites where email = $1 and accepted_at is null and expires_at > now()`, [email]);
     if (taken.rowCount) return bad(res, '/members', 'That email already has a login or a pending invite.');
     const id = await createMember(pool, name, false);
     try {
       await sendInvite(pool, send, appUrl, id, email, res.locals.me.memberId);
-    } catch {
-      return bad(res, '/members', `${name} was added but the email could not be sent. Use "Resend invite".`);
+    } catch (e) {
+      return bad(res, '/members', `${name} was added but the email was not sent${e instanceof LimitError ? ` (${e.message})` : ''}. Use "Resend invite".`);
     }
     flash(res, 'ok', `Invite sent to ${email}.`);
     res.redirect('/members');
@@ -214,8 +229,8 @@ ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.
     try {
       await sendInvite(pool, send, appUrl, String(req.params.id), email, res.locals.me.memberId);
       flash(res, 'ok', `Invite sent again to ${email}.`);
-    } catch {
-      flash(res, 'err', 'The email could not be sent.');
+    } catch (e) {
+      flash(res, 'err', e instanceof LimitError ? e.message : 'The email could not be sent.');
     }
     res.redirect('/members');
   });
@@ -357,6 +372,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
   registerEntries(app, { pool, page, flash, bad, needLogin, receiptsDir: deps.receiptsDir });
 
   registerInvestments(app, { pool, page, flash, needLogin });
+  registerSignup(app, { pool, send, appUrl, page, bad, flash, needUser, startSession });
   registerProfile(app, { pool, send, appUrl, page, flash, bad, needLogin });
   registerLoans(app, { pool, page, flash, needLogin });
   registerSummary(app, { pool, page, needLogin });

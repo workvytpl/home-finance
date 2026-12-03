@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { testPool } from './helpers.ts';
 import { migrate } from '../src/db.ts';
 import type { Pool } from '../src/db.ts';
-import { ensureAdmin } from '../src/people.ts';
 
 const FILE = '009_families.sql';
 const q = async (p: Pool, sql: string, args: unknown[] = []) => (await p.query(sql, args)).rows;
@@ -105,25 +104,20 @@ test('migration 009 keeps every balance and row, and puts it all in My Family', 
   } finally { await pool.end(); }
 });
 
-test('migration 009 works on a new empty database too', async () => {
-  const db = await testPool();
-  const pool = db.owner;
+test('a new empty database has no family (sign-up makes the first) and keeps the starter category list', async () => {
+  const pool = await testPool('999'); // all migrations
   try {
-    const fam = await q(pool, 'select id, name from families');
-    assert.equal(fam.length, 1);
-    assert.equal((await q(pool, 'select count(*)::int n from categories where family_id = $1', [fam[0].id]))[0].n, 17); // starter list lands in it
-    await ensureAdmin(pool, async () => {}, 'http://x.test', 'Owner', 'o@x.test');
-    const m = await q(pool, 'select family_id from members where is_admin');
-    assert.equal(m[0].family_id, fam[0].id);
-    assert.equal((await q(pool, `select family_id from accounts where kind = 'wallet'`))[0].family_id, fam[0].id);
-  } finally { await db.end(); }
+    assert.equal((await q(pool, 'select count(*)::int n from families'))[0].n, 0);
+    assert.equal((await q(pool, 'select count(*)::int n from categories'))[0].n, 0);
+    assert.equal((await q(pool, 'select count(*)::int n from starter_categories'))[0].n, 17);
+  } finally { await pool.end(); }
 });
 
 test('every data table has a family column, and the database refuses links across families', async () => {
   const db = await testPool();
   const pool = db.owner;
   try {
-    const noFamily = new Set(['users', 'password_resets', 'schema_migrations', 'families']);
+    const noFamily = new Set(['users', 'password_resets', 'schema_migrations', 'families', 'email_verifications', 'email_log', 'starter_categories']);
     const rows = await q(pool, `select t.table_name t, exists (select 1 from information_schema.columns c
       where c.table_name = t.table_name and c.table_schema = 'public' and c.column_name = 'family_id') has
       from information_schema.tables t where t.table_schema = 'public' and t.table_type = 'BASE TABLE'`);

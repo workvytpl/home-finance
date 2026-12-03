@@ -4,6 +4,7 @@ import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken } from './auth.ts';
 import { formatDate } from './money.ts';
 import { html, Raw, wordmark } from './views.ts';
+import { locked, reserveEmail, settings, tooSoon } from './limits.ts';
 
 export class ProfileError extends Error {}
 
@@ -38,24 +39,27 @@ export async function updateProfile(pool: Db, memberId: string, name: string, ph
   }
 }
 
-export const RESET_MINUTES = 60;
-
 async function sendResetLink(send: Mailer, to: string, link: string): Promise<void> {
   await send(to, 'Reset your HMS password', html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
-<p>${new Raw(wordmark)}</p><p>Open the link to choose a new password. It works once and expires in ${RESET_MINUTES} minutes. If you did not ask for this, ignore this email.</p>
+<p>${new Raw(wordmark)}</p><p>Open the link to choose a new password. It works once and expires in ${settings().linkMinutes} minutes. If you did not ask for this, ignore this email.</p>
 <p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Reset password</a></p></div>`.s);
 }
 
-/** Does nothing visible for unknown emails (the caller gives the same answer either way). */
+/** Does nothing visible for unknown emails (the caller gives the same answer either way).
+ *  Sends nothing within the wait of the last link or past the email caps. */
 export async function requestReset(pool: Db, send: Mailer, appUrl: string, email: string): Promise<void> {
   const u = (await pool.query(
-    `select u.id, u.email from users u where u.email = $1 and u.email_verified_at is not null and login_family(u.id) is not null`, [email.trim().toLowerCase()])).rows[0];
+    `select u.id, u.email from users u where u.email = $1 and u.email_verified_at is not null`, [email.trim().toLowerCase()])).rows[0];
   if (!u) return;
   const token = newToken();
-  await pool.query('update password_resets set used_at = now() where user_id = $1 and used_at is null', [u.id]);
-  await pool.query(`insert into password_resets (user_id, token_hash, expires_at) values ($1, $2, now() + make_interval(mins => $3))`,
-    [u.id, hashToken(token), RESET_MINUTES]);
-  await sendResetLink(send, u.email, `${appUrl}/reset/${token}`);
+  const ok = await locked(pool, `reset:${u.id}`, async (tx) => {
+    if (await tooSoon(tx, 'password_resets', 'user_id', u.id) || !(await reserveEmail(tx, u.email, 'reset'))) return false;
+    await tx.query('update password_resets set used_at = now() where user_id = $1 and used_at is null', [u.id]);
+    await tx.query(`insert into password_resets (user_id, token_hash, expires_at) values ($1, $2, now() + make_interval(mins => $3))`,
+      [u.id, hashToken(token), settings().linkMinutes]);
+    return true;
+  });
+  if (ok) await sendResetLink(send, u.email, `${appUrl}/reset/${token}`);
 }
 
 export const resetValid = async (pool: Db, token: string): Promise<boolean> =>
@@ -119,7 +123,7 @@ export function registerProfile(app: Express, { pool, send, appUrl, page, flash,
   app.post('/forgot', async (req, res) => {
     // Same answer whether or not the email exists; a mail failure must not reveal it either.
     await requestReset(pool, send, appUrl, String(req.body.email ?? '')).catch((e) => console.error('reset email failed', e));
-    flash(res, 'ok', 'If that email has a login, a reset link is on its way. It expires in 60 minutes.');
+    flash(res, 'ok', `If that email has a login, a reset link is on its way. It expires in ${settings().linkMinutes} minutes.`);
     res.redirect('/login');
   });
 
