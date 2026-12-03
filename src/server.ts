@@ -22,4 +22,4 @@ const appDb = new URL(env('DATABASE_URL'));
 appDb.username = 'hms_app';
 appDb.password = appPassword;
 const pool = makePool(appDb.toString());
-createApp({ pool, send, appUrl, receiptsDir: env('RECEIPTS_DIR', './receipts') }).listen(3000, () => console.log(`VeeduPay running at ${appUrl}`));
+createApp({ pool, send, appUrl, receiptsDir: env('RECEIPTS_DIR', './receipts') }).listen(Number(env('PORT', '3000')), () => console.log(`VeeduPay running at ${appUrl}`));

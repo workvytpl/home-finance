@@ -27,6 +27,8 @@ docker compose down                          # stop (data kept); add -v to wipe 
 
 ## Settings (for the Coolify deploy)
 
+Step-by-step deploy guide: `docs/DEPLOY_COOLIFY.md`.
+
 Set these as environment variables. The full list with comments is in `.env.example`; the defaults suit local testing.
 
 | Setting | Default | What it does |

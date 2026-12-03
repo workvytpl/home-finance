@@ -39,6 +39,9 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   const app = express();
   app.disable('x-powered-by');
   app.use(express.urlencoded({ extended: false }));
+  app.get('/healthz', async (_req, res) => { // for the Docker/Coolify health check: app up and database reachable
+    try { await raw.query('select 1'); res.type('text').send('ok'); } catch { res.status(503).type('text').send('database down'); }
+  });
 
   const cookieOpts = { httpOnly: true, sameSite: 'lax', secure } as const;
   const flash = (res: Response, kind: 'ok' | 'err', msg: string) =>

@@ -18,7 +18,9 @@ services:
     ports:
       - "8025:8025"
   app:
-    build: .
+    build:
+      context: .
+      target: dev
     command: npm run dev
     ports:
       - "3000:3000"
