@@ -153,6 +153,14 @@ ${me ? html`<nav class="tabs">${link('/', 'Home', 'home')}${link('/entries', 'En
 </body></html>`.s;
 }
 
+export function addedEmail(name: string, family: string, link: string): string {
+  return html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
+<p>${new Raw(wordmark)}</p><p>Hi ${name},</p>
+<p>You were added to the family <b>${family}</b>. You can already use it with your usual login. Open the menu and choose Switch family.</p>
+<p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Open the app</a></p>
+<p style="color:#6B7280;font-size:12px">Developed by VTeamTech</p></div>`.s;
+}
+
 export function inviteEmail(name: string, link: string): string {
   return html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
 <p>${new Raw(wordmark)}</p><p>Hi ${name},</p>

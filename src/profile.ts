@@ -17,7 +17,7 @@ export function parseDate(s: string): string | null {
   return ok && d <= new Date() && +m[3]! >= 1900 ? d.toISOString().slice(0, 10) : null;
 }
 
-/** Edits only the member whose id is given (the caller passes the logged-in member, never an id from the form). */
+/** Edits only the member whose id is given (name here) and that member's own login (phone, date of birth) (the caller passes the logged-in member, never an id from the form). */
 export async function updateProfile(pool: Db, memberId: string, name: string, phone: string, dob: string): Promise<void> {
   name = name.trim();
   phone = phone.trim();
@@ -28,7 +28,9 @@ export async function updateProfile(pool: Db, memberId: string, name: string, ph
   const c = await pool.connect();
   try {
     await c.query('begin');
-    await c.query('update members set name = $2, phone = $3, date_of_birth = $4 where id = $1', [memberId, name, phone || null, iso]);
+    // name is per family; phone and date of birth are per person (one value in every family)
+    await c.query('update members set name = $2 where id = $1', [memberId, name]);
+    await c.query('update users set phone = $2, date_of_birth = $3 where id = (select user_id from members where id = $1)', [memberId, phone || null, iso]);
     await c.query(`update accounts set name = $2 where member_id = $1 and kind = 'wallet'`, [memberId, `${name} wallet`]);
     await c.query('commit');
   } catch (e) {
@@ -98,10 +100,10 @@ type Ctx = {
 export function registerProfile(app: Express, { pool, send, appUrl, page, flash, bad, needLogin }: Ctx) {
   app.get('/profile', needLogin, async (_req, res) => {
     const m = (await pool.query(
-      `select m.name, m.phone, m.date_of_birth::text dob, u.email from members m join users u on u.id = m.user_id where m.id = $1`, [res.locals.me.memberId])).rows[0];
-    page(res, 'My profile', html`<form class="card" method="post" action="/profile"><label>First name</label><input name="name" value="${m.name}" maxlength="80" required>
-<label>Phone number</label><input name="phone" type="tel" value="${m.phone ?? ''}" maxlength="20" autocomplete="tel">
-<label>Date of birth (DD/MM/YYYY)</label><input name="dob" value="${m.dob ? formatDate(m.dob) : ''}" placeholder="25/12/1990" inputmode="numeric" maxlength="10">
+      `select m.name, u.phone, u.date_of_birth::text dob, u.email from members m join users u on u.id = m.user_id where m.id = $1`, [res.locals.me.memberId])).rows[0];
+    page(res, 'My profile', html`<form class="card" method="post" action="/profile"><label>First name (in ${res.locals.me.familyName})</label><input name="name" value="${m.name}" maxlength="80" required>
+<label>Phone number (same in all your families)</label><input name="phone" type="tel" value="${m.phone ?? ''}" maxlength="20" autocomplete="tel">
+<label>Date of birth (DD/MM/YYYY, same in all your families)</label><input name="dob" value="${m.dob ? formatDate(m.dob) : ''}" placeholder="25/12/1990" inputmode="numeric" maxlength="10">
 <label>Email</label><input value="${m.email}" disabled><button>Save</button></form>`);
   });
 

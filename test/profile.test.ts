@@ -44,7 +44,7 @@ test('profile: edits name, phone and DOB (DD/MM/YYYY); only the logged-in member
   const asha = await login('asha@x.test');
   const r = await post('/profile', asha, { name: 'Ashu', phone: '98765 43210', dob: '25/12/1990', member_id: ids.Owner! });
   assert.equal(r.headers.get('location'), '/profile');
-  const rows = (await pool.query(`select name, phone, date_of_birth::text dob from members order by name`)).rows;
+  const rows = (await pool.query(`select m.name, u.phone, u.date_of_birth::text dob from members m join users u on u.id = m.user_id order by m.name`)).rows;
   assert.deepEqual(rows, [{ name: 'Ashu', phone: '98765 43210', dob: '1990-12-25' }, { name: 'Owner', phone: null, dob: null }]);
   assert.equal((await pool.query(`select name from accounts where member_id = $1 and kind = 'wallet'`, [ids.Asha])).rows[0].name, 'Ashu wallet');
   assert.match(await (await fetch(base + '/profile', { headers: { cookie: asha } })).text(), /value="25\/12\/1990"/);

@@ -4,7 +4,7 @@ import { familyDb, inFamily, requestDb } from './db.ts';
 import type { Pool } from './db.ts';
 import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
-import { createMember, sendInvite, today } from './people.ts';
+import { addExistingUser, createMember, grant, sendInvite, today } from './people.ts';
 import { formatPaise, parseRupees } from './money.ts';
 import { balances, canSee, dashboard, myAccounts } from './ledger.ts';
 import { bars, COLORS, donut } from './charts.ts';
@@ -197,22 +197,40 @@ ${stat('Investment', 'investment', d.investment, COLORS.investment, `Value now $
               (select email from invites i where i.member_id = m.id and i.accepted_at is null order by expires_at desc limit 1) pending_email
          from members m left join users u on u.id = m.user_id order by m.is_admin desc, m.name`,
     )).rows;
+    const accs = (await pool.query(`select id, name from accounts where kind <> 'wallet' and status = 'active' order by name`)).rows;
     page(res, 'Members', html`${rows.map((m) => html`<div class="card row"><div><b>${m.name}</b> ${m.is_admin ? html`<span class="tag">Owner</span>` : ''}
 <div class="muted">${m.email ?? m.pending_email ?? ''} · ${m.user_id ? 'Active' : 'Invite pending'}</div></div>
 ${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.id}/resend"><button class="link">Resend invite</button></form>`}</div>`)}
-<h2>Invite a member</h2><form method="post" action="/members/invite"><label>Name</label><input name="name" maxlength="80" required>
-<label>Email</label><input name="email" type="email" required><button>Send invite</button></form>
-<p class="muted">Each member also gets their own wallet. Give access to bank and cash accounts under Accounts.</p>`);
+<h2>Invite a member</h2><form method="post" action="/members/invite"><label>Name (in this family)</label><input name="name" maxlength="80" required>
+<label>Email</label><input name="email" type="email" required>
+${accs.length ? html`<p class="muted">Accounts they can use:</p>${accs.map((a) => html`<label>${a.name}</label><select name="role_${a.id}"><option value="">No access</option>${
+  Object.entries(ROLES).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>`)}` : ''}<button>Send invite</button></form>
+<p class="muted">If the email already has a login, the person is added at once and gets an email. Otherwise they get a link to set a password. Each member also gets their own wallet.</p>`);
   });
 
   app.post('/members/invite', needAdmin, async (req, res) => {
     const name = String(req.body.name ?? '').trim().slice(0, 80);
     const email = String(req.body.email ?? '').trim().toLowerCase();
     if (!name || !EMAIL.test(email)) return bad(res, '/members', 'Enter a name and a valid email.');
-    const taken = await pool.query(
-      `select 1 from users where email = $1 and email_verified_at is not null union all select 1 from invites where email = $1 and accepted_at is null and expires_at > now()`, [email]);
-    if (taken.rowCount) return bad(res, '/members', 'That email already has a login or a pending invite.');
+    // only this family's own bank and cash accounts can be granted (the family lock hides all others)
+    const access = (await pool.query(`select id from accounts where kind <> 'wallet' and status = 'active'`)).rows
+      .filter((a) => req.body[`role_${a.id}`] in ROLES).map((a) => ({ accountId: a.id as string, role: String(req.body[`role_${a.id}`]) }));
+    const user = (await raw.query('select id from users where email = $1 and email_verified_at is not null', [email])).rows[0];
+    if (user) {
+      if ((await pool.query('select 1 from members where user_id = $1 and active', [user.id])).rowCount) return bad(res, '/members', 'That person is already in this family.');
+      try {
+        await addExistingUser(pool, send, appUrl, res.locals.me.familyName, user.id, email, name, access);
+      } catch (e) {
+        if (e instanceof LimitError) return bad(res, '/members', `${email} was not added (${e.message})`);
+        return bad(res, '/members', `${name} was added, but the email could not be sent.`);
+      }
+      flash(res, 'ok', `${name} was added to the family and has been emailed.`);
+      return res.redirect('/members');
+    }
+    if ((await pool.query(`select 1 from invites where email = $1 and accepted_at is null and expires_at > now()`, [email])).rowCount)
+      return bad(res, '/members', 'That email already has a pending invite.');
     const id = await createMember(pool, name, false);
+    await grant(pool, id, access);
     try {
       await sendInvite(pool, send, appUrl, id, email, res.locals.me.memberId);
     } catch (e) {

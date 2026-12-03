@@ -191,6 +191,8 @@ Future (not in MVP): a recurring-expense reminder module. It would add a table o
 
 ## 9. Families (PROPOSED, needs your approval)
 
+Step 5 built (migration 013): `phone` and `date_of_birth` now live on `users` and are gone from `members`. An invite to an email with a verified login inserts (or reactivates) the member row in the inviting family at once, with its wallet and the chosen `account_access`, and logs one `added` row in `email_log` (same 60-second wait and hourly/daily caps as invites); no `invites` row is made.
+
 Idea in one line: reuse the existing `members` table as the "membership" (a person inside one family), add a `families` table, and put `family_id` on every table that holds household data. Smallest change that meets the 7 decisions.
 
 ### 9.1 New and changed tables
