@@ -1,5 +1,5 @@
 import type { Express, RequestHandler, Response } from 'express';
-import type { Pool } from './db.ts';
+import type { Db } from './db.ts';
 import { canAdd, INV_MINE, INV_SEE, myAccounts, UserError } from './ledger.ts';
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
@@ -29,7 +29,7 @@ export const formatPct = (bp: number | null): string => (bp === null ? '—' : `
 export type Investment = Returns & { id: string; name: string; kind: keyof typeof KINDS; status: string; note: string | null; invested: number; withdrawn: number; valueOn: string | null; mine: boolean };
 
 /** Investments this person may see (owner all), each with totals derived from non-voided entries. */
-export async function listInvestments(pool: Pool, a: Actor, id: string | null = null): Promise<Investment[]> {
+export async function listInvestments(pool: Db, a: Actor, id: string | null = null): Promise<Investment[]> {
   const rows = (await pool.query(
     `select i.id, i.name, i.kind, i.status, i.note, v.as_of, v.value_paise, ${INV_MINE} mine,
             coalesce(sum(t.amount_paise) filter (where t.subtype = 'put_in'), 0) invested,
@@ -56,7 +56,7 @@ export function totalReturns(list: Investment[]): Returns & { invested: number; 
   return { invested, withdrawn, ...returns(invested, withdrawn, { paise: current, netAfter: 0 }) };
 }
 
-export async function createInvestment(pool: Pool, a: Actor, name: string, kind: string, note: string): Promise<string> {
+export async function createInvestment(pool: Db, a: Actor, name: string, kind: string, note: string): Promise<string> {
   if (!name.trim()) throw new UserError('Enter a name.');
   if (!(kind in KINDS)) throw new UserError('Choose a type.');
   if (!a.isAdmin && !(await myAccounts(pool, a)).some((x) => canAdd(x.role) && x.kind !== 'wallet')) throw new UserError('You need a bank or cash account you can add entries to.');
@@ -64,12 +64,12 @@ export async function createInvestment(pool: Pool, a: Actor, name: string, kind:
     [name.trim().slice(0, 80), kind, note.trim().slice(0, 200) || null, a.memberId])).rows[0].id;
 }
 
-async function mine(pool: Pool, a: Actor, id: string): Promise<void> {
+async function mine(pool: Db, a: Actor, id: string): Promise<void> {
   if (!(await pool.query(`select 1 from investments i where i.id = $1 and ${INV_MINE}`, [id, a.isAdmin, a.memberId]).catch(() => null))?.rowCount) throw new UserError('You cannot change this investment.');
 }
 
 /** Same date again replaces that day's value; other dates stay as history. */
-export async function setValue(pool: Pool, a: Actor, id: string, valuePaise: number, on: string): Promise<void> {
+export async function setValue(pool: Db, a: Actor, id: string, valuePaise: number, on: string): Promise<void> {
   await mine(pool, a, id);
   if (!Number.isInteger(valuePaise) || valuePaise < 0 || valuePaise > MAX_PAISE) throw new UserError('Enter the current value, like 1,25,000.');
   if (!/^\d{4}-\d\d-\d\d$/.test(on) || Number.isNaN(Date.parse(on)) || on > today()) throw new UserError('Enter a valid date, not in the future.');
@@ -78,13 +78,13 @@ export async function setValue(pool: Pool, a: Actor, id: string, valuePaise: num
      on conflict (investment_id, as_of) do update set value_paise = $3, created_by = $4, created_at = now()`, [id, on, valuePaise, a.memberId]);
 }
 
-export async function setStatus(pool: Pool, a: Actor, id: string, status: 'active' | 'closed'): Promise<void> {
+export async function setStatus(pool: Db, a: Actor, id: string, status: 'active' | 'closed'): Promise<void> {
   await mine(pool, a, id);
   await pool.query('update investments set status = $2 where id = $1', [id, status]);
 }
 
 type Ctx = {
-  pool: Pool;
+  pool: Db;
   page: (res: Response, title: string, body: Raw) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   needLogin: RequestHandler;

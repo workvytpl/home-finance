@@ -4,21 +4,21 @@ import type { Server } from 'node:http';
 import { testPool } from './helpers.ts';
 import { createApp } from '../src/app.ts';
 import { ensureAdmin } from '../src/people.ts';
-import type { Pool } from '../src/db.ts';
+import type { TestDb } from './helpers.ts';
 
 import { mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 const receiptsDir = mkdtempSync(path.join(tmpdir(), 'receipts-'));
-let pool: Pool, server: Server, base: string;
+let pool: TestDb, server: Server, base: string;
 const mails: { to: string; html: string }[] = [];
 const send = async (to: string, _s: string, h: string) => void mails.push({ to, html: h });
 const linkIn = (h: string) => /href="([^"]*\/invite\/[^"]+)"/.exec(h)![1]!;
 
 before(async () => {
   pool = await testPool();
-  await ensureAdmin(pool, send, 'http://x.test', 'Owner', 'Owner@Example.com');
-  server = createApp({ pool, send, appUrl: 'http://x.test', receiptsDir }).listen(0);
+  await ensureAdmin(pool.owner, send, 'http://x.test', 'Owner', 'Owner@Example.com');
+  server = createApp({ pool: pool.app, send, appUrl: 'http://x.test', receiptsDir }).listen(0);
   base = `http://localhost:${(server.address() as { port: number }).port}`;
 });
 after(async () => {

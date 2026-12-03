@@ -1,5 +1,6 @@
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
+import { familyDb, inFamily, requestDb } from './db.ts';
 import type { Pool } from './db.ts';
 import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
@@ -29,7 +30,8 @@ const cookies = (req: Request): Record<string, string> =>
   );
 
 export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; receiptsDir: string }) {
-  const { pool, send, appUrl } = deps;
+  const { pool: raw, send, appUrl } = deps; // raw: the app-role pool, only for the lookups that happen before a family is known
+  const pool = requestDb(raw); // everything else goes through this, scoped to the request's active family
   const secure = appUrl.startsWith('https');
   const app = express();
   app.disable('x-powered-by');
@@ -44,9 +46,9 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     flash(res, 'err', msg);
     res.redirect(back);
   };
-  const startSession = async (res: Response, userId: string) => {
+  const startSession = async (res: Response, userId: string, familyId: string) => {
     const token = newToken();
-    await pool.query(`insert into sessions (token_hash, user_id, expires_at) values ($1, $2, now() + interval '30 days')`, [hashToken(token), userId]);
+    await raw.query(`insert into sessions (token_hash, user_id, family_id, expires_at) values ($1, $2, $3, now() + interval '30 days')`, [hashToken(token), userId, familyId]);
     res.cookie('sid', token, { ...cookieOpts, maxAge: 30 * 86400_000 });
   };
 
@@ -58,13 +60,13 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
       res.clearCookie('flash');
     }
     if (c.sid) {
-      const r = (await pool.query(
-        `select u.id user_id, m.id member_id, m.name, m.is_admin
-           from sessions s join users u on u.id = s.user_id join members m on m.user_id = u.id
-          where s.token_hash = $1 and s.expires_at > now() and m.active`,
-        [hashToken(c.sid)],
-      )).rows[0];
-      if (r) res.locals.me = { userId: r.user_id, memberId: r.member_id, name: r.name, isAdmin: r.is_admin } satisfies Me;
+      // The session says which family is active. The member row is read inside that family only.
+      const s = (await raw.query('select user_id, family_id from sessions where token_hash = $1 and expires_at > now()', [hashToken(c.sid)])).rows[0];
+      const r = s && (await familyDb(raw, s.family_id).query('select id, name, is_admin from members where user_id = $1 and active', [s.user_id])).rows[0];
+      if (r) {
+        res.locals.me = { userId: s.user_id, familyId: s.family_id, memberId: r.id, name: r.name, isAdmin: r.is_admin } satisfies Me;
+        return inFamily(s.family_id, next);
+      }
     }
     next();
   });
@@ -82,13 +84,13 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
 <p class="hint">Sign-up is by invite only. Ask the owner to invite you.</p>`));
 
   app.post('/login', async (req, res) => {
-    const row = (await pool.query(
-      `select u.id, u.password_hash from users u join members m on m.user_id = u.id
-        where u.email = $1 and u.email_verified_at is not null and m.active`,
+    const row = (await raw.query(
+      `select u.id, u.password_hash, login_family(u.id) family_id from users u
+        where u.email = $1 and u.email_verified_at is not null and login_family(u.id) is not null`,
       [String(req.body.email ?? '').trim().toLowerCase()],
     )).rows[0];
     if (!row || !(await verifyPassword(String(req.body.password ?? ''), row.password_hash))) return bad(res, '/login', 'Wrong email or password.');
-    await startSession(res, row.id);
+    await startSession(res, row.id, row.family_id);
     res.redirect('/');
   });
 
@@ -100,11 +102,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   });
 
   const findInvite = async (token: string) =>
-    (await pool.query(
-      `select i.id, i.email, i.member_id, m.name from invites i join members m on m.id = i.member_id
-        where i.token_hash = $1 and i.accepted_at is null and i.expires_at > now()`,
-      [hashToken(token)],
-    )).rows[0];
+    (await raw.query('select * from find_invite($1)', [hashToken(token)])).rows[0];
 
   app.get('/invite/:token', async (req, res) => {
     const inv = await findInvite(String(req.params.token));
@@ -119,7 +117,9 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     const pw = String(req.body.password ?? '');
     if (pw.length < 8 || pw !== req.body.password2) return bad(res, back, 'Passwords must match and be at least 8 characters.');
     const hash = await hashPassword(pw);
-    const c = await pool.connect();
+    const found = await findInvite(String(req.params.token));
+    if (!found) return bad(res, back, 'This invite is no longer valid.');
+    const c = await familyDb(raw, found.family_id).connect();
     let userId: string;
     try {
       await c.query('begin');
@@ -139,7 +139,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     } finally {
       c.release();
     }
-    await startSession(res, userId);
+    await startSession(res, userId, found.family_id);
     res.redirect('/');
   });
 

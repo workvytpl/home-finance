@@ -8,9 +8,9 @@ import type { Actor, NewEntry } from '../src/ledger.ts';
 import { createInvestment } from '../src/investments.ts';
 import { createLoan } from '../src/loans.ts';
 import { summary } from '../src/summary.ts';
-import type { Pool } from '../src/db.ts';
+import type { TestDb } from './helpers.ts';
 
-let pool: Pool;
+let pool: TestDb;
 let owner: Actor, asha: Actor, ravi: Actor;
 let bank: string, cash: string, ashaWallet: string, salary: string, fuel: string, rent: string;
 const one = async (sql: string, p: unknown[] = []) => (await pool.query(sql, p)).rows[0];

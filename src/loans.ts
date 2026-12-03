@@ -1,5 +1,5 @@
 import type { Express, RequestHandler, Response } from 'express';
-import type { Pool } from './db.ts';
+import type { Db } from './db.ts';
 import { canAdd, LOAN_MINE, LOAN_SEE, myAccounts, UserError } from './ledger.ts';
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
@@ -18,7 +18,7 @@ export function position(total: number, paidBefore: number, repaid: number, endD
 }
 
 /** Loans this person may see (owner all), with paid and remaining added up from entries. */
-export async function listLoans(pool: Pool, a: Actor, id: string | null = null): Promise<Loan[]> {
+export async function listLoans(pool: Db, a: Actor, id: string | null = null): Promise<Loan[]> {
   const rows = (await pool.query(
     `select l.*, ${LOAN_MINE} mine, coalesce(sum(t.amount_paise) filter (where t.subtype = 'repayment'), 0) repaid
        from loans l left join transactions t on t.loan_id = l.id and t.voided_at is null
@@ -39,7 +39,7 @@ export const outstanding = (list: Loan[]) => ({
 });
 
 const DATE = /^\d{4}-\d\d-\d\d$/;
-export async function createLoan(pool: Pool, a: Actor, f: { direction: string; who: string; total: number | null; paidBefore: number | null; start: string; end: string; note: string }): Promise<string> {
+export async function createLoan(pool: Db, a: Actor, f: { direction: string; who: string; total: number | null; paidBefore: number | null; start: string; end: string; note: string }): Promise<string> {
   if (f.direction !== 'taken' && f.direction !== 'given') throw new UserError('Choose taken or given.');
   if (!f.who.trim()) throw new UserError('Enter who the loan is with.');
   if (f.total === null || f.total <= 0 || f.total > MAX_PAISE) throw new UserError('Enter the total amount, like 1,00,000.');
@@ -53,13 +53,13 @@ export async function createLoan(pool: Pool, a: Actor, f: { direction: string; w
     [f.direction, f.who.trim().slice(0, 80), f.total, before, f.start, f.end, f.note.trim().slice(0, 200) || null, a.memberId])).rows[0].id;
 }
 
-export async function setLoanStatus(pool: Pool, a: Actor, id: string, status: 'active' | 'closed'): Promise<void> {
+export async function setLoanStatus(pool: Db, a: Actor, id: string, status: 'active' | 'closed'): Promise<void> {
   if (!(await pool.query(`select 1 from loans l where l.id = $1 and ${LOAN_MINE}`, [id, a.isAdmin, a.memberId]).catch(() => null))?.rowCount) throw new UserError('You cannot change this loan.');
   await pool.query('update loans set status = $2 where id = $1', [id, status]);
 }
 
 type Ctx = {
-  pool: Pool;
+  pool: Db;
   page: (res: Response, title: string, body: Raw) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   needLogin: RequestHandler;

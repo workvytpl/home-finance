@@ -5,9 +5,9 @@ import { testPool } from './helpers.ts';
 import { createMember } from '../src/people.ts';
 import { addEntry, balances, UserError, voidEntry } from '../src/ledger.ts';
 import type { Actor, NewEntry } from '../src/ledger.ts';
-import type { Pool } from '../src/db.ts';
+import type { TestDb } from './helpers.ts';
 
-let pool: Pool;
+let pool: TestDb;
 let owner: Actor, asha: Actor, ravi: Actor;
 let bank: string, cash: string, ashaWallet: string, salary: string, fuel: string;
 const D = '2026-12-02';

@@ -1,4 +1,5 @@
-import type { Pool } from './db.ts';
+import { familyDb } from './db.ts';
+import type { Db, Pool } from './db.ts';
 import { hashToken, newToken } from './auth.ts';
 import type { Mailer } from './mail.ts';
 import { inviteEmail } from './views.ts';
@@ -7,7 +8,7 @@ export const today = (): string =>
   new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); // YYYY-MM-DD
 
 /** Creates a member and their wallet account (one per member). Returns member id. */
-export async function createMember(pool: Pool, name: string, isAdmin: boolean): Promise<string> {
+export async function createMember(pool: Db, name: string, isAdmin: boolean): Promise<string> {
   const c = await pool.connect();
   try {
     await c.query('begin');
@@ -28,7 +29,7 @@ export async function createMember(pool: Pool, name: string, isAdmin: boolean): 
 
 /** Replaces any open invite for the member with a fresh 7-day one and emails the link. */
 export async function sendInvite(
-  pool: Pool, send: Mailer, appUrl: string,
+  pool: Db, send: Mailer, appUrl: string,
   memberId: string, email: string, invitedBy: string,
 ): Promise<void> {
   const token = newToken();
@@ -42,8 +43,12 @@ export async function sendInvite(
   await send(email, 'Your HMS invite', inviteEmail(name, `${appUrl}/invite/${token}`));
 }
 
-/** First start: make the single admin member and invite them by email. Safe to run every start. */
-export async function ensureAdmin(pool: Pool, send: Mailer, appUrl: string, name: string, email: string): Promise<void> {
+/** First start: make the single admin member and invite them by email. Safe to run every start.
+ *  Takes the owner's pool (it must see all families); the work itself is done inside the first family. */
+export async function ensureAdmin(owner: Pool, send: Mailer, appUrl: string, name: string, email: string): Promise<void> {
+  const fam = (await owner.query('select id from families order by created_at, id limit 1')).rows[0]?.id;
+  if (!fam) return; // migration 009 always makes one; step 3 removes this whole function
+  const pool = familyDb(owner, fam);
   let admin = (await pool.query('select id, user_id from members where is_admin')).rows[0];
   if (!admin) admin = { id: await createMember(pool, name, true), user_id: null };
   if (admin.user_id) return;

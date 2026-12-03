@@ -1,5 +1,5 @@
 import type { Express, RequestHandler, Response } from 'express';
-import type { Pool } from './db.ts';
+import type { Db } from './db.ts';
 import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken } from './auth.ts';
 import { formatDate } from './money.ts';
@@ -17,7 +17,7 @@ export function parseDate(s: string): string | null {
 }
 
 /** Edits only the member whose id is given (the caller passes the logged-in member, never an id from the form). */
-export async function updateProfile(pool: Pool, memberId: string, name: string, phone: string, dob: string): Promise<void> {
+export async function updateProfile(pool: Db, memberId: string, name: string, phone: string, dob: string): Promise<void> {
   name = name.trim();
   phone = phone.trim();
   if (!name || name.length > 80) throw new ProfileError('Enter your first name.');
@@ -47,10 +47,9 @@ async function sendResetLink(send: Mailer, to: string, link: string): Promise<vo
 }
 
 /** Does nothing visible for unknown emails (the caller gives the same answer either way). */
-export async function requestReset(pool: Pool, send: Mailer, appUrl: string, email: string): Promise<void> {
+export async function requestReset(pool: Db, send: Mailer, appUrl: string, email: string): Promise<void> {
   const u = (await pool.query(
-    `select u.id, u.email from users u join members m on m.user_id = u.id
-      where u.email = $1 and u.email_verified_at is not null and m.active`, [email.trim().toLowerCase()])).rows[0];
+    `select u.id, u.email from users u where u.email = $1 and u.email_verified_at is not null and login_family(u.id) is not null`, [email.trim().toLowerCase()])).rows[0];
   if (!u) return;
   const token = newToken();
   await pool.query('update password_resets set used_at = now() where user_id = $1 and used_at is null', [u.id]);
@@ -59,11 +58,11 @@ export async function requestReset(pool: Pool, send: Mailer, appUrl: string, ema
   await sendResetLink(send, u.email, `${appUrl}/reset/${token}`);
 }
 
-export const resetValid = async (pool: Pool, token: string): Promise<boolean> =>
+export const resetValid = async (pool: Db, token: string): Promise<boolean> =>
   !!(await pool.query('select 1 from password_resets where token_hash = $1 and used_at is null and expires_at > now()', [hashToken(token)])).rowCount;
 
 /** Sets the new password if the link is valid, marking it used in the same statement. Logs the user out everywhere. */
-export async function resetPassword(pool: Pool, token: string, pw: string): Promise<boolean> {
+export async function resetPassword(pool: Db, token: string, pw: string): Promise<boolean> {
   if (pw.length < 8) throw new ProfileError('Password must be at least 8 characters.');
   const hash = await hashPassword(pw);
   const c = await pool.connect();
@@ -85,7 +84,7 @@ export async function resetPassword(pool: Pool, token: string, pw: string): Prom
 }
 
 type Ctx = {
-  pool: Pool; send: Mailer; appUrl: string;
+  pool: Db; send: Mailer; appUrl: string;
   page: (res: Response, title: string, body: Raw) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => unknown;

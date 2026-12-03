@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Express, RequestHandler, Response } from 'express';
-import type { Pool } from './db.ts';
+import type { Db } from './db.ts';
 import { addEntry, UserError } from './ledger.ts';
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
@@ -16,7 +16,7 @@ export type Wallet = {
 };
 
 /** Wallets this person may see: owner all active members, a member only their own. Everything derived from entries. */
-export async function walletSummary(pool: Pool, a: Actor, todayStr = today()): Promise<Wallet[]> {
+export async function walletSummary(pool: Db, a: Actor, todayStr = today()): Promise<Wallet[]> {
   const month = todayStr.slice(0, 7);
   const rows = (await pool.query(
     `select m.id member_id, m.name, w.id account_id,
@@ -52,12 +52,12 @@ export async function walletSummary(pool: Pool, a: Actor, todayStr = today()): P
 }
 
 /** A member enters the cash they actually hold. Changes no balance. */
-export async function addCashCount(pool: Pool, a: Actor, amountPaise: number, on = today()): Promise<void> {
+export async function addCashCount(pool: Db, a: Actor, amountPaise: number, on = today()): Promise<void> {
   if (!Number.isInteger(amountPaise) || amountPaise < 0 || amountPaise > MAX_PAISE) throw new UserError('Enter the cash you hold, like 1,250.50.');
   await pool.query('insert into cash_counts (member_id, counted_on, amount_paise, created_by) values ($1, $2, $3, $1)', [a.memberId, on, amountPaise]);
 }
 
-export async function saveAllowance(pool: Pool, a: Actor, memberId: string, amountPaise: number, day: number, fromAccountId: string, active: boolean): Promise<void> {
+export async function saveAllowance(pool: Db, a: Actor, memberId: string, amountPaise: number, day: number, fromAccountId: string, active: boolean): Promise<void> {
   if (!a.isAdmin) throw new UserError('Only the owner can set allowances.');
   if (!Number.isInteger(amountPaise) || amountPaise <= 0 || amountPaise > MAX_PAISE) throw new UserError('Enter an amount above zero.');
   if (!Number.isInteger(day) || day < 1 || day > 28) throw new UserError('Choose a day from 1 to 28.');
@@ -71,7 +71,7 @@ export async function saveAllowance(pool: Pool, a: Actor, memberId: string, amou
 }
 
 /** One tap by the owner turns this month's allowance into a transfer (not an expense). Safe to tap twice: the same month always maps to the same entry. */
-export async function confirmAllowance(pool: Pool, a: Actor, memberId: string, todayStr = today()): Promise<{ warnings: string[] }> {
+export async function confirmAllowance(pool: Db, a: Actor, memberId: string, todayStr = today()): Promise<{ warnings: string[] }> {
   if (!a.isAdmin) throw new UserError('Only the owner can pay allowances.');
   const month = todayStr.slice(0, 7);
   const w = (await walletSummary(pool, a, todayStr)).find((x) => x.memberId === memberId);
@@ -88,7 +88,7 @@ export async function confirmAllowance(pool: Pool, a: Actor, memberId: string, t
 }
 
 type Ctx = {
-  pool: Pool;
+  pool: Db;
   page: (res: Response, title: string, body: Raw) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => void;

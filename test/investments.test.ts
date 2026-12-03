@@ -6,9 +6,9 @@ import { createMember } from '../src/people.ts';
 import { addEntry, dashboard, voidEntry, UserError } from '../src/ledger.ts';
 import type { Actor, NewEntry } from '../src/ledger.ts';
 import { createInvestment, formatPct, listInvestments, returns, setStatus, setValue, totalReturns } from '../src/investments.ts';
-import type { Pool } from '../src/db.ts';
+import type { TestDb } from './helpers.ts';
 
-let pool: Pool, owner: Actor, asha: Actor, ravi: Actor, bank: string, ashaWallet: string, cat: string;
+let pool: TestDb, owner: Actor, asha: Actor, ravi: Actor, bank: string, ashaWallet: string, cat: string;
 const one = async (sql: string, p: unknown[] = []) => (await pool.query(sql, p)).rows[0];
 const inv = (a: Actor, id: string, subtype: 'put_in' | 'take_out', amountPaise: number, date: string, extra: Partial<NewEntry> = {}) =>
   addEntry(pool, a, { type: 'investment', investmentId: id, subtype, amountPaise, accountId: bank, categoryId: cat, date, clientId: randomUUID(), ...extra });

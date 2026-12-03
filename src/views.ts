@@ -72,7 +72,7 @@ export const iconPicker = (current: string | null): Raw => html`<label>Icon</lab
 
 export const wordmark = `<span class="wm"><span style="color:#0B2A55">House</span><span style="color:#6BBF59">er</span></span>`;
 
-export type Me = { userId: string; memberId: string; name: string; isAdmin: boolean };
+export type Me = { userId: string; familyId: string; memberId: string; name: string; isAdmin: boolean };
 
 const css = `
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;background:#F9FAFB;line-height:1.4}

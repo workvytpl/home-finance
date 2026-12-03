@@ -4,7 +4,8 @@ import path from 'node:path';
 import multer from 'multer';
 import type { Express, Response } from 'express';
 import type { RequestHandler } from 'express';
-import type { Pool } from './db.ts';
+import { inFamily } from './db.ts';
+import type { Db } from './db.ts';
 import { addEntry, canAdd, canSee, canViewEntry, myAccounts, UserError, voidEntry } from './ledger.ts';
 import type { Actor, NewEntry } from './ledger.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
@@ -13,7 +14,7 @@ import { INV_MINE, LOAN_MINE } from './ledger.ts';
 import { catIcon, html, icon, Raw } from './views.ts';
 
 type Ctx = {
-  pool: Pool;
+  pool: Db;
   page: (res: Response, title: string, body: Raw) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => void;
@@ -73,7 +74,7 @@ ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async funct
   });
 
   app.post('/add', needLogin, (req, res, next) =>
-    upload(req, res, (err) => (err ? bad(res, '/add', err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 2 MB).' : 'Could not read the upload.') : next())),
+    upload(req, res, (err) => (err ? bad(res, '/add', err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 2 MB).' : 'Could not read the upload.') : inFamily(res.locals.me.familyId, next))), // the upload stream drops the request's family, so set it again
   async (req, res) => {
     const b = req.body;
     const type = String(b.type);

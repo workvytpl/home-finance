@@ -6,9 +6,9 @@ import { createMember } from '../src/people.ts';
 import { addEntry, balances, dashboard, voidEntry, UserError } from '../src/ledger.ts';
 import type { Actor, NewEntry } from '../src/ledger.ts';
 import { createLoan, listLoans, outstanding, position, setLoanStatus } from '../src/loans.ts';
-import type { Pool } from '../src/db.ts';
+import type { TestDb } from './helpers.ts';
 
-let pool: Pool, owner: Actor, asha: Actor, ravi: Actor, sita: Actor, bank: string, ashaWallet: string;
+let pool: TestDb, owner: Actor, asha: Actor, ravi: Actor, sita: Actor, bank: string, ashaWallet: string;
 const one = async (sql: string, p: unknown[] = []) => (await pool.query(sql, p)).rows[0];
 const mk = (a: Actor, direction: string, total: number, before = 0, end = '2099-01-01') =>
   createLoan(pool, a, { direction, who: 'Uncle', total, paidBefore: before, start: '2026-01-01', end, note: '' });

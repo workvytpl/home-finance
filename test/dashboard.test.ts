@@ -5,9 +5,9 @@ import { testPool } from './helpers.ts';
 import { createMember } from '../src/people.ts';
 import { addEntry, addMonths, dashboard, voidEntry } from '../src/ledger.ts';
 import type { Actor, NewEntry } from '../src/ledger.ts';
-import type { Pool } from '../src/db.ts';
+import type { TestDb } from './helpers.ts';
 
-let pool: Pool, owner: Actor, asha: Actor, bank: string, ashaWallet: string;
+let pool: TestDb, owner: Actor, asha: Actor, bank: string, ashaWallet: string;
 let salary: string, fuel: string, rent: string;
 const one = async (sql: string, p: unknown[] = []) => (await pool.query(sql, p)).rows[0];
 const add = (a: Actor, e: Partial<NewEntry> & Pick<NewEntry, 'type' | 'amountPaise' | 'accountId' | 'date'>) =>

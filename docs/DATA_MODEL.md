@@ -311,3 +311,20 @@ Done: `migrations/009_families.sql`. Differences from 9.5, all to keep step 1 in
 | Temporary shortcut | `family_id` columns default to `default_family()` (the one family), so existing screens keep working unchanged. Step 2 removes the function and the defaults and passes the active family on every insert |
 | Added | `families`; `family_id` on members, invites, accounts, account_access, categories, transactions, ledger_entries, allowance_rules, allowance_confirmations, cash_counts, investments, investment_values, loans, sessions; `users.last_family_id`; unique (family_id, id) on the six parent tables and composite foreign keys for every link between data tables; one owner per family; unique (family_id, user_id) on members; category names unique per family |
 | Not in step 1 | Moving phone and date of birth to `users` (needs the profile page to change, so it is part of 8.5). Invites' `created_at` and the new email tables (step 3) |
+
+### 9.12 Step 2 as built (every query scoped, row-level security)
+
+Done: `migrations/010_family_scope.sql`, `src/db.ts`, `src/app.ts`, `test/scoping.test.ts`.
+
+| Point | What was built |
+|---|---|
+| Active family | Kept on the server session (`sessions.family_id`), set at login to the family last used (`users.last_family_id`), else any family where the person is active. Never read from a form or URL. Today every person has one family |
+| Two roles | `hms_app` (plain role, not owner, no bypass) is what the running app uses. The owner role is used only for migrations and first start. `server.ts` sets the `hms_app` password at start from `APP_DB_PASSWORD` (default `hms_app`, fine for local only; set a real one in production) |
+| Per request | Every statement runs in a transaction that first does `set_config('app.family_id', <id>, true)` (lasts only that transaction). Screens use one handle (`requestDb`) that does this; the raw pool is used only in `app.ts` for the lookups that happen before a family is known |
+| Policies | `family_lock` on all 13 data tables and on `families` (`id = current_family()`): rows are visible and writable only when `family_id = current_family()`. `force row level security` on. Family not set = no rows. Sessions, users, password_resets are not family data and have no policy |
+| Inserts | The step 1 shortcut `default_family()` is gone. `family_id` now defaults to `current_family()` (the request's family), so a missing family fails instead of landing somewhere; the policy refuses any other family. Sessions are written with an explicit family |
+| Before a family is known | Two small fixed functions run as the owner: `login_family(user)` (which family to open) and `find_invite(token hash)`. They return only that |
+| Families table | Read-only for the app (and only its own family) until step 8.4 adds "create a family" |
+| Also changed | `transactions.client_id` is now unique per family (`unique (family_id, client_id)`), so one family can never clash with, or learn about, another's ids |
+| Needs | The owner role must be a superuser (it is in Docker) so the two functions can read across families. A managed database without that needs a role with `bypassrls` for them |
+| Tests | `test/scoping.test.ts`: schema check (every table has a family column and a forced policy, or is on the approved list), code check (only db.ts and server.ts touch the raw driver), no-family sees nothing, two-family read and write test on every table, wrong-link refusal, same client_id in two families, guess-the-id and every screen as A and as B, one person in two families, last-family login, removed member. All earlier tests run unchanged inside a family as `hms_app` |

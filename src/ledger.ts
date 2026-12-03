@@ -1,4 +1,4 @@
-import type { Pool } from './db.ts';
+import type { Db } from './db.ts';
 import { formatPaise, MAX_PAISE } from './money.ts';
 
 export class UserError extends Error {}
@@ -13,7 +13,7 @@ export const canSee = (r: Role): boolean => r === 'admin' || r === 'own' || r ==
 const canVoidOwn = (r: Role): boolean => r === 'admin' || r === 'own' || r === 'add_own_edit';
 
 /** Every account the actor has any role on, with that role. Admin gets all. */
-export async function myAccounts(pool: Pool, a: Actor): Promise<(Acc & { role: Role })[]> {
+export async function myAccounts(pool: Db, a: Actor): Promise<(Acc & { role: Role })[]> {
   const rows = (await pool.query(
     `select a.id, a.name, a.kind, a.member_id, a.status, ac.role
        from accounts a left join account_access ac on ac.account_id = a.id and ac.member_id = $1
@@ -25,7 +25,7 @@ export async function myAccounts(pool: Pool, a: Actor): Promise<(Acc & { role: R
 }
 
 /** Balance = opening balance + non-voided ledger entries. Never stored. */
-export async function balances(pool: Pool, ids?: string[]): Promise<Map<string, number>> {
+export async function balances(pool: Db, ids?: string[]): Promise<Map<string, number>> {
   const rows = (await pool.query(
     `select a.id, a.opening_balance_paise + coalesce(sum(e.amount_paise) filter (where t.voided_at is null), 0) as bal
        from accounts a left join ledger_entries e on e.account_id = a.id left join transactions t on t.id = e.transaction_id
@@ -63,7 +63,7 @@ export type NewEntry = {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export async function addEntry(pool: Pool, actor: Actor, e: NewEntry): Promise<{ id: string; duplicate: boolean; warnings: string[] }> {
+export async function addEntry(pool: Db, actor: Actor, e: NewEntry): Promise<{ id: string; duplicate: boolean; warnings: string[] }> {
   if (!Number.isInteger(e.amountPaise) || e.amountPaise <= 0 || e.amountPaise > MAX_PAISE) throw new UserError('Enter an amount above zero.');
   if (!/^\d{4}-\d\d-\d\d$/.test(e.date) || Number.isNaN(Date.parse(e.date))) throw new UserError('Enter a valid date.');
   if (!UUID.test(e.clientId)) throw new UserError('Please try again.');
@@ -127,7 +127,7 @@ export async function addEntry(pool: Pool, actor: Actor, e: NewEntry): Promise<{
     await c.query('begin');
     const r = await c.query(
       `insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, receipt_path, subtype, investment_id, loan_id)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) on conflict (client_id) do nothing returning id`,
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) on conflict (family_id, client_id) do nothing returning id`,
       [e.type, e.date, e.amountPaise, categoryId, memberId, e.note?.trim().slice(0, 200) || null, e.clientId, actor.memberId, e.receiptPath ?? null,
         e.type === 'investment' || e.type === 'loan' ? e.subtype : null, e.type === 'investment' ? e.investmentId : null, e.type === 'loan' ? e.loanId : null],
     );
@@ -152,7 +152,7 @@ export async function addEntry(pool: Pool, actor: Actor, e: NewEntry): Promise<{
 }
 
 /** Nothing is deleted: a void keeps the entry but removes it from every balance and report. */
-export async function voidEntry(pool: Pool, actor: Actor, id: string, reason?: string): Promise<void> {
+export async function voidEntry(pool: Db, actor: Actor, id: string, reason?: string): Promise<void> {
   const t = (await pool.query('select created_by, voided_at from transactions where id = $1', [id]).catch(() => null))?.rows[0];
   if (!t) throw new UserError('Entry not found.');
   if (t.voided_at) throw new UserError('Already voided.');
@@ -165,7 +165,7 @@ export async function voidEntry(pool: Pool, actor: Actor, id: string, reason?: s
 }
 
 /** Who may see an entry (and its receipt): owner, its creator, or someone with view access to / own wallet among its accounts. */
-export async function canViewEntry(pool: Pool, a: Actor, id: string): Promise<boolean> {
+export async function canViewEntry(pool: Db, a: Actor, id: string): Promise<boolean> {
   return !!(await pool.query(
     `select 1 from transactions t where t.id = $1 and ($2 or (t.voided_at is null and (t.created_by = $3 or exists (
        select 1 from ledger_entries e join accounts ac on ac.id = e.account_id
@@ -196,7 +196,7 @@ export type Dashboard = {
 };
 
 /** Month totals from entries only. Transfers never count; income/expense only. */
-export async function dashboard(pool: Pool, a: Actor, month: string): Promise<Dashboard> {
+export async function dashboard(pool: Db, a: Actor, month: string): Promise<Dashboard> {
   const months = Array.from({ length: 6 }, (_, i) => addMonths(month, i - 5));
   const args = [`${months[0]}-01`, `${addMonths(month, 1)}-01`, a.isAdmin, a.memberId];
   const rows = (await pool.query(

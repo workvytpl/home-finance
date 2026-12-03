@@ -6,9 +6,9 @@ import { createApp } from '../src/app.ts';
 import { createMember } from '../src/people.ts';
 import { hashPassword, verifyPassword } from '../src/auth.ts';
 import { parseDate, requestReset, resetPassword } from '../src/profile.ts';
-import type { Pool } from '../src/db.ts';
+import type { TestDb } from './helpers.ts';
 
-let pool: Pool, server: Server, base: string;
+let pool: TestDb, server: Server, base: string;
 const mails: { to: string; html: string }[] = [];
 const send = async (to: string, _s: string, h: string) => void mails.push({ to, html: h });
 const quiet = console.log;
@@ -23,7 +23,7 @@ before(async () => {
     await pool.query('update members set user_id = $1 where id = $2', [u, m]);
     ids[name] = m;
   }
-  server = createApp({ pool, send, appUrl: 'http://x.test', receiptsDir: '.' }).listen(0);
+  server = createApp({ pool: pool.app, send, appUrl: 'http://x.test', receiptsDir: '.' }).listen(0);
   base = `http://localhost:${(server.address() as { port: number }).port}`;
 });
 after(async () => {

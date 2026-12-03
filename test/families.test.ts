@@ -106,7 +106,8 @@ test('migration 009 keeps every balance and row, and puts it all in My Family', 
 });
 
 test('migration 009 works on a new empty database too', async () => {
-  const pool = await testPool();
+  const db = await testPool();
+  const pool = db.owner;
   try {
     const fam = await q(pool, 'select id, name from families');
     assert.equal(fam.length, 1);
@@ -115,11 +116,12 @@ test('migration 009 works on a new empty database too', async () => {
     const m = await q(pool, 'select family_id from members where is_admin');
     assert.equal(m[0].family_id, fam[0].id);
     assert.equal((await q(pool, `select family_id from accounts where kind = 'wallet'`))[0].family_id, fam[0].id);
-  } finally { await pool.end(); }
+  } finally { await db.end(); }
 });
 
 test('every data table has a family column, and the database refuses links across families', async () => {
-  const pool = await testPool();
+  const db = await testPool();
+  const pool = db.owner;
   try {
     const noFamily = new Set(['users', 'password_resets', 'schema_migrations', 'families']);
     const rows = await q(pool, `select t.table_name t, exists (select 1 from information_schema.columns c
@@ -141,5 +143,5 @@ test('every data table has a family column, and the database refuses links acros
       values ('11111111-1111-1111-1111-111111111111', $1, 100, $2)`, [acc, a]), /foreign key/);
     await c.query('rollback');
     c.release();
-  } finally { await pool.end(); }
+  } finally { await db.end(); }
 });

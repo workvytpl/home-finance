@@ -1,5 +1,5 @@
 import type { Express, RequestHandler, Response } from 'express';
-import type { Pool } from './db.ts';
+import type { Db } from './db.ts';
 import { addMonths, dashboard, VISIBLE } from './ledger.ts';
 import type { Actor, Dashboard } from './ledger.ts';
 import { listLoans, outstanding } from './loans.ts';
@@ -15,7 +15,7 @@ export type Summary = Dashboard & {
 };
 
 /** Month report from entries this person may see. Transfers, investments and loans are never expenses. */
-export async function summary(pool: Pool, a: Actor, month: string): Promise<Summary> {
+export async function summary(pool: Db, a: Actor, month: string): Promise<Summary> {
   const d = await dashboard(pool, a, month);
   const args = [`${month}-01`, `${addMonths(month, 1)}-01`, a.isAdmin, a.memberId];
   const split = async (sql: string): Promise<Split> => (await pool.query(sql, args)).rows.map((r) => ({ name: r.name, total: Number(r.total) }));
@@ -34,7 +34,7 @@ export async function summary(pool: Pool, a: Actor, month: string): Promise<Summ
   };
 }
 
-type Ctx = { pool: Pool; page: (res: Response, title: string, body: Raw) => unknown; needLogin: RequestHandler };
+type Ctx = { pool: Db; page: (res: Response, title: string, body: Raw) => unknown; needLogin: RequestHandler };
 
 export function registerSummary(app: Express, { pool, page, needLogin }: Ctx) {
   app.get('/summary', needLogin, async (req, res) => {
