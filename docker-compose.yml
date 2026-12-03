@@ -30,6 +30,11 @@ services:
       RECEIPTS_DIR: /data/receipts
       ADMIN_NAME: ${ADMIN_NAME:-Owner}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-owner@example.com}
+      ZOHO_CLIENT_ID: ${ZOHO_CLIENT_ID:-}
+      ZOHO_CLIENT_SECRET: ${ZOHO_CLIENT_SECRET:-}
+      ZOHO_REFRESH_TOKEN: ${ZOHO_REFRESH_TOKEN:-}
+      ZOHO_ACCOUNT_ID: ${ZOHO_ACCOUNT_ID:-}
+      ZOHO_FROM: ${ZOHO_FROM:-info@vteamtech.in}
     volumes:
       - ./src:/app/src
       - ./migrations:/app/migrations

@@ -1,5 +1,5 @@
 import { makePool, migrate } from './db.ts';
-import { smtpMailer } from './mail.ts';
+import { chooseMailer } from './mail.ts';
 import { ensureAdmin } from './people.ts';
 import { createApp } from './app.ts';
 
@@ -9,7 +9,7 @@ const env = (k: string, d?: string): string => {
   return v;
 };
 const pool = makePool(env('DATABASE_URL'));
-const send = smtpMailer(env('SMTP_HOST'), Number(env('SMTP_PORT', '1025')));
+const send = chooseMailer(process.env);
 const appUrl = env('APP_URL', 'http://localhost:3000');
 
 await migrate(pool);

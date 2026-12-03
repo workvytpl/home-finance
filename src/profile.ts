@@ -40,9 +40,7 @@ export async function updateProfile(pool: Pool, memberId: string, name: string, 
 
 export const RESET_MINUTES = 60;
 
-/** Sender for the reset link. Zoho is not set up yet: for now the link is also written to the server console. */
-export async function sendResetLink(send: Mailer, to: string, link: string): Promise<void> {
-  console.log(`[password reset] ${to}: ${link}`);
+async function sendResetLink(send: Mailer, to: string, link: string): Promise<void> {
   await send(to, 'Reset your HMS password', html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
 <p>${new Raw(wordmark)}</p><p>Open the link to choose a new password. It works once and expires in ${RESET_MINUTES} minutes. If you did not ask for this, ignore this email.</p>
 <p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Reset password</a></p></div>`.s);
