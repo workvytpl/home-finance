@@ -29,7 +29,7 @@ Goals
 - Show how much cash each member was given versus what they logged (cash leakage).
 
 Out of scope for MVP
-- Bank sync or statement import, budgets, multi-currency. (Multiple households were out of scope in v0.3; now in scope as families, section 4A.)
+- Bank sync or statement import, multi-currency. (Budgets were out of scope; now built, section 4D.) (Multiple households were out of scope in v0.3; now in scope as families, section 4A.)
 - The store (Play Store / App Store) mobile app.
 - Loan interest and EMI tracking (loans are kept simple for now, see section 6).
 - Recurring expenses (see "Future modules" below), tax reports, data export to Excel.
@@ -161,6 +161,22 @@ Notification only. A reminder never creates an entry, never touches an account, 
 | Not built (on purpose) | Email, push, SMS, WhatsApp alerts; automatic payment or expense recording; loan, investment or budget links; restore of an archived reminder; reminder times of day; ownership transfer |
 
 Known limitations are listed in docs/REMINDERS_MODULE_HANDOVER.md section G.
+
+## 4D. Family budget (BUILT, branch `budget-final`, awaiting owner review)
+
+Optional per family; only the owner sets it up. Detail and evidence: `docs/BUDGET_MODULE_HANDOVER.md`.
+
+| Topic | What it does |
+|---|---|
+| Areas | Three only: Expenses, Investments (money put in), Loan repayments (loans taken only). No income budget |
+| Setting amounts | One monthly amount per category; edits take effect next month; typed ₹0 is different from not budgeted |
+| Leftovers | Per category: reset (default), carry unused, carry unused and overspending |
+| Not budgeted | Spending in a category with no amount is shown separately and counts in the totals |
+| Coverage | Income received this month against the amounts needed this month (rupees and percent). Counts income only |
+| Who sees what | Everyone sees sums and each category's left amount; never accounts, people or notes. Only the owner changes anything |
+| Entries | Never blocked, even when over budget. Add entry shows "left" beside each category |
+| Switch off and on | History stays; on again starts a new period, no back-fill, no carry across the gap |
+| Not built | Alerts or notifications, one-month override screen, weekly or yearly budgets, per-account or per-member budgets |
 
 ## 5. Transaction types
 

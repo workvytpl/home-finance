@@ -29,7 +29,7 @@ async function family(name: string, people: [string, boolean][]) {
     ms[n] = await createMember(db, n, admin);
     const u = (await owner.query(`insert into users (email, password_hash, email_verified_at, last_family_id) values ($1, 'x', now(), $2) returning id`, [`${n.toLowerCase()}-${id.slice(0, 4)}@example.test`, id])).rows[0].id;
     await owner.query('update members set user_id = $1 where id = $2', [u, ms[n]]);
-    const t = newToken(); sid[admin ? (name === 'Empty Family' ? 'empty' : 'owner') : 'member'] = t;
+    const t = newToken(); sid[admin ? (name === 'Empty Family' ? 'empty' : name === 'History Family' ? 'history' : 'owner') : 'member'] = t;
     await owner.query(`insert into sessions (token_hash, user_id, family_id, expires_at) values ($1, $2, $3, now() + interval '1 day')`, [hashToken(t), u, id]);
   }
   return { id, db, ms };
@@ -58,9 +58,25 @@ await e({ type: 'investment', subtype: 'put_in', investmentId: inv, categoryId: 
 const loan = await createLoan(db, o, { direction: 'taken', who: 'City Bank', total: 500000000, paidBefore: 0, start: '2026-01-01', end: '2040-01-01', note: '', categoryId: emi });
 await e({ type: 'loan', loanId: loan, subtype: 'disburse', amountPaise: 500000000 }); await e({ type: 'loan', loanId: loan, subtype: 'repayment', amountPaise: 2000000 });
 
+// History family: budget started 3 months ago (the past-month freeze trigger is lifted only for this seed), so carry, negative carry and old months can be seen.
+const h = await family('History Family', [['Hari', true]]);
+const ago = (n: number) => { const d = new Date(T.slice(0, 7) + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - n); return d.toISOString().slice(0, 10); };
+await owner.query('alter table budget_allocations disable trigger budget_alloc_frozen');
+const hb = (await h.db.query(`insert into accounts (name, kind, opening_balance_paise, opening_date) values ('Savings', 'bank', 900000000, '2020-01-01') returning id`)).rows[0].id;
+const hc = async (n: string) => (await h.db.query('select id from categories where name = $1', [n])).rows[0].id;
+const ho = { memberId: h.ms.Hari!, isAdmin: true };
+await owner.query('insert into budget_periods (family_id, start_month, created_by) values ($1, $2, $3)', [h.id, ago(3), ho.memberId]);
+for (const [n, amt, mode] of [['Groceries', 1000000, 'unused_overspend'], ['Fuel', 300000, 'unused'], ['Rent', 2000000, 'reset']] as const)
+  await owner.query(`insert into budget_allocations (family_id, category_id, area, effective_month, base_paise, carry_mode, created_by) values ($1, $2, 'expense', $3, $4, $5, $6)`, [h.id, await hc(n), ago(3), amt, mode, ho.memberId]);
+await owner.query('alter table budget_allocations enable trigger budget_alloc_frozen');
+const he = (d: string, c: string, a: number) => addEntry(h.db, ho, { accountId: hb, date: d, clientId: randomUUID(), type: 'expense', categoryId: c, amountPaise: a } as never);
+await he(ago(3), await hc('Groceries'), 1400000); await he(ago(2), await hc('Groceries'), 900000); await he(ago(3), await hc('Fuel'), 100000);
+await he(ago(2), await hc('Rent'), 2000000); await he(ago(1), await hc('Groceries'), 1000000); await he(T, await hc('Groceries'), 250000);
+console.log('history months', ago(3), ago(2), ago(1));
+
 const app = createApp({ pool, send: async () => {}, appUrl: 'http://localhost:3199', receiptsDir: './receipts' });
 http.createServer((req, res) => {
-  const m = /^\/__login\/(owner|member|empty)$/.exec(req.url ?? '');
+  const m = /^\/__login\/(owner|member|empty|history)$/.exec(req.url ?? '');
   if (m) { res.writeHead(302, { 'set-cookie': `sid=${sid[m[1]!]}; Path=/; HttpOnly`, location: '/budgets' }); return void res.end(); }
   app(req, res);
 }).listen(3199, () => console.log('ready on 3199'));

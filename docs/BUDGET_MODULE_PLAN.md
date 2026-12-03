@@ -1,7 +1,7 @@
 # VeeduPay Budget Module V1: pre-build plan
 
-Status: **PLAN ONLY. Nothing has been built.** No app code, schema, dependency, push or deletion. Written 03/12/2026 on throw-away branch `budget-plan` (docs only), in a separate git worktree so the redesign work in the main folder was not touched.
-Source brief: `VEEDUPAY_BUDGET_MODULE_DEVELOPMENT_SPEC.md` (sections 1 and 16 of it define this document). Waiting for the owner's approval (section 12).
+Status: **BUILT (03/12/2026), awaiting owner review.** This is the pre-build plan, kept as written; what was actually built, tested and decided is in `docs/BUDGET_MODULE_HANDOVER.md`. Approved: plan and section 11 decisions, migration 015, phases 1 to 4. Built on `budget-final` (from `ui-phase-11`). The original plan note follows. It was written on throw-away branch `budget-plan` (docs only), in a separate git worktree so the redesign work in the main folder was not touched.
+Source brief: `VEEDUPAY_BUDGET_MODULE_DEVELOPMENT_SPEC.md` (sections 1 and 16 of it define this document). Approvals were given as listed above.
 
 ---
 

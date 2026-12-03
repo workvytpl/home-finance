@@ -388,3 +388,18 @@ How it behaves
 - **Private from the owner:** `family_lock` knows only the family. Privacy between members of one family is enforced in the module's SQL (one shared visibility test) and by tests. The hosting or database administrator can always read the database.
 - **Money:** the module has no import of the ledger code; a test scans the source for ledger words and another snapshots every non-reminder table before and after every reminder action.
 - **Rollback:** drop the five tables in reverse order (nothing else depends on them).
+
+### 9.18 Budgets (migration 015, BUILT in budget-final)
+
+| Table / column | Purpose |
+|---|---|
+| `budget_periods` | When budgeting was on: `start_month`, `end_month` (null while on). One open period per family; periods cannot overlap |
+| `budget_allocations` | A version of one category's monthly amount: `category_id`, `area` (expense, investment, loan), `effective_month`, `base_paise`, `carry_mode` (reset, unused, unused_overspend), `active`. Unique per family, category and month. A DB trigger refuses insert, edit or delete of any month before the current one, and any delete |
+| `budget_audit` | Insert-only record of every owner action |
+| `loans.category_id` (+ generated `category_type`) | Budget category of a loan; only loans of direction `taken` count, by their repayments. Nullable |
+| `categories` unique (family_id, id, type) | Lets the new tables prove a category has the right type |
+
+- **No stored totals.** Used amounts, carry and coverage are computed from transactions on every request, so a backdated entry or void is reflected immediately.
+- **Money:** integer paise; percentages in basis points, display only.
+- **Isolation:** `family_id default current_family()`, composite foreign keys, forced RLS policy `family_lock`, `hms_app` has no delete rights on the new tables. The scoping test covers them.
+- **Rollback:** `docs/BUDGET_MODULE_PLAN.md` section 6.
