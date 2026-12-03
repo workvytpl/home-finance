@@ -1,10 +1,12 @@
 # Builds the production image from the Dockerfile.
-# Pull request: build only (proves it builds). Push to main: build and publish to GitHub Container Registry.
+# Pull request: build only (proves it builds). Push to main, or a version tag like v1.2.0: build and publish to ghcr.io.
+# Coolify then pulls the READY image; it never builds on the server. See docs/DEPLOY_COOLIFY.md.
 name: docker
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
 
 jobs:
@@ -30,8 +32,12 @@ jobs:
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,prefix=,format=short
+            type=semver,pattern={{version}}
       - uses: docker/build-push-action@v6
         with:
           context: .
           push: ${{ github.event_name == 'push' }}
           tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max # reuses npm install layers, so later builds take about a minute

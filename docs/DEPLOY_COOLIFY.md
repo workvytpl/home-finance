@@ -1,6 +1,6 @@
 # Deploy VeeduPay on Coolify (hms.vteamtech.in)
 
-The repo has a `Dockerfile`. Coolify builds it from GitHub. The app needs two things: a PostgreSQL database and a folder for receipt photos that survives redeploys.
+**How it works:** you push code to GitHub, a GitHub Action (`.github/workflows/docker.yml`) builds the Docker image and publishes it to `ghcr.io/workvytpl/home-finance`, and Coolify only **pulls that ready image** and runs it. Coolify never builds on your server (that is slow). The app needs two things: a PostgreSQL database and a folder for receipt photos that survives redeploys.
 
 ## Before you start (have these ready)
 
@@ -8,7 +8,7 @@ The repo has a `Dockerfile`. Coolify builds it from GitHub. The app needs two th
 |---|---|
 | Coolify login and a server | Already yours |
 | DNS | An **A record** `hms` (for `hms.vteamtech.in`) pointing to the Coolify server's IP. Do this first; HTTPS needs it |
-| GitHub access | Coolify must be able to read the repo (GitHub App or deploy key) |
+| GitHub | The workflow must have run once on `main` so the image exists (see "Publishing the image" below). Coolify does **not** need repo access, only access to the image |
 | Zoho Mail values | The 4 `ZOHO_*` values from `docs/ZOHO_SETUP.md` (without them, emails go nowhere in production) |
 | Two passwords | A strong database password (Coolify makes one for you) and a different strong `APP_DB_PASSWORD` that you invent |
 
@@ -18,13 +18,21 @@ The repo has a `Dockerfile`. Coolify builds it from GitHub. The app needs two th
 2. Leave the default user (`postgres`). It is the superuser the app needs for set-up.
 3. Start it. Open it and copy the **Postgres URL (internal)**. It looks like `postgres://postgres:PASSWORD@<container-name>:5432/postgres`. This is your `DATABASE_URL`. Keep it internal, do not make the database public.
 
-## Step 2. Create the app
+## Step 2. Create the app (from the ready image)
 
-1. **New Resource → Public/Private Repository (GitHub)**, pick the repo and the branch to deploy (`main` once merged).
-2. **Build Pack = Dockerfile**. Base directory `/`. Port `3000`.
-3. **Domains**: `https://hms.vteamtech.in`. Coolify gets the HTTPS certificate itself.
-4. **Persistent Storage**: add a volume. Mount path (destination): `/data/receipts`. This is where receipt photos live. Without it they vanish at every deploy.
-5. **Health check**: the image has one built in (`/healthz`). Nothing to set. If you enable Coolify's own check, use path `/healthz`, port 3000.
+1. **New Resource → Docker Image** (under "Docker Based"). Do **not** pick the GitHub repository options; those build on the server.
+2. Image: `ghcr.io/workvytpl/home-finance`, Tag: `latest`. Pick your server and click **Continue**.
+3. The package is **Public**, so Coolify needs no login (see "Public package" below).
+4. Open the app → **Configuration → General**: Port Exposes `3000`. **Domains**: `https://hms.vteamtech.in` (Coolify gets the HTTPS certificate itself).
+5. **Persistent Storage → Add**: volume, destination path `/data/receipts`. Without it receipt photos vanish at every deploy.
+6. **Health check**: the image has one built in (`/healthz`). Nothing to set. If you enable Coolify's own check, use path `/healthz`, port 3000.
+7. Set the limits in **Resource Limits** (see "Resource limits" below), then do Step 3.
+
+### Public package (chosen: no login needed)
+
+GitHub → your profile → **Packages → home-finance → Package settings → Danger Zone → Change visibility → Public**. Anyone can then pull the image, so no secret may be in it (none is: all secrets are Coolify variables). Coolify needs nothing more.
+
+*Optional, only if you ever make it Private:* create a GitHub classic token with only `read:packages`, then in Coolify add a Docker registry login for `ghcr.io` (user `workvytpl`, password the token), or run `docker login ghcr.io -u workvytpl` once on the server.
 
 ## Step 3. Environment variables
 
@@ -77,30 +85,64 @@ If a future update says in its notes it "changes existing data" (migrations mark
 * **Database**: open the PostgreSQL resource → **Backups** → add a schedule, frequency `0 2 * * *` (every day 2 AM), keep e.g. 14. Add an S3-compatible storage under Coolify **Storages** if you want the backups copied off the server (strongly recommended). Do a **Backup now** once and download it to confirm it works.
 * **Receipts folder**: Coolify does not back up app volumes by itself. Use the server's own backup/snapshot, or a daily job on the server that copies the volume (find it on the app's Persistent Storage page; the volume name is shown there) to the same off-server storage. Until this is set, receipts have no backup.
 
+## Publishing the image (GitHub Action)
+
+| Event | Result |
+|---|---|
+| Pull request | Builds only, as a check. Nothing published |
+| Push to `main` | Publishes `:latest` and `:<short commit id>` (for example `:563b0b1`) |
+| Push a tag like `v1.2.0` (`git tag v1.2.0 && git push origin v1.2.0`) | Also publishes `:1.2.0` (a friendly name for a release) |
+
+Layers are cached between runs, so after the first build (a few minutes) a build takes about a minute. Only GitHub's built-in token is used, no stored secrets.
+
+What you must set up once:
+1. **Pushing the workflow file.** GitHub refuses a push that adds or changes a file under `.github/workflows/` unless the token has the **Workflow** permission (classic token: tick `workflow`; fine-grained: Workflows → Read and write). Or add the file in the GitHub web page.
+2. Repository **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions** (needed to publish the image).
+3. After the first push to `main`, open the **Actions** tab and check the run is green, then **Packages → home-finance** shows the image. Set it **Public** (see Step 2).
+
+## Updating (how Coolify picks up a new image)
+
+| Way | How | Recommended |
+|---|---|---|
+| **Manual** | After the Action is green, open the app in Coolify and click **Redeploy**. With tag `latest`, Coolify pulls the newest image | **Yes, start with this.** Nothing to set up, and you choose when |
+| Automatic | Coolify app → **Webhooks** shows a Deploy Webhook URL; it needs a Coolify API token and must be called by a final workflow step. This means adding a stored secret to GitHub, so it is not set up in the workflow. Ask if you want it | Later, if manual becomes a chore |
+
 ## Rolling back
 
-* **App code went wrong**: app → **Deployments** → pick the last good deployment → **Redeploy** (or redeploy the previous Git commit). Data is not touched.
-* **Data went wrong** (rare): restore the latest database backup into the PostgreSQL resource (Backups → Restore, or `psql` on a fresh database), then redeploy the code version that matches. A restored database already has `hms_app`; the app resets its password at start, so nothing else to do.
-* Note: updates that add database tables are not undone by redeploying old code. The old code simply ignores extra tables. Use the backup only if data itself is damaged.
+* **Back to an older version (app code went wrong)**: app → **Configuration → General** → change the image **Tag** from `latest` to an older commit id (find it in GitHub → Packages → home-finance → versions, or the Actions run for that commit) → **Deploy**. To go forward again, set the tag back to `latest` and redeploy. Data is not touched.
+* **Data went wrong** (rare): restore the latest database backup into the PostgreSQL resource (Backups → Restore, or `psql` on a fresh database), then deploy the version that matches. A restored database already has `hms_app`; the app resets its password at start.
+* Updates that add database tables are not undone by an older image. The old code simply ignores extra tables. Use the backup only if data itself is damaged.
 
-## Option B: deploy the ready-made image instead of building on Coolify
+## Resource limits (CPU, memory, disk I/O)
 
-Every push to `main` runs the GitHub Action in `.github/workflows/docker.yml`. It builds the same Dockerfile and publishes the image to GitHub Container Registry as `ghcr.io/workvytpl/home-finance`, tagged `latest` and the short commit id (for example `:563b0b1`). A pull request only builds it (a check that it still builds), nothing is published. No stored secrets are used, only GitHub's built-in token.
+These are enforced by Docker when the container runs, so they are set in Coolify (or in the compose file), **not** in the Dockerfile. The Dockerfile only does what it can: Node is told to stay under 384 MB (`NODE_OPTIONS`), runs as a non-root user, stops cleanly (tini + SIGTERM) and has a health check.
 
-| Way | Coolify setup | Good for |
+**Shared server: why the limits matter.** Other apps run on the same Coolify server. Without limits, one busy or buggy container can eat all memory or CPU and slow or kill the others. The limits below keep VeeduPay inside a fixed box, and the PostgreSQL `max_connections = 40` cap stops it from hogging database slots and its memory. VeeduPay can use at most **1 CPU and 1 GB RAM** in total (app + database). Make sure the server still has that much free after your other apps, and keep the other apps' own limits too.
+
+**Chosen values (512 MB and 0.5 CPU each).**
+
+| Setting (Coolify → resource → **Resource Limits**) | App | PostgreSQL |
 |---|---|---|
-| **A. Dockerfile from Git** (steps above) | New Resource → GitHub repository → Build Pack = Dockerfile | Simplest. Coolify builds on your server at each deploy |
-| **B. Published image** | New Resource → **Docker Image** → image `ghcr.io/workvytpl/home-finance`, tag `latest` (or a commit id to pin a version). Port `3000`, same domain, volume and environment variables as above | Faster deploys, and you can roll back by choosing an older tag |
+| Maximum memory limit | `512m` | `512m` |
+| Maximum memory swap limit | `512m` (same = no swap) | `512m` |
+| Memory reservation (soft) | `256m` | `256m` |
+| Number of CPUs | `0.5` | `0.5` |
+| CPU weight / shares | `512` | `1024` |
 
-Pick one, not both. Everything else (database, variables, volume, backups) is identical.
+If the app goes above its memory limit it is killed and restarted by Docker. If you raise the memory limit, raise `NODE_OPTIONS=--max-old-space-size` (in the Dockerfile, or as an environment variable in Coolify) to about 75% of it.
 
-What you must set:
-1. **Package visibility.** After the first push to `main`, open GitHub → your profile → **Packages** → `home-finance` → **Package settings**. Either make it **Public** (Coolify then needs nothing), or keep it Private and add a registry login in Coolify (Servers → your server → Docker registry, user `workvytpl`, password a GitHub token with only the `read:packages` permission).
-2. **Pushing the workflow file.** GitHub refuses a push that adds or changes a file under `.github/workflows/` unless the token used has the **Workflow** permission (classic token: tick `workflow`; fine-grained token: Workflows → Read and write). Use such a token for the push that first adds this file, or add the file in the GitHub web page.
-3. In the repository's **Settings → Actions → General → Workflow permissions**, if packages fail to publish, choose "Read and write permissions".
+**PostgreSQL settings** (sized for 512 MB): in Coolify open the PostgreSQL resource → **Configuration** → the custom PostgreSQL configuration field (name varies by version) and add:
+```
+shared_buffers = 128MB
+effective_cache_size = 256MB
+work_mem = 4MB
+maintenance_work_mem = 64MB
+max_connections = 40
+```
+The app uses at most about 10 connections. For a 1 GB limit use `shared_buffers = 256MB`, `effective_cache_size = 512MB`.
 
-Not tested: the workflow has not run on GitHub yet (it was only checked as valid YAML locally).
+**Disk I/O, process count, open files.** Coolify's Resource Limits tab has no fields for these. They are available in the optional compose file `docker-compose.coolify.yml` (pids_limit 200, nofile 4096, block I/O weight). Use that file only if you choose **New Resource → Docker Compose** instead of the steps above; it also contains the database, and you would then not create a separate PostgreSQL resource (and lose Coolify's Backups screen for it). For a family app the memory and CPU limits above are enough; I/O limits are optional.
 
 ## Not covered here
 
-Real Coolify was not available to test; the image was tested locally against a throwaway PostgreSQL (see the hand-off note). Coolify's screen names may differ slightly by version.
+Real Coolify and real GitHub runs were not available to test; the image was tested locally against a throwaway PostgreSQL with the 512 MB / 0.5 CPU limits (starts, migrates, `/healthz` ok, stops in under a second). Coolify's screen names may differ slightly by version.

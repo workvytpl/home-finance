@@ -1,0 +1,61 @@
+# OPTIONAL: production compose for Coolify with the resource limits written out.
+# Use it only if you pick "Docker Compose" in Coolify instead of "Docker Image" + Coolify's own PostgreSQL resource.
+# Every number below is a STARTING VALUE for a small family app. Tune to your server (see docs/DEPLOY_COOLIFY.md).
+# The limits are enforced by Docker at run time; a Dockerfile cannot set them.
+services:
+  app:
+    image: ghcr.io/workvytpl/home-finance:${APP_TAG:-latest} # set APP_TAG to a commit id to pin or roll back
+    init: true
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://postgres:${DB_PASSWORD}@db:5432/postgres
+      APP_URL: ${APP_URL}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      ZOHO_CLIENT_ID: ${ZOHO_CLIENT_ID:-}
+      ZOHO_CLIENT_SECRET: ${ZOHO_CLIENT_SECRET:-}
+      ZOHO_REFRESH_TOKEN: ${ZOHO_REFRESH_TOKEN:-}
+      ZOHO_ACCOUNT_ID: ${ZOHO_ACCOUNT_ID:-}
+      ZOHO_FROM: ${ZOHO_FROM:-info@vteamtech.in}
+      HMS_MIGRATE_CONFIRMED: ${HMS_MIGRATE_CONFIRMED:-}
+    volumes:
+      - receipts:/data/receipts
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 512m          # hard memory cap; above it the container is killed and restarted
+    memswap_limit: 512m      # same as mem_limit = no swap
+    mem_reservation: 256m    # soft target
+    cpus: 0.5                # half a core
+    cpu_shares: 512          # relative weight when the server is busy (default 1024)
+    pids_limit: 200
+    ulimits:
+      nofile: { soft: 4096, hard: 4096 }
+    blkio_config:            # needs a Linux server that uses cgroup block I/O; harmless otherwise
+      weight: 300            # 10-1000, default 500 (lower = less disk priority than the database)
+  db:
+    image: postgres:17-alpine
+    init: true
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    # Sized for a 512 MB container: shared_buffers about 1/4 of RAM, max_connections far above the app's need (pool of 10).
+    command: >
+      postgres -c shared_buffers=128MB -c effective_cache_size=256MB -c work_mem=4MB
+      -c maintenance_work_mem=64MB -c max_connections=40
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      retries: 20
+    mem_limit: 512m
+    memswap_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.5
+    cpu_shares: 1024         # database gets the higher weight
+    pids_limit: 200
+    blkio_config:
+      weight: 500
+volumes:
+  receipts:
+  pgdata:
