@@ -143,7 +143,7 @@ export const ui2css = `{}
 .ui2 .cacts{display:flex;gap:8px}.ui2 .cacts form{display:flex}
 .ui2 .lrow.cur .dsc2{margin-top:8px}.ui2 .dsc2>summary{display:flex;align-items:center;min-height:44px;color:var(--navy);font-weight:600;cursor:pointer}.ui2 .dsc2>form{padding:4px 0 8px}.ui2 .dsc2 .f{margin-bottom:12px}
 .ui2 details.dsc{margin:0 0 12px}.ui2 details.dsc>summary{list-style:none;cursor:pointer}.ui2 details.dsc>summary::-webkit-details-marker{display:none}.ui2 details.dsc>form{margin-top:12px}
-.ui2 form.inl8{margin-top:8px}.ui2 .brk{overflow-wrap:anywhere}.ui2 h3.sub{margin:4px 0 12px;font-size:.9375rem;color:var(--text2);font-weight:600}
+.ui2 form.inl8{margin-top:8px}.ui2 .lnks{display:flex;flex-wrap:wrap;gap:0 20px}.ui2 .lnks a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-weight:600}.ui2 form>.sect+.btn.sec{width:100%}.ui2 .brk{overflow-wrap:anywhere}.ui2 h3.sub{margin:4px 0 12px;font-size:.9375rem;color:var(--text2);font-weight:600}
 .ui2 .picker{margin:0 0 4px}.ui2 .pk{position:relative}.ui2 .pk input{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ui2 .pk span{height:44px;min-width:44px;font-size:.75rem}
 .ui2 .pk input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}.ui2 .pk input:checked+span{border:2px solid var(--navy);background:var(--navy-bg)}
 .ui2 form>.sect>.btn{width:100%}

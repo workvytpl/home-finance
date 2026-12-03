@@ -20,7 +20,7 @@ import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
-import { catIcon, chip, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
+import { catIcon, chip, empty, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import type { Ui2 } from './views.ts';
 import type { Me } from './views.ts';
 
@@ -100,15 +100,14 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   const needUser = (_: Request, res: Response, next: NextFunction) => (res.locals.user ? next() : res.redirect('/login'));
   const needAdmin = (req: Request, res: Response, next: NextFunction) =>
     !res.locals.me ? res.redirect(res.locals.user ? '/welcome' : '/login') : res.locals.me.isAdmin ? next()
-      : void res.status(403).send(layout(res.locals.me, 'Not allowed', html`<p>Only the owner can open this page.</p>`));
+      : void res.status(403).send(layout(res.locals.me, 'Not allowed', empty('Only the owner can open this page.', undefined, { href: '/', label: 'Go to Home' }), undefined, '', {}));
 
   // ---------- login / invite ----------
   app.get('/login', (req, res) =>
     res.locals.user ? res.redirect('/') : page(res, 'Log in', html`
-<form method="post" action="/login"><label>Email</label><input name="email" type="email" required autocomplete="username">
-<label>Password</label><input name="password" type="password" required autocomplete="current-password"><button>Log in</button></form>
-<a class="alt" href="/forgot">Forgot password?</a>
-<a class="alt" href="/signup">New here? Sign up</a>`));
+<form method="post" action="/login"><section class="sect">${field({ id: 'email', label: 'Email' }, html`<input id="email" name="email" type="email" required autocomplete="username">`)}
+${field({ id: 'password', label: 'Password' }, html`<input id="password" name="password" type="password" required autocomplete="current-password">`)}<button class="btn">Log in</button></section></form>
+<div class="lnks"><a href="/forgot">Forgot password?</a><a href="/signup">New here? Sign up</a></div>`, { form: true }));
 
   app.post('/login', async (req, res) => {
     const row = (await raw.query(
@@ -132,10 +131,10 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
 
   app.get('/invite/:token', async (req, res) => {
     const inv = await findInvite(String(req.params.token));
-    if (!inv) return void res.status(404).send(layout(undefined, 'Invite not valid', html`<p>This invite link is invalid, used or expired. Ask the owner to send a new one.</p>`));
-    page(res, 'Set your password', html`<p>Welcome ${inv.name}. Your email <b>${inv.email}</b> is confirmed by opening this link.</p>
-<form method="post"><label>Password (at least 8 characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password">
-<label>Repeat password</label><input name="password2" type="password" minlength="8" required autocomplete="new-password"><button>Create my login</button></form>`);
+    if (!inv) return void res.status(404).send(layout(undefined, 'Invite not valid', empty('This invite link is invalid, used or expired.', 'Ask the owner to send a new one.', { href: '/login', label: 'Log in' }), undefined, '', {}));
+    page(res, 'Set your password', html`<p class="hint2">Welcome ${inv.name}. Your email <b class="brk">${inv.email}</b> is confirmed by opening this link.</p>
+<form method="post"><section class="sect">${field({ id: 'password', label: 'Password', help: 'At least 8 characters.' }, html`<input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">`)}
+${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2" name="password2" type="password" minlength="8" required autocomplete="new-password">`)}<button class="btn">Create my login</button></section></form>`, { form: true });
   });
 
   app.post('/invite/:token', async (req, res) => {
@@ -304,7 +303,7 @@ ${actions('/accounts')}</form>`, { back: { href: '/accounts', label: 'Accounts' 
 
   app.get('/accounts/:id', needAdmin, async (req, res) => {
     const acc = (await pool.query('select * from accounts where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
-    if (!acc) return void res.status(404).send(layout(res.locals.me, 'Not found', html`<p>No such account.</p>`));
+    if (!acc) return void res.status(404).send(layout(res.locals.me, 'Not found', empty('We could not find this account.', undefined, { href: '/accounts', label: 'All accounts' }), undefined, '', {}));
     const members = (await pool.query(
       `select m.id, m.name, ac.role from members m left join account_access ac on ac.member_id = m.id and ac.account_id = $1
         where not m.is_admin order by m.name`, [acc.id])).rows;
@@ -370,7 +369,7 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" maxleng
 
   app.get('/categories/:id', needAdmin, async (req, res) => {
     const c = (await pool.query('select id, name, type, icon from categories where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
-    if (!c) return void res.status(404).send(layout(res.locals.me, 'Not found', html`<p>No such category.</p>`));
+    if (!c) return void res.status(404).send(layout(res.locals.me, 'Not found', empty('We could not find this category.', undefined, { href: '/categories', label: 'All categories' }), undefined, '', {}));
     page(res, 'Rename category', html`<div class="tags plain">${chip(html`${c.type}`, 'navy')}</div><form method="post" action="/categories/${c.id}/rename"><section class="sect">
 ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="${c.name}" maxlength="80" required autofocus>`)}${iconPicker(c.icon)}</section>${actions('/categories')}</form>`, { back: { href: '/categories', label: 'Categories' }, form: true });
   });
@@ -417,9 +416,12 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerSummary(app, { pool, page, needLogin });
   registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
 
+  // Unknown URL: a branded page instead of Express's plain "Cannot GET" (plan decision D6)
+  app.use((_req: Request, res: Response) =>
+    void res.status(404).send(layout(res.locals.me, 'Page not found', empty('We could not find that page.', undefined, { href: '/', label: 'Go to Home' }), undefined, '', {})));
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error(err);
-    res.status(500).send(layout(res.locals.me, 'Something went wrong', html`<p>Please try again.</p>`));
+    res.status(500).send(layout(res.locals.me, 'Something went wrong', empty('Something went wrong on our side.', 'Please try again in a moment.', { href: '/', label: 'Go to Home' }), undefined, '', {}));
   });
   return app;
 }

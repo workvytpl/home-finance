@@ -109,7 +109,7 @@ ${field({ id: 'note', label: 'Note', optional: true }, html`<input id="note" nam
   app.get('/loans/:id', needLogin, async (req, res) => {
     const id = String(req.params.id);
     const l = (await listLoans(pool, res.locals.me, /^[0-9a-f-]{36}$/i.test(id) ? id : null))[0];
-    if (!l) return void res.status(404).send('Not found');
+    if (!l) { res.status(404); return void page(res, 'Not found', empty('We could not find this loan.', undefined, { href: '/loans', label: 'All loans' }), {}); }
     const txns = (await pool.query(
       `select t.txn_date d, t.subtype, t.amount_paise amt, m.name who, t.note from transactions t join members m on m.id = t.created_by
         where t.loan_id = $1 and t.voided_at is null order by t.txn_date desc, t.created_at desc limit 100`, [id])).rows;

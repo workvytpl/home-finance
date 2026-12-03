@@ -3,7 +3,8 @@ import type { Db } from './db.ts';
 import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken } from './auth.ts';
 import { ipAllowed, locked, reserveEmail, settings, tooSoon } from './limits.ts';
-import { html, Raw, wordmark } from './views.ts';
+import { field, html, Raw, wordmark } from './views.ts';
+import type { Ui2 } from './views.ts';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -79,7 +80,7 @@ export class SignupError extends Error {}
 
 type Ctx = {
   pool: Db; send: Mailer; appUrl: string;
-  page: (res: Response, title: string, body: Raw) => unknown;
+  page: (res: Response, title: string, body: Raw, ui2?: Ui2) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => void;
   needUser: RequestHandler;
@@ -87,9 +88,9 @@ type Ctx = {
 };
 
 export function registerSignup(app: Express, { pool, send, appUrl, page, flash, bad, needUser, startSession }: Ctx) {
-  app.get('/signup', (_req, res) => page(res, 'Sign up', html`<p class="muted">Enter your email. We send a link to confirm it and choose a password.</p>
-<form method="post"><label>Email</label><input name="email" type="email" required autocomplete="username"><button>Send link</button></form>
-<a class="alt" href="/login">Back to log in</a>`));
+  app.get('/signup', (_req, res) => page(res, 'Sign up', html`<p class="hint2">Enter your email. We send a link to confirm it and choose a password.</p>
+<form method="post"><section class="sect">${field({ id: 'email', label: 'Email' }, html`<input id="email" name="email" type="email" required autocomplete="username">`)}<button class="btn">Send link</button></section></form>
+<div class="lnks"><a href="/login">Back to log in</a></div>`, { form: true }));
 
   app.post('/signup', async (req, res) => {
     const email = String(req.body.email ?? '').trim().toLowerCase();
@@ -102,8 +103,9 @@ export function registerSignup(app: Express, { pool, send, appUrl, page, flash, 
 
   app.get('/verify/:token', async (req, res) => {
     if (!(await verificationValid(pool, String(req.params.token)))) return bad(res, '/signup', 'This link is invalid, used or expired. Sign up again to get a new one.');
-    page(res, 'Choose a password', html`<p>Your email is confirmed by opening this link.</p><form method="post"><label>Password (at least 8 characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password">
-<label>Repeat password</label><input name="password2" type="password" minlength="8" required autocomplete="new-password"><button>Create my login</button></form>`);
+    page(res, 'Choose a password', html`<p class="hint2">Your email is confirmed by opening this link.</p>
+<form method="post"><section class="sect">${field({ id: 'password', label: 'Password', help: 'At least 8 characters.' }, html`<input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">`)}
+${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2" name="password2" type="password" minlength="8" required autocomplete="new-password">`)}<button class="btn">Create my login</button></section></form>`, { form: true });
   });
 
   app.post('/verify/:token', async (req, res) => {
@@ -119,10 +121,10 @@ export function registerSignup(app: Express, { pool, send, appUrl, page, flash, 
   // ---------- a person who is not in any family yet ----------
   app.get('/welcome', needUser, (_req, res) =>
     res.locals.me ? res.redirect('/') : page(res, 'Welcome', html`<h2>Create a family</h2>
-<form class="card" method="post" action="/family"><label>Family name</label><input name="family" maxlength="80" required placeholder="Our Family">
-<label>Your first name</label><input name="name" maxlength="80" required><button>Create family</button></form>
-<h2>Or wait for an invite</h2><p class="muted">If someone invites this email address, the family appears here after you log in again.</p>
-<form method="post" action="/logout"><button class="link">Log out</button></form>`));
+<form method="post" action="/family"><section class="sect">${field({ id: 'family', label: 'Family name' }, html`<input id="family" name="family" maxlength="80" required placeholder="Our Family" autocomplete="off">`)}
+${field({ id: 'fname', label: 'Your first name' }, html`<input id="fname" name="name" maxlength="80" required>`)}<button class="btn">Create family</button></section></form>
+<h2>Or wait for an invite</h2><p class="hint2">If someone invites this email address, the family appears here after you log in again.</p>
+<form method="post" action="/logout"><button class="btn sec">Log out</button></form>`, { form: true }));
 
   app.post('/family', needUser, async (req, res) => {
     try {

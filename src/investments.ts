@@ -135,7 +135,7 @@ ${field({ id: 'note', label: 'Note', optional: true }, html`<input id="note" nam
   app.get('/investments/:id', needLogin, async (req, res) => {
     const id = String(req.params.id);
     const i = (await listInvestments(pool, res.locals.me, /^[0-9a-f-]{36}$/i.test(id) ? id : null))[0];
-    if (!i) return void res.status(404).send('Not found');
+    if (!i) { res.status(404); return void page(res, 'Not found', empty('We could not find this investment.', undefined, { href: '/investments', label: 'All investments' }), {}); }
     const vals = (await pool.query('select as_of, value_paise from investment_values where investment_id = $1 order by as_of desc', [id])).rows;
     const txns = (await pool.query(
       `select t.txn_date d, t.subtype, t.amount_paise amt, m.name who, t.note from transactions t join members m on m.id = t.created_by

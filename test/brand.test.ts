@@ -12,7 +12,7 @@ test('the app is called VeeduPay on the login page and in email subjects and bod
     const base = `http://localhost:${(server.address() as { port: number }).port}`;
     const login = await (await fetch(`${base}/login`)).text();
     assert.match(login, /<title>Log in · VeeduPay<\/title>/);
-    assert.match(login, /#0B2A55">Veedu<\/span><span style="color:#6BBF59">Pay</);
+    assert.match(login, /<span class="v">Veedu<\/span><span class="p">Pay<\/span>/); // the web wordmark uses the darker green (plan D3)
     await fetch(`${base}/signup`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: 'new@x.test' }) });
     assert.equal(sent[0]?.subject, 'Account Activation');
     assert.match(sent[0]!.html, /Veedu/);

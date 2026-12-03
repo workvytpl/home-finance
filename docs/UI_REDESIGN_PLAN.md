@@ -283,3 +283,12 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Summary `/summary`: month selector in the same form as Home (Show button without scripts), a grouped overview (Income, Expenses, Savings) with right-aligned amounts, a separate "Not expenses" group (Investment net, Loan money in, Loan money out) with the open-loan sentence under it, and By category / By member / By account sections using the existing bars. Section names, order and wording are unchanged. No new charts.
 - Unchanged: all totals and splits (every amount and every bar width compared for owner, member without access, view-only, empty family and an empty month: identical), transfers/investments/loans kept out of spend, month fallback for a bad month.
 - No new CSS: only phase 1 to 8 primitives. New test `test/summary_screen.test.ts` (2 tests). Evidence in `docs/screenshots-ui-phase-9/`.
+
+## R. Phase 10 result (branch `ui-phase-10`, not pushed)
+
+- Migrated to the new look, with no app navigation shown when logged out (as before): Log in, Sign up, Forgot password, Choose a password (sign-up link), Set your password (invite), Choose a new password (reset link), Welcome / create family. Shared fields with visible labels and help ("At least 8 characters"), one full-width primary button, 44 px text links (Forgot password, Sign up, Back to log in). Error and success messages use the shared banner (alert role for errors).
+- System pages: Not allowed (403), invalid invite, no such account / category / loan / investment / wallet (404) and the 500 page now show a short sentence and a button back (Go to Home, All loans, and so on) instead of bare text.
+- **Decision D6 applied:** a branded "Page not found" page for unknown URLs (a small catch-all handler after all routes, before the error handler) replaces Express's plain "Cannot GET". Status stays 404.
+- Unchanged: field names, autocomplete attributes, wording of the neutral messages, token lifetimes, rate limits, redirects and status codes (compared on 16 pages). I did not add autofocus to these forms, so a phone keyboard does not open over the page.
+- Left as is: the receipt image 404 (a file endpoint, plain text) and the sign-in and invite emails.
+- Presentation-only test change: `brand.test.ts` now checks the web wordmark markup (darker green, D3). New test `test/auth_system_screens.test.ts` (2 tests: sign-in fields and error banner, unknown URL / 403 / 404 / 500 pages with their statuses). Evidence in `docs/screenshots-ui-phase-10/`.

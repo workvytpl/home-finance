@@ -140,7 +140,7 @@ ${me.isAdmin ? html`<section class="wsec"><h3>Monthly allowance</h3>
   app.get('/wallets/:id/allowance', needAdmin, async (req, res) => {
     const id = String(req.params.id);
     const w = (await walletSummary(pool, res.locals.me)).find((x) => x.memberId === id);
-    if (!w) return void res.status(404).send('Not found');
+    if (!w) { res.status(404); return void page(res, 'Not found', empty('We could not find this wallet.', undefined, { href: '/wallets', label: 'All wallets' }), {}); }
     const accs = (await pool.query(`select id, name from accounts where kind in ('bank', 'cash') and status = 'active' order by kind, name`)).rows;
     const r = w.rule;
     page(res, `Allowance for ${w.name}`, html`<p class="hint2">Each month the owner taps Pay on the Wallets page once this day has come. Nothing is paid by itself.</p>

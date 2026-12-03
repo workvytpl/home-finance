@@ -121,9 +121,9 @@ ${field({ id: 'email', label: 'Email', help: 'Your sign-in email. It cannot be c
     res.redirect('/profile');
   });
 
-  app.get('/forgot', (_req, res) => page(res, 'Forgot password', html`<p class="muted">Enter your email. If it has a login, we send a link to choose a new password.</p>
-<form method="post"><label>Email</label><input name="email" type="email" required autocomplete="username"><button>Send reset link</button></form>
-<a class="alt" href="/login">Back to log in</a>`));
+  app.get('/forgot', (_req, res) => page(res, 'Forgot password', html`<p class="hint2">Enter your email. If it has a login, we send a link to choose a new password.</p>
+<form method="post"><section class="sect">${field({ id: 'email', label: 'Email' }, html`<input id="email" name="email" type="email" required autocomplete="username">`)}<button class="btn">Send reset link</button></section></form>
+<div class="lnks"><a href="/login">Back to log in</a></div>`, { form: true }));
 
   app.post('/forgot', async (req, res) => {
     // Same answer whether or not the email exists; a mail failure must not reveal it either.
@@ -134,8 +134,8 @@ ${field({ id: 'email', label: 'Email', help: 'Your sign-in email. It cannot be c
 
   app.get('/reset/:token', async (req, res) => {
     if (!(await resetValid(pool, String(req.params.token)))) return bad(res, '/forgot', 'This reset link is invalid, used or expired. Ask for a new one.');
-    page(res, 'Choose a new password', html`<form method="post"><label>New password (at least 8 characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password">
-<label>Repeat password</label><input name="password2" type="password" minlength="8" required autocomplete="new-password"><button>Save password</button></form>`);
+    page(res, 'Choose a new password', html`<form method="post"><section class="sect">${field({ id: 'password', label: 'New password', help: 'At least 8 characters.' }, html`<input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">`)}
+${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2" name="password2" type="password" minlength="8" required autocomplete="new-password">`)}<button class="btn">Save password</button></section></form>`, { form: true });
   });
 
   app.post('/reset/:token', async (req, res) => {
