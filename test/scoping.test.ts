@@ -178,8 +178,8 @@ test('two families, one person: the session decides the family, and the role is 
   assert.doesNotMatch((await inB('/entries')).text, /Alpha/);
   // a session for a family where the person has no membership is not a login
   const stranger = await makeUser('stranger@x.test');
-  assert.equal((await (await visit(stranger, A))('/')).loc, '/login');
-  assert.equal((await (await visit(stranger, B))('/accounts')).loc, '/login');
+  assert.equal((await (await visit(stranger, A))('/')).loc, '/welcome'); // logged in, but in no family
+  assert.equal((await (await visit(stranger, B))('/accounts')).loc, '/welcome');
 });
 
 test('login opens the last family used, and a removed member is locked out at once', async () => {
@@ -192,6 +192,8 @@ test('login opens the last family used, and a removed member is locked out at on
   const gone = await visit(u, B);
   assert.equal((await gone('/entries')).status, 200);
   await pool.owner.query('update members set active = false where id = $1', [fam.B.member]);
-  assert.equal((await gone('/entries')).loc, '/login');
+  const after = await gone('/entries'); // no longer in B: moved to their other family, never B's data
+  assert.equal(after.status, 200);
+  assert.equal((await one(pool.owner, `select count(*)::int n from sessions where user_id = $1 and family_id = $2`, [u, A])).n, 1);
   await pool.owner.query('update members set active = true where id = $1', [fam.B.member]);
 });

@@ -131,7 +131,7 @@ export function registerSignup(app: Express, { pool, send, appUrl, page, flash, 
       flash(res, 'ok', 'Family created.');
       res.redirect('/');
     } catch (e) {
-      if (e instanceof SignupError) return bad(res, '/welcome', e.message);
+      if (e instanceof SignupError) return bad(res, res.locals.me ? '/families' : '/welcome', e.message);
       throw e;
     }
   });

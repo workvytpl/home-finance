@@ -72,12 +72,12 @@ export const iconPicker = (current: string | null): Raw => html`<label>Icon</lab
 
 export const wordmark = `<span class="wm"><span style="color:#0B2A55">House</span><span style="color:#6BBF59">er</span></span>`;
 
-export type Me = { userId: string; familyId: string; memberId: string; name: string; isAdmin: boolean };
+export type Me = { userId: string; familyId: string; memberId: string; name: string; isAdmin: boolean; familyName?: string; families?: { family_id: string; name: string; is_admin: boolean }[] };
 
 const css = `
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;background:#F9FAFB;line-height:1.4}
 .wm{font-weight:800;letter-spacing:-.5px;font-size:1.4rem}
-header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1}
+header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1}.fam{max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;font-weight:600;color:#0B2A55;background:#ECF8E9;border-radius:999px;padding:.25rem .7rem}
 .shell{flex:1;display:flex;align-items:stretch}
 .tabs{position:sticky;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:#6B7280;font-size:.7rem;font-weight:500;text-decoration:none;border-top:3px solid transparent}
@@ -98,7 +98,7 @@ label.pk{margin:0;font-weight:500;font-size:.75rem;color:#6B7280}.pk input{displ
 details.me{position:relative}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 .av{width:38px;height:38px;border-radius:50%;background:#0B2A55;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #6BBF59}
 .menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;width:min(260px,calc(100vw - 1.5rem));z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.menu button{margin-top:.6rem;width:100%}.menu a{display:flex;align-items:center;gap:.75rem;min-height:44px;padding:0 .4rem;border-radius:8px;color:#374151;font-weight:500;text-decoration:none}.menu a.on{color:#0B2A55;font-weight:700}.menu .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:.6rem 0 0}.menu hr{border:0;border-top:1px solid #E5E7EB;margin:.5rem 0}
+.menu button{margin-top:.6rem;width:100%}.menu a{display:flex;align-items:center;gap:.75rem;min-height:44px;padding:0 .4rem;border-radius:8px;color:#374151;font-weight:500;text-decoration:none}.menu a.on{color:#0B2A55;font-weight:700}.menu .fs{display:flex;justify-content:space-between;gap:.5rem;margin:0;background:none;color:#374151;font-weight:500;min-height:44px;align-items:center;text-align:left}.menu .fs.on{color:#0B2A55;font-weight:700}.menu .fs small{color:#9CA3AF;font-weight:400}.menu .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:.6rem 0 0}.menu hr{border:0;border-top:1px solid #E5E7EB;margin:.5rem 0}
 main{flex:1;min-width:0;max-width:680px;margin:0 auto;padding:1rem}
 h1{color:#0B2A55;font-size:1.3rem}h2{color:#0B2A55;font-size:1.05rem;margin-top:1.5rem}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
@@ -132,10 +132,11 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · HMS</title>
 <style>${new Raw(css)}</style></head><body>
-<header><div class="bar">${new Raw(wordmark)}${
+<header><div class="bar">${new Raw(wordmark)}${me?.familyName ? html`<span class="fam" title="Active family">${me.familyName}</span>` : ''}${
     me
       ? html`<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
 <div class="menu"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>`}<hr>
+${me.families?.length ? html`<div class="sec">FAMILY</div>${me.families.map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me.familyId ? 'on' : ''}"${f.family_id === me.familyId ? ' disabled' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me.familyId ? ' ✓' : ''}</small></button></form>`)}${link('/families', 'Manage / create family', 'accounts')}<hr>` : ''}
 ${link('/profile', 'My profile', 'members')}${link('/summary', 'Summary', 'chart')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }<hr><form method="post" action="/logout"><button>Log out</button></form></div></details>`

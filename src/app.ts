@@ -12,6 +12,7 @@ import { registerEntries } from './entries.ts';
 import { registerWallets } from './wallets.ts';
 import { registerProfile } from './profile.ts';
 import { registerSignup } from './signup.ts';
+import { myFamilies, registerFamilies } from './families.ts';
 import { LimitError } from './limits.ts';
 import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
@@ -64,19 +65,19 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     if (c.sid) {
       // The session says which family is active. The member row is read inside that family only.
       const s = (await raw.query('select user_id, family_id from sessions where token_hash = $1 and expires_at > now()', [hashToken(c.sid)])).rows[0];
-      // A person in no family yet has a session with no family; if an invite has since put them in one, it is picked up here.
-      const fid: string | null = s && (s.family_id ?? (await raw.query('select login_family($1) id', [s.user_id])).rows[0].id);
-      if (s && fid && !s.family_id) await raw.query('update sessions set family_id = $1 where token_hash = $2', [fid, hashToken(c.sid)]);
-      const r = fid && (await familyDb(raw, fid).query('select id, name, is_admin from members where user_id = $1 and active', [s.user_id])).rows[0];
-      if (r) {
+      if (s) {
+        const member = async (f: string | null) => f ? (await familyDb(raw, f).query('select id, name, is_admin from members where user_id = $1 and active', [s.user_id])).rows[0] : undefined;
+        let fid: string | null = s.family_id, r = await member(fid);
+        // No family yet, or no longer a member of it (left, removed): fall back to the last family used, else the welcome page.
+        if (!r) { fid = (await raw.query('select login_family($1) id', [s.user_id])).rows[0].id; r = await member(fid); }
+        if (r && fid !== s.family_id) await raw.query('update sessions set family_id = $1 where token_hash = $2', [fid, hashToken(c.sid)]);
         res.locals.user = { userId: s.user_id };
         res.locals.sessionHash = hashToken(c.sid);
-        res.locals.me = { userId: s.user_id, familyId: fid, memberId: r.id, name: r.name, isAdmin: r.is_admin } satisfies Me;
-        return inFamily(fid, next);
-      }
-      if (s && !fid) { // logged in, no family yet
-        res.locals.user = { userId: s.user_id };
-        res.locals.sessionHash = hashToken(c.sid);
+        if (r) {
+          const families = await myFamilies(raw, s.user_id);
+          res.locals.me = { userId: s.user_id, familyId: fid!, memberId: r.id, name: r.name, isAdmin: r.is_admin, familyName: families.find((f) => f.family_id === fid)?.name ?? '', families } satisfies Me;
+          return inFamily(fid!, next);
+        }
       }
     }
     next();
@@ -372,6 +373,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
   registerEntries(app, { pool, page, flash, bad, needLogin, receiptsDir: deps.receiptsDir });
 
   registerInvestments(app, { pool, page, flash, needLogin });
+  registerFamilies(app, { pool, page, bad, flash, needLogin });
   registerSignup(app, { pool, send, appUrl, page, bad, flash, needUser, startSession });
   registerProfile(app, { pool, send, appUrl, page, flash, bad, needLogin });
   registerLoans(app, { pool, page, flash, needLogin });

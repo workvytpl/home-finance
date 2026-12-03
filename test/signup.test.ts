@@ -204,7 +204,7 @@ test('create a family: owner, own wallet, starter categories, cap of 3, and only
   await form('/family', { family: 'Second', name: 'Maya' }, cookie);
   await form('/family', { family: 'Third', name: 'Maya' }, cookie);
   const fourth = await form('/family', { family: 'Fourth', name: 'Maya' }, cookie);
-  assert.equal(fourth.headers.get('location'), '/welcome');
+  assert.equal(fourth.headers.get('location'), '/families');
   assert.equal((await one(`select count(*)::int n from families where created_by = (select id from users where email = 'maker@x.test')`)).n, 3);
   assert.equal((await one(`select count(*)::int n from families where name = 'Fourth'`)).n, 0);
   // the people of another family cannot be reached through the new one

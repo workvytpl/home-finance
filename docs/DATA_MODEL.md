@@ -345,3 +345,6 @@ Done: `migrations/011_signup.sql`, `src/signup.ts`, `src/limits.ts`, changes in 
 | Removed | `ADMIN_EMAIL` and `ADMIN_NAME` (code, compose, `.env.example`, README). The empty family made by migration 009 on a new install is deleted by 011; a family with members or accounts is never touched. The existing family got its owner recorded in `created_by` |
 | Not built | CAPTCHA (v3, as decided). Per-address limits beyond the 60-second wait and the caps. A visible "Create a family" link for people who already have one (step 4) |
 
+### 9.14 Switch, rename, leave (step 8.4, BUILT)
+
+Migration 012 adds two owner-run functions: `my_families(uid)` (the families a person is an active member of, with role) and `rename_family(uid, fid, name)` (owner only). Switching sets `sessions.family_id` and `users.last_family_id`, only to a family in `my_families`. Leaving sets the person's own `members.active = false` (not the owner); history stays. A session whose family no longer has the person active falls back to their last family, else the "no family" page.
