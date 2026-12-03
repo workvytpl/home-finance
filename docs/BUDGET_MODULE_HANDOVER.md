@@ -2,21 +2,21 @@
 
 Written 03/12/2026, updated after Phase 5 and at closure.
 
-**Status: DEVELOPMENT COMPLETE. Owner acceptance (on staging) and production approval are pending.** Nothing has been pushed, merged or deployed. No further Budget module development is planned.
+**Budget Module V1: Development complete. Staging acceptance: Pending. Production approval: Pending.** Nothing has been pushed, merged or deployed. No further Budget module development is planned.
 
 ## 1. Executive summary
 
 | Item | Value |
 |---|---|
-| Branch | `budget-final`, created from `ui-phase-11` (`18a3ecb`, the finished redesign). Local only. Last code commit `9585bf4`; closure commits on top are documentation only (exact tip: `git log -1 budget-final`). Release, migration, backup and rollback: `docs/BUDGET_RELEASE_AND_ROLLBACK.md`. |
-| Budget commits | `4d76a0c` plan, `e918086` phase 1, `dc099a5` phase 2, `f2e675a` phase 3, `1dbe413` phase 4, `d36e3c9` phase 5 plan, `9585bf4` phase 5 build (last code commit); later commits are documentation only. Original branches `budget-plan`, `budget-phase-1/2/3` are untouched. |
+| Branch | `budget-final`, created from `ui-phase-11` (`18a3ecb`, the finished redesign). Local only. **Final code commit `d585a72144999cbb4b5a71d439dd4e6f04daeedd`**; every later commit is documentation only. Exact tip of the branch: `docs/BUDGET_FINAL_COMMIT.txt`. Release, migration, backup and rollback: `docs/BUDGET_RELEASE_AND_ROLLBACK.md`. |
+| Budget commits | `4d76a0c` plan, `e918086` phase 1, `dc099a5` phase 2, `f2e675a` phase 3, `1dbe413` phase 4, `d36e3c9` phase 5 plan, `9585bf4` phase 5 build, `d585a72` loan-category history test (final code commit); later commits are documentation only. Original branches `budget-plan`, `budget-phase-1/2/3` are untouched. |
 | Conflicts moving onto the redesign | None. The four commits applied cleanly. |
 | Scope | Optional family budget with three areas (expenses, investments, loan repayments), set per category, carry-forward per category, coverage against income, Home card, Budget page, owner setup, cancel a scheduled budget, and a budget block under the category (or loan repayment) on Add entry. |
 | Requirement status | BUD-01 to BUD-16: 15 Implemented, 1 Partial (BUD-06, the one-month override UI, deferred and not built in Phase 5 by instruction). AT-01 to AT-26: 23 Implemented, 3 Partial (AT-23 and AT-26 wait for the owner's review; AT-24 has named gaps). Phase 5 requirements P5-01 to P5-16: see section 2C. |
 | Blockers | None for development. Waiting for the owner: acceptance testing on staging (`docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md`) and production approval. |
 | Approvals on record | Plan and section 11 decisions ("approve plan"); schema 015 ("approve schema and start phase 1"); "start budget phase 2", "start budget phase 3", "start budget phase 4"; Phase 5 plan, migration 016 and `CLAUDE.md` ("approve phase 5 plan, schema and CLAUDE.md"); development accepted for staging and closure. Relayed by the coordinator, quoting the owner. |
-| Tests | **220 of 220 pass**, typecheck clean (section 6). |
-| Phase 5 | Done: loan-repayment budget, put-in-only investment indicator, cancel a scheduled budget (migration 016, approved), contextual budget block replacing dropdown text (live update plus no-JS fallback), collapsible setup groups, bar contrast, single menu highlight, 11 new tests, `CLAUDE.md` updated (approved). See sections 2C and 9. |
+| Tests | **221 of 221 pass**, typecheck clean (section 6). |
+| Phase 5 | Done: loan-repayment budget, put-in-only investment indicator, cancel a scheduled budget (migration 016, approved), contextual budget block replacing dropdown text (live update plus no-JS fallback), collapsible setup groups, bar contrast, single menu highlight, 12 new Phase 5 tests, `CLAUDE.md` updated (approved). See sections 2C and 9. |
 
 ## 2. Requirement matrix
 
@@ -97,7 +97,7 @@ Test files: `P5` = `test/budget_phase5.test.ts`. "Browser" = `docs/screenshots-b
 | P5-10 | Progress bar contrast | Implemented | `src/ui_css.ts` `.pbar` | Browser bar-contrast: fill vs track 4.3 (coverage), 11.35 (navy), 5.16 (over); outline vs page 3.78 (all at least 3:1) |
 | P5-11 | One menu link highlighted | Implemented | `layout()` in `src/views.ts` | the menu marks exactly one budget link (P5); Browser menu-current at 320, 390, 1280 |
 | P5-12 | Shared design system, no outdated controls | Implemented | shared `hint2`, `.pbar`, native `<details>` styled like group rows | screenshots; no new dependency |
-| P5-13 | Required tests (voided income, opening balances, valuations, take-out, loan repayment, cancel, permissions and isolation) | Implemented | `test/budget_phase5.test.ts` | 11 tests, all passing |
+| P5-13 | Required tests (voided income, opening balances, valuations, take-out, loan repayment, cancel, permissions and isolation) | Implemented | `test/budget_phase5.test.ts` | 12 tests, all passing (the 12th covers changing a loan category) |
 | P5-14 | Extra browser and accessibility testing | **Partial** | `docs/screenshots-budget/checks5.mjs` | Run: 200% zoom, keyboard, bottom-nav overlap. Not run: Safari/WebKit (not installed; downloading a browser needs a separate yes), real devices, screen readers |
 | P5-15 | Permanent design standard in `CLAUDE.md`, plus CSRF documented | Implemented | `CLAUDE.md`, `docs/SECURITY_TASK_CSRF.md` | owner approved the wording ("approve phase 5 plan, schema and CLAUDE.md") |
 | P5-16 | No one-month override, no new dependency, no unrelated changes | Implemented | n/a | `package.json` unchanged; only schema change is 016 (approved) |
@@ -112,7 +112,9 @@ Test files: `P5` = `test/budget_phase5.test.ts`. "Browser" = `docs/screenshots-b
 
 **Owner: switch off and on.** Budget settings, Switch off, confirm. It stays on until the end of this month; history stays. Switching on again starts a new period from the chosen month with no back-fill and no carry across the gap.
 
-**Owner: set a loan's category.** New-loan form has a category field; loan detail has a change form. Only repayments of loans *taken* count. Loans without a category show as "Loan repayments (no category)" under "Not budgeted".
+**Owner: set or change a loan's category.** New-loan form has a category field; loan detail has a change form. Only repayments of loans *taken* count. Loans without a category show as "Loan repayments (no category)" under "Not budgeted".
+
+**Changing a loan's category is retroactive.** The category belongs to the loan and utilization is calculated from the entries each time, so changing it moves every earlier repayment of that loan from the old category to the new one in the months it was made, **including months that have already finished**, and the carry-forward that follows from those months changes with it (example: repayment ₹2,000 in January under EMI A, both categories ₹3,000 carrying unused money: January EMI A used ₹2,000 and February EMI A available ₹4,000 before the change; after changing to EMI B, January EMI A used ₹0, February EMI A available ₹6,000, and EMI B the other way round). Saved monthly amounts and policies never change, and each change is recorded in the audit log. Tested: "changing a loan category recalculates every month it touches..." (P5). Recommendation: do not change a loan's category after repayments have been made unless a restatement of past months is wanted.
 
 **Member: view and enter.** The member sees the Home card, Budget page and, on Add entry, a "Budget for <category> · <month>" block under the category (or under a loan repayment) showing allocated, used so far and left: sums only, never accounts, people or notes. Entries are never blocked, even when over budget.
 
@@ -208,9 +210,9 @@ Real browser (Google Chrome via Playwright) against a synthetic database. Reprod
 | Run | Command | Result |
 |---|---|---|
 | Phase 4 final | `npm run typecheck`, `npm test` | 209 of 209 |
-| Phase 5 final | `npm run typecheck`, then `npm test` (isolated container, throw-away PostgreSQL) | Typecheck exit 0. **220 tests, 220 pass, 0 fail, 0 skipped**, exit 0. Raw log: `docs/screenshots-budget/final-phase5/test-run-final.log` |
+| Phase 5 build | `npm run typecheck`, then `npm test` (isolated container, throw-away PostgreSQL) | Typecheck exit 0. **220 tests, 220 pass, 0 fail, 0 skipped**, exit 0 at `9585bf4`. Final code commit `d585a72`: **221 tests, 221 pass, 0 fail, 0 skipped**, typecheck exit 0, test exit 0. Raw log: `docs/screenshots-budget/final-phase5/test-run-final.log` |
 
-Phase 5 tests (`test/budget_phase5.test.ts`, 11): voided income recalculates coverage; opening balances and investment valuations change nothing; cancelling a scheduled budget (service level: owner only, history and every money table identical, audit row, amounts inactive not deleted, can be scheduled again, started budgets refused, database refuses editing a cancelled or started period, other family cannot cancel); cancel through the screens; the budget block (dropdown names only, sums only, typed values kept, no-script button, date decides the month, fragment); investments put-in versus take-out including the Saved sentence; loan repayments (category remaining, loan money in, loan given, loan without category, member without a part in the loan); hint permissions and family isolation (guessed foreign category id, signed out); one `id="bind"` per form; one current menu link; collapsible groups with all fields in the form.
+Phase 5 tests (`test/budget_phase5.test.ts`, 12): voided income recalculates coverage; opening balances and investment valuations change nothing; cancelling a scheduled budget (service level: owner only, history and every money table identical, audit row, amounts inactive not deleted, can be scheduled again, started budgets refused, database refuses editing a cancelled or started period, other family cannot cancel); cancel through the screens; the budget block (dropdown names only, sums only, typed values kept, no-script button, date decides the month, fragment); investments put-in versus take-out including the Saved sentence; loan repayments (category remaining, loan money in, loan given, loan without category, member without a part in the loan); hint permissions and family isolation (guessed foreign category id, signed out); one `id="bind"` per form; one current menu link; collapsible groups with all fields in the form; changing a loan category recalculates earlier months and carry while saved amounts stay.
 
 Modified test: `test/budget_home_add.test.ts`, "Add entry" test: assertions moved from "Groceries (₹2,200.00 left)" in the option text to the block text, because the approved behaviour moved the information out of the option text. The same figures are asserted. No other existing assertion changed.
 
@@ -231,11 +233,12 @@ Browser coverage: Google Chrome (Chromium engine) via Playwright, scripts reprod
 | # | Item | Severity | Impact / next step |
 |---|---|---|---|
 | 1 | Shared header menu overflows at 195 px and 160 px wide (a phone at 200% zoom): 20 px and 55 px, on every page including Home | Medium for large-text users, outside the budget module | Fix in the shared shell as its own small task |
-| 2 | No CSRF tokens (app-wide, pre-existing) | Medium | Written up as `docs/SECURITY_TASK_CSRF.md`; needs its own approval |
+| 2 | No CSRF tokens (app-wide, pre-existing) | Medium | Separate task `docs/SECURITY_TASK_CSRF.md`. **Must be resolved before public production release** (gate G4); not a gate for staging acceptance |
 | 3 | Safari/WebKit, Firefox, real devices, screen readers not tested | Medium for a production sign-off | Test on a real iPhone and Android phone before release |
 | 4 | The native date-picker button inside date fields has no custom focus ring (the browser draws it) | Low | Browser-native |
 | 5 | The block shows figures before the entry being typed ("Before this entry"); there is no live preview that subtracts the typed amount | Low | The Saved message states the figure after saving |
 | 6 | A non-owner who creates a loan can set the category only when creating it | Low | Owner can change it later |
+| 6b | Changing a loan category is retroactive (earlier months and carry move; saved amounts do not) | Info, by design | Documented in section 3; audit-logged |
 | 7 | Cancelling leaves the cancelled period and its inactive amounts in the database (never deleted, by design) | Low | Visible only to the database owner |
 | 8 | Editing a past month is refused by a database trigger; tested by switching the trigger off in a seed and back on | Low | Tested as far as a test can |
 | 9 | No "before" capture of the double menu highlight or of Home and Add entry from the redesign tip | Low | Budget-off captures and the Phase 4 notes stand in |
@@ -250,6 +253,7 @@ Outside scope: nothing. No existing business rule or dependency was changed. Loa
 | Item | State |
 |---|---|
 | `docs/BUDGET_MODULE_HANDOVER.md` | Done (this file), corrected at closure |
+| `docs/BUDGET_FINAL_COMMIT.txt` | Exact final commit record |
 | `docs/BUDGET_MODULE_PLAN.md`, `docs/BUDGET_PHASE5_PLAN.md` | Done (kept as the pre-build and Phase 5 plans) |
 | `docs/PRD.md`, `docs/DATA_MODEL.md`, `docs/PROJECT_HANDOVER.md` | Updated; Budget marked development complete, owner acceptance and production approval pending |
 | `CLAUDE.md` design standard | Done (owner-approved). Lives in the `budget-final` branch; it reaches the main folder when the branch is merged |
@@ -257,11 +261,13 @@ Outside scope: nothing. No existing business rule or dependency was changed. Loa
 | Separate UI framework task | `docs/UI_FRAMEWORK_TASK_HEADER_OVERFLOW.md` (not started) |
 | Deferred enhancement | `docs/BUDGET_DEFERRED_ONE_MONTH_OVERRIDE.md` (not built) |
 | Staging acceptance checklist | `docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md` |
-| Release, migration order, backup, rollback | `docs/BUDGET_RELEASE_AND_ROLLBACK.md`, `docs/BUDGET_ROLLBACK.sql` |
+| Release, migration order, backup, rollback | `docs/BUDGET_RELEASE_AND_ROLLBACK.md`, `docs/BUDGET_ROLLBACK.sql`, `docs/BUDGET_FINAL_COMMIT.txt` |
 | Migration approval | 015 ("approve schema and start phase 1"); 016 ("approve phase 5 plan, schema and CLAUDE.md"). Backup before staging and production: still to do |
 | Git | Local branch `budget-final`, committed; nothing pushed, no PR, no deploy. Untracked `.DS_Store`, `screenshots-step2/`, `screenshots-step3/` in the main folder belong to the redesign thread and were left alone |
 | Superseded screenshots | Phase 2 and 3 captures (`after/`, `phase3/`) were removed from the branch tip because `final/` replaces them; they stay in git history (`dc099a5`, `f2e675a`) |
-| Owner acceptance on staging | **Pending** |
+| Release gates G1 to G6 | `docs/BUDGET_RELEASE_AND_ROLLBACK.md` section 3 (verified backup, isolated restore, rollback rehearsal, CSRF before public release, owner acceptance, production approval). **None completed yet** |
+| Budget Module V1: Development complete | **Yes** |
+| Staging acceptance | **Pending** |
 | Production approval | **Pending** |
 
 ## 9. Production-readiness assessment (after Phase 5)
@@ -274,6 +280,6 @@ Outside scope: nothing. No existing business rule or dependency was changed. Loa
 | Usability | Good. Contextual block, no-script fallback, collapsible setup. Needs the owner's hands-on review. |
 | Accessibility | Reasonable, not proven. Contrast, targets, keyboard, zoom 200% on desktop and bottom-navigation overlap pass in Chromium. Open: shell header at phone 200% zoom, WebKit, real devices, screen readers. |
 | Performance | Fine at synthetic five years (about 1,800 entries) under 2 s per month; real data is smaller. |
-| Verdict | **Development complete. Ready for owner acceptance testing on staging. Not yet recommended for production** until: the owner signs off the screens; a real iPhone and Android pass is done; a backup is taken; and the CSRF task is scheduled (it is app-wide, so it need not block the budget alone, but it should be decided). |
+| Verdict | **Development complete. Ready for owner acceptance testing on staging. Not recommended for production** until all release gates pass (`docs/BUDGET_RELEASE_AND_ROLLBACK.md` section 3): verified backup, successful isolated restore, rollback rehearsal, **CSRF protection resolved before public production release**, owner acceptance (including a real iPhone and Android pass) and explicit production approval. The shared header overflow remains a separate UI task and is not a gate. |
 
 Deliverable paths (relative to the repository): `docs/BUDGET_MODULE_HANDOVER.md`, `docs/BUDGET_PHASE5_PLAN.md`, `docs/BUDGET_MODULE_PLAN.md`, `docs/BUDGET_RELEASE_AND_ROLLBACK.md`, `docs/BUDGET_ROLLBACK.sql`, `docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md`, `docs/BUDGET_DEFERRED_ONE_MONTH_OVERRIDE.md`, `docs/SECURITY_TASK_CSRF.md`, `docs/UI_FRAMEWORK_TASK_HEADER_OVERFLOW.md`, `docs/screenshots-budget/` (`seed-and-serve.ts`, `shots.mjs`, `checks5.mjs`, `final/`, `final-phase5/`), `migrations/015_budgets.sql`, `migrations/016_budget_cancel.sql`, `src/budgets.ts`, `src/budget_screens.ts`, `test/budget*.test.ts`, `CLAUDE.md`.

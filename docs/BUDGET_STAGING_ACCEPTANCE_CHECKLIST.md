@@ -2,26 +2,49 @@
 
 For the owner (and one family member) on **staging**, not production. Use test data only. Mark each line Pass / Fail / Not tried and write the date. Anything that fails: note the screen, what you did, and a screenshot. Release is described in `docs/BUDGET_RELEASE_AND_ROLLBACK.md`.
 
-Before you start: staging has the backup taken, `/healthz` shows `ok`, you have one owner login and one member login (the member has Add on one account and no access to a second account). Create a staging family with three or more categories in each of Expenses, Investments and Loans.
+**Release gates (must all be done before this checklist and before any production release):** see `docs/BUDGET_RELEASE_AND_ROLLBACK.md` section 3. In short: a verified backup, a successful restore into an isolated database with matching counts, and the rollback script rehearsed on the restored copy.
+
+Before you start: staging has the verified backup, `/healthz` shows `ok`, you have one owner login and one member login (the member has Add on one account and no access to a second account). Create a staging family with three or more categories in each of Expenses, Investments and Loans.
 
 ## A. Financial calculations (use these exact numbers)
 
-Today is month M. Set the budget to start in M.
+Use **one dedicated staging family** for A1 to A10 and A12 (call it "Calc-1", with an owner and a member, two bank accounts, and one investment). Do not reuse it for anything else. Use a **second dedicated family** ("Calc-2") for A5b if you want coverage figures that do not depend on what A2 to A4 entered. Dates below are today's date unless stated.
+
+Setup amounts (Calc-1, started this month): Rent ₹10,000 (leftovers: carry unused), Groceries ₹12,000 (start fresh), Mutual fund ₹10,000, loan category EMI ₹3,000. **Needed this month = ₹35,000.00** (10,000 + 12,000 + 10,000 + 3,000; no carry in the first month).
 
 | # | Do | Expect | Result |
 |---|---|---|---|
-| A1 | Budget settings: Rent ₹10,000 (leftovers: carry unused), Groceries ₹12,000 (start fresh), Mutual fund ₹10,000, loan category EMI ₹3,000. Review, then Save | Budget page shows all four; "Monthly amounts" ₹35,000.00 | |
-| A2 | Add expense Rent ₹7,000 | Saved message says ₹3,000.00 left of ₹10,000.00. Budget page Rent: Left ₹3,000.00, 70% used | |
+| A1 | Budget settings: enter the four amounts above. Review, then Save | Budget page shows all four; "Monthly amounts" ₹35,000.00; coverage "needed" ₹35,000.00 | |
+| A2 | Add expense Rent ₹7,000 | Saved message: ₹3,000.00 left of ₹10,000.00. Budget page Rent: Left ₹3,000.00, 70% used | |
 | A3 | Add expense Groceries ₹14,000 | Over by ₹2,000.00, red bar plus the words "Over by"; the entry still saves | |
-| A4 | Add expense in a category with no amount (₹500) | Appears under "Not budgeted"; counts in the Expenses total and "Spent or put in" | |
-| A5 | Add income ₹50,000 while the needed amount is ₹1,00,000 (or scale: set amounts so needed = 2 x income) | Coverage 50%, shortfall equals income; income ₹1,20,000 vs needed ₹1,00,000 gives 120% and ₹20,000 surplus | |
-| A6 | Void the income entry | Coverage falls at once | |
+| A4 | Add expense in a category with no amount (₹500) | Appears under "Not budgeted"; counts in the Expenses total and in "Spent or put in" | |
+| A5 | Add income ₹17,500, then another income ₹24,500 (total ₹42,000) | After the first: **50%** covered, ₹17,500.00 still needed. After both: **120%** covered, ₹7,000.00 more than needed (₹42,000 against ₹35,000) | |
+| A5b | (Optional, separate family Calc-2 with the same four amounts and no spending) Add income ₹17,500 | 50% covered, ₹17,500.00 still needed, with no other entries in the family | |
+| A6 | Void the ₹24,500 income | Coverage returns to 50% and ₹17,500.00 still needed | |
 | A7 | Transfer ₹5,000 between accounts; add an account with a large opening balance; record an investment value | None of the budget figures or coverage move | |
-| A8 | Investment: put in ₹4,000, then take out ₹1,000 | Utilization shows ₹4,000 (put-in only). On the form, "Take out" shows no budget block | |
-| A9 | Loan taken: add loan with category EMI, record Loan received ₹1,00,000, then Repayment ₹1,000 | The repayment form shows the EMI block; after saving, EMI left ₹2,000.00. Loan money in does not count. A loan **given** shows no budget | |
+| A8 | Investment: put in ₹4,000, then take out ₹1,000 | Utilization shows ₹4,000 (put-in only; Mutual fund left ₹6,000.00). On the form, "Take out" shows no budget block | |
+| A9 | Loan taken: add a loan with category EMI, record Loan received ₹1,00,000, then Repayment ₹1,000 | The repayment form shows the EMI block; after saving, EMI left ₹2,000.00. Loan money in does not count. A loan **given** shows no budget | |
 | A10 | Backdate an expense into last month (budget not on then) | Saves; no budget sentence; this month unchanged | |
-| A11 | Next month (or change your device date on staging only if allowed): Rent carry-unused with ₹3,000 left | Rent available ₹13,000.00 (₹10,000 + ₹3,000). Groceries (start fresh) back to ₹12,000.00 | |
-| A12 | Large amount: expense ₹12,34,567.89 | Shown with Indian grouping, no wrapping or cut-off on a phone | |
+| A11 | Carry-forward: use seeded history, not the device date (below) | The values in the table under A11 | |
+| A12 | Expense ₹12,34,567.89 in Calc-1 | Shown with Indian grouping, no wrapping or cut-off on a phone | |
+
+**A11 without changing any date.** Past months cannot be created in the app (by design), so carry-forward over several months is checked with seeded history on a **throw-away database that is not staging and not production** (the seed lifts the past-month rule for itself only). The same rules are also covered by automated tests AT-06/07/08 (`test/budgets.test.ts`, "AT-06/07/08: carry examples for all three modes").
+
+1. Start a throw-away PostgreSQL: `docker run -d --name budget-seed-db -e POSTGRES_USER=hms -e POSTGRES_PASSWORD=hms -e POSTGRES_DB=hms -p 55432:5432 postgres:17-alpine`
+2. From the repository root: `DATABASE_URL=postgres://hms:hms@localhost:55432/hms node docs/screenshots-budget/seed-and-serve.ts`
+3. Open `http://localhost:3199/__login/history`, then use the month picker. "History Family" has a budget that started three months ago (Groceries ₹10,000 carry unused and overspending; Fuel ₹3,000 carry unused; Rent ₹20,000 start fresh).
+4. Remove it afterwards: `docker rm -f budget-seed-db`.
+
+Expected (months are relative to today; "this month" = M):
+
+| Month | Groceries (avail / used / result) | Fuel (avail / used) | Rent (avail / used) |
+|---|---|---|---|
+| M-3 (first) | ₹10,000 / ₹14,000 / over ₹4,000 | ₹3,000 / ₹1,000 | ₹20,000 / ₹0 |
+| M-2 | ₹6,000 / ₹9,000 / over ₹3,000 | ₹5,000 / ₹0 | ₹20,000 / ₹20,000 |
+| M-1 | ₹7,000 / ₹10,000 / over ₹3,000 | ₹8,000 / ₹0 | ₹20,000 / ₹0 |
+| M (this month) | ₹7,000 / ₹2,500 / left ₹4,500 | ₹11,000 / ₹0 | ₹20,000 / ₹0 |
+
+Why: Groceries carries its overspending (10,000 - 4,000 = 6,000; 6,000 - 3,000 = 3,000 taken off 10,000 = 7,000). Fuel carries unused money (3,000 - 1,000 = 2,000 added; then 5,000 and 8,000 carried). Rent starts fresh every month. Needed in M = ₹38,000.00. Screenshots: `docs/screenshots-budget/final-phase5/history-*.png`. M-4 shows "No budget in this month".
 
 ## B. Functional workflows (owner)
 
@@ -35,11 +58,13 @@ Today is month M. Set the budget to start in M.
 | B6 | Schedule the budget for next month, then **Cancel the scheduled budget** | Confirmation says nothing else changes; afterwards the budget is off; no entries or balances moved; you can schedule it again | |
 | B7 | Switch the budget off (when started) | Stays on until the end of this month; past months stay visible | |
 | B8 | Switch on again | New period, no back-fill, no carry across the gap | |
-| B9 | Set and change a loan's category on the loan page | Saved; repayments before the change are re-labelled | |
+| B9 | Set a loan's category on the loan page, then change it to another loan category (use Calc-1 with a repayment already recorded) | Saved. **Earlier months move too:** the repayment leaves the old category's utilization and appears under the new one in every month it was made, and later carry-forward follows. Saved monthly amounts never change. See the note below the table | |
 | B10 | Home | Coverage card sits under the month picker; the three area rows match the Budget page | |
 | B11 | Add entry: change category, then the date, then switch Expense / Investment / Loan | The block under the category updates each time; a date in a month before the budget shows nothing | |
 | B12 | Add entry with JavaScript turned off (browser setting) | The block still shows; "Update budget" reloads it keeping what you typed; Save works | |
 | B13 | Menu | Only one of Budget / Budget settings is highlighted on each page | |
+
+**Note on B9 (loan category changes are retroactive).** The category belongs to the loan, and utilization and carry are calculated from the entries every time a page opens. So changing a loan's category recalculates the previous months in which that loan was repaid, including months that are already finished, and any carry-forward that came out of them. A loan with no category shows its repayments as "Loan repayments (no category)" under Not budgeted until a category is set. Every change is recorded in the audit log. If a family wants history frozen, they should not change a loan's category after repayments have been made.
 
 ## C. Permissions and privacy
 
@@ -84,10 +109,12 @@ Firefox desktop; Safari on Mac; a tablet; browser zoom 200% on a laptop. **Known
 
 | Item | Name / date |
 |---|---|
+| Release gates G1 to G3 passed (verified backup, isolated restore, rollback rehearsal) | |
 | Functional workflows (A, B) passed | |
 | Permissions (C) passed | |
 | iPhone / Safari (D) passed | |
 | Android (E) passed | |
 | Open defects (list) | |
 | **Owner acceptance on staging** | |
+| CSRF protection resolved (gate G4, before public production release) | |
 | **Production approval** (separate decision) | |

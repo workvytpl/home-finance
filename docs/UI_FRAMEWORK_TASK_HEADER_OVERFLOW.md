@@ -11,4 +11,5 @@ Status: **open, not started. Not part of the Budget module.** Recorded for the s
 | Why it matters | WCAG 1.4.10 (reflow) and users who enlarge text on phones. |
 | Suggested approach | Let the header bar wrap or shrink (hide the family chip text, allow the wordmark to shrink, size the menu to `min(100vw - 16px, 22rem)`), then re-run `docs/screenshots-budget/checks5.mjs` zoom checks. Pure CSS; no dependency; no schema. |
 | Acceptance | Zero horizontal overflow at 160, 195, 320 to 1280 px on every page; 44 px targets kept; five-tab navigation, family context and bell unchanged; existing screen tests pass. |
+| Release impact | Not a release gate for the Budget module. It stays a separate shared-shell task. |
 | Approval | Needs the owner's approval and its own thread. |

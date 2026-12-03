@@ -162,7 +162,7 @@ Notification only. A reminder never creates an entry, never touches an account, 
 
 Known limitations are listed in docs/REMINDERS_MODULE_HANDOVER.md section G.
 
-## 4D. Family budget (DEVELOPMENT COMPLETE, branch `budget-final`; owner acceptance on staging and production approval pending)
+## 4D. Family budget (Budget Module V1: development complete; staging acceptance pending; production approval pending; branch `budget-final`)
 
 Optional per family; only the owner sets it up. Detail and evidence: `docs/BUDGET_MODULE_HANDOVER.md`.
 

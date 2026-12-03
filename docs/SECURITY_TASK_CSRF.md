@@ -19,4 +19,4 @@
 | Acceptance | A POST without a valid token, or with a wrong `Origin`, gets 403 and changes nothing; every existing form still works with and without JavaScript; the multipart Add entry form works; tokens are per session and not placed in URLs; receipts, reminders and budget screens unaffected |
 | Tests | Missing, wrong and cross-session token each refused on a sample of every module's routes; valid token accepted; double submit and idempotent saves still behave; full regression suite green |
 | Risks | Touches every form; the shared form helper makes it one change. Rolling it out needs a short transition so open pages are not broken |
-| Priority | Medium. Applies to the whole app, so it does not need to block the budget module on its own, but it should be scheduled before wide production use |
+| Priority | **Must be resolved before any public production release** (release gate G4 in `docs/BUDGET_RELEASE_AND_ROLLBACK.md`). It does not block owner acceptance testing on staging. It stays a separate application-wide task, not part of the Budget module |
