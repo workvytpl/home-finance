@@ -239,7 +239,7 @@ How it is done in practice: each parent table gets `unique (family_id, id)` and 
 
 ### 9.4 Query rule in code
 
-Every database call gets the active family from the session, never from a form field or URL. One small helper wraps queries so the family is always passed in; raw queries that skip it are not allowed in screen code (checked by a test that scans for them). Optional second lock, only if you want it (PRD question F7): Postgres row-level security, which makes the database itself hide other families' rows. Not proposed for the first build to keep it small.
+Every database call gets the active family from the session, never from a form field or URL. One small helper wraps queries so the family is always passed in; raw queries that skip it are not allowed in screen code (checked by a test that scans for them). **Second lock: Postgres row-level security (DECIDED, PRD F7), built in step 8.2.** On every table that has `family_id`, a policy says a row is visible and writable only when its `family_id` equals the family set for the current request. How: (1) the app connects with a normal database role that does not own the tables (owners skip the rule unless it is forced, so the tables also get `force row level security`); (2) every request runs in a transaction that first sets `app.family_id` from the session (`set_config(..., true)`, so it lasts only that transaction); (3) if it is not set, the policy matches nothing, so a forgotten filter returns no rows instead of everyone's. Migrations and the one-off data move run as the owner role. Tables without `family_id` (users, sessions, password resets, email_log) have no policy. Cost: one extra step per request and a second database role; tests must run as the normal role so they exercise the policies.
 
 ### 9.5 Migration plan for existing data (migration 009, one transaction)
 
@@ -282,7 +282,7 @@ The money tests in section 7 run again per family. New ones: the seven leakage t
 
 ### 9.9 Open questions
 
-Answered by you (PRD section 11): F1 add at once; F2 max 3 families; F3 skipped (no ownership handover or family delete); F4 member can leave; F5 name per family, phone and date of birth per person; F6 "My Family"; F8 CAPTCHA deferred to v3; F9 daily email cap starts at 50; invite links stay 7 days. Still open: F7 row-level security (not in the first build unless you say so).
+Answered by you (PRD section 11): F1 add at once; F2 max 3 families; F3 skipped (no ownership handover or family delete); F4 member can leave; F5 name per family, phone and date of birth per person; F6 "My Family"; F8 CAPTCHA deferred to v3; F9 email limits 60 per hour and 500 per day; F7 row-level security included; invite links stay 7 days. Nothing is open.
 
 
 ### 9.10 Email links and limits (decided; CAPTCHA deferred to v3)
@@ -294,10 +294,10 @@ Answered by you (PRD section 11): F1 add at once; F2 max 3 families; F3 skipped 
 | `invites` | add created_at if missing (needed for the wait) | Expiry stays 7 days (DECIDED). Re-inviting voids older links (already so) |
 | 60-second wait | No new column: before sending, look at the newest row's `created_at` for that person (or invited email); if under 60 seconds old, refuse with "wait a moment" and send nothing | Applies to verification, reset and invite links. The check and the insert happen in one transaction so two quick taps cannot both pass |
 | Used or expired link | Looked up by token hash; rejected if `used_at` is set, `expires_at` has passed, or the row was replaced | Using it marks `used_at` in the same statement as the action (compare-and-set), so a second click cannot reuse it |
-| `email_log` (NEW, small) | id, to_email, kind, sent_at | Counts emails sent today against `MAX_EMAILS_PER_DAY`, and per-address and per-IP limits. Rows older than 30 days are purged. No message text stored |
-| Settings (environment) | `MAX_EMAILS_PER_DAY` (starts at 50, the Zoho daily limit), `MAX_FAMILIES_PER_USER` (3), `LINK_MINUTES` (10), `RESEND_SECONDS` (60) | Never hard-coded, so they can change without a rebuild. |
+| `email_log` (NEW, small) | id, to_email, kind, sent_at | Counts emails sent in the last hour and day against `MAX_EMAILS_PER_HOUR` and `MAX_EMAILS_PER_DAY`, and per-address and per-IP limits. Rows older than 30 days are purged. No message text stored |
+| Settings (environment) | `MAX_EMAILS_PER_HOUR` (60), `MAX_EMAILS_PER_DAY` (500), `MAX_FAMILIES_PER_USER` (3), `LINK_MINUTES` (10), `RESEND_SECONDS` (60) | Never hard-coded, so they can change without a rebuild. |
 
-Tests added: verification and reset links fail after 10 minutes, fail on second use, and an older link fails once a newer one is issued; a second request within 60 seconds sends nothing; the daily cap blocks sending; CAPTCHA tests wait for v3 (Turnstile keys and tests are future work). Existing reset tests that assume 60 minutes must be updated.
+Tests added: verification and reset links fail after 10 minutes, fail on second use, and an older link fails once a newer one is issued; a second request within 60 seconds sends nothing; the hourly and daily caps block sending; CAPTCHA tests wait for v3 (Turnstile keys and tests are future work). Existing reset tests that assume 60 minutes must be updated.
 
 ### 9.11 Step 1 as built (data move, migration 009)
 

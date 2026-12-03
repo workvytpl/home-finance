@@ -136,7 +136,7 @@ CAPTCHA (DEFERRED to a later version, v3)
 
 Daily email cap (answer to F9, DECIDED)
 - A single setting `MAX_EMAILS_PER_DAY` (environment, not fixed in code), counting all verification, reset, invite and "you were added" emails sent by the app. When reached, new requests show "try again tomorrow" and nobody is emailed.
-- Starting value: **50 a day** (your Zoho plan's daily limit is 50). Raise it by changing the setting if the plan changes.
+- Limits (DECIDED): **60 emails per hour and 500 per day**, as two settings (`MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`). Change them in the environment if the Zoho plan changes. When either is reached, new requests show "try again later" and nobody is emailed.
 - Per person and per network address limits sit under the daily cap (for example 5 sign-ups per hour per address), also as settings.
 - The owner of the app can raise the cap later by changing the setting, no rebuild.
 
@@ -215,7 +215,7 @@ Families (v0.4, PROPOSED, only after you approve): added as step 8 after the exi
 | Step | Module | Includes | Visible change |
 |---|---|---|---|
 | 8.1 | Data move | Back up. Add family and membership tables, move all existing data into "My Family", add the family column to every table | None |
-| 8.2 | Scope every query | Every screen and query only sees the active family. Add the two-family leakage tests | None (still one family) |
+| 8.2 | Scope every query | Every screen and query only sees the active family. Add database row-level security as a second lock, and the two-family leakage tests | None (still one family) |
 | 8.3 | Open sign-up | Public sign-up, email verification (10-minute one-time link), the link rules in section 4B (this also changes the existing password reset), spam limits, "no family yet" screen. Remove `ADMIN_EMAIL` | Sign-up page; reset link now expires in 10 minutes |
 | 8.4 | Create and switch | Create a family, Switch family menu, family name in header | New menu items |
 | 8.5 | Invite existing users | Invite adds someone who already has a login, no password step; per-family names; profile split | Invite behaves differently |
@@ -267,11 +267,11 @@ Families (v0.4), your answers
 | F4 | Member can leave a family themselves | **Yes** (DECIDED). Not available to the owner |
 | F5 | Name per family; phone and date of birth per person | **Yes** (DECIDED) |
 | F6 | Existing data goes into a family called "My Family", owner renames it | **Yes** (DECIDED) |
-| F7 | Database row-level security as a second lock | Not asked yet; stays **not in the first build** (GUESS). Add later if you want |
+| F7 | Database row-level security as a second lock | **Yes, include it** (DECIDED). Built in step 8.2 together with the query scoping, see DATA_MODEL 9.4 |
 | F8 | CAPTCHA on sign-up | **Deferred to v3** (DECIDED). Cloudflare Turnstile stays as future work, see section 4B |
-| F9 | Zoho daily sending limit | **50 a day** (DECIDED). The daily cap is a setting, not fixed in code, see section 4B |
+| F9 | Zoho daily sending limit | **60 per hour and 500 per day** (DECIDED). Both are settings, not fixed in code, see section 4B |
 
-Decided since: invite links stay valid 7 days; the daily email cap starts at 50 (your Zoho limit); CAPTCHA is deferred to v3.
+Decided since: invite links stay valid 7 days; email limits are 60 per hour and 500 per day (settings); row-level security is included; CAPTCHA is deferred to v3.
 
 ## 12. Future modules (not in MVP)
 
