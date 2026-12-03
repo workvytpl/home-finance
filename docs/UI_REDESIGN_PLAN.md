@@ -230,3 +230,10 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Figures unchanged: compared on the same synthetic data, every amount on Home is identical for owner, member, view-only, empty family and an old month. Only difference: in a month with no entries the donut and its three "₹0.00 0%" legend rows are replaced by "No entries in this month."
 - Fixed on the way: the old Home overflowed sideways at 320 to 414 px with very large amounts (31 to 36 px); now 0.
 - New test `test/home.test.ts` (3 tests). Evidence in `docs/screenshots-ui-phase-2/`.
+
+## K. Phase 3 result (branch `ui-phase-3`, not pushed)
+
+- Entries `/entries`: title with Add entry, compact month and account filters (Show button without JS), one grouped list with category icon, signed amount, wrapping details, a named "Void entry" button (44 px, same confirm dialog, same permission rule), Receipt link, "Voided" label. Two empty states: "No entries this month." and "No entries match this filter".
+- Add entry `/add`: five-type selector, amount first with a rupee sign, shared form fields with optional marks and help, styled receipt control with the 2 MB hint, Save and Cancel in the page flow. Floating plus removed from Entries.
+- Not changed: validation, amount parsing, remembered account, double-tap protection, receipt checks, void and balance rules, transfer defaults, redirect-with-message on errors (typed values are still not kept after an error, as before).
+- New test `test/entries_screens.test.ts` (3 tests): expense, void restores balance, double tap saves once, transfer nets zero, who sees Void, empty states. Evidence in `docs/screenshots-ui-phase-3/`.

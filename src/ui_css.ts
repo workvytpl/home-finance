@@ -116,7 +116,17 @@ export const ui2css = `{}
 .ui2 .lrow.acc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.ui2 .lrow.acc .lead{flex:1 1 11rem;min-width:0;align-items:flex-start}.ui2 .lrow.acc .lead svg{margin-top:2px;color:var(--navy)}
 .ui2 .who2{min-width:0}.ui2 .num.neg{color:var(--danger)}
 @media(min-width:900px){.ui2 .dash{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}.ui2 .dash .top-blk{grid-column:1/-1}.ui2 .dash .top-blk .metrics{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:480px){.ui2 .donut{flex-direction:column;align-items:stretch}.ui2 .sect .donut svg{align-self:center}.ui2 .legend{flex:none;width:100%}}
+.ui2 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.ui2 .filters .f{flex:1 1 10rem;margin:0;min-width:0}
+.ui2 .amtbox{position:relative}.ui2 .amtbox .cur{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:700;color:var(--text2)}
+.ui2 .amtbox input.amt{padding-left:40px;min-height:56px;font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums}
+.ui2 input[type=file]{padding:6px 8px}.ui2 input[type=file]::file-selector-button{min-height:32px;margin-right:12px;padding:0 12px;border:1px solid var(--ctl);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
+.ui2 .btn.btn.sm{min-height:44px;padding:0 12px;font-size:.875rem}
+.ui2 .btn.btn.danger.sm{border-color:transparent;padding:0 8px;margin-left:-8px}.ui2 .btn.btn.danger.sm:hover{border-color:var(--danger)}
+.ui2 .eacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.ui2 .eacts form{display:flex}
+.ui2 .lrow.ent .lead{display:flex;gap:10px;align-items:flex-start;flex:1 1 9rem;min-width:0}.ui2 .lrow.ent .lead svg{margin-top:2px;color:var(--navy)}
+.ui2 .lrow.voided .t1,.ui2 .lrow.voided .num{text-decoration:line-through;color:var(--text2)}
+.ui2 .pos{color:var(--pos)}.ui2 .neg{color:var(--danger)}
+@media(max-width:480px){.ui2 .seg a{padding:0 8px;font-size:.875rem}.ui2 .donut{flex-direction:column;align-items:stretch}.ui2 .sect .donut svg{align-self:center}.ui2 .legend{flex:none;width:100%}}
 @media(max-width:699px){.ui2 .metrics.stack{grid-template-columns:1fr}}
 @media(max-width:340px){.ui2 .tabs a{font-size:.65rem;padding:0}}
 @media(max-width:420px){.ui2 .racts{flex-direction:column}.ui2 .racts form:first-child:not(:last-child){flex:1}}

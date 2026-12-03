@@ -1,0 +1,3149 @@
+[
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "entries-owner",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-member",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-nomatch",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "entries-void-flash",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-expense",
+  "width": 320,
+  "overflowPx": 66,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.",
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-income",
+  "width": 320,
+  "overflowPx": 66,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.",
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:InterestOther inco",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-transfer",
+  "width": 320,
+  "overflowPx": 66,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.",
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-investment",
+  "width": 320,
+  "overflowPx": 66,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.on",
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:LIC Jeevan Anand",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:Put in (money leav",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:Fixed depositGoldI",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-loan",
+  "width": 320,
+  "overflowPx": 66,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.",
+   "a.on"
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Neighbour (owes yo",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:Loan money (receiv",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-member",
+  "width": 320,
+  "overflowPx": 66,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.",
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:CashUncle wallet",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-error",
+  "width": 320,
+  "overflowPx": 66,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.",
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 288
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "add-noaccount",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-owner",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-member",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-nomatch",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "entries-void-flash",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-expense",
+  "width": 360,
+  "overflowPx": 26,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-income",
+  "width": 360,
+  "overflowPx": 26,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:InterestOther inco",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-transfer",
+  "width": 360,
+  "overflowPx": 26,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-investment",
+  "width": 360,
+  "overflowPx": 26,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:LIC Jeevan Anand",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:Put in (money leav",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:Fixed depositGoldI",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-loan",
+  "width": 360,
+  "overflowPx": 26,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a.on"
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Neighbour (owes yo",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:Loan money (receiv",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-member",
+  "width": 360,
+  "overflowPx": 26,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:CashUncle wallet",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-error",
+  "width": 360,
+  "overflowPx": 26,
+  "oneRow": true,
+  "inside": true,
+  "wide": [
+   "a."
+  ],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 328
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "add-noaccount",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-owner",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-member",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-nomatch",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "entries-void-flash",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-expense",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-income",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:InterestOther inco",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-transfer",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-investment",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:LIC Jeevan Anand",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:Put in (money leav",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:Fixed depositGoldI",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-loan",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Neighbour (owes yo",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:Loan money (receiv",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-member",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:CashUncle wallet",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-error",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 358
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "add-noaccount",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "entries-owner",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-member",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 494,
+  "page": "entries-nomatch",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-void-flash",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-expense",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-income",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:InterestOther inco",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-transfer",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-investment",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:LIC Jeevan Anand",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:Put in (money leav",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:Fixed depositGoldI",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-loan",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Neighbour (owes yo",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:Loan money (receiv",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-member",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:CashUncle wallet",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-error",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 382
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "add-noaccount",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-owner",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 654,
+  "page": "entries-member",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 654,
+  "page": "entries-nomatch",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-void-flash",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 17,
+  "page": "add-expense",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-income",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:InterestOther inco",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-transfer",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-investment",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:LIC Jeevan Anand",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Put in (money leav",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Fixed depositGoldI",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 37,
+  "page": "add-loan",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Neighbour (owes yo",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Loan money (receiv",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-member",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:CashUncle wallet",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-error",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "add-noaccount",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-owner",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 654,
+  "page": "entries-member",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 654,
+  "page": "entries-nomatch",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "entries-void-flash",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 17,
+  "page": "add-expense",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-income",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:InterestOther inco",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-transfer",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-investment",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:LIC Jeevan Anand",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Put in (money leav",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Fixed depositGoldI",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 37,
+  "page": "add-loan",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Neighbour (owes yo",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Loan money (receiv",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-member",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:CashUncle wallet",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-error",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "add-noaccount",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-owner",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 654,
+  "page": "entries-member",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 654,
+  "page": "entries-nomatch",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "entries-void-flash",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "button.ib:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 17,
+  "page": "add-expense",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-income",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:InterestOther inco",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-transfer",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-investment",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:LIC Jeevan Anand",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Put in (money leav",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Fixed depositGoldI",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 37,
+  "page": "add-loan",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Neighbour (owes yo",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:Loan money (receiv",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 113,
+  "page": "add-member",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:CashUncle wallet",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "add-error",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:FuelGroceriesMedic",
+    "h": 43,
+    "w": 648
+   },
+   {
+    "t": "select:AshaGayathri DeviJ",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "add-noaccount",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ }
+]

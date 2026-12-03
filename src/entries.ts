@@ -11,11 +11,12 @@ import type { Actor, NewEntry } from './ledger.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
 import { INV_MINE, LOAN_MINE } from './ledger.ts';
-import { catIcon, html, icon, Raw } from './views.ts';
+import { banner, catIcon, empty, field, group, html, icon, Raw, seg } from './views.ts';
+import type { Ui2 } from './views.ts';
 
 type Ctx = {
   pool: Db;
-  page: (res: Response, title: string, body: Raw) => unknown;
+  page: (res: Response, title: string, body: Raw, ui2?: Ui2) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => void;
   needLogin: RequestHandler;
@@ -42,7 +43,7 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
     const me: Actor = res.locals.me;
     const type = (TYPES as readonly string[]).includes(String(req.query.type)) ? String(req.query.type) as (typeof TYPES)[number] : 'expense';
     const accs = (await myAccounts(pool, me)).filter((a) => a.status === 'active' && canAdd(a.role) && ((type !== 'income' && type !== 'investment' && type !== 'loan') || a.kind !== 'wallet'));
-    if (!accs.length) return page(res, 'Add entry', html`<p>You have no account to add entries to. Ask the owner for access.</p>`);
+    if (!accs.length) return page(res, 'Add entry', empty('You have no account to add entries to.', 'Ask the owner for access.'), { back: { href: '/entries', label: 'Entries' }, form: true });
     const last = /^[0-9a-f-]{36}$/.test(String(req.headers.cookie?.match(/lastacc=([^;]+)/)?.[1])) ? req.headers.cookie!.match(/lastacc=([^;]+)/)![1] : '';
     const cats = type === 'transfer' || type === 'loan' ? [] : (await pool.query('select id, name from categories where type = $1 and active order by name', [type])).rows;
     const invs = type !== 'investment' ? [] : (await pool.query(`select i.id, i.name from investments i where $1::text is null and i.status = 'active' and ${INV_MINE} order by i.name`, [null, me.isAdmin, me.memberId])).rows;
@@ -52,25 +53,26 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
     const members = me.isAdmin && type === 'expense' ? (await pool.query('select id, name from members where active order by name')).rows : [];
     const want = String(req.query.to ?? '');
     const opts = (isTo = false) => accs.map((a, i) => html`<option value="${a.id}" ${sel(isTo ? (accs.some((x) => x.id === want) ? a.id === want : i === 1) : a.id === last)}>${a.name}</option>`);
-    page(res, 'Add entry', html`<div class="seg">${TYPES.map((t) => html`<a href="/add?type=${t}" class="${t === type ? 'on' : ''}">${LABEL[t]}</a>`)}</div>
+    const sl = (id: string, label: string, control: Raw, o: { optional?: boolean; help?: string } = {}) => field({ id, label, ...o }, control);
+    page(res, 'Add entry', html`${seg(TYPES.map((t) => ({ href: `/add?type=${t}`, label: LABEL[t], on: t === type })), 'Entry type')}
 <form method="post" action="/add" enctype="multipart/form-data"><input type="hidden" name="type" value="${type}"><input type="hidden" name="client_id" value="${randomUUID()}">
-<label>Amount (₹)</label><input class="amt" name="amount" inputmode="decimal" placeholder="0" required autofocus autocomplete="off">
+<section class="sect">${sl('amount', 'Amount (₹)', html`<div class="amtbox"><span class="cur" aria-hidden="true">₹</span><input id="amount" class="amt" name="amount" inputmode="decimal" placeholder="0" required autofocus autocomplete="off"></div>`)}
 ${type === 'transfer'
-    ? html`<label>From</label><select name="account">${opts()}</select><label>To</label><select name="to">${opts(true)}</select>`
+    ? html`${sl('account', 'From', html`<select id="account" name="account">${opts()}</select>`)}${sl('to', 'To', html`<select id="to" name="to">${opts(true)}</select>`)}`
     : html`${type === 'investment' ? (invs.length
-      ? html`<label>Investment</label><select name="investment">${invs.map((i) => html`<option value="${i.id}" ${sel(i.id === wantInv)}>${i.name}</option>`)}</select>
-<label>What happened</label><select name="subtype"><option value="put_in">Put in (money leaves the account)</option><option value="take_out" ${sel(String(req.query.sub) === 'take_out')}>Take out (maturity, interest, dividend)</option></select>`
-      : html`<p class="err">No investment yet. <a href="/investments/new">Add one first</a>.</p>`) : ''}${type === 'loan' ? (loans.length
-      ? html`<label>Loan</label><select name="loan">${loans.map((l) => html`<option value="${l.id}" ${sel(l.id === wantLoan)}>${l.counterparty} (${l.direction === 'taken' ? 'you owe' : 'owes you'})</option>`)}</select>
-<label>What happened</label><select name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(String(req.query.sub) === 'repayment')}>Repayment</option></select>`
-      : html`<p class="err">No loan yet. <a href="/loans/new">Add one first</a>.</p>`) : ''}<label>${type === 'income' ? 'Into account' : type === 'investment' || type === 'loan' ? 'Account' : 'Paid from'}</label><select name="account">${opts()}</select>
-${type === 'loan' ? '' : html`<label>Category</label><select name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`}`}
-${members.length ? html`<label>Spent by</label><select name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select><div class="muted">Wallet spends are always recorded for the wallet's owner.</div>` : ''}
-<label>Date</label><input name="date" type="date" value="${today()}" required>
-<label>Note (optional)</label><input name="note" maxlength="200">
-<label>Receipt photo (optional)</label><input name="receipt" type="file" accept="image/*">
+      ? html`${sl('investment', 'Investment', html`<select id="investment" name="investment">${invs.map((i) => html`<option value="${i.id}" ${sel(i.id === wantInv)}>${i.name}</option>`)}</select>`)}
+${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="put_in">Put in (money leaves the account)</option><option value="take_out" ${sel(String(req.query.sub) === 'take_out')}>Take out (maturity, interest, dividend)</option></select>`)}`
+      : banner('warn', html`No investment yet. <a href="/investments/new">Add one first</a>.`)) : ''}${type === 'loan' ? (loans.length
+      ? html`${sl('loan', 'Loan', html`<select id="loan" name="loan">${loans.map((l) => html`<option value="${l.id}" ${sel(l.id === wantLoan)}>${l.counterparty} (${l.direction === 'taken' ? 'you owe' : 'owes you'})</option>`)}</select>`)}
+${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(String(req.query.sub) === 'repayment')}>Repayment</option></select>`)}`
+      : banner('warn', html`No loan yet. <a href="/loans/new">Add one first</a>.`)) : ''}${sl('account', type === 'income' ? 'Into account' : type === 'investment' || type === 'loan' ? 'Account' : 'Paid from', html`<select id="account" name="account">${opts()}</select>`)}
+${type === 'loan' ? '' : sl('category', 'Category', html`<select id="category" name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`)}`}
+${members.length ? sl('member', 'Spent by', html`<select id="member" name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select>`, { help: "Wallet spends are always recorded for the wallet's owner." }) : ''}
+${sl('date', 'Date', html`<input id="date" name="date" type="date" value="${today()}" required>`)}
+${sl('note', 'Note', html`<input id="note" name="note" maxlength="200">`, { optional: true })}
+${sl('receipt', 'Receipt photo', html`<input id="receipt" name="receipt" type="file" accept="image/*">`, { optional: true, help: 'JPEG, PNG or WebP, up to 2 MB.' })}</section>
 ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async function(){var f=this.files[0];if(!f||!f.type.startsWith('image/'))return;var b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);c.toBlob(function(x){var d=new DataTransfer();d.items.add(new File([x],'receipt.jpg',{type:'image/jpeg'}));this.files=d.files}.bind(this),'image/jpeg',.7)}</script>`)}
-<div class="actions"><a class="cancel" href="/entries">Cancel</a><button>Save</button></div></form>`);
+<div class="actions"><a class="btn sec" href="/entries">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/entries', label: 'Entries' }, form: true });
   });
 
   app.post('/add', needLogin, (req, res, next) =>
@@ -140,20 +142,21 @@ ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async funct
     )).rows;
     const canVoid = (r: (typeof rows)[number]) =>
       !r.voided_at && (me.isAdmin || (r.created_by === me.memberId && r.lines.every((l: { id: string }) => ['own', 'add_own_edit'].includes(role.get(l.id) ?? ''))));
+    const canAddAny = accs.some((a) => a.status === 'active' && canAdd(a.role));
     page(res, 'Entries', html`<form class="filters" method="get" action="/entries">
-<input type="month" name="month" value="${month}" onchange="this.form.submit()">
-<select name="account" onchange="this.form.submit()"><option value="">All accounts</option>${accs.filter((a) => canSee(a.role)).map((a) => html`<option value="${a.id}" ${sel(a.id === account)}>${a.name}</option>`)}</select></form>
-${rows.length ? '' : html`<p class="muted">No entries this month.</p>`}
-${rows.map((r) => {
+<div class="f"><label class="sr" for="fm">Month</label><input id="fm" type="month" name="month" value="${month}" onchange="this.form.submit()"></div>
+<div class="f"><label class="sr" for="fa">Account</label><select id="fa" name="account" onchange="this.form.submit()"><option value="">All accounts</option>${accs.filter((a) => canSee(a.role)).map((a) => html`<option value="${a.id}" ${sel(a.id === account)}>${a.name}</option>`)}</select></div><noscript><button class="btn sec">Show</button></noscript></form>
+${rows.length ? group(rows.map((r) => {
       const L = r.lines as { name: string; amt: number }[];
       const sign = r.type === 'income' || ((r.type === 'investment' || r.type === 'loan') && L[0]!.amt > 0) ? '+' : r.type === 'expense' || r.type === 'investment' || r.type === 'loan' ? '-' : '';
       const where = r.type === 'transfer' ? `${L[0]!.name} → ${L[1]!.name}` : L[0]!.name;
-      return html`<div class="card row ${r.voided_at ? 'off' : ''}"><div class="lead">${r.type === 'transfer' ? icon('transfer') : catIcon({ icon: r.cat_icon, type: r.type })}<div><b>${r.type === 'transfer' ? 'Transfer' : r.type === 'loan' ? (r.subtype === 'repayment' ? 'Loan repayment' : 'Loan money') : r.cat}</b>${r.inv || r.loan ? html` <span class="tag">${r.inv ?? r.loan}</span>` : ''}
-<div class="muted">${formatDate(r.d)} · ${where}${r.type === 'expense' ? ` · ${r.who}` : ''}${r.note ? ` · ${r.note}` : ''}${r.voided_at ? ' · voided' : ''}</div></div></div>
-<div class="acts">${r.has_receipt ? html`<a class="icon" href="/receipts/${r.id}" target="_blank" aria-label="View receipt" title="View receipt">${icon('paperclip')}</a>` : ''}<b class="${r.type === 'income' ? 'pos' : r.type === 'expense' ? 'neg' : ''}">${sign}${formatPaise(r.amt)}</b>
-${canVoid(r) ? html`<form class="inline" method="post" action="/entries/${r.id}/void" onsubmit="return confirm('Void this entry? It will stop counting in balances.')"><input type="hidden" name="month" value="${month}"><button class="ib" aria-label="Void entry" title="Void">${icon('ban')}</button></form>` : ''}</div></div>`;
-    })}
-<a class="fab" href="/add" aria-label="Add entry" title="Add entry">+</a>`);
+      const title = r.type === 'transfer' ? 'Transfer' : r.type === 'loan' ? (r.subtype === 'repayment' ? 'Loan repayment' : 'Loan money') : r.cat;
+      return html`<div class="lrow ent ${r.voided_at ? 'voided' : ''}"><div class="top"><div class="lead">${r.type === 'transfer' ? icon('transfer') : catIcon({ icon: r.cat_icon, type: r.type })}<div class="who2"><span class="t1">${title}</span>${r.inv || r.loan ? html` <span class="tag">${r.inv ?? r.loan}</span>` : ''}</div></div>
+<span class="num ${r.type === 'income' ? 'pos' : r.type === 'expense' ? 'neg' : ''}">${sign}${formatPaise(r.amt)}</span></div>
+<div class="t2">${formatDate(r.d)} · ${where}${r.type === 'expense' ? ` · ${r.who}` : ''}${r.note ? ` · ${r.note}` : ''}</div>
+${r.voided_at || r.has_receipt || canVoid(r) ? html`<div class="eacts">${r.voided_at ? html`<span class="tag sm g">Voided</span>` : ''}${r.has_receipt ? html`<a class="btn sec sm" href="/receipts/${r.id}" target="_blank">${icon('paperclip')}Receipt</a>` : ''}
+${canVoid(r) ? html`<form class="inline" method="post" action="/entries/${r.id}/void" onsubmit="return confirm('Void this entry? It will stop counting in balances.')"><input type="hidden" name="month" value="${month}"><button class="btn danger sm">${icon('ban')}Void entry</button></form>` : ''}</div>` : ''}</div>`;
+    })) : account ? empty('No entries match this filter', 'Try another month or account.') : empty('No entries this month.', undefined, canAddAny ? { href: '/add', label: 'Add entry' } : undefined)}`, { action: { href: '/add', label: 'Add entry' } });
   });
 
   app.post('/entries/:id/void', needLogin, async (req, res) => {
