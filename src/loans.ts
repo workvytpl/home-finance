@@ -4,7 +4,8 @@ import { canAdd, LOAN_MINE, LOAN_SEE, myAccounts, UserError } from './ledger.ts'
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
-import { html, icon, Raw } from './views.ts';
+import { banner, chip, empty, field, group, html, Raw } from './views.ts';
+import type { Ui2 } from './views.ts';
 
 export type Loan = {
   id: string; direction: 'taken' | 'given'; counterparty: string; total: number; paidBefore: number; repaid: number;
@@ -60,7 +61,7 @@ export async function setLoanStatus(pool: Db, a: Actor, id: string, status: 'act
 
 type Ctx = {
   pool: Db;
-  page: (res: Response, title: string, body: Raw) => unknown;
+  page: (res: Response, title: string, body: Raw, ui2?: Ui2) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   needLogin: RequestHandler;
 };
@@ -69,26 +70,27 @@ export function registerLoans(app: Express, { pool, page, flash, needLogin }: Ct
   const dirTxt = (l: Loan) => (l.direction === 'taken' ? 'You owe' : 'Owes you');
   const state = (l: Loan) => (l.status === 'closed' ? ' · closed' : l.overdue ? ' · overdue' : l.remaining === 0 ? ' · fully repaid' : '');
 
+  const tags = (l: Loan) => (l.status === 'closed' || l.overdue || l.remaining === 0 ? html`<div class="tags">${l.status === 'closed' ? chip('Closed') : ''}${l.status !== 'closed' && l.overdue ? chip('Overdue', 'red') : ''}${l.status !== 'closed' && !l.overdue && l.remaining === 0 ? chip('Fully repaid') : ''}</div>` : '');
+
   app.get('/loans', needLogin, async (_req, res) => {
     const list = await listLoans(pool, res.locals.me);
     const o = outstanding(list);
-    page(res, 'Loans', html`${list.length ? html`<div class="card"><div class="row"><span class="muted">You still owe</span><b>${formatPaise(o.taken)}</b></div>
-<div class="row"><span class="muted">Still owed to you</span><b>${formatPaise(o.given)}</b></div></div>` : html`<p class="muted">No loans yet. Tap + to add one.</p>`}
-${list.map((l) => html`<a class="card row ${l.status === 'closed' ? 'off' : ''}" href="/loans/${l.id}" style="color:inherit;text-decoration:none"><div class="lead">${icon('loan')}<div><b>${l.counterparty}</b>
-<div class="muted">${dirTxt(l)} · ends ${formatDate(l.endDate)}<b class="${l.overdue ? 'neg' : ''}">${state(l)}</b></div></div></div>
-<div style="text-align:right"><b>${formatPaise(l.remaining)}</b><div class="muted">of ${formatPaise(l.total)}</div></div></a>`)}
-<a class="fab" href="/loans/new" aria-label="New loan" title="New loan">+</a>`);
+    page(res, 'Loans', html`${list.length ? html`<section class="sect hero"><div class="trio two"><div><small>You still owe</small><b>${formatPaise(o.taken)}</b></div><div><small>Still owed to you</small><b>${formatPaise(o.given)}</b></div></div></section>
+${group(list.map((l) => html`<a class="lrow" href="/loans/${l.id}"><div class="top"><span class="t1">${l.counterparty}</span><span class="num">${formatPaise(l.remaining)}</span></div>
+<div class="t2">${dirTxt(l)} · ends ${formatDate(l.endDate)}</div><div class="t2">Loan total ${formatPaise(l.total)}</div>${tags(l)}</a>`))}`
+      : empty('No loans yet', 'Add a loan you took or gave to track what is left to repay.', { href: '/loans/new', label: 'New loan' })}`, { action: { href: '/loans/new', label: 'New loan' } });
   });
 
   app.get('/loans/new', needLogin, (_req, res) =>
-    page(res, 'New loan', html`<form method="post" action="/loans"><label>Direction</label><select name="direction"><option value="taken">Loan taken (you owe)</option><option value="given">Loan given (owes you)</option></select>
-<label>Who with</label><input name="who" maxlength="80" required autofocus placeholder="Name or bank">
-<label>Total amount (₹)</label><input name="total" inputmode="decimal" required autocomplete="off">
-<label>Already repaid before using this app (₹, optional)</label><input name="before" inputmode="decimal" autocomplete="off">
-<label>Start date</label><input name="start" type="date" value="${today()}" required><label>End date</label><input name="end" type="date" required>
-<label>Note (optional)</label><input name="note" maxlength="200">
-<p class="muted">Money received or given out, and each repayment, are recorded from the + button (Loan). No interest or EMI is tracked.</p>
-<div class="actions"><a class="cancel" href="/loans">Cancel</a><button>Save</button></div></form>`));
+    page(res, 'New loan', html`<form method="post" action="/loans"><section class="sect">${field({ id: 'direction', label: 'Direction' }, html`<select id="direction" name="direction"><option value="taken">Loan taken (you owe)</option><option value="given">Loan given (owes you)</option></select>`)}
+${field({ id: 'who', label: 'Who with' }, html`<input id="who" name="who" maxlength="80" required autofocus placeholder="Name or bank">`)}
+${field({ id: 'total', label: 'Total amount (₹)' }, html`<input id="total" name="total" inputmode="decimal" required autocomplete="off">`)}
+${field({ id: 'before', label: 'Already repaid before using this app (₹)', optional: true }, html`<input id="before" name="before" inputmode="decimal" autocomplete="off">`)}
+${field({ id: 'start', label: 'Start date' }, html`<input id="start" name="start" type="date" value="${today()}" required>`)}
+${field({ id: 'end', label: 'End date' }, html`<input id="end" name="end" type="date" required>`)}
+${field({ id: 'note', label: 'Note', optional: true }, html`<input id="note" name="note" maxlength="200">`)}</section>
+<p class="hint2">Money received or given out, and each repayment, are recorded from Add entry (Loan). No interest or EMI is tracked.</p>
+<div class="actions"><a class="btn sec" href="/loans">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/loans', label: 'Loans' }, form: true }));
 
   app.post('/loans', needLogin, async (req, res) => {
     const b = req.body, rupees = (k: string) => (String(b[k] ?? '').trim() ? parseRupees(String(b[k])) : 0);
@@ -111,14 +113,15 @@ ${list.map((l) => html`<a class="card row ${l.status === 'closed' ? 'off' : ''}"
     const txns = (await pool.query(
       `select t.txn_date d, t.subtype, t.amount_paise amt, m.name who, t.note from transactions t join members m on m.id = t.created_by
         where t.loan_id = $1 and t.voided_at is null order by t.txn_date desc, t.created_at desc limit 100`, [id])).rows;
-    page(res, l.counterparty, html`<p class="muted">${dirTxt(l)} · ${formatDate(l.startDate)} to ${formatDate(l.endDate)}${state(l)}${l.note ? ` · ${l.note}` : ''}</p>
-<div class="card"><div class="row"><span class="muted">Total</span><b>${formatPaise(l.total)}</b></div>
-<div class="row"><span class="muted">Paid so far${l.paidBefore ? ` (incl. ${formatPaise(l.paidBefore)} before the app)` : ''}</span><b>${formatPaise(l.paid)}</b></div>
-<div class="row"><span class="muted">Remaining</span><b class="${l.overdue ? 'neg' : ''}">${formatPaise(l.remaining)}</b></div></div>
-${l.overdue ? html`<p class="err">The end date has passed and money is still left.</p>` : ''}
-${l.mine && l.status === 'active' ? html`<div class="actions"><a class="cancel" href="/add?type=loan&loan=${l.id}&sub=disburse">${l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</a><a class="cancel" href="/add?type=loan&loan=${l.id}&sub=repayment">Repayment</a></div>` : ''}
-<h2>Money in and out</h2>${txns.length ? txns.map((x) => html`<div class="card row"><div><b>${x.subtype === 'repayment' ? 'Repayment' : l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</b><div class="muted">${formatDate(x.d)} · ${x.who}${x.note ? ` · ${x.note}` : ''}</div></div><b>${formatPaise(x.amt)}</b></div>`) : html`<p class="muted">Nothing recorded yet.</p>`}
-${l.mine ? html`<form method="post" action="/loans/${l.id}/status"><input type="hidden" name="status" value="${l.status === 'active' ? 'closed' : 'active'}"><button class="danger">${l.status === 'active' ? 'Mark as closed' : 'Reopen'}</button></form>` : ''}`);
+    page(res, l.counterparty, html`<div class="tags plain">${chip(dirTxt(l), 'navy')}${l.status === 'closed' ? chip('Closed') : l.overdue ? chip('Overdue', 'red') : l.remaining === 0 ? chip('Fully repaid') : ''}</div>
+<p class="hint2">${formatDate(l.startDate)} to ${formatDate(l.endDate)}${l.note ? ` · ${l.note}` : ''}</p>
+<section class="sect hero"><small>Remaining</small><b class="big num ${l.overdue ? 'neg' : ''}">${formatPaise(l.remaining)}</b></section>
+<div class="group"><div class="kv"><span>Total</span><b class="num">${formatPaise(l.total)}</b></div>
+<div class="kv"><span>Paid so far${l.paidBefore ? ` (incl. ${formatPaise(l.paidBefore)} before the app)` : ''}</span><b class="num">${formatPaise(l.paid)}</b></div></div>
+${l.overdue ? banner('bad', 'The end date has passed and money is still left.') : ''}
+${l.mine && l.status === 'active' ? html`<div class="acts2"><a class="btn sec" href="/add?type=loan&loan=${l.id}&sub=disburse">${l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</a><a class="btn sec" href="/add?type=loan&loan=${l.id}&sub=repayment">Repayment</a></div>` : ''}
+<h2>Money in and out</h2>${txns.length ? group(txns.map((x) => html`<div class="lrow"><div class="top"><span class="t1">${x.subtype === 'repayment' ? 'Repayment' : l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</span><span class="num">${formatPaise(x.amt)}</span></div><div class="t2">${formatDate(x.d)} · ${x.who}${x.note ? ` · ${x.note}` : ''}</div></div>`)) : html`<p class="muted plain">Nothing recorded yet.</p>`}
+${l.mine ? html`<div class="zone"><form method="post" action="/loans/${l.id}/status"><input type="hidden" name="status" value="${l.status === 'active' ? 'closed' : 'active'}"><button class="btn ${l.status === 'active' ? 'danger' : 'sec'}">${l.status === 'active' ? 'Mark as closed' : 'Reopen'}</button></form></div>` : ''}`, { back: { href: '/loans', label: 'Loans' } });
   });
 
   app.post('/loans/:id/status', needLogin, async (req, res) => {
