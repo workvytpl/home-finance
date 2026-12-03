@@ -13,6 +13,7 @@ import { addEntry } from '../src/ledger.ts';
 import { createInvestment, setValue } from '../src/investments.ts';
 import { createLoan } from '../src/loans.ts';
 import { access, actOnNotification, NotFound, createReminder } from '../src/reminders.ts';
+import { enableBudget, setAllocation } from '../src/budgets.ts';
 import { addCashCount, confirmAllowance, saveAllowance } from '../src/wallets.ts';
 
 // Families A and B, each with some data in every table. A is the family the migration made ("My Family").
@@ -43,6 +44,8 @@ async function seed(db: Db, id: string, tag: string): Promise<Fam> {
   // a reminder shared with the member, with one due date, one notification each, and one completed (so every reminder table has a row)
   const reminder = await createReminder(db, o, { name: `${tag}Reminder`, frequency: 'once', start: '2026-12-05', scope: 'selected', members: [{ memberId: member, permission: 'edit' }], clientId: randomUUID() }, '2026-12-03');
   await actOnNotification(db, o, (await one(db, 'select id from reminder_notifications where member_id = $1', [owner])).id, 'complete');
+  await enableBudget(db, o, '2090-01', undefined, '2090-01-05'); // budget tables get a row too (2090: clear of the real calendar)
+  await setAllocation(db, o, { categoryId: cat, effectiveMonth: '2090-01', basePaise: 1000 }, undefined, '2090-01-05');
   return { reminder, id, tag, owner, member, bank, cat, inv, loan, txn, invite };
 }
 
@@ -62,7 +65,8 @@ after(async () => {
 
 const TABLES = ['members', 'invites', 'accounts', 'account_access', 'categories', 'transactions', 'ledger_entries', 'allowance_rules',
   'allowance_confirmations', 'cash_counts', 'investments', 'investment_values', 'loans',
-  'reminders', 'reminder_members', 'reminder_occurrences', 'reminder_notifications', 'reminder_actions'];
+  'reminders', 'reminder_members', 'reminder_occurrences', 'reminder_notifications', 'reminder_actions',
+  'budget_periods', 'budget_allocations', 'budget_audit'];
 const NOT_FAMILY_DATA = ['users', 'sessions', 'password_resets', 'schema_migrations', 'email_verifications', 'email_log', 'starter_categories']; // the short approved list
 
 /** Logs a person in for one family directly (a session row), then fetches pages as them. */
