@@ -1,0 +1,1178 @@
+[
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "wallets-owner",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 238,
+  "page": "wallets-member",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 174,
+  "page": "wallets-negative",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 225,
+  "page": "wallets-lone",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 144,
+  "page": "allowance-edit",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 40,
+  "page": "wallets-owner",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 238,
+  "page": "wallets-member",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 174,
+  "page": "wallets-negative",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 225,
+  "page": "wallets-lone",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 144,
+  "page": "allowance-edit",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "wallets-owner",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 238,
+  "page": "wallets-member",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 197,
+  "page": "wallets-negative",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 225,
+  "page": "wallets-lone",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 164,
+  "page": "allowance-edit",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "wallets-owner",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 238,
+  "page": "wallets-member",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 197,
+  "page": "wallets-negative",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 245,
+  "page": "wallets-lone",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 164,
+  "page": "allowance-edit",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "wallets-owner",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 468,
+  "page": "wallets-member",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 407,
+  "page": "wallets-negative",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 436,
+  "page": "wallets-lone",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 324,
+  "page": "allowance-edit",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "wallets-owner",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 468,
+  "page": "wallets-member",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 407,
+  "page": "wallets-negative",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 436,
+  "page": "wallets-lone",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 324,
+  "page": "allowance-edit",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 39,
+  "page": "wallets-owner",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 468,
+  "page": "wallets-member",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 407,
+  "page": "wallets-negative",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 436,
+  "page": "wallets-lone",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   },
+   {
+    "t": "a.icon:",
+    "h": 33,
+    "w": 33
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 324,
+  "page": "allowance-edit",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:HDFC Savings Accou",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ }
+]

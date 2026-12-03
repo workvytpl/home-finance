@@ -126,6 +126,17 @@ export const ui2css = `{}
 .ui2 .lrow.ent .lead{display:flex;gap:10px;align-items:flex-start;flex:1 1 9rem;min-width:0}.ui2 .lrow.ent .lead svg{margin-top:2px;color:var(--navy)}
 .ui2 .lrow.voided .t1,.ui2 .lrow.voided .num{text-decoration:line-through;color:var(--text2)}
 .ui2 .pos{color:var(--pos)}.ui2 .neg{color:var(--danger)}
+.ui2 .wcard{margin:0 0 16px}.ui2 .whead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 12px}
+.ui2 .whead .lead{flex:1 1 10rem;min-width:0;align-items:flex-start}.ui2 .whead .lead svg{margin-top:3px;color:var(--navy)}
+.ui2 .wcard h2{margin:0;font-size:1.0625rem;overflow-wrap:anywhere}
+.ui2 .wbal small,.ui2 .trio small{display:block;color:var(--text2);font-size:.8125rem;font-weight:500}
+.ui2 .wbal{text-align:right;margin-left:auto}.ui2 .wbal b{display:block;font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere}
+.ui2 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:8px 12px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--border)}
+.ui2 .trio b{display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:.9375rem}
+.ui2 .wcard .bn{margin:12px 0 0}
+.ui2 .wsec{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--border)}.ui2 .wsec h3{margin:0 0 6px;font-size:.8125rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text2)}
+.ui2 .wsec p{margin:0 0 8px;overflow-wrap:anywhere}.ui2 .wsec .f{margin-bottom:12px}.ui2 .wsec form>.btn{width:100%}
+@media(min-width:361px){.ui2 .trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.ui2 .seg a{padding:0 8px;font-size:.875rem}.ui2 .donut{flex-direction:column;align-items:stretch}.ui2 .sect .donut svg{align-self:center}.ui2 .legend{flex:none;width:100%}}
 @media(max-width:699px){.ui2 .metrics.stack{grid-template-columns:1fr}}
 @media(max-width:340px){.ui2 .tabs a{font-size:.65rem;padding:0}}

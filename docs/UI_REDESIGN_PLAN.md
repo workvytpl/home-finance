@@ -237,3 +237,10 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Add entry `/add`: five-type selector, amount first with a rupee sign, shared form fields with optional marks and help, styled receipt control with the 2 MB hint, Save and Cancel in the page flow. Floating plus removed from Entries.
 - Not changed: validation, amount parsing, remembered account, double-tap protection, receipt checks, void and balance rules, transfer defaults, redirect-with-message on errors (typed values are still not kept after an error, as before).
 - New test `test/entries_screens.test.ts` (3 tests): expense, void restores balance, double tap saves once, transfer nets zero, who sees Void, empty states. Evidence in `docs/screenshots-ui-phase-3/`.
+
+## L. Phase 4 result (branch `ui-phase-4`, not pushed)
+
+- Wallets `/wallets`: one card per wallet with name, "(you)" marker and balance first, Given/Logged/Returned beneath, the overspent warning directly under, then a Cash in hand section (last count, leakage or match, count form on your own wallet with "A count does not change your balance") and, for the owner, a Monthly allowance section with labelled buttons: Pay (only when due), Give money, Edit or Set allowance. Same destinations as the old icons. Floating plus replaced by an Add entry button.
+- Allowance edit page uses the shared form fields with a back link.
+- Unchanged: all figures (compared on the same synthetic data for owner, member, overspent and empty wallets), count, leakage, allowance rules and one-tap-pays-once, member visibility.
+- New test `test/wallets_screens.test.ts` (3 tests). Evidence in `docs/screenshots-ui-phase-4/`.

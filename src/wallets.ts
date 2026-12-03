@@ -5,7 +5,8 @@ import { addEntry, UserError } from './ledger.ts';
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
-import { html, icon, Raw } from './views.ts';
+import { banner, chip, empty, field, html, icon, Raw } from './views.ts';
+import type { Ui2 } from './views.ts';
 
 export type Wallet = {
   memberId: string; name: string; accountId: string;
@@ -89,7 +90,7 @@ export async function confirmAllowance(pool: Db, a: Actor, memberId: string, tod
 
 type Ctx = {
   pool: Db;
-  page: (res: Response, title: string, body: Raw) => unknown;
+  page: (res: Response, title: string, body: Raw, ui2?: Ui2) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => void;
   needLogin: RequestHandler;
@@ -111,20 +112,21 @@ export function registerWallets(app: Express, { pool, page, flash, bad, needLogi
   app.get('/wallets', needLogin, async (_req, res) => {
     const me: Actor = res.locals.me;
     const ws = await walletSummary(pool, me);
-    page(res, 'Wallets', html`${ws.map((w) => {
+    page(res, 'Wallets', html`${ws.length ? ws.map((w) => {
       const own = w.memberId === me.memberId, r = w.rule, c = w.count;
-      return html`<div class="card"><div class="row"><div class="lead">${icon('wallet')}<div><b>${w.name}</b>${own ? html` <span class="muted">(you)</span>` : ''}
-<div class="muted">Given ${formatPaise(w.given)} · Logged ${formatPaise(w.logged)} · Returned ${formatPaise(w.returned)}</div></div></div>
-<b class="${w.balance < 0 ? 'neg' : ''}">${formatPaise(w.balance)}</b></div>
-${w.balance < 0 ? html`<p class="err">Overspent: more logged than given.</p>` : ''}
-${c ? html`<p class="muted">Counted ${formatPaise(c.amount)} on ${formatDate(c.on)} · ${c.gap > 0 ? html`<b class="neg">Leakage ${formatPaise(c.gap)}</b>` : c.gap < 0 ? html`<b>${formatPaise(-c.gap)} more than recorded</b>` : html`<b class="pos">Matches</b>`}</p>` : html`<p class="muted">No cash count yet.</p>`}
-${own ? html`<form method="post" action="/wallets/count"><label>Count cash in hand (₹)</label><input name="amount" inputmode="decimal" placeholder="0" required autocomplete="off"><button>Save count</button></form>` : ''}
-${me.isAdmin ? html`<div class="row"><span class="muted">${r ? `${formatPaise(r.amount)} on day ${r.day} from ${r.fromName}${r.active ? '' : ' (off)'}` : 'No monthly allowance'}</span><span class="acts">
-<a class="icon" href="/add?type=transfer&to=${w.accountId}" aria-label="Give money to ${w.name}" title="Give money">${icon('transfer')}</a>
-<a class="icon" href="/wallets/${w.memberId}/allowance" aria-label="Allowance for ${w.name}" title="Monthly allowance">${icon('edit')}</a></span></div>
-${r?.due ? html`<form method="post" action="/wallets/${w.memberId}/confirm"><button>Pay ${formatPaise(r.amount)} allowance for this month</button></form>` : ''}` : ''}</div>`;
-    })}
-<a class="fab" href="/add" aria-label="Add entry" title="Add entry">+</a>`);
+      return html`<article class="sect wcard"><div class="whead"><div class="lead">${icon('wallet')}<h2 class="nm">${w.name}${own ? html` <span class="muted">(you)</span>` : ''}</h2></div>
+<div class="wbal"><small>Balance</small><b class="num ${w.balance < 0 ? 'neg' : ''}">${formatPaise(w.balance)}</b></div></div>
+<div class="trio"><div><small>Given</small><b>${formatPaise(w.given)}</b></div><div><small>Logged</small><b>${formatPaise(w.logged)}</b></div><div><small>Returned</small><b>${formatPaise(w.returned)}</b></div></div>
+${w.balance < 0 ? banner('warn', 'Overspent: more logged than given.') : ''}
+<section class="wsec"><h3>Cash in hand</h3>
+${c ? html`<p>Counted ${formatPaise(c.amount)} on ${formatDate(c.on)} · ${c.gap > 0 ? html`<b class="neg">Leakage ${formatPaise(c.gap)}</b>` : c.gap < 0 ? html`<b>${formatPaise(-c.gap)} more than recorded</b>` : html`<b class="pos">Matches</b>`}</p>` : html`<p class="muted">No cash count yet.</p>`}
+${own ? html`<form method="post" action="/wallets/count">${field({ id: `count-${w.memberId}`, label: 'Count cash in hand (₹)', help: 'A count does not change your balance.' }, html`<input id="count-${w.memberId}" name="amount" inputmode="decimal" placeholder="0" required autocomplete="off">`)}<button class="btn">Save count</button></form>` : ''}</section>
+${me.isAdmin ? html`<section class="wsec"><h3>Monthly allowance</h3>
+<p>${r ? `${formatPaise(r.amount)} on day ${r.day} from ${r.fromName}` : 'No monthly allowance'}${r && !r.active ? html` ${chip('Off', 'g')}` : ''}${r?.due ? html` ${chip('Due this month', 'warn')}` : ''}</p>
+<div class="acts2">${r?.due ? html`<form method="post" action="/wallets/${w.memberId}/confirm"><button class="btn">Pay ${formatPaise(r.amount)} allowance for this month</button></form>` : ''}
+<a class="btn sec" href="/add?type=transfer&to=${w.accountId}">${icon('transfer')}Give money</a>
+<a class="btn sec" href="/wallets/${w.memberId}/allowance">${icon('edit')}${r ? 'Edit allowance' : 'Set allowance'}</a></div></section>` : ''}</article>`;
+    }) : empty('No wallets yet', 'Each member gets a wallet when they are added.')}`, { action: { href: '/add', label: 'Add entry' } });
   });
 
   app.post('/wallets/count', needLogin, (req, res) => {
@@ -141,12 +143,12 @@ ${r?.due ? html`<form method="post" action="/wallets/${w.memberId}/confirm"><but
     if (!w) return void res.status(404).send('Not found');
     const accs = (await pool.query(`select id, name from accounts where kind in ('bank', 'cash') and status = 'active' order by kind, name`)).rows;
     const r = w.rule;
-    page(res, `Allowance for ${w.name}`, html`<p class="muted">Each month the owner taps Pay on the Wallets page once this day has come. Nothing is paid by itself.</p>
-<form method="post" action="/wallets/${id}/allowance"><label>Amount per month (₹)</label><input name="amount" inputmode="decimal" value="${r ? (r.amount / 100).toFixed(2) : ''}" required>
-<label>Day of month (1 to 28)</label><input name="day" type="number" min="1" max="28" value="${r?.day ?? 1}" required>
-<label>Paid from</label><select name="account">${accs.map((a) => html`<option value="${a.id}" ${new Raw(a.id === r?.fromAccountId ? 'selected' : '')}>${a.name}</option>`)}</select>
-<label><input type="checkbox" name="active" value="1" style="width:auto" ${new Raw(!r || r.active ? 'checked' : '')}> Allowance is on</label>
-<div class="actions"><a class="cancel" href="/wallets">Cancel</a><button>Save</button></div></form>`);
+    page(res, `Allowance for ${w.name}`, html`<p class="hint2">Each month the owner taps Pay on the Wallets page once this day has come. Nothing is paid by itself.</p>
+<form method="post" action="/wallets/${id}/allowance"><section class="sect">${field({ id: 'amount', label: 'Amount per month (₹)' }, html`<input id="amount" name="amount" inputmode="decimal" value="${r ? (r.amount / 100).toFixed(2) : ''}" required>`)}
+${field({ id: 'day', label: 'Day of month (1 to 28)' }, html`<input id="day" name="day" type="number" min="1" max="28" value="${r?.day ?? 1}" required>`)}
+${field({ id: 'account', label: 'Paid from' }, html`<select id="account" name="account">${accs.map((a) => html`<option value="${a.id}" ${new Raw(a.id === r?.fromAccountId ? 'selected' : '')}>${a.name}</option>`)}</select>`)}
+<label class="opt"><input type="checkbox" name="active" value="1" ${new Raw(!r || r.active ? 'checked' : '')}> Allowance is on</label></section>
+<div class="actions"><a class="btn sec" href="/wallets">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/wallets', label: 'Wallets' }, form: true });
   });
 
   app.post('/wallets/:id/allowance', needAdmin, (req, res) => {
