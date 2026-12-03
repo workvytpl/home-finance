@@ -1,4 +1,5 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import type { NextFunction, Request, Response } from 'express';
 import { familyDb, inFamily, requestDb } from './db.ts';
 import type { Pool } from './db.ts';
@@ -38,6 +39,8 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   const secure = appUrl.startsWith('https');
   const app = express();
   app.disable('x-powered-by');
+  // Inter font files come from the @fontsource/inter package, served by the app itself (no outside requests). File names never change, so cache for a year.
+  app.use('/fonts', express.static(fileURLToPath(new URL('../node_modules/@fontsource/inter/files', import.meta.url)), { maxAge: '365d', immutable: true, index: false }));
   app.use(express.urlencoded({ extended: false }));
   app.get('/healthz', async (_req, res) => { // for the Docker/Coolify health check: app up and database reachable
     try { await raw.query('select 1'); res.type('text').send('ok'); } catch { res.status(503).type('text').send('database down'); }

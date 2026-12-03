@@ -26,3 +26,23 @@ test('the app is called VeeduPay on the login page and in email subjects and bod
     await pool.end();
   }
 });
+
+test('the Inter font is served by the app itself, with long cache, and the page CSS points at it', async () => {
+  const pool = await testPool();
+  const server = createApp({ pool: pool.app, send: async () => {}, appUrl: 'http://x.test', receiptsDir: '.' }).listen(0);
+  try {
+    const base = `http://localhost:${(server.address() as { port: number }).port}`;
+    const login = await (await fetch(`${base}/login`)).text();
+    for (const w of [400, 500, 600, 700]) {
+      assert.match(login, new RegExp(`url\\(/fonts/inter-latin-${w}-normal\\.woff2\\)`));
+      const r = await fetch(`${base}/fonts/inter-latin-${w}-normal.woff2`);
+      assert.equal(r.status, 200);
+      assert.match(r.headers.get('cache-control') ?? '', /max-age=31536000.*immutable/);
+      assert.ok((await r.arrayBuffer()).byteLength > 1000);
+    }
+    assert.doesNotMatch(login, /googleapis|gstatic/);
+  } finally {
+    server.close();
+    await pool.end();
+  }
+});
