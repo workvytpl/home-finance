@@ -24,8 +24,9 @@ Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = 
 | Table | Columns | Notes |
 |---|---|---|
 | `users` | id, email (unique), password_hash, email_verified_at?, created_at | One per login |
-| `members` | id, name, is_admin, user_id? (unique, fk users), active | A person in the household. user_id is empty only until the invite is accepted; every member has a login (DECIDED). Exactly one admin (DECIDED) |
+| `members` | id, name, phone?, date_of_birth?, is_admin, user_id? (unique, fk users), active | A person in the household. user_id is empty only until the invite is accepted; every member has a login (DECIDED). Exactly one admin (DECIDED). Phone and date of birth are optional, edited by the member on their own profile (DECIDED) |
 | `invites` | id, email, member_id (fk), token_hash, expires_at, accepted_at?, invited_by (fk members) | Sign-up only works with a valid invite. Token stored hashed |
+| `password_resets` | id, user_id (fk), token_hash (unique), expires_at, used_at?, created_at | Forgot password. One-time link, 60 minutes, only the hash is stored; asking again voids older links; using it ends all the user's sessions |
 | `sessions` | token_hash (pk), user_id (fk), expires_at, created_at | Decided in Setup: random cookie token, only its hash is stored, 30 days. No login library; passwords use scrypt |
 
 ### Accounts and access

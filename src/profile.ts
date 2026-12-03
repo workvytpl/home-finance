@@ -1,0 +1,148 @@
+import type { Express, RequestHandler, Response } from 'express';
+import type { Pool } from './db.ts';
+import type { Mailer } from './mail.ts';
+import { hashPassword, hashToken, newToken } from './auth.ts';
+import { formatDate } from './money.ts';
+import { html, Raw, wordmark } from './views.ts';
+
+export class ProfileError extends Error {}
+
+/** "25/12/1990" -> "1990-12-25"; null if not a real past date. */
+export function parseDate(s: string): string | null {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim());
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[3]!, +m[2]! - 1, +m[1]!));
+  const ok = d.getUTCDate() === +m[1]! && d.getUTCMonth() === +m[2]! - 1 && d.getUTCFullYear() === +m[3]!;
+  return ok && d <= new Date() && +m[3]! >= 1900 ? d.toISOString().slice(0, 10) : null;
+}
+
+/** Edits only the member whose id is given (the caller passes the logged-in member, never an id from the form). */
+export async function updateProfile(pool: Pool, memberId: string, name: string, phone: string, dob: string): Promise<void> {
+  name = name.trim();
+  phone = phone.trim();
+  if (!name || name.length > 80) throw new ProfileError('Enter your first name.');
+  if (phone && !/^\+?[0-9 -]{7,20}$/.test(phone)) throw new ProfileError('Phone number looks wrong. Use digits, like 98765 43210.');
+  const iso = dob.trim() ? parseDate(dob) : null;
+  if (dob.trim() && !iso) throw new ProfileError('Date of birth must be a real date like 25/12/1990.');
+  const c = await pool.connect();
+  try {
+    await c.query('begin');
+    await c.query('update members set name = $2, phone = $3, date_of_birth = $4 where id = $1', [memberId, name, phone || null, iso]);
+    await c.query(`update accounts set name = $2 where member_id = $1 and kind = 'wallet'`, [memberId, `${name} wallet`]);
+    await c.query('commit');
+  } catch (e) {
+    await c.query('rollback');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
+export const RESET_MINUTES = 60;
+
+/** Sender for the reset link. Zoho is not set up yet: for now the link is also written to the server console. */
+export async function sendResetLink(send: Mailer, to: string, link: string): Promise<void> {
+  console.log(`[password reset] ${to}: ${link}`);
+  await send(to, 'Reset your HMS password', html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
+<p>${new Raw(wordmark)}</p><p>Open the link to choose a new password. It works once and expires in ${RESET_MINUTES} minutes. If you did not ask for this, ignore this email.</p>
+<p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Reset password</a></p></div>`.s);
+}
+
+/** Does nothing visible for unknown emails (the caller gives the same answer either way). */
+export async function requestReset(pool: Pool, send: Mailer, appUrl: string, email: string): Promise<void> {
+  const u = (await pool.query(
+    `select u.id, u.email from users u join members m on m.user_id = u.id
+      where u.email = $1 and u.email_verified_at is not null and m.active`, [email.trim().toLowerCase()])).rows[0];
+  if (!u) return;
+  const token = newToken();
+  await pool.query('update password_resets set used_at = now() where user_id = $1 and used_at is null', [u.id]);
+  await pool.query(`insert into password_resets (user_id, token_hash, expires_at) values ($1, $2, now() + make_interval(mins => $3))`,
+    [u.id, hashToken(token), RESET_MINUTES]);
+  await sendResetLink(send, u.email, `${appUrl}/reset/${token}`);
+}
+
+export const resetValid = async (pool: Pool, token: string): Promise<boolean> =>
+  !!(await pool.query('select 1 from password_resets where token_hash = $1 and used_at is null and expires_at > now()', [hashToken(token)])).rowCount;
+
+/** Sets the new password if the link is valid, marking it used in the same statement. Logs the user out everywhere. */
+export async function resetPassword(pool: Pool, token: string, pw: string): Promise<boolean> {
+  if (pw.length < 8) throw new ProfileError('Password must be at least 8 characters.');
+  const hash = await hashPassword(pw);
+  const c = await pool.connect();
+  try {
+    await c.query('begin');
+    const r = await c.query(
+      `update password_resets set used_at = now() where token_hash = $1 and used_at is null and expires_at > now() returning user_id`, [hashToken(token)]);
+    if (!r.rowCount) { await c.query('rollback'); return false; }
+    await c.query('update users set password_hash = $2 where id = $1', [r.rows[0].user_id, hash]);
+    await c.query('delete from sessions where user_id = $1', [r.rows[0].user_id]);
+    await c.query('commit');
+    return true;
+  } catch (e) {
+    await c.query('rollback');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
+type Ctx = {
+  pool: Pool; send: Mailer; appUrl: string;
+  page: (res: Response, title: string, body: Raw) => unknown;
+  flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
+  bad: (res: Response, back: string, msg: string) => unknown;
+  needLogin: RequestHandler;
+};
+
+export function registerProfile(app: Express, { pool, send, appUrl, page, flash, bad, needLogin }: Ctx) {
+  app.get('/profile', needLogin, async (_req, res) => {
+    const m = (await pool.query(
+      `select m.name, m.phone, m.date_of_birth::text dob, u.email from members m join users u on u.id = m.user_id where m.id = $1`, [res.locals.me.memberId])).rows[0];
+    page(res, 'My profile', html`<form class="card" method="post" action="/profile"><label>First name</label><input name="name" value="${m.name}" maxlength="80" required>
+<label>Phone number</label><input name="phone" type="tel" value="${m.phone ?? ''}" maxlength="20" autocomplete="tel">
+<label>Date of birth (DD/MM/YYYY)</label><input name="dob" value="${m.dob ? formatDate(m.dob) : ''}" placeholder="25/12/1990" inputmode="numeric" maxlength="10">
+<label>Email</label><input value="${m.email}" disabled><button>Save</button></form>`);
+  });
+
+  app.post('/profile', needLogin, async (req, res) => {
+    try {
+      await updateProfile(pool, res.locals.me.memberId, String(req.body.name ?? ''), String(req.body.phone ?? ''), String(req.body.dob ?? ''));
+    } catch (e) {
+      if (e instanceof ProfileError) return bad(res, '/profile', e.message);
+      throw e;
+    }
+    flash(res, 'ok', 'Profile saved.');
+    res.redirect('/profile');
+  });
+
+  app.get('/forgot', (_req, res) => page(res, 'Forgot password', html`<p class="muted">Enter your email. If it has a login, we send a link to choose a new password.</p>
+<form method="post"><label>Email</label><input name="email" type="email" required autocomplete="username"><button>Send reset link</button></form>
+<p><a href="/login">← Back to log in</a></p>`));
+
+  app.post('/forgot', async (req, res) => {
+    // Same answer whether or not the email exists; a mail failure must not reveal it either.
+    await requestReset(pool, send, appUrl, String(req.body.email ?? '')).catch((e) => console.error('reset email failed', e));
+    flash(res, 'ok', 'If that email has a login, a reset link is on its way. It expires in 60 minutes.');
+    res.redirect('/login');
+  });
+
+  app.get('/reset/:token', async (req, res) => {
+    if (!(await resetValid(pool, String(req.params.token)))) return bad(res, '/forgot', 'This reset link is invalid, used or expired. Ask for a new one.');
+    page(res, 'Choose a new password', html`<form method="post"><label>New password (at least 8 characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password">
+<label>Repeat password</label><input name="password2" type="password" minlength="8" required autocomplete="new-password"><button>Save password</button></form>`);
+  });
+
+  app.post('/reset/:token', async (req, res) => {
+    const back = `/reset/${encodeURIComponent(String(req.params.token))}`;
+    const pw = String(req.body.password ?? '');
+    if (pw !== req.body.password2) return bad(res, back, 'Passwords must match.');
+    try {
+      if (!(await resetPassword(pool, String(req.params.token), pw))) return bad(res, '/forgot', 'This reset link is invalid, used or expired. Ask for a new one.');
+    } catch (e) {
+      if (e instanceof ProfileError) return bad(res, back, e.message);
+      throw e;
+    }
+    flash(res, 'ok', 'Password changed. Log in with your new password.');
+    res.redirect('/login');
+  });
+}

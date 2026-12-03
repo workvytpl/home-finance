@@ -134,7 +134,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
     me
       ? html`<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
 <div class="menu"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>`}<hr>
-${link('/summary', 'Summary', 'chart')}${
+${link('/profile', 'My profile', 'members')}${link('/summary', 'Summary', 'chart')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }<hr><form method="post" action="/logout"><button>Log out</button></form></div></details>`
       : ''
