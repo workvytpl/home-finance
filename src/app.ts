@@ -1,0 +1,412 @@
+import express from 'express';
+import { fileURLToPath } from 'node:url';
+import type { NextFunction, Request, Response } from 'express';
+import { familyDb, inFamily, requestDb } from './db.ts';
+import type { Pool } from './db.ts';
+import type { Mailer } from './mail.ts';
+import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
+import { addExistingUser, createMember, grant, sendInvite, today } from './people.ts';
+import { formatPaise, parseRupees } from './money.ts';
+import { balances, canSee, dashboard, myAccounts } from './ledger.ts';
+import { bars, COLORS, donut } from './charts.ts';
+import { registerEntries } from './entries.ts';
+import { registerWallets } from './wallets.ts';
+import { registerProfile } from './profile.ts';
+import { registerSignup } from './signup.ts';
+import { myFamilies, registerFamilies } from './families.ts';
+import { LimitError } from './limits.ts';
+import { registerSummary } from './summary.ts';
+import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
+import { listLoans, outstanding, registerLoans } from './loans.ts';
+import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
+import type { Me } from './views.ts';
+
+const ROLES = { view: 'View only', add: 'Add entries', add_own_edit: 'Add and edit own' } as const;
+const TYPES = ['income', 'expense', 'investment', 'loan'] as const;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const cookies = (req: Request): Record<string, string> =>
+  Object.fromEntries(
+    (req.headers.cookie ?? '').split(';').map((c) => c.trim()).filter(Boolean).map((c) => {
+      const i = c.indexOf('=');
+      return [c.slice(0, i), decodeURIComponent(c.slice(i + 1))];
+    }),
+  );
+
+export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; receiptsDir: string }) {
+  const { pool: raw, send, appUrl } = deps; // raw: the app-role pool, only for the lookups that happen before a family is known
+  const pool = requestDb(raw); // everything else goes through this, scoped to the request's active family
+  const secure = appUrl.startsWith('https');
+  const app = express();
+  app.disable('x-powered-by');
+  // Inter font files come from the @fontsource/inter package, served by the app itself (no outside requests). File names never change, so cache for a year.
+  app.use('/fonts', express.static(fileURLToPath(new URL('../node_modules/@fontsource/inter/files', import.meta.url)), { maxAge: '365d', immutable: true, index: false }));
+  app.use(express.urlencoded({ extended: false }));
+  app.get('/healthz', async (_req, res) => { // for the Docker/Coolify health check: app up and database reachable
+    try { await raw.query('select 1'); res.type('text').send('ok'); } catch { res.status(503).type('text').send('database down'); }
+  });
+
+  const cookieOpts = { httpOnly: true, sameSite: 'lax', secure } as const;
+  const flash = (res: Response, kind: 'ok' | 'err', msg: string) =>
+    res.cookie('flash', `${kind}:${msg}`, { ...cookieOpts, maxAge: 60_000 });
+  const page = (res: Response, title: string, body: Raw) =>
+    res.send(layout(res.locals.me, title, body, res.locals.flash, res.req.path));
+  const bad = (res: Response, back: string, msg: string) => {
+    flash(res, 'err', msg);
+    res.redirect(back);
+  };
+  const startSession = async (res: Response, userId: string, familyId: string | null) => {
+    const token = newToken();
+    await raw.query(`insert into sessions (token_hash, user_id, family_id, expires_at) values ($1, $2, $3, now() + interval '30 days')`, [hashToken(token), userId, familyId]);
+    res.cookie('sid', token, { ...cookieOpts, maxAge: 30 * 86400_000 });
+  };
+
+  // who is logged in + one-shot flash message
+  app.use(async (req, res, next) => {
+    const c = cookies(req);
+    if (c.flash) {
+      res.locals.flash = c.flash;
+      res.clearCookie('flash');
+    }
+    if (c.sid) {
+      // The session says which family is active. The member row is read inside that family only.
+      const s = (await raw.query('select user_id, family_id from sessions where token_hash = $1 and expires_at > now()', [hashToken(c.sid)])).rows[0];
+      if (s) {
+        const member = async (f: string | null) => f ? (await familyDb(raw, f).query('select id, name, is_admin from members where user_id = $1 and active', [s.user_id])).rows[0] : undefined;
+        let fid: string | null = s.family_id, r = await member(fid);
+        // No family yet, or no longer a member of it (left, removed): fall back to the last family used, else the welcome page.
+        if (!r) { fid = (await raw.query('select login_family($1) id', [s.user_id])).rows[0].id; r = await member(fid); }
+        if (r && fid !== s.family_id) await raw.query('update sessions set family_id = $1 where token_hash = $2', [fid, hashToken(c.sid)]);
+        res.locals.user = { userId: s.user_id };
+        res.locals.sessionHash = hashToken(c.sid);
+        if (r) {
+          const families = await myFamilies(raw, s.user_id);
+          res.locals.me = { userId: s.user_id, familyId: fid!, memberId: r.id, name: r.name, isAdmin: r.is_admin, familyName: families.find((f) => f.family_id === fid)?.name ?? '', families } satisfies Me;
+          return inFamily(fid!, next);
+        }
+      }
+    }
+    next();
+  });
+  const needLogin = (_: Request, res: Response, next: NextFunction) => (res.locals.me ? next() : res.redirect(res.locals.user ? '/welcome' : '/login'));
+  const needUser = (_: Request, res: Response, next: NextFunction) => (res.locals.user ? next() : res.redirect('/login'));
+  const needAdmin = (req: Request, res: Response, next: NextFunction) =>
+    !res.locals.me ? res.redirect(res.locals.user ? '/welcome' : '/login') : res.locals.me.isAdmin ? next()
+      : void res.status(403).send(layout(res.locals.me, 'Not allowed', html`<p>Only the owner can open this page.</p>`));
+
+  // ---------- login / invite ----------
+  app.get('/login', (req, res) =>
+    res.locals.user ? res.redirect('/') : page(res, 'Log in', html`
+<form method="post" action="/login"><label>Email</label><input name="email" type="email" required autocomplete="username">
+<label>Password</label><input name="password" type="password" required autocomplete="current-password"><button>Log in</button></form>
+<a class="alt" href="/forgot">Forgot password?</a>
+<a class="alt" href="/signup">New here? Sign up</a>`));
+
+  app.post('/login', async (req, res) => {
+    const row = (await raw.query(
+      `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`,
+      [String(req.body.email ?? '').trim().toLowerCase()],
+    )).rows[0];
+    if (!row || !(await verifyPassword(String(req.body.password ?? ''), row.password_hash))) return bad(res, '/login', 'Wrong email or password.');
+    await startSession(res, row.id, row.family_id);
+    res.redirect('/');
+  });
+
+  app.post('/logout', async (req, res) => {
+    const sid = cookies(req).sid;
+    if (sid) await pool.query('delete from sessions where token_hash = $1', [hashToken(sid)]);
+    res.clearCookie('sid');
+    res.redirect('/login');
+  });
+
+  const findInvite = async (token: string) =>
+    (await raw.query('select * from find_invite($1)', [hashToken(token)])).rows[0];
+
+  app.get('/invite/:token', async (req, res) => {
+    const inv = await findInvite(String(req.params.token));
+    if (!inv) return void res.status(404).send(layout(undefined, 'Invite not valid', html`<p>This invite link is invalid, used or expired. Ask the owner to send a new one.</p>`));
+    page(res, 'Set your password', html`<p>Welcome ${inv.name}. Your email <b>${inv.email}</b> is confirmed by opening this link.</p>
+<form method="post"><label>Password (at least 8 characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password">
+<label>Repeat password</label><input name="password2" type="password" minlength="8" required autocomplete="new-password"><button>Create my login</button></form>`);
+  });
+
+  app.post('/invite/:token', async (req, res) => {
+    const back = `/invite/${encodeURIComponent(String(req.params.token))}`;
+    const pw = String(req.body.password ?? '');
+    if (pw.length < 8 || pw !== req.body.password2) return bad(res, back, 'Passwords must match and be at least 8 characters.');
+    const hash = await hashPassword(pw);
+    const found = await findInvite(String(req.params.token));
+    if (!found) return bad(res, back, 'This invite is no longer valid.');
+    const c = await familyDb(raw, found.family_id).connect();
+    let userId: string;
+    try {
+      await c.query('begin');
+      const inv = (await c.query(
+        `select id, email, member_id from invites where token_hash = $1 and accepted_at is null and expires_at > now() for update`,
+        [hashToken(String(req.params.token))],
+      )).rows[0];
+      if (!inv) { await c.query('rollback'); return bad(res, back, 'This invite is no longer valid.'); }
+      // an abandoned, unverified sign-up for this address is taken over; a verified login is not (that person logs in instead)
+      const u = await c.query(`insert into users (email, password_hash, email_verified_at) values ($1, $2, now())
+        on conflict (email) do update set password_hash = excluded.password_hash, email_verified_at = now() where users.email_verified_at is null returning id`, [inv.email, hash]);
+      if (!u.rowCount) { await c.query('rollback'); return bad(res, back, 'This email already has a login.'); }
+      userId = u.rows[0].id;
+      await c.query('update members set user_id = $1 where id = $2', [userId, inv.member_id]);
+      await c.query('update invites set accepted_at = now() where id = $1', [inv.id]);
+      await c.query('commit');
+    } catch (e) {
+      await c.query('rollback');
+      if ((e as { code?: string }).code === '23505') return bad(res, back, 'This email already has a login.');
+      throw e;
+    } finally {
+      c.release();
+    }
+    await startSession(res, userId, found.family_id);
+    res.redirect('/');
+  });
+
+  // ---------- home: accounts I can see ----------
+  app.get('/', needLogin, async (req, res) => {
+    const me: Me = res.locals.me;
+    const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(String(req.query.month)) ? String(req.query.month) : today().slice(0, 7);
+    const d = await dashboard(pool, me, month);
+    const accs = (await myAccounts(pool, me)).filter((a) => a.status === 'active');
+    const bal = await balances(pool, accs.map((a) => a.id));
+    const invTotal = totalReturns(await listInvestments(pool, me));
+    const loans = outstanding(await listLoans(pool, me));
+    const stat = (label: string, ic: 'income' | 'expense' | 'investment' | 'loan', v: number, color: string, soon = '') =>
+      html`<div class="stat" style="--c:${color}"><span class="k">${icon(ic)}${label}</span><b>${formatPaise(v)}</b>${soon ? html`<small>${soon}</small>` : ''}</div>`;
+    const topCat = d.categories[0]?.total ?? 1;
+    page(res, `Hello, ${me.name}`, html`<form method="get" action="/"><input type="month" name="month" value="${month}" onchange="this.form.submit()"></form>
+<div class="stats">${stat('Income', 'income', d.income, COLORS.income)}${stat('Expense', 'expense', d.expense, COLORS.expense)}
+${stat('Investment', 'investment', d.investment, COLORS.investment, `Value now ${formatPaise(invTotal.current)}`)}${stat('Loan', 'loan', loans.taken, COLORS.loan, `You owe. Owed to you ${formatPaise(loans.given)}`)}</div>
+<p class="muted">Totals come from entries you can see. Transfers are not counted as income or expense.</p>
+<h2>Where the month went</h2><div class="card">${donut([
+      { label: 'Income', value: d.income, color: COLORS.income }, { label: 'Expense', value: d.expense, color: COLORS.expense },
+      { label: 'Investment', value: Math.max(0, d.investment), color: COLORS.investment }])}</div>
+<h2>Last 6 months</h2><div class="card">${bars(d.series)}</div>
+<h2>Expense by category</h2><div class="card">${d.categories.length ? d.categories.map((c) => html`<div class="hbar"><div class="t">${catIcon({ icon: c.icon, type: 'expense' })}${c.name}<b>${formatPaise(c.total)}</b></div>
+<div class="tr"><i style="width:${Math.max(2, Math.round((c.total / topCat) * 100))}%"></i></div></div>`) : html`<p class="muted">No expenses in this month.</p>`}</div>
+<h2>Accounts</h2>${accs.map((a) => {
+      const b = bal.get(a.id) ?? 0;
+      return html`<div class="card row"><div class="lead">${icon(a.kind as 'bank')}<div><b>${a.name}</b>
+<div class="muted">${a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
+<div class="${canSee(a.role) && b < 0 ? 'neg' : ''}">${canSee(a.role) ? formatPaise(b) : '—'}</div></div>`;
+    })}
+<a class="fab" href="/add" aria-label="Add entry" title="Add entry">+</a>`);
+  });
+
+  // ---------- members (owner) ----------
+  app.get('/members', needAdmin, async (_req, res) => {
+    const rows = (await pool.query(
+      `select m.id, m.name, m.is_admin, m.user_id, u.email,
+              (select email from invites i where i.member_id = m.id and i.accepted_at is null order by expires_at desc limit 1) pending_email
+         from members m left join users u on u.id = m.user_id order by m.is_admin desc, m.name`,
+    )).rows;
+    const accs = (await pool.query(`select id, name from accounts where kind <> 'wallet' and status = 'active' order by name`)).rows;
+    page(res, 'Members', html`${rows.map((m) => html`<div class="card row"><div><b>${m.name}</b> ${m.is_admin ? html`<span class="tag">Owner</span>` : ''}
+<div class="muted">${m.email ?? m.pending_email ?? ''} · ${m.user_id ? 'Active' : 'Invite pending'}</div></div>
+${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.id}/resend"><button class="link">Resend invite</button></form>`}</div>`)}
+<h2>Invite a member</h2><form method="post" action="/members/invite"><label>Name (in this family)</label><input name="name" maxlength="80" required>
+<label>Email</label><input name="email" type="email" required>
+${accs.length ? html`<p class="muted">Accounts they can use:</p>${accs.map((a) => html`<label>${a.name}</label><select name="role_${a.id}"><option value="">No access</option>${
+  Object.entries(ROLES).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>`)}` : ''}<button>Send invite</button></form>
+<p class="muted">If the email already has a login, the person is added at once and gets an email. Otherwise they get a link to set a password. Each member also gets their own wallet.</p>`);
+  });
+
+  app.post('/members/invite', needAdmin, async (req, res) => {
+    const name = String(req.body.name ?? '').trim().slice(0, 80);
+    const email = String(req.body.email ?? '').trim().toLowerCase();
+    if (!name || !EMAIL.test(email)) return bad(res, '/members', 'Enter a name and a valid email.');
+    // only this family's own bank and cash accounts can be granted (the family lock hides all others)
+    const access = (await pool.query(`select id from accounts where kind <> 'wallet' and status = 'active'`)).rows
+      .filter((a) => req.body[`role_${a.id}`] in ROLES).map((a) => ({ accountId: a.id as string, role: String(req.body[`role_${a.id}`]) }));
+    const user = (await raw.query('select id from users where email = $1 and email_verified_at is not null', [email])).rows[0];
+    if (user) {
+      if ((await pool.query('select 1 from members where user_id = $1 and active', [user.id])).rowCount) return bad(res, '/members', 'That person is already in this family.');
+      try {
+        await addExistingUser(pool, send, appUrl, res.locals.me.familyName, user.id, email, name, access);
+      } catch (e) {
+        if (e instanceof LimitError) return bad(res, '/members', `${email} was not added (${e.message})`);
+        return bad(res, '/members', `${name} was added, but the email could not be sent.`);
+      }
+      flash(res, 'ok', `${name} was added to the family and has been emailed.`);
+      return res.redirect('/members');
+    }
+    if ((await pool.query(`select 1 from invites where email = $1 and accepted_at is null and expires_at > now()`, [email])).rowCount)
+      return bad(res, '/members', 'That email already has a pending invite.');
+    const id = await createMember(pool, name, false);
+    await grant(pool, id, access);
+    try {
+      await sendInvite(pool, send, appUrl, id, email, res.locals.me.memberId);
+    } catch (e) {
+      return bad(res, '/members', `${name} was added but the email was not sent${e instanceof LimitError ? ` (${e.message})` : ''}. Use "Resend invite".`);
+    }
+    flash(res, 'ok', `Invite sent to ${email}.`);
+    res.redirect('/members');
+  });
+
+  app.post('/members/:id/resend', needAdmin, async (req, res) => {
+    const email = (await pool.query(
+      `select i.email from invites i join members m on m.id = i.member_id
+        where m.id = $1 and m.user_id is null and i.accepted_at is null order by i.expires_at desc limit 1`, [String(req.params.id)])).rows[0]?.email;
+    if (!email) return bad(res, '/members', 'Nothing to resend.');
+    try {
+      await sendInvite(pool, send, appUrl, String(req.params.id), email, res.locals.me.memberId);
+      flash(res, 'ok', `Invite sent again to ${email}.`);
+    } catch (e) {
+      flash(res, 'err', e instanceof LimitError ? e.message : 'The email could not be sent.');
+    }
+    res.redirect('/members');
+  });
+
+  // ---------- accounts (owner) ----------
+  const pencil = icon('edit');
+  const actions = (cancel: string) => html`<div class="actions"><a class="cancel" href="${cancel}">Cancel</a><button>Save</button></div>`;
+  app.get('/accounts', needAdmin, async (_req, res) => {
+    const rows = (await pool.query('select id, name, kind, status from accounts order by kind, name')).rows;
+    const bal = await balances(pool);
+    for (const r of rows) r.p = bal.get(r.id) ?? 0;
+    page(res, 'Accounts', html`${rows.map((a) => html`<div class="card row"><div class="lead">${icon(a.kind)}<div><b>${a.name}</b> ${a.status === 'closed' ? html`<span class="muted">(closed)</span>` : ''}
+<div class="muted">${a.kind}</div></div></div><div class="row"><span class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span>
+<a class="icon" href="/accounts/${a.id}" aria-label="Edit ${a.name}" title="Edit">${pencil}</a></div></div>`)}
+<a class="fab" href="/accounts/new" aria-label="New account" title="New account">+</a>`);
+  });
+
+  app.get('/accounts/new', needAdmin, (_req, res) =>
+    page(res, 'New account', html`<form method="post" action="/accounts"><label>Name</label><input name="name" maxlength="80" required autofocus>
+<label>Type</label><select name="kind"><option value="bank">Bank account</option><option value="cash">Cash</option></select>
+<label>Opening balance (₹, can be negative)</label><input name="opening" inputmode="decimal" value="0" required>
+${actions('/accounts')}</form>`));
+
+  app.post('/accounts', needAdmin, async (req, res) => {
+    const name = String(req.body.name ?? '').trim().slice(0, 80);
+    const opening = parseRupees(String(req.body.opening ?? ''));
+    if (!name || !['bank', 'cash'].includes(req.body.kind) || opening === null)
+      return bad(res, '/accounts/new', 'Enter a name and an amount like 1,25,000.50.');
+    await pool.query('insert into accounts (name, kind, opening_balance_paise, opening_date) values ($1, $2, $3, $4)', [name, req.body.kind, opening, today()]);
+    flash(res, 'ok', 'Account created.');
+    res.redirect('/accounts');
+  });
+
+  app.get('/accounts/:id', needAdmin, async (req, res) => {
+    const acc = (await pool.query('select * from accounts where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
+    if (!acc) return void res.status(404).send(layout(res.locals.me, 'Not found', html`<p>No such account.</p>`));
+    const members = (await pool.query(
+      `select m.id, m.name, ac.role from members m left join account_access ac on ac.member_id = m.id and ac.account_id = $1
+        where not m.is_admin order by m.name`, [acc.id])).rows;
+    page(res, acc.name, html`${acc.kind === 'wallet' ? html`<p>This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>` : html`
+<form class="card" method="post" action="/accounts/${acc.id}/edit"><label>Name</label><input name="name" value="${acc.name}" maxlength="80" required>
+<label>Opening balance (₹, can be negative)</label><input name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required>
+<button>Save</button></form>
+<h2>Who can use this account</h2><form class="card" method="post" action="/accounts/${acc.id}/access">
+${members.length ? members.map((m) => html`<label>${m.name}</label><select name="role_${m.id}"><option value="">No access</option>${
+  Object.entries(ROLES).map(([k, v]) => html`<option value="${k}" ${m.role === k ? new Raw('selected') : ''}>${v}</option>`)}</select>`)
+  : html`<p class="muted">No members yet. Invite someone first.</p>`}<button>Save access</button></form>
+<form method="post" action="/accounts/${acc.id}/status"><input type="hidden" name="status" value="${acc.status === 'active' ? 'closed' : 'active'}">
+<button class="danger">${acc.status === 'active' ? 'Close account' : 'Reopen account'}</button></form>`}
+<p><a href="/accounts">← All accounts</a></p>`);
+  });
+
+  app.post('/accounts/:id/edit', needAdmin, async (req, res) => {
+    const id = String(req.params.id);
+    const name = String(req.body.name ?? '').trim().slice(0, 80);
+    const opening = parseRupees(String(req.body.opening ?? ''));
+    if (!(await walletGuard(id)) || !name || opening === null) return bad(res, `/accounts/${id}`, 'Enter a name and an amount like 1,25,000.50.');
+    await pool.query('update accounts set name = $1, opening_balance_paise = $2 where id = $3', [name, opening, id]);
+    flash(res, 'ok', 'Account saved.');
+    res.redirect(`/accounts/${id}`);
+  });
+
+  const walletGuard = async (id: string) =>
+    (await pool.query(`select 1 from accounts where id = $1 and kind <> 'wallet'`, [id]).catch(() => null))?.rowCount === 1;
+
+  app.post('/accounts/:id/access', needAdmin, async (req, res) => {
+    const id = String(req.params.id);
+    if (!(await walletGuard(id))) return bad(res, '/accounts', 'Not a bank or cash account.');
+    const members = (await pool.query('select id from members where not is_admin')).rows;
+    for (const m of members) {
+      const role = req.body[`role_${m.id}`];
+      if (role in ROLES) await pool.query(
+        `insert into account_access (member_id, account_id, role) values ($1, $2, $3)
+         on conflict (member_id, account_id) do update set role = excluded.role`, [m.id, id, role]);
+      else await pool.query('delete from account_access where member_id = $1 and account_id = $2', [m.id, id]);
+    }
+    flash(res, 'ok', 'Access saved.');
+    res.redirect(`/accounts/${id}`);
+  });
+
+  app.post('/accounts/:id/status', needAdmin, async (req, res) => {
+    if (!(await walletGuard(String(req.params.id))) || !['active', 'closed'].includes(req.body.status)) return bad(res, '/accounts', 'Cannot change this account.');
+    await pool.query('update accounts set status = $1 where id = $2', [req.body.status, String(req.params.id)]);
+    res.redirect(`/accounts/${String(req.params.id)}`);
+  });
+
+  // ---------- categories (owner) ----------
+  app.get('/categories', needAdmin, async (_req, res) => {
+    const rows = (await pool.query('select id, name, type, icon, active from categories order by type, name')).rows;
+    page(res, 'Categories', html`${TYPES.map((t) => html`<h2 class="lead">${icon(t)}${t[0]!.toUpperCase() + t.slice(1)}</h2>${
+      rows.filter((c) => c.type === t).map((c) => html`<div class="card row"><div class="lead ${c.active ? '' : 'off'}">${catIcon(c)}${c.name}</div>
+<div class="acts"><a class="icon" href="/categories/${c.id}" aria-label="Rename ${c.name}" title="Rename">${icon('edit')}</a>
+<form class="inline" method="post" action="/categories/${c.id}/toggle"><button class="ib" aria-label="${c.active ? 'Hide' : 'Show'} ${c.name}" title="${c.active ? 'Hide' : 'Show again'}">${icon(c.active ? 'eye' : 'eyeoff')}</button></form></div></div>`)}`)}
+<a class="fab" href="/categories/new" aria-label="New category" title="New category">+</a>`);
+  });
+
+  app.get('/categories/new', needAdmin, (_req, res) =>
+    page(res, 'New category', html`<form method="post" action="/categories"><label>Type</label><select name="type">${TYPES.map((t) => html`<option>${t}</option>`)}</select>
+<label>Name</label><input name="name" maxlength="80" required autofocus>${iconPicker(null)}${actions('/categories')}</form>`));
+
+  app.get('/categories/:id', needAdmin, async (req, res) => {
+    const c = (await pool.query('select id, name, type, icon from categories where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
+    if (!c) return void res.status(404).send(layout(res.locals.me, 'Not found', html`<p>No such category.</p>`));
+    page(res, 'Rename category', html`<p class="muted lead">${catIcon(c)}${c.type}</p><form method="post" action="/categories/${c.id}/rename">
+<label>Name</label><input name="name" value="${c.name}" maxlength="80" required autofocus>${iconPicker(c.icon)}${actions('/categories')}</form>`);
+  });
+
+  const pickIcon = (v: unknown) => ((PICKABLE as readonly string[]).includes(String(v)) ? String(v) : null);
+  const catErr = (res: Response, e: unknown) =>
+    bad(res, '/categories', (e as { code?: string }).code === '23505' ? 'That category already exists.' : 'Could not save.');
+
+  app.post('/categories', needAdmin, async (req, res) => {
+    const name = String(req.body.name ?? '').trim().slice(0, 80);
+    if (!name || !(TYPES as readonly string[]).includes(req.body.type)) return bad(res, '/categories', 'Enter a name and type.');
+    try {
+      await pool.query('insert into categories (type, name, icon) values ($1, $2, $3)', [req.body.type, name, pickIcon(req.body.icon)]);
+    } catch (e) {
+      return catErr(res, e);
+    }
+    res.redirect('/categories');
+  });
+
+  app.post('/categories/:id/rename', needAdmin, async (req, res) => {
+    const name = String(req.body.name ?? '').trim().slice(0, 80);
+    if (!name) return bad(res, '/categories', 'Name cannot be empty.');
+    try {
+      await pool.query('update categories set name = $1, icon = $2 where id = $3', [name, pickIcon(req.body.icon), String(req.params.id)]);
+    } catch (e) {
+      return catErr(res, e);
+    }
+    res.redirect('/categories');
+  });
+
+  app.post('/categories/:id/toggle', needAdmin, async (req, res) => {
+    await pool.query('update categories set active = not active where id = $1', [String(req.params.id)]);
+    res.redirect('/categories');
+  });
+
+  registerEntries(app, { pool, page, flash, bad, needLogin, receiptsDir: deps.receiptsDir });
+
+  registerInvestments(app, { pool, page, flash, needLogin });
+  registerFamilies(app, { pool, page, bad, flash, needLogin });
+  registerSignup(app, { pool, send, appUrl, page, bad, flash, needUser, startSession });
+  registerProfile(app, { pool, send, appUrl, page, flash, bad, needLogin });
+  registerLoans(app, { pool, page, flash, needLogin });
+  registerSummary(app, { pool, page, needLogin });
+  registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
+
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    console.error(err);
+    res.status(500).send(layout(res.locals.me, 'Something went wrong', html`<p>Please try again.</p>`));
+  });
+  return app;
+}
