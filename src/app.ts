@@ -21,6 +21,7 @@ import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
 import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
+import type { Ui2 } from './views.ts';
 import type { Me } from './views.ts';
 
 const ROLES = { view: 'View only', add: 'Add entries', add_own_edit: 'Add and edit own' } as const;
@@ -51,8 +52,8 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   const cookieOpts = { httpOnly: true, sameSite: 'lax', secure } as const;
   const flash = (res: Response, kind: 'ok' | 'err', msg: string) =>
     res.cookie('flash', `${kind}:${msg}`, { ...cookieOpts, maxAge: 60_000 });
-  const page = (res: Response, title: string, body: Raw) =>
-    res.send(layout(res.locals.me, title, body, res.locals.flash, res.req.path));
+  const page = (res: Response, title: string, body: Raw, ui2?: Ui2) =>
+    res.send(layout(res.locals.me, title, body, res.locals.flash, res.req.path, ui2));
   const bad = (res: Response, back: string, msg: string) => {
     flash(res, 'err', msg);
     res.redirect(back);

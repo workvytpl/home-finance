@@ -73,8 +73,8 @@ test('Centre: login needed, empty states say the exact words, Manage Reminders l
   assert.match(o, /No overdue reminders\./);
   assert.match((await who.dan!.get('/notifications?tab=upcoming')).text, /No upcoming reminders in the next 15 days\./);
   assert.match((await who.dan!.get('/notifications?tab=done')).text, /No completed or cleared reminders yet\./);
-  assert.match(o, /<a href="\/reminders">Manage reminders ›<\/a>/);
-  assert.match(o, /Overdue 0/); assert.match(o, /Upcoming 0/);
+  assert.match(o, />Manage reminders<\/a>/);
+  assert.match(o, /Overdue (<span class="ct">)?0/); assert.match(o, /Upcoming (<span class="ct">)?0/);
   assert.match(o, /aria-label="Notifications, 0 pending"[^>]*>(<svg[^]*?<\/svg>)<\/a><details class="me">/); // directly before the avatar menu, no badge
   assert.equal((await who.dan!.get('/notifications?tab=bogus')).status, 200); // unknown tab falls back
 });
@@ -86,7 +86,7 @@ test('Overdue: oldest first with days overdue; Upcoming: soonest first, Due toda
   assert.match(o, /₹799\.00/); assert.match(o, /Mark as completed/); assert.match(o, />Clear</);
   const u = (await who.ben!.get('/notifications?tab=upcoming')).text;
   assert.deepEqual(dueOrder(u), [T, addDays(T, 7), addDays(T, 14)].map(formatDate)); // a weekly reminder shows every date in the window
-  assert.match(u, /Due today/); assert.match(u, /In 7 days/); assert.match(u, /Upcoming <b>|Upcoming \d/);
+  assert.match(u, /Due today/); assert.match(u, /In 7 days/); assert.match(u, /Upcoming (<span class=\"ct\">)?\d/);
   assert.equal(cards(o), 2); assert.equal(cards(u), 3);
 });
 
@@ -150,7 +150,7 @@ test('bell, Home card and Centre always show the same numbers, and the Home mont
   assert.ok(t.indexOf('Reminders</b>') < t.indexOf('type="month"')); // card sits above the month filter
   assert.match(t, /Upcoming \(Next 15 Days\)/);
   const b = (await who.ben!.get('/notifications?tab=overdue')).text;
-  assert.match(b, /Overdue \d/); assert.match(b, /Upcoming \d/); // labels carry the same counts
+  assert.match(b, /Overdue (<span class=\"ct\">)?\d/); assert.match(b, /Upcoming (<span class=\"ct\">)?\d/); // labels carry the same counts
 });
 
 test('private reminders stay private in the Centre, the bell and Home, even from the owner', async () => {
@@ -216,7 +216,7 @@ test('only your own notification can be changed: others, the owner, other famili
 test('double tap: two parallel Completes change one row and log one action; the second says already done', async () => {
   const id = await nid(bill, 'ben', addDays(T, 14));
   const [a, b] = await Promise.all([who.ben!.post(`/notifications/${id}/complete`, { tab: 'upcoming' }), who.ben!.post(`/notifications/${id}/complete`, { tab: 'upcoming' })]);
-  assert.deepEqual([a.flash, b.flash].sort(), ['ok:Marked as completed. You can undo it under Completed.', 'ok:That was already done.']);
+  assert.deepEqual([a.flash, b.flash].sort(), ['ok:Marked as completed. You can undo it under History.', 'ok:That was already done.']);
   assert.equal((await rows(`select count(*)::int n from reminder_actions where notification_id = $1 and action = 'completed'`, [id]))[0].n, 1);
   assert.match((await who.ben!.get('/notifications?tab=upcoming')).text, /<script>document\.addEventListener\('submit'/); // buttons lock after the first tap
 });

@@ -1,6 +1,6 @@
 # VeeduPay UI/UX redesign: module-wise implementation plan
 
-Status: **PROPOSAL. Nothing has been built.** No app code, styles, migrations or dependencies were changed. Waiting for the owner to approve (see section 8).
+Status: **Phase 1 built on branch `ui-phase-1` (see section I). Other phases not started.** Original status: PROPOSAL. Nothing has been built. No app code, styles, migrations or dependencies were changed. Waiting for the owner to approve (see section 8).
 Written 03/12/2026 on branch `ui-redesign-plan` (docs only). Detailed design reference: `docs/VEEDUPAY_UI_UX_REDESIGN.md`. Standing rules: `CLAUDE.md` section 7.
 
 ---
@@ -216,3 +216,10 @@ Phase order after 1 can change on your say-so. Phases 4 to 9 are independent of 
 | D11 | `CLAUDE.md` section 7 (already added on this branch) and merging this docs branch | Approve text, then merge when ready |
 
 Nothing in this plan changes functionality, business logic, financial calculations, the database, security or permissions.
+
+## I. Phase 1 result (branch `ui-phase-1`, not pushed)
+
+- New files `src/ui_css.ts` (tokens + `.ui2` styles) and `src/ui.ts` (`seg`, `banner`, `empty`, `field`, `group`, `chip`), re-exported from `src/views.ts`. `layout()` takes an optional last argument `{ action, back, form }`; without it a page is byte-identical to before (checked on 16 screens). The new CSS is only sent on pages that opt in.
+- Migrated: Reminders list, new, edit, detail, sharing, archive confirm, 403/404 pages, Notifications (tab label is now History, `tab=done` unchanged, "latest 50" wording). Floating plus removed on Reminders only.
+- Decisions applied as recommended: D1 to D5, D7, D8. D6 (404 page) belongs to a later phase. D3: darker green wordmark on new-look pages only; emails and old pages unchanged.
+- Evidence: `docs/screenshots-ui-phase-1/` (before/after, measurements in `after-report.json`).

@@ -1,3 +1,6 @@
+import { ui2css } from './ui_css.ts';
+export * from './ui.ts';
+
 export class Raw {
   s: string;
   constructor(s: string) {
@@ -62,8 +65,11 @@ const PATHS = {
   pause: '<line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/>',
   play: '<polygon points="6 4 20 12 6 20 6 4"/>',
   archive: '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
+  check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
   loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
 };
+export type IconName = keyof typeof PATHS;
 export const icon = (name: keyof typeof PATHS): Raw =>
   new Raw(`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`);
 
@@ -78,6 +84,9 @@ export const iconPicker = (current: string | null): Raw => html`<label>Icon</lab
   PICKABLE.map((k) => html`<label class="pk" title="${k}"><input type="radio" name="icon" value="${k}" ${new Raw(current === k ? 'checked' : '')}><span>${icon(k)}</span></label>`)}</div>`;
 
 export const wordmark = `<span class="wm"><span style="color:#0B2A55">Veedu</span><span style="color:#6BBF59">Pay</span></span>`;
+
+/** Web-only wordmark for the new look: a darker green that reads on white. Emails and old pages keep `wordmark`. */
+export const wordmarkWeb = `<span class="wm"><span class="v">Veedu</span><span class="p">Pay</span></span>`;
 
 export type Me = { userId: string; familyId: string; memberId: string; name: string; isAdmin: boolean; familyName?: string; families?: { family_id: string; name: string; is_admin: boolean }[]; reminders?: { overdue: number; upcoming: number } };
 
@@ -164,10 +173,40 @@ a.cancel`;
 
 const bell = (n: number) => html`<a class="bell" href="/notifications" aria-label="Notifications, ${n} pending" title="Notifications">${icon('bell')}${n ? html`<b>${n > 99 ? '99+' : n}</b>` : ''}</a>`;
 
-export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
-  const link = (href: string, label: string, ic: keyof typeof PATHS) =>
-    html`<a href="${href}" title="${label}" class="${(href === '/' ? path === '/' : path.startsWith(href)) ? 'on' : ''}">${icon(ic)}<span>${label}</span></a>`;
+/** Opt-in to the new look (docs/UI_REDESIGN_PLAN.md D2). Without it a page renders exactly as before. */
+export type Ui2 = { action?: { href: string; label: string; kind?: 'sec' }; back?: { href: string; label: string }; form?: boolean };
+
+const MENU_JS = `<script>(function(){var d=document.querySelector('details.me');if(!d)return;var s=d.querySelector('summary');
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});
+d.addEventListener('toggle',function(){s.setAttribute('aria-expanded',d.open?'true':'false')});s.setAttribute('aria-expanded','false')})()</script>`;
+
+export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = '', ui2?: Ui2): string {
+  const link = (href: string, label: string, ic: keyof typeof PATHS) => {
+    const on = href === '/' ? path === '/' : path.startsWith(href);
+    return html`<a href="${href}" title="${label}" class="${on ? 'on' : ''}"${new Raw(ui2 && on ? ' aria-current="page"' : '')}>${icon(ic)}<span>${label}</span></a>`;
+  };
   const [kind, ...msg] = (flash ?? '').split(':');
+  const nav = me ? html`<nav class="tabs"${new Raw(ui2 ? ' aria-label="Main"' : '')}>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}</nav>` : '';
+  if (ui2) {
+    const sw = (me?.families ?? []).map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me!.familyId ? 'on' : ''}"${f.family_id === me!.familyId ? ' disabled aria-current="true"' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me!.familyId ? ' ✓' : ''}</small></button></form>`);
+    const menu = me ? html`<div class="menu"><div class="who"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<span class="muted">${me.isAdmin ? 'Owner' : 'Member'}</span>`}</div>
+${me.families?.length ? html`<div class="sec">Family</div>${sw}${link('/families', 'Manage / create family', 'accounts')}` : ''}
+<div class="sec">Personal</div>${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'bell')}${link('/summary', 'Summary', 'chart')}
+${me.isAdmin ? html`<div class="sec">Administration</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''}
+<form method="post" action="/logout"><button class="btn sec out">Log out</button></form></div>` : '';
+    const ph = html`<div class="ph"><h1>${title}</h1>${ui2.action ? html`<a class="btn ${ui2.action.kind ?? ''}" href="${ui2.action.href}">${ui2.action.kind ? '' : icon('plus')}${ui2.action.label}</a>` : ''}</div>`;
+    return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title} · VeeduPay</title>
+<style>${new Raw(css)}${new Raw(ui2css)}</style></head><body class="ui2"><a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">${new Raw(wordmarkWeb)}${me?.familyName ? html`<span class="fam" title="Active family: ${me.familyName}">${me.familyName}</span>` : ''}${
+      me ? html`${me.reminders ? bell(me.reminders.overdue + me.reminders.upcoming) : ''}<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>${menu}</details>` : ''
+    }</div></header>
+<div class="shell"><main id="main"><div class="col${ui2.form ? ' form' : ''}">${flash ? html`<div class="bn ${kind === 'ok' ? 'good' : 'bad'}" role="${kind === 'ok' ? 'status' : 'alert'}">${icon(kind === 'ok' ? 'check' : 'alert')}<span>${msg.join(':')}</span></div>` : ''}${
+      ui2.back ? html`<a class="back" href="${ui2.back.href}"><span aria-hidden="true">‹</span> ${ui2.back.label}</a>` : ''}${ph}${body}</div></main></div>
+${nav}${me ? new Raw(MENU_JS) : ''}
+</body></html>`.s;
+  }
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · VeeduPay</title>
 <style>${new Raw(css)}</style></head><body>
@@ -182,7 +221,7 @@ ${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'b
       : ''
   }</div></header>
 <div class="shell"><main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>
-${me ? html`<nav class="tabs">${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}</nav>` : ''}
+${nav}
 </body></html>`.s;
 }
 

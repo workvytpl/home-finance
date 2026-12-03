@@ -55,7 +55,7 @@ test('login is needed, the menu has a Reminders link, the bottom bar is unchange
   assert.equal(r.status, 200);
   assert.match(r.text, /href="\/reminders"[^>]*>.*Reminders/s);
   assert.match(r.text, /Create your first reminder/);
-  const bar = r.text.split('<nav class="tabs">')[1]!.split('</nav>')[0]!;
+  const bar = r.text.split('<nav class="tabs"')[1]!.split('</nav>')[0]!;
   assert.equal((bar.match(/<a /g) ?? []).length, 5);
   for (const tab of ['paused', 'archived']) assert.match((await who.dan!.get(`/reminders?status=${tab}`)).text, new RegExp(`No ${tab} reminders`));
 });
@@ -93,7 +93,7 @@ test('bad forms show the form again with the message and what was typed, and cre
     { scope: 'selected', ['m_' + ids.asha]: 'on' }, { scope: 'selected', ['m_' + ids.bob]: 'on' }, { scope: 'selected', 'm_not-an-id': 'on' }] as Record<string, string>[]) {
     const r = await who.asha!.post('/reminders', form({ name: 'Keep me', amount: '123', ...bad }));
     assert.equal(r.status, 200, JSON.stringify(bad));
-    assert.match(r.text, /<p class="err">/, JSON.stringify(bad));
+    assert.match(r.text, /class="bn bad" role="alert"/, JSON.stringify(bad));
     assert.match(r.text, /<form method="post" action="\/reminders" id="rf">/);
     assert.match(r.text, bad.name === undefined ? /value="Keep me"/ : /id="name"/, JSON.stringify(bad));
     if (!bad.amount) assert.match(r.text, /name="amount"[^>]*value="123"/);
@@ -147,7 +147,7 @@ test('permissions on every action: creator, View only, View and edit, outsider, 
   for (const c of ['owner', 'ben', 'cara', 'dan']) assert.doesNotMatch((await who[c]!.get('/reminders')).text, /Private gift/);
   assert.doesNotMatch((await who.owner!.get('/reminders?status=paused')).text, /Private gift/);
   // the shared one shows to its people with a count
-  assert.match((await who.ben!.get('/reminders?status=paused')).text, /Shared · 2 people/);
+  assert.match((await who.ben!.get('/reminders?status=paused')).text, /Shared with 2 people/);
 });
 
 test('lifecycle: pause, resume, archive needs confirmation and is final', async () => {
@@ -207,6 +207,6 @@ test('reminder screens never write money tables', async () => {
 test('a direct service call and the screens agree on the same reminder', async () => {
   const id = await createReminder(db, { memberId: ids.cara! }, { name: 'Direct', frequency: 'once', start: addDays(T, 3), scope: 'all', allPermission: 'view', clientId: randomUUID() }, T);
   assert.match((await who.dan!.get('/reminders')).text, /Direct/);
-  assert.match((await who.dan!.get('/reminders')).text, /Shared · \d+ people/);
+  assert.match((await who.dan!.get('/reminders')).text, /Shared with \d+ people/);
   assert.equal((await who.dan!.get(`/reminders/${id}/edit`)).status, 403);
 });
