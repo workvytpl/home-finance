@@ -167,17 +167,34 @@ const audit = (q: Q, actor: Actor, action: string, categoryId: string | null, ef
   q(`insert into budget_audit (actor_id, action, category_id, effective_month, old_value, new_value) values ($1, $2, $3, $4, $5, $6)`,
     [actor.memberId, action, categoryId, effective, oldV === null ? null : JSON.stringify(oldV), newV === null ? null : JSON.stringify(newV)]);
 
+/** Where the budget stands: on or off, its first month, and the month a change made now takes effect (this month only in the very first month). */
+export async function budgetStatus(pool: Db, now = today()): Promise<{ on: boolean; start: string | null; cur: string; eff: string }> {
+  const cur = now.slice(0, 7);
+  const p = (await pool.query('select start_month::text s from budget_periods where end_month is null')).rows[0];
+  const start = p ? ym(p.s) : null;
+  return { on: !!p, start, cur, eff: start === cur ? cur : addMonths(cur, 1) };
+}
+
+/** What applies from a month on: the latest amount at or before it, per category. */
+export async function planAsOf(pool: Db, month: string): Promise<Map<string, { base: number; mode: Carry; active: boolean }>> {
+  const rows = (await pool.query(
+    `select distinct on (category_id) category_id, base_paise, carry_mode, active from budget_allocations where effective_month <= $1 order by category_id, effective_month desc`, [`${month}-01`])).rows;
+  return new Map(rows.map((r) => [r.category_id, { base: Number(r.base_paise), mode: r.carry_mode, active: r.active }]));
+}
+
+async function enableIn(q: Q, actor: Actor, startMonth: string, now: string): Promise<void> {
+  const cur = now.slice(0, 7);
+  if (!MONTH.test(startMonth) || (startMonth !== cur && startMonth !== addMonths(cur, 1))) throw new UserError('Start this month or next month.');
+  if ((await q('select 1 from budget_periods where end_month is null')).rowCount) throw new UserError('The budget is already on.');
+  if ((await q('select 1 from budget_periods where end_month >= $1', [`${startMonth}-01`])).rowCount) throw new UserError('Choose a month after the last time the budget was on.');
+  await q('insert into budget_periods (start_month, created_by) values ($1, $2)', [`${startMonth}-01`, actor.memberId]);
+  await audit(q, actor, 'enable', null, `${startMonth}-01`, null, { start: startMonth });
+}
+
 /** Switch budgeting on from this month or next. Earlier months are never created; this month counts entries already made in it. */
 export async function enableBudget(pool: Db, actor: Actor, startMonth: string, basedOn?: string | null, now = today()): Promise<void> {
   owner(actor);
-  const cur = now.slice(0, 7);
-  if (!MONTH.test(startMonth) || (startMonth !== cur && startMonth !== addMonths(cur, 1))) throw new UserError('Start this month or next month.');
-  await change(pool, basedOn, async (q) => {
-    if ((await q('select 1 from budget_periods where end_month is null')).rowCount) throw new UserError('The budget is already on.');
-    if ((await q('select 1 from budget_periods where end_month >= $1', [`${startMonth}-01`])).rowCount) throw new UserError('Choose a month after the last time the budget was on.');
-    await q('insert into budget_periods (start_month, created_by) values ($1, $2)', [`${startMonth}-01`, actor.memberId]);
-    await audit(q, actor, 'enable', null, `${startMonth}-01`, null, { start: startMonth });
-  });
+  await change(pool, basedOn, (q) => enableIn(q, actor, startMonth, now));
 }
 
 /** Switch off after this month. History stays; there is no back-fill and no carry across the gap if it is switched on again. */
@@ -201,16 +218,41 @@ type Alloc = { categoryId: string; effectiveMonth?: string; basePaise: number; c
  */
 export async function setAllocation(pool: Db, actor: Actor, a: Alloc, basedOn?: string | null, now = today()): Promise<void> {
   owner(actor);
-  return writeAlloc(pool, actor, a, true, basedOn, now);
+  await change(pool, basedOn, (q) => allocIn(q, actor, a, true, now));
 }
 
 /** Stops a category's budget from a month on (default next month). Earlier months keep their amounts; nothing carries on from it. */
 export async function deactivateAllocation(pool: Db, actor: Actor, categoryId: string, effectiveMonth?: string, basedOn?: string | null, now = today()): Promise<void> {
   owner(actor);
-  return writeAlloc(pool, actor, { categoryId, effectiveMonth, basePaise: -1 }, false, basedOn, now);
+  await change(pool, basedOn, (q) => allocIn(q, actor, { categoryId, effectiveMonth, basePaise: -1 }, false, now));
 }
 
-async function writeAlloc(pool: Db, actor: Actor, a: Alloc, active: boolean, basedOn: string | null | undefined, now: string): Promise<void> {
+/**
+ * The setup form in one save: optionally switches the budget on, then sets or stops each category, all or nothing.
+ * basePaise null = no budget for the category (stops it if it had one). Unchanged categories are skipped, so the audit shows real changes only.
+ * Returns the month the changes take effect and how many categories changed.
+ */
+export async function savePlan(pool: Db, actor: Actor, p: { start?: string; items: { categoryId: string; basePaise: number | null; carry: Carry }[] }, basedOn?: string | null, now = today()): Promise<{ effective: string; changed: number }> {
+  owner(actor);
+  return change(pool, basedOn, async (q) => {
+    if (p.start) await enableIn(q, actor, p.start, now);
+    const per = (await q('select start_month::text s from budget_periods where end_month is null')).rows[0];
+    if (!per) throw new UserError('Switch the budget on first.');
+    const eff = ym(per.s) === now.slice(0, 7) ? now.slice(0, 7) : addMonths(now.slice(0, 7), 1);
+    const cur = new Map((await q(`select distinct on (category_id) category_id, base_paise, carry_mode, active from budget_allocations where effective_month <= $1 order by category_id, effective_month desc`, [`${eff}-01`])).rows.map((r: any) => [r.category_id, r]));
+    let changed = 0;
+    for (const it of p.items) {
+      const c: any = cur.get(it.categoryId);
+      if (it.basePaise === null) { if (c?.active) { await allocIn(q, actor, { categoryId: it.categoryId, effectiveMonth: eff, basePaise: -1 }, false, now); changed++; } continue; }
+      if (c?.active && Number(c.base_paise) === it.basePaise && c.carry_mode === it.carry) continue;
+      await allocIn(q, actor, { categoryId: it.categoryId, effectiveMonth: eff, basePaise: it.basePaise, carry: it.carry }, true, now);
+      changed++;
+    }
+    return { effective: eff, changed };
+  });
+}
+
+async function allocIn(q: Q, actor: Actor, a: Alloc, active: boolean, now: string): Promise<void> {
   const cur = now.slice(0, 7);
   const eff = a.effectiveMonth ?? addMonths(cur, 1);
   if (!MONTH.test(eff) || eff < cur) throw new UserError('Choose this month or a later month.');
@@ -218,24 +260,22 @@ async function writeAlloc(pool: Db, actor: Actor, a: Alloc, active: boolean, bas
   const mode = a.carry ?? 'reset';
   if (!(CARRY as readonly string[]).includes(mode)) throw new UserError('Choose how leftovers carry forward.');
   if (!UUID.test(a.categoryId)) throw new UserError('Choose a category.');
-  await change(pool, basedOn, async (q) => {
-    const cat = (await q(`select type, active from categories where id = $1`, [a.categoryId])).rows[0]; // other families' ids are invisible here
-    if (!cat || !AREAS.includes(cat.type) || (active && !cat.active)) throw new UserError('Choose a category.');
-    const per = (await q('select start_month::text s from budget_periods where end_month is null')).rows[0];
-    if (!per) throw new UserError('Switch the budget on first.');
-    if (eff < ym(per.s)) throw new UserError('That is before the budget started.');
-    if (eff === cur && ym(per.s) !== cur) throw new UserError('A change to this month is not allowed. It takes effect from next month.');
-    const old = (await q('select effective_month::text m, base_paise, carry_mode, active from budget_allocations where category_id = $1 and effective_month <= $2 order by effective_month desc limit 1', [a.categoryId, `${eff}-01`])).rows[0];
-    const base = active ? a.basePaise : old ? Number(old.base_paise) : 0;
-    const carry = active ? mode : old?.carry_mode ?? 'reset';
-    if (!active && !(old?.active)) throw new UserError('That category has no budget to stop.');
-    await q(
-      `insert into budget_allocations (category_id, area, effective_month, base_paise, carry_mode, active, created_by) values ($1, $2, $3, $4, $5, $6, $7)
-       on conflict (family_id, category_id, effective_month) do update set base_paise = excluded.base_paise, carry_mode = excluded.carry_mode, active = excluded.active, created_by = excluded.created_by`,
-      [a.categoryId, cat.type, `${eff}-01`, base, carry, active, actor.memberId]);
-    await audit(q, actor, active ? 'set_allocation' : 'deactivate', a.categoryId, `${eff}-01`,
-      old ? { base: Number(old.base_paise), carry: old.carry_mode, active: old.active, from: ym(old.m) } : null, { base, carry, active });
-  });
+  const cat = (await q(`select type, active from categories where id = $1`, [a.categoryId])).rows[0]; // other families' ids are invisible here
+  if (!cat || !AREAS.includes(cat.type) || (active && !cat.active)) throw new UserError('Choose a category.');
+  const per = (await q('select start_month::text s from budget_periods where end_month is null')).rows[0];
+  if (!per) throw new UserError('Switch the budget on first.');
+  if (eff < ym(per.s)) throw new UserError('That is before the budget started.');
+  if (eff === cur && ym(per.s) !== cur) throw new UserError('A change to this month is not allowed. It takes effect from next month.');
+  const old = (await q('select effective_month::text m, base_paise, carry_mode, active from budget_allocations where category_id = $1 and effective_month <= $2 order by effective_month desc limit 1', [a.categoryId, `${eff}-01`])).rows[0];
+  const base = active ? a.basePaise : old ? Number(old.base_paise) : 0;
+  const carry = active ? mode : old?.carry_mode ?? 'reset';
+  if (!active && !(old?.active)) throw new UserError('That category has no budget to stop.');
+  await q(
+    `insert into budget_allocations (category_id, area, effective_month, base_paise, carry_mode, active, created_by) values ($1, $2, $3, $4, $5, $6, $7)
+     on conflict (family_id, category_id, effective_month) do update set base_paise = excluded.base_paise, carry_mode = excluded.carry_mode, active = excluded.active, created_by = excluded.created_by`,
+    [a.categoryId, cat.type, `${eff}-01`, base, carry, active, actor.memberId]);
+  await audit(q, actor, active ? 'set_allocation' : 'deactivate', a.categoryId, `${eff}-01`,
+    old ? { base: Number(old.base_paise), carry: old.carry_mode, active: old.active, from: ym(old.m) } : null, { base, carry, active });
 }
 
 /** Which loan category a loan's repayments count under. Owner only; null clears it. */

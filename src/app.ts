@@ -18,6 +18,7 @@ import { LimitError } from './limits.ts';
 import { registerReminders } from './reminder_screens.ts';
 import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
+import { registerBudgets } from './budget_screens.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
 import { catIcon, chip, empty, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
@@ -414,6 +415,7 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerLoans(app, { pool, page, flash, needLogin });
   registerReminders(app, { pool, page, flash, needLogin });
   registerSummary(app, { pool, page, needLogin });
+  registerBudgets(app, { pool, page, flash, needLogin, needAdmin });
   registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
 
   // Unknown URL: a branded page instead of Express's plain "Cannot GET" (plan decision D6)
