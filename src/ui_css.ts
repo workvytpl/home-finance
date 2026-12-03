@@ -139,6 +139,13 @@ export const ui2css = `{}
 .ui2 .hero small{display:block;color:var(--text2);font-size:.875rem;font-weight:500}.ui2 .hero b.big{display:block;margin-top:2px;font-size:1.875rem;line-height:1.2;overflow-wrap:anywhere}
 .ui2 .trio.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}.ui2 .trio small{margin-bottom:2px}.ui2 .hero .trio b{font-size:1rem}
 .ui2 input[readonly]{background:var(--canvas);color:var(--text2);border-color:var(--border)}.ui2 .kv b{font-variant-numeric:tabular-nums}.ui2 .kv>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ui2 .kv>b{flex:none;max-width:60%;text-align:right;overflow-wrap:anywhere}.ui2 .lrow .t2 b{font-variant-numeric:tabular-nums}.ui2 .tags.plain{margin:0 0 12px}
+.ui2 .lrow.cat{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.ui2 .lrow.cat .lead{flex:1 1 10rem;min-width:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ui2 .lrow.cat .lead svg{color:var(--navy);flex:none}.ui2 .lrow.cat.hid .t1{color:var(--text2)}
+.ui2 .cacts{display:flex;gap:8px}.ui2 .cacts form{display:flex}
+.ui2 .lrow.cur .dsc2{margin-top:8px}.ui2 .dsc2>summary{display:flex;align-items:center;min-height:44px;color:var(--navy);font-weight:600;cursor:pointer}.ui2 .dsc2>form{padding:4px 0 8px}.ui2 .dsc2 .f{margin-bottom:12px}
+.ui2 details.dsc{margin:0 0 12px}.ui2 details.dsc>summary{list-style:none;cursor:pointer}.ui2 details.dsc>summary::-webkit-details-marker{display:none}.ui2 details.dsc>form{margin-top:12px}
+.ui2 form.inl8{margin-top:8px}.ui2 .brk{overflow-wrap:anywhere}.ui2 h3.sub{margin:4px 0 12px;font-size:.9375rem;color:var(--text2);font-weight:600}
+.ui2 .picker{margin:0 0 4px}.ui2 .pk{position:relative}.ui2 .pk input{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ui2 .pk span{height:44px;min-width:44px;font-size:.75rem}
+.ui2 .pk input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}.ui2 .pk input:checked+span{border:2px solid var(--navy);background:var(--navy-bg)}
 .ui2 form>.sect>.btn{width:100%}
 @media(min-width:361px){.ui2 .trio:not(.two){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.ui2 .seg a{padding:0 8px;font-size:.875rem}.ui2 .donut{flex-direction:column;align-items:stretch}.ui2 .sect .donut svg{align-self:center}.ui2 .legend{flex:none;width:100%}}

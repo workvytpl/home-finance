@@ -79,9 +79,9 @@ export const PICKABLE = ['fuel', 'home', 'tax', 'cart', 'bolt', 'medical', 'dots
 /** A category's own icon, or its type icon when none is set. */
 export const catIcon = (c: { icon?: string | null; type: string }): Raw =>
   icon(((PICKABLE as readonly string[]).includes(c.icon ?? '') ? c.icon : c.type) as keyof typeof PATHS);
-export const iconPicker = (current: string | null): Raw => html`<label>Icon</label><div class="picker">
-<label class="pk" title="Default"><input type="radio" name="icon" value="" ${new Raw(current ? '' : 'checked')}><span>Auto</span></label>${
-  PICKABLE.map((k) => html`<label class="pk" title="${k}"><input type="radio" name="icon" value="${k}" ${new Raw(current === k ? 'checked' : '')}><span>${icon(k)}</span></label>`)}</div>`;
+export const iconPicker = (current: string | null): Raw => html`<label>Icon</label><div class="picker" role="radiogroup" aria-label="Icon">
+<label class="pk" title="Default"><input type="radio" name="icon" value="" aria-label="Automatic" ${new Raw(current ? '' : 'checked')}><span>Auto</span></label>${
+  PICKABLE.map((k) => html`<label class="pk" title="${k}"><input type="radio" name="icon" value="${k}" aria-label="${k}" ${new Raw(current === k ? 'checked' : '')}><span>${icon(k)}</span></label>`)}</div>`;
 
 export const wordmark = `<span class="wm"><span style="color:#0B2A55">Veedu</span><span style="color:#6BBF59">Pay</span></span>`;
 

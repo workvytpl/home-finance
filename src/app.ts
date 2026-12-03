@@ -20,7 +20,7 @@ import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
-import { catIcon, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
+import { catIcon, chip, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import type { Ui2 } from './views.ts';
 import type { Me } from './views.ts';
 
@@ -217,14 +217,15 @@ ${metric('Investment', 'investment', d.investment, `Value now ${formatPaise(invT
          from members m left join users u on u.id = m.user_id order by m.is_admin desc, m.name`,
     )).rows;
     const accs = (await pool.query(`select id, name from accounts where kind <> 'wallet' and status = 'active' order by name`)).rows;
-    page(res, 'Members', html`${rows.map((m) => html`<div class="card row"><div><b>${m.name}</b> ${m.is_admin ? html`<span class="tag">Owner</span>` : ''}
-<div class="muted">${m.email ?? m.pending_email ?? ''} · ${m.user_id ? 'Active' : 'Invite pending'}</div></div>
-${m.user_id ? '' : html`<form class="inline" method="post" action="/members/${m.id}/resend"><button class="link">Resend invite</button></form>`}</div>`)}
-<h2>Invite a member</h2><form method="post" action="/members/invite"><label>Name (in this family)</label><input name="name" maxlength="80" required>
-<label>Email</label><input name="email" type="email" required>
-${accs.length ? html`<p class="muted">Accounts they can use:</p>${accs.map((a) => html`<label>${a.name}</label><select name="role_${a.id}"><option value="">No access</option>${
-  Object.entries(ROLES).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>`)}` : ''}<button>Send invite</button></form>
-<p class="muted">If the email already has a login, the person is added at once and gets an email. Otherwise they get a link to set a password. Each member also gets their own wallet.</p>`);
+    page(res, 'Members', html`${group(rows.map((m) => html`<div class="lrow"><div class="top"><span class="t1">${m.name}</span><span class="tags">${m.is_admin ? chip('Owner', 'navy') : ''}${m.user_id ? chip('Active') : chip('Invite pending', 'warn')}</span></div>
+${m.email ?? m.pending_email ? html`<div class="t2 brk">${m.email ?? m.pending_email}</div>` : ''}
+${m.user_id ? '' : html`<form class="inl8" method="post" action="/members/${m.id}/resend"><button class="btn sec sm">Resend invite</button></form>`}</div>`))}
+<h2>Invite a member</h2><form method="post" action="/members/invite"><section class="sect">${field({ id: 'iname', label: 'Name', help: 'Shown in this family only.' }, html`<input id="iname" name="name" maxlength="80" required autocomplete="off">`)}
+${field({ id: 'iemail', label: 'Email' }, html`<input id="iemail" name="email" type="email" required autocomplete="off">`)}
+${accs.length ? html`<h3 class="sub">Accounts they can use</h3>${accs.map((a) => field({ id: `role_${a.id}`, label: a.name }, html`<select id="role_${a.id}" name="role_${a.id}"><option value="">No access</option>${
+  Object.entries(ROLES).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>`))}` : ''}</section>
+<p class="hint2">If the email already has a login, the person is added at once and gets an email. Otherwise they get a link to set a password. Each member also gets their own wallet.</p>
+<button class="btn">Send invite</button></form>`, { form: true });
   });
 
   app.post('/members/invite', needAdmin, async (req, res) => {
@@ -274,23 +275,22 @@ ${accs.length ? html`<p class="muted">Accounts they can use:</p>${accs.map((a) =
   });
 
   // ---------- accounts (owner) ----------
-  const pencil = icon('edit');
-  const actions = (cancel: string) => html`<div class="actions"><a class="cancel" href="${cancel}">Cancel</a><button>Save</button></div>`;
+  const actions = (cancel: string) => html`<div class="actions"><a class="btn sec" href="${cancel}">Cancel</a><button class="btn">Save</button></div>`;
+  const KIND_H: Record<string, string> = { bank: 'Bank accounts', cash: 'Cash', wallet: 'Member wallets' };
   app.get('/accounts', needAdmin, async (_req, res) => {
     const rows = (await pool.query('select id, name, kind, status from accounts order by kind, name')).rows;
     const bal = await balances(pool);
     for (const r of rows) r.p = bal.get(r.id) ?? 0;
-    page(res, 'Accounts', html`${rows.map((a) => html`<div class="card row"><div class="lead">${icon(a.kind)}<div><b>${a.name}</b> ${a.status === 'closed' ? html`<span class="muted">(closed)</span>` : ''}
-<div class="muted">${a.kind}</div></div></div><div class="row"><span class="${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span>
-<a class="icon" href="/accounts/${a.id}" aria-label="Edit ${a.name}" title="Edit">${pencil}</a></div></div>`)}
-<a class="fab" href="/accounts/new" aria-label="New account" title="New account">+</a>`);
+    const kinds = [...new Set(rows.map((r) => r.kind as string))];
+    page(res, 'Accounts', html`${kinds.map((k) => html`<h2>${KIND_H[k] ?? k}</h2>${group(rows.filter((a) => a.kind === k).map((a) => html`<a class="lrow acc" href="/accounts/${a.id}"><div class="lead">${icon(a.kind)}<div class="who2"><span class="t1">${a.name}</span>
+<div class="t2">${a.kind === 'wallet' ? 'Wallet' : a.kind === 'cash' ? 'Cash' : 'Bank'}${a.status === 'closed' ? html` ${chip('Closed')}` : ''}</div></div></div><span class="num ${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span></a>`))}`)}`, { action: { href: '/accounts/new', label: 'New account' } });
   });
 
   app.get('/accounts/new', needAdmin, (_req, res) =>
-    page(res, 'New account', html`<form method="post" action="/accounts"><label>Name</label><input name="name" maxlength="80" required autofocus>
-<label>Type</label><select name="kind"><option value="bank">Bank account</option><option value="cash">Cash</option></select>
-<label>Opening balance (₹, can be negative)</label><input name="opening" inputmode="decimal" value="0" required>
-${actions('/accounts')}</form>`));
+    page(res, 'New account', html`<form method="post" action="/accounts"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" maxlength="80" required autofocus>`)}
+${field({ id: 'kind', label: 'Type' }, html`<select id="kind" name="kind"><option value="bank">Bank account</option><option value="cash">Cash</option></select>`)}
+${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="0" required autocomplete="off">`)}</section>
+${actions('/accounts')}</form>`, { back: { href: '/accounts', label: 'Accounts' }, form: true }));
 
   app.post('/accounts', needAdmin, async (req, res) => {
     const name = String(req.body.name ?? '').trim().slice(0, 80);
@@ -308,17 +308,16 @@ ${actions('/accounts')}</form>`));
     const members = (await pool.query(
       `select m.id, m.name, ac.role from members m left join account_access ac on ac.member_id = m.id and ac.account_id = $1
         where not m.is_admin order by m.name`, [acc.id])).rows;
-    page(res, acc.name, html`${acc.kind === 'wallet' ? html`<p>This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>` : html`
-<form class="card" method="post" action="/accounts/${acc.id}/edit"><label>Name</label><input name="name" value="${acc.name}" maxlength="80" required>
-<label>Opening balance (₹, can be negative)</label><input name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required>
-<button>Save</button></form>
-<h2>Who can use this account</h2><form class="card" method="post" action="/accounts/${acc.id}/access">
-${members.length ? members.map((m) => html`<label>${m.name}</label><select name="role_${m.id}"><option value="">No access</option>${
-  Object.entries(ROLES).map(([k, v]) => html`<option value="${k}" ${m.role === k ? new Raw('selected') : ''}>${v}</option>`)}</select>`)
-  : html`<p class="muted">No members yet. Invite someone first.</p>`}<button>Save access</button></form>
-<form method="post" action="/accounts/${acc.id}/status"><input type="hidden" name="status" value="${acc.status === 'active' ? 'closed' : 'active'}">
-<button class="danger">${acc.status === 'active' ? 'Close account' : 'Reopen account'}</button></form>`}
-<p><a href="/accounts">← All accounts</a></p>`);
+    page(res, acc.name, html`<div class="tags plain">${chip(acc.kind === 'wallet' ? 'Wallet' : acc.kind === 'cash' ? 'Cash' : 'Bank', 'navy')}${acc.status === 'closed' ? chip('Closed') : ''}</div>
+${acc.kind === 'wallet' ? html`<p class="hint2">This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>` : html`
+<form method="post" action="/accounts/${acc.id}/edit"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="${acc.name}" maxlength="80" required>`)}
+${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required autocomplete="off">`)}<button class="btn">Save</button></section></form>
+<h2>Who can use this account</h2><form method="post" action="/accounts/${acc.id}/access"><section class="sect">
+${members.length ? members.map((m) => field({ id: `role_${m.id}`, label: m.name }, html`<select id="role_${m.id}" name="role_${m.id}"><option value="">No access</option>${
+  Object.entries(ROLES).map(([k, v]) => html`<option value="${k}" ${m.role === k ? new Raw('selected') : ''}>${v}</option>`)}</select>`))
+  : html`<p class="muted plain">No members yet. Invite someone first.</p>`}${members.length ? html`<button class="btn">Save access</button>` : ''}</section></form>
+<div class="zone"><form method="post" action="/accounts/${acc.id}/status"><input type="hidden" name="status" value="${acc.status === 'active' ? 'closed' : 'active'}">
+<button class="btn ${acc.status === 'active' ? 'danger' : 'sec'}">${acc.status === 'active' ? 'Close account' : 'Reopen account'}</button></form></div>`}`, { back: { href: '/accounts', label: 'Accounts' } });
   });
 
   app.post('/accounts/:id/edit', needAdmin, async (req, res) => {
@@ -358,22 +357,22 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
   // ---------- categories (owner) ----------
   app.get('/categories', needAdmin, async (_req, res) => {
     const rows = (await pool.query('select id, name, type, icon, active from categories order by type, name')).rows;
-    page(res, 'Categories', html`${TYPES.map((t) => html`<h2 class="lead">${icon(t)}${t[0]!.toUpperCase() + t.slice(1)}</h2>${
-      rows.filter((c) => c.type === t).map((c) => html`<div class="card row"><div class="lead ${c.active ? '' : 'off'}">${catIcon(c)}${c.name}</div>
-<div class="acts"><a class="icon" href="/categories/${c.id}" aria-label="Rename ${c.name}" title="Rename">${icon('edit')}</a>
-<form class="inline" method="post" action="/categories/${c.id}/toggle"><button class="ib" aria-label="${c.active ? 'Hide' : 'Show'} ${c.name}" title="${c.active ? 'Hide' : 'Show again'}">${icon(c.active ? 'eye' : 'eyeoff')}</button></form></div></div>`)}`)}
-<a class="fab" href="/categories/new" aria-label="New category" title="New category">+</a>`);
+    page(res, 'Categories', html`${TYPES.map((t) => html`<h2>${t[0]!.toUpperCase() + t.slice(1)}</h2>${
+      rows.filter((c) => c.type === t).length ? group(rows.filter((c) => c.type === t).map((c) => html`<div class="lrow cat ${c.active ? '' : 'hid'}"><div class="lead">${catIcon(c)}<span class="t1">${c.name}</span>${c.active ? '' : chip('Hidden')}</div>
+<div class="cacts"><a class="btn sec sm" href="/categories/${c.id}" aria-label="Edit ${c.name}">Edit</a>
+<form method="post" action="/categories/${c.id}/toggle"><button class="btn sec sm" aria-label="${c.active ? 'Hide' : 'Show'} ${c.name}">${c.active ? 'Hide' : 'Show'}</button></form></div></div>`))
+      : html`<p class="muted plain">No ${t} categories.</p>`}`)}`, { action: { href: '/categories/new', label: 'New category' } });
   });
 
   app.get('/categories/new', needAdmin, (_req, res) =>
-    page(res, 'New category', html`<form method="post" action="/categories"><label>Type</label><select name="type">${TYPES.map((t) => html`<option>${t}</option>`)}</select>
-<label>Name</label><input name="name" maxlength="80" required autofocus>${iconPicker(null)}${actions('/categories')}</form>`));
+    page(res, 'New category', html`<form method="post" action="/categories"><section class="sect">${field({ id: 'type', label: 'Type' }, html`<select id="type" name="type">${TYPES.map((t) => html`<option>${t}</option>`)}</select>`)}
+${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" maxlength="80" required autofocus>`)}${iconPicker(null)}</section>${actions('/categories')}</form>`, { back: { href: '/categories', label: 'Categories' }, form: true }));
 
   app.get('/categories/:id', needAdmin, async (req, res) => {
     const c = (await pool.query('select id, name, type, icon from categories where id = $1', [String(req.params.id)]).catch(() => null))?.rows[0];
     if (!c) return void res.status(404).send(layout(res.locals.me, 'Not found', html`<p>No such category.</p>`));
-    page(res, 'Rename category', html`<p class="muted lead">${catIcon(c)}${c.type}</p><form method="post" action="/categories/${c.id}/rename">
-<label>Name</label><input name="name" value="${c.name}" maxlength="80" required autofocus>${iconPicker(c.icon)}${actions('/categories')}</form>`);
+    page(res, 'Rename category', html`<div class="tags plain">${chip(html`${c.type}`, 'navy')}</div><form method="post" action="/categories/${c.id}/rename"><section class="sect">
+${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="${c.name}" maxlength="80" required autofocus>`)}${iconPicker(c.icon)}</section>${actions('/categories')}</form>`, { back: { href: '/categories', label: 'Categories' }, form: true });
   });
 
   const pickIcon = (v: unknown) => ((PICKABLE as readonly string[]).includes(String(v)) ? String(v) : null);

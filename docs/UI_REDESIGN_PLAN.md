@@ -266,3 +266,14 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Unchanged: fields, names, validation messages, what is saved where (name per family, phone and date of birth per person), no email change. Forgot and reset password pages left for phase 10.
 - Shared CSS: read-only inputs get a grey look under `.ui2`.
 - New test `test/profile_screen.test.ts`: values shown, email read-only and not submitted, save, bad date saves nothing. Evidence in `docs/screenshots-ui-phase-7/`. Other old-look pages identical to before (Summary differs only by amounts from the extra synthetic loans).
+
+## P. Phase 8 result (branch `ui-phase-8`, not pushed)
+
+- **Families** `/families`: Create a family (opens in place, works without scripts), then one grouped list: name, Owner/Member, a Current label, a text "Rename family" (owner) or "Leave this family" (member) section on the current family, and a named Switch button on the others. Same forms and rules (owner rename, owner cannot leave).
+- **Members** `/members`: one grouped list with name, Owner and Active / Invite pending labels, email wrapping safely, "Resend invite" button on pending members. Invite form on shared fields (name, email, one labelled access choice per bank or cash account), then the existing explanation of existing-login versus new-login and the automatic wallet. No deactivate or reactivate was added, because the app has none.
+- **Accounts** `/accounts`: grouped as Bank accounts, Cash and Member wallets with balance and a Closed label, New account button. New account and account detail use shared fields (name, opening balance with "Can be negative"), per-member access, and a separated Close or Reopen. Wallets still open a read-only page.
+- **Categories** `/categories`: Income, Expense, Investment, Loan sections, compact rows with icon, name, a Hidden label and named Edit and Hide/Show buttons (44 px) instead of the pencil and eye icons. New and edit forms on shared fields. Hide-not-delete and uniqueness unchanged.
+- **Icon picker** (new look only): the radio buttons were hidden with display:none, so keyboard users could not reach them. They are now visually hidden but focusable, with a visible focus ring, 44 px targets, a stronger selected border and accessible names.
+- Floating plus removed on Accounts and Categories. 403 and 404 pages are left for phase 10.
+- Unchanged: all amounts, form fields and destinations (compared page by page: amounts, form actions and field names identical on all 14 captured pages), owner-only access, limits and messages.
+- New test `test/admin_screens.test.ts` (3 tests). Evidence in `docs/screenshots-ui-phase-8/`.

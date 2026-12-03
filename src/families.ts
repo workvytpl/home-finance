@@ -1,6 +1,7 @@
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db, Pool } from './db.ts';
-import { html, icon, Raw } from './views.ts';
+import { chip, field, group, html, icon, Raw } from './views.ts';
+import type { Ui2 } from './views.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -28,7 +29,7 @@ export async function leaveFamily(familyDb: Db, userId: string): Promise<boolean
 
 type Ctx = {
   pool: Db;
-  page: (res: Response, title: string, body: Raw) => unknown;
+  page: (res: Response, title: string, body: Raw, ui2?: Ui2) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => void;
   needLogin: RequestHandler;
@@ -37,15 +38,15 @@ type Ctx = {
 export function registerFamilies(app: Express, { pool, page, flash, bad, needLogin }: Ctx) {
   app.get('/families', needLogin, (_req, res) => {
     const me = res.locals.me, fams: FamilyRow[] = me.families;
-    const action = me.isAdmin
-      ? html`<form method="post" action="/families/rename"><input name="name" maxlength="80" required value="${me.familyName}" aria-label="Family name"><button>Save name</button></form>`
-      : html`<form method="post" action="/families/leave"><p class="muted">You lose access to ${me.familyName}. Your past entries stay, and the owner can add you back.</p><button class="danger">Leave this family</button></form>`;
-    page(res, 'My families', html`
-<details class="acc top"><summary><span class="muted">Pick the family to work in.</span><span class="chip">${icon('plus')}Create</span></summary><form method="post" action="/family"><label>Family name</label><input name="family" maxlength="80" required placeholder="Our Family">
-<label>Your first name</label><input name="name" maxlength="80" required value="${me.name}"><button>Create family</button></form></details>
-${fams.map((f) => f.family_id === me.familyId
-  ? html`<details class="acc cur"><summary class="fam-row"><div><b>${f.name}</b><div class="muted">${f.is_admin ? 'Owner' : 'Member'} · Current</div></div><span class="chip" role="img" title="${me.isAdmin ? 'Rename family' : 'Leave family'}" aria-label="${me.isAdmin ? 'Rename family' : 'Leave family'}">${icon(me.isAdmin ? 'pencil' : 'leave')}</span></summary>${action}</details>`
-  : html`<div class="card fam-row"><div><b>${f.name}</b><div class="muted">${f.is_admin ? 'Owner' : 'Member'}</div></div><form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="sm">Switch</button></form></div>`)}`);
+    page(res, 'My families', html`<details class="dsc"><summary class="btn sec">${icon('plus')}Create a family</summary><form method="post" action="/family"><section class="sect">${field({ id: 'family', label: 'Family name' }, html`<input id="family" name="family" maxlength="80" required placeholder="Our Family" autocomplete="off">`)}
+${field({ id: 'fname', label: 'Your first name' }, html`<input id="fname" name="name" maxlength="80" required value="${me.name}">`)}<button class="btn">Create family</button></section></form></details>
+<p class="hint2">Pick the family to work in.</p>
+${group(fams.map((f) => f.family_id === me.familyId
+  ? html`<div class="lrow cur"><div class="top"><span class="t1">${f.name}</span><span class="tags">${chip('Current', 'navy')}</span></div><div class="t2">${f.is_admin ? 'Owner' : 'Member'}</div>
+${me.isAdmin
+  ? html`<details class="dsc2"><summary>Rename family</summary><form method="post" action="/families/rename">${field({ id: 'fam_name', label: 'Family name' }, html`<input id="fam_name" name="name" maxlength="80" required value="${me.familyName}">`)}<button class="btn sec">Save name</button></form></details>`
+  : html`<details class="dsc2"><summary>Leave this family</summary><form method="post" action="/families/leave"><p class="hint2">You lose access to ${me.familyName}. Your past entries stay, and the owner can add you back.</p><button class="btn danger">Leave this family</button></form></details>`}</div>`
+  : html`<div class="lrow acc"><div class="who2"><span class="t1">${f.name}</span><div class="t2">${f.is_admin ? 'Owner' : 'Member'}</div></div><form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="btn sec sm" aria-label="Switch to ${f.name}">Switch</button></form></div>`))}`, { form: true });
   });
 
   app.post('/families/switch', needLogin, async (req, res) => {
