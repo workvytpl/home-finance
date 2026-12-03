@@ -11,7 +11,7 @@ import { addEntry, addMonths, voidEntry } from '../src/ledger.ts';
 import type { Actor } from '../src/ledger.ts';
 import { createLoan } from '../src/loans.ts';
 import { createMember, today } from '../src/people.ts';
-import { budgetMonth, cancelScheduledBudget, coverage, enableBudget, monthIncome, NotAllowed, savePlan, setAllocation } from '../src/budgets.ts';
+import { budgetMonth, cancelScheduledBudget, coverage, enableBudget, monthIncome, NotAllowed, savePlan, setAllocation, setLoanCategory } from '../src/budgets.ts';
 
 let db: TestDb, server: Server, base: string, bank: string, secret: string;
 const ids: Record<string, string> = {}, sid: Record<string, string> = {}, cat: Record<string, string> = {};
@@ -224,4 +224,22 @@ test('Budget settings: Expenses, Investments and Loan repayments are collapsible
   assert.equal((h.match(/<details class="barea" open>/g) ?? []).length, 1); // only the first group opens by default
   assert.match(txt(h), /Expenses \d+ categories · \d+ with an amount/); assert.match(h, /name="amt_/);
   assert.equal((h.match(/name="amt_[0-9a-f-]{36}"/g) ?? []).length, (await one(`select count(*)::int n from categories where type in ('expense', 'investment', 'loan')`)).n);
+});
+
+test('changing a loan category recalculates every month it touches, including earlier months and the carry that follows; saved amounts never change', async () => {
+  const f = await fresh();
+  await db.owner.query(`insert into categories (family_id, type, name) values ($1, 'loan', 'EMI A'), ($1, 'loan', 'EMI B')`, [f.id]);
+  const a = await f.c('EMI A'), b = await f.c('EMI B');
+  await db.owner.query('insert into budget_periods (family_id, start_month, created_by) values ($1, $2, $3)', [f.id, '2090-01-01', f.owner.memberId]);
+  for (const c of [a, b]) await db.owner.query(`insert into budget_allocations (family_id, category_id, area, effective_month, base_paise, carry_mode, created_by) values ($1, $2, 'loan', '2090-01-01', $3, 'unused', $4)`, [f.id, c, R(3000), f.owner.memberId]);
+  const loan = await createLoan(f.f, f.owner, { direction: 'taken', who: 'Bank', total: R(100000), paidBefore: 0, start: '2090-01-01', end: '2095-01-01', note: '', categoryId: a });
+  await f.entry({ type: 'loan', loanId: loan, subtype: 'repayment', amountPaise: R(2000), date: '2090-01-05' });
+  const line = async (m: string, id: string) => { const x = await budgetMonth(f.f, m); return x.state === 'on' ? x.areas[2]!.lines.find((l) => l.categoryId === id)! : null; };
+  const f1 = (l: Awaited<ReturnType<typeof line>>) => [l!.base, l!.actual, l!.effective].map((n) => n / 100);
+  assert.deepEqual([f1(await line('2090-01', a)), f1(await line('2090-01', b)), f1(await line('2090-02', a)), f1(await line('2090-02', b))], [[3000, 2000, 3000], [3000, 0, 3000], [3000, 0, 4000], [3000, 0, 6000]]);
+  await setLoanCategory(f.f, f.owner, loan, b);
+  // January (already over) now shows the repayment under B, and February's carry moves with it; the saved amounts are exactly as before
+  assert.deepEqual([f1(await line('2090-01', a)), f1(await line('2090-01', b)), f1(await line('2090-02', a)), f1(await line('2090-02', b))], [[3000, 0, 3000], [3000, 2000, 3000], [3000, 0, 6000], [3000, 0, 4000]]);
+  assert.equal((await db.owner.query(`select sum(base_paise)::int s from budget_allocations where family_id = $1`, [f.id])).rows[0].s, R(6000)); // two saved amounts of 3,000, untouched
+  assert.equal((await db.owner.query(`select count(*)::int n from budget_audit where family_id = $1 and action = 'set_loan_category'`, [f.id])).rows[0].n, 1);
 });
