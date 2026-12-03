@@ -83,6 +83,24 @@ If a future update says in its notes it "changes existing data" (migrations mark
 * **Data went wrong** (rare): restore the latest database backup into the PostgreSQL resource (Backups → Restore, or `psql` on a fresh database), then redeploy the code version that matches. A restored database already has `hms_app`; the app resets its password at start, so nothing else to do.
 * Note: updates that add database tables are not undone by redeploying old code. The old code simply ignores extra tables. Use the backup only if data itself is damaged.
 
+## Option B: deploy the ready-made image instead of building on Coolify
+
+Every push to `main` runs the GitHub Action in `.github/workflows/docker.yml`. It builds the same Dockerfile and publishes the image to GitHub Container Registry as `ghcr.io/workvytpl/home-finance`, tagged `latest` and the short commit id (for example `:563b0b1`). A pull request only builds it (a check that it still builds), nothing is published. No stored secrets are used, only GitHub's built-in token.
+
+| Way | Coolify setup | Good for |
+|---|---|---|
+| **A. Dockerfile from Git** (steps above) | New Resource → GitHub repository → Build Pack = Dockerfile | Simplest. Coolify builds on your server at each deploy |
+| **B. Published image** | New Resource → **Docker Image** → image `ghcr.io/workvytpl/home-finance`, tag `latest` (or a commit id to pin a version). Port `3000`, same domain, volume and environment variables as above | Faster deploys, and you can roll back by choosing an older tag |
+
+Pick one, not both. Everything else (database, variables, volume, backups) is identical.
+
+What you must set:
+1. **Package visibility.** After the first push to `main`, open GitHub → your profile → **Packages** → `home-finance` → **Package settings**. Either make it **Public** (Coolify then needs nothing), or keep it Private and add a registry login in Coolify (Servers → your server → Docker registry, user `workvytpl`, password a GitHub token with only the `read:packages` permission).
+2. **Pushing the workflow file.** GitHub refuses a push that adds or changes a file under `.github/workflows/` unless the token used has the **Workflow** permission (classic token: tick `workflow`; fine-grained token: Workflows → Read and write). Use such a token for the push that first adds this file, or add the file in the GitHub web page.
+3. In the repository's **Settings → Actions → General → Workflow permissions**, if packages fail to publish, choose "Read and write permissions".
+
+Not tested: the workflow has not run on GitHub yet (it was only checked as valid YAML locally).
+
 ## Not covered here
 
 Real Coolify was not available to test; the image was tested locally against a throwaway PostgreSQL (see the hand-off note). Coolify's screen names may differ slightly by version.
