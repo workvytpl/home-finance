@@ -1,6 +1,6 @@
-# Home Management System (HMS): Data Model (DRAFT v0.3)
+# Home Management System (HMS): Data Model (DRAFT v0.4: families)
 
-Status: draft for review. No database exists yet. Any change after approval needs your OK.
+Status: draft for review. Sections 1 to 8 describe what is built. **Section 9 is the proposed families change** and needs your approval before any build.
 Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = question for you (also in PRD.md section 11).
 
 ## 1. Core rules
@@ -188,3 +188,98 @@ Still open
 1. Investment interest/dividends: as a take-out (assumed) or as income? (Not sure yet; assumption stays.)
 
 Future (not in MVP): a recurring-expense reminder module. It would add a table of reminders (name, amount, repeat rule, next due date, completed dates) with no ledger entries of its own.
+
+## 9. Families (PROPOSED, needs your approval)
+
+Idea in one line: reuse the existing `members` table as the "membership" (a person inside one family), add a `families` table, and put `family_id` on every table that holds household data. Smallest change that meets the 7 decisions.
+
+### 9.1 New and changed tables
+
+| Table | Change | Notes |
+|---|---|---|
+| `families` (NEW) | id, name, created_by (fk users), created_at | One row per family. Owner is found through `members.is_admin` (below), not stored twice |
+| `users` | add phone?, date_of_birth? (moved from `members`); add last_family_id? (fk families) | A user = one login = one person. `last_family_id` is only a convenience for "open the family I used last" |
+| `members` (this IS the membership table) | add family_id (fk, not null). `user_id` stays (empty until an invite is accepted). Unique (family_id, user_id). Drop the old unique on `user_id` alone. `name` stays, now meaning the name inside this family. Drop `phone`, `date_of_birth` (moved to `users`) | One row per person per family. `is_admin` keeps its column name but now means **owner of this family**. Role per family = `is_admin` (owner) or plain member. Wallet link is unchanged: `accounts.member_id` |
+| `members` rules | Replace `one_admin` index with unique (family_id) where is_admin | One owner per family |
+| `invites` | add family_id; unique pending invite per (family_id, email) | Invite for a new email: as today. Invite for an email that has a user: the membership row gets `user_id` at once and no invite token is needed |
+| `sessions` | add family_id (fk, the active family) | Server-side "which family am I in". Checked on every request: the user must have an active `members` row in that family, else the session falls back to their last family or the "no family" screen. "Switch family" just changes this value |
+| `password_resets` | none | Per person |
+
+Answers to the asked structure: "family table, membership table (user, family, role, wallet)" = `families` + `members` (user_id, family_id, is_admin as role) + the wallet `accounts` row pointing at the member. No separate role table is needed because there are only two family roles.
+
+### 9.2 Scoping every existing table
+
+Rule: every table that holds household data gets a `family_id uuid not null`. Child tables get it too (not only through their parent), so a query without it is easy to spot and test.
+
+| Table | Scoped by | Constraint change |
+|---|---|---|
+| `members` | family_id | Unique (family_id, user_id); one owner per family; unique (family_id, id) so others can point at it |
+| `accounts` | family_id | Unique (family_id, id). `member_id` must be in the same family: foreign key on (family_id, member_id). One wallet per member stays |
+| `account_access` | family_id | Foreign keys on (family_id, member_id) and (family_id, account_id), so access cannot cross families. Per-account roles work exactly as before inside a family |
+| `categories` | family_id | Unique (family_id, type, name). Starter list is copied into each new family |
+| `transactions` | family_id | `category_id`, `member_id`, `investment_id`, `loan_id`, `created_by` all use (family_id, id) foreign keys. `client_id` unique stays global (it is a random id from the phone) |
+| `ledger_entries` | family_id | Foreign keys on (family_id, transaction_id) and (family_id, account_id). This is what stops an entry landing on another family's account. The existing commit-time "entries add up" trigger is unchanged |
+| `allowance_rules` | family_id | pk stays member_id; (family_id, member_id) and (family_id, from_account_id) foreign keys |
+| `allowance_confirmations` | family_id | Same pattern |
+| `cash_counts` | family_id | Same pattern |
+| `investments`, `investment_values` | family_id | Same pattern |
+| `loans` | family_id | Same pattern |
+| `audit_log` (planned) | family_id | Same pattern |
+| `invites` | family_id | See 9.1 |
+| `users`, `sessions`, `password_resets` | not family data | On the approved no-family-id list; sessions carry the active family |
+
+How it is done in practice: each parent table gets `unique (family_id, id)` and each child points at the pair `(family_id, parent_id)`. Postgres then refuses any row whose parent is in another family, even if the app code has a bug. This is the main database-level protection.
+
+### 9.3 Money rules inside a family
+
+- Balances, ledger writing, reports and every check in sections 3, 4, 5, 6 are unchanged, computed per family. Households total money is per family.
+- Wallet rules unchanged: one wallet per membership. If the same person is in two families they have two wallets, one in each, never linked.
+- Reports always filter by the active family first.
+- Per-account roles (`view`/`add`/`add_own_edit`) are rows in `account_access`, keyed by that family's member row and that family's account, so a person can have different roles on different accounts in each family. Owner needs no rows, as today.
+
+### 9.4 Query rule in code
+
+Every database call gets the active family from the session, never from a form field or URL. One small helper wraps queries so the family is always passed in; raw queries that skip it are not allowed in screen code (checked by a test that scans for them). Optional second lock, only if you want it (PRD question F7): Postgres row-level security, which makes the database itself hide other families' rows. Not proposed for the first build to keep it small.
+
+### 9.5 Migration plan for existing data (migration 009, one transaction)
+
+| Step | What happens |
+|---|---|
+| 0 | Full database backup. Record balances per account and the count of rows per table |
+| 1 | Create `families`. Insert one family "My Family" owned by the existing admin's user |
+| 2 | Add `family_id` as nullable to every table in 9.2; set it to the new family id for every existing row |
+| 3 | Make `family_id` not null; add the `unique (family_id, id)` constraints and the new composite foreign keys; swap the one-admin index for one-owner-per-family; swap the user_id unique |
+| 4 | Move phone and date of birth from `members` to `users` (for members that have a user) |
+| 5 | Add `sessions.family_id`; existing sessions are set to the new family |
+| 6 | Add `users.last_family_id` = the new family for every existing user |
+| 7 | Check: row counts and every account balance equal the step 0 numbers; if not, the whole transaction is rolled back and nothing changes |
+
+Notes
+- Nothing is deleted and no amounts change. Existing invites still work and now carry the family id.
+- Other existing members (wife, uncle) keep their logins and wallets; they become members of "My Family".
+- Removing `ADMIN_EMAIL`: the first-start admin creation is dropped. A new empty installation starts with no family; the first person who signs up creates one.
+- Rollback: restore the step 0 backup.
+
+### 9.6 New business rules
+
+| Rule | How |
+|---|---|
+| Sign-up is open, email must be verified | `users.email_verified_at` required before a session is allowed. Unverified users cannot create a family or be added to one (an invite waits until verification) |
+| Creating a family | One transaction: insert family, insert the creator's member row (is_admin), their wallet account, and copy the starter categories. Cap on families per creator (PRD F2) |
+| Inviting an existing user | Insert a member row with `user_id` set; no password step; an info email is sent |
+| Inviting a new email | Member row with `user_id` empty and an invite, as today. When the person signs up and verifies the same email, pending member rows for that email are linked to the new user |
+| Same email, two members in one family | Blocked by unique (family_id, user_id) |
+| Deactivating a member | `active=false`; their requests in that family fail from then on; history stays |
+| Spam control | Rate limits by IP and email on sign-up, verification resend and invites (stored in a small `rate_limits` table, or in memory for the first build); purge unverified users older than 7 days |
+
+### 9.7 What stays the same
+
+Money in paise, ledger approach, voids, `client_id`, receipts (stored on disk; file names already random, but are checked against the family before serving), allowance, cash counts, investments and loans logic.
+
+### 9.8 Test plan for this change
+
+The money tests in section 7 run again per family. New ones: the seven leakage tests in PRD section 14 (two-family test, guess-the-id test, two families one person, schema check that every table has `family_id`, wrong-link refusal by the database, removed member, money tests inside a family), a migration test that loads a copy of the current data, runs 009 and compares balances, and a sign-up test (unverified cannot act; existing email gives the same neutral message).
+
+### 9.9 Open questions
+
+Same list as PRD section 11 (F1 to F9). The data-model ones are F1 (accept before being added), F3 (ownership handover and family delete), F5 (name per family, phone and date of birth per person) and F7 (row-level security).

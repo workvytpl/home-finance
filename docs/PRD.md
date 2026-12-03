@@ -1,8 +1,8 @@
-# Home Management System (HMS): Product Requirements (DRAFT v0.3)
+# Home Management System (HMS): Product Requirements (DRAFT v0.4: families)
 
 Developed by: VTeamTech
 Production URL: hms.vteamtech.in
-Status: draft for review. Nothing here is built yet.
+Status: draft for review. v0.4 adds **families** (section 4A, 14 and build step 8). The families change is a proposal and needs your approval before any build; the rest is as built.
 Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption, please confirm or correct. **(OPEN)** = a question, listed again at the end.
 
 ## 1. What this is
@@ -11,8 +11,8 @@ A phone-first app for one Indian household to track income and expenses.
 
 | Item | Decision |
 |---|---|
-| Households | One |
-| Users | A few: owner (admin), wife, uncle, other family |
+| Households | Many "families", fully separate (v0.4). Each family is like its own small app: its own accounts, wallets, categories, investments, loans and reports |
+| Users | Anyone can sign up. A person has one login and can belong to several families, with a different role in each |
 | Currency / dates | INR only, shown as DD/MM/YYYY, amounts like ₹1,23,456.78 |
 | Device | Phones (installable web app, "PWA"). A store app comes much later and reuses the same backend |
 | Stack (approved) | TypeScript, Node.js, PostgreSQL |
@@ -29,7 +29,7 @@ Goals
 - Show how much cash each member was given versus what they logged (cash leakage).
 
 Out of scope for MVP
-- Bank sync or statement import, budgets, multi-currency, multiple households.
+- Bank sync or statement import, budgets, multi-currency. (Multiple households were out of scope in v0.3; now in scope as families, section 4A.)
 - The store (Play Store / App Store) mobile app.
 - Loan interest and EMI tracking (loans are kept simple for now, see section 6).
 - Recurring expenses (see "Future modules" below), tax reports, data export to Excel.
@@ -38,6 +38,8 @@ Out of scope for MVP
 
 | Word | Meaning |
 |---|---|
+| Family | A separate household space inside the app. Has one owner and its own data. Nothing is shared between families |
+| Owner | The person who created the family. One per family. Replaces the old "admin" |
 | Account | A place money sits: a bank account, a cash box, or a wallet |
 | Wallet | A member's spending money (allowance). Technically an account that belongs to one member |
 | Transfer | Money moved between accounts, or from an account to a wallet. Not spending |
@@ -46,18 +48,23 @@ Out of scope for MVP
 
 ## 4. People and access
 
-Login
-- Email plus verification. Sign-up only by invite: the owner invites a person by email, they open the link, verify, and set a password. (GUESS: password login with emailed one-time code for reset; no Google login in MVP.)
-- Outgoing email goes through your existing Zoho Mail account using the Zoho Mail API (DECIDED). Setup needs from you later: the sending address and a Zoho API client (we will guide you step by step in the Setup module).
+Login and sign-up (CHANGED in v0.4, replaces invite-only sign-up)
+- Open sign-up: anyone can sign up with their email. They must verify the email (link sent by email) before they can log in or do anything. Then they set a password. (GUESS: password login; emailed link for reset; no Google login in MVP.)
+- One login per person, for all their families. No second password when someone is added to another family.
+- After first login a person with no family sees two choices: **Create a family** or "Wait for an invite". Invites that arrived before sign-up show up automatically once the email is verified.
+- The old `ADMIN_EMAIL` auto-owner is removed. Nobody is made owner automatically; you become owner of a family by creating it.
+- Outgoing email goes through your existing Zoho Mail account using the Zoho Mail API (DECIDED). Setup needs from you later: the sending address and a Zoho API client (see docs/ZOHO_SETUP.md).
 
-Roles
+Roles (inside one family)
 
 | Who | Can do |
 |---|---|
-| Owner (admin) | Everything: all accounts, members, reports, categories, invites, assign access |
-| Member | Only what the owner assigned |
+| Owner (one per family) | Everything in that family: all accounts, members, reports, categories, invites, assign access |
+| Member | Only what the owner of that family assigned |
 
-The owner gives each member, per account, one of:
+A person can be owner of one family and a plain member of another. Roles and account access are per family and never carry across.
+
+The owner gives each member, per account, one of (unchanged):
 
 | Per-account role | Can do on that account |
 |---|---|
@@ -65,11 +72,47 @@ The owner gives each member, per account, one of:
 | Add entries | Add entries; cannot change anything afterwards |
 | Add and edit own | Add entries and edit/void the ones they added |
 
-Rules for members
-- A member always has their own wallet: they can add expenses against it and see its balance and entries, without needing account access.
+Rules for members (unchanged, now "in that family")
+- A member always has their own wallet in each family they belong to: they can add expenses against it and see its balance and entries, without needing account access.
 - A member sees only their own wallet and own expenses, unless given View access to an account.
-- Only the owner can: create/close accounts, manage categories, invite, change roles, record loans (DECIDED: owner only in MVP; to be confirmed before that module). Investments: anyone with add access to the paying account (DECIDED). One admin only (DECIDED). Every member has a login (DECIDED).
-- (GUESS) Nothing is ever hard-deleted. "Delete" means void: the entry stays visible to the owner, greyed out, and stops counting.
+- Only the owner can: create/close accounts, manage categories, invite, change roles, record loans (owner only in MVP). Investments: anyone with add access to the paying account. One owner per family. Every member has a login.
+- (GUESS) Nothing is ever hard-deleted. "Delete" means void.
+
+## 4A. Families (NEW, proposed, needs your approval)
+
+| # | Rule | Status |
+|---|---|---|
+| 1 | One login per person works across all their families. "Switch family" sits in the top-right menu | DECIDED |
+| 2 | One owner per family. A person can own one family and be a plain member of another, with a different role and accounts in each | DECIDED |
+| 3 | Any signed-up user can create their own families and becomes that family's owner | DECIDED |
+| 4 | All existing data moves into the current user's first family (named "My Family", owner can rename) | DECIDED |
+| 5 | Inviting an email that already has a login just adds that person to the family. No new password | DECIDED |
+| 6 | Families are fully separate: own accounts, wallets, categories, investments, loans, reports. Nothing shared | DECIDED |
+| 7 | Open public sign-up with email verification | DECIDED |
+
+How it works for the user
+- **Always one active family.** Everything on screen (Home, Entries, Wallets, Summary, Investments, Loans, Members) belongs to the active family. There is no combined view across families.
+- **Switching.** Top-right menu shows the active family name and a "Switch family" list (family name plus your role there). Choosing one reloads the app in that family. The app remembers the last family used and opens it next time.
+- **Always visible.** The header shows the active family's name, so nobody logs an expense in the wrong family by mistake.
+- **Creating a family.** Menu, "Create a family": enter a name. The app creates it with you as owner, your wallet, and the starter category list. (OPEN: a limit on how many families one person may create, see section 11.)
+- **Inviting.** Owner enters the member's name and email, as today.
+  - New email: the person gets an email, verifies, sets a password, and joins.
+  - Email that already has a login: the person is added to the family at once and gets a "you were added to <family>" email. No password step. The family appears in their Switch family list. (OPEN: should they have to accept first? see section 11.)
+- **Names and profile.** The name shown inside a family is set per family (so "Uncle" can be "Ravi" elsewhere). Phone and date of birth belong to the person, not the family, and are edited once on the profile page.
+- **Leaving / removing.** The owner can deactivate a member in their family (history stays, nothing deleted). Deleting a family and handing over ownership are not in this version (OPEN, section 11).
+
+What changes for existing screens
+
+| Screen | Change |
+|---|---|
+| Login / accept invite | Becomes login plus a sign-up page with email verification. Invite link for a new email still lets them set a password |
+| (new) No family yet | Create a family, or wait for an invite |
+| (new) Create family | Name, then you are the owner |
+| Header / top-right menu | Shows family name; adds "Switch family" and "Create a family"; role shown per family |
+| Home, Entries, Wallets, Summary, Investments, Loans | No visual change, but only show the active family's data |
+| Accounts, Members and invites, Categories | Owner of the active family only. Invite adds existing users without a password step |
+| Profile | Name stays per family; phone and date of birth are per person |
+| Everything else | Unchanged |
 
 ## 5. Transaction types
 
@@ -111,7 +154,7 @@ Loans
 
 | # | Screen | Purpose |
 |---|---|---|
-| 1 | Login / accept invite | Email, verify, password |
+| 1 | Sign up / login / accept invite | Email, verify, password. Open sign-up (v0.4) |
 | 2 | Home | Balances of accounts and my wallet, quick "Add" button, this month at a glance |
 | 3 | Quick add | Amount first, then wallet/account (remembers last), category (recent first), note; Save. Target under 10 seconds |
 | 4 | Add income / transfer | Same style as quick add |
@@ -123,6 +166,8 @@ Loans
 | 10 | Categories (owner) | Add/rename/hide, with type |
 | 11 | Investments | List, detail, update value |
 | 12 | Loans | List, detail (total, paid, remaining, period), record repayment |
+| 13 | No family yet / Create family | New in v0.4 |
+| 14 | Switch family (top-right menu) | New in v0.4. Family name always shown in the header |
 
 ## 8. Build order (one module per build thread, only when you say start)
 
@@ -139,6 +184,19 @@ Loans
 
 Both are in the MVP; investments first, then loans (DECIDED).
 
+Families (v0.4, PROPOSED, only after you approve): added as step 8 after the existing modules. It touches every table, so it is split into small steps and the existing tests must pass at each one.
+
+| Step | Module | Includes | Visible change |
+|---|---|---|---|
+| 8.1 | Data move | Back up. Add family and membership tables, move all existing data into "My Family", add the family column to every table | None |
+| 8.2 | Scope every query | Every screen and query only sees the active family. Add the two-family leakage tests | None (still one family) |
+| 8.3 | Open sign-up | Public sign-up, email verification, spam limits, "no family yet" screen. Remove `ADMIN_EMAIL` | Sign-up page |
+| 8.4 | Create and switch | Create a family, Switch family menu, family name in header | New menu items |
+| 8.5 | Invite existing users | Invite adds someone who already has a login, no password step; per-family names; profile split | Invite behaves differently |
+| 8.6 | Wrap-up | Docs, README, Zoho sending limits check, full leakage test pass | None |
+
+Each step is its own build thread and ends with the usual report.
+
 Every module ends with a small test of the money logic and a report of what changed, what was tested, what was skipped.
 
 ## 9. Non-functional rules
@@ -148,6 +206,7 @@ Every module ends with a small test of the money logic and a report of what chan
 - Phone-first layout; works on slow mobile data. (GUESS) Online only in MVP, no offline entry; a double-tap on Save must not create two entries.
 - Receipt photos shrunk on the phone before upload (GUESS: about 200 KB each), stored on the server disk.
 - Daily database backup on Coolify (DECIDED).
+- Every database query must be limited to the active family (see section 14 for how this is enforced and tested).
 - Time zone fixed to India (Asia/Kolkata). Financial year April to March only matters if tax reports are added later.
 
 ## 10. Decided since v0.1
@@ -162,6 +221,7 @@ Every module ends with a small test of the money logic and a report of what chan
 | 6 | Bank/cash accounts negative | Yes, with warning |
 | 7 | Daily backups on Coolify | Yes |
 | 8 | App name / URL | Home Management System, hms.vteamtech.in |
+| 9 | Families (v0.4) | Decisions 1 to 7 in section 4A: one login, owner per family, anyone can create families, existing data into the first family, invite adds existing users without password, families fully separate, open sign-up with email verification. This replaces invite-only sign-up |
 
 ## 11. Still open
 
@@ -169,7 +229,21 @@ Every module ends with a small test of the money logic and a report of what chan
 2. Investment interest/dividends: recorded as money taken out (assumed) or as income? You were not sure; I keep the assumption until you decide.
 3. Re-confirm owner-only loans/investments before those modules.
 
-Also decided: one admin only; every member has a login.
+Also decided: one owner per family; every member has a login.
+
+Families (v0.4), open questions for you:
+
+| # | Question | My suggestion |
+|---|---|---|
+| F1 | Invited person who already has a login: added at once, or must accept first? | Added at once (as you decided), with an email telling them; they can leave the family from their menu |
+| F2 | Limit on families one person can create? | 3 for now, raise on request. Stops sign-up abuse |
+| F3 | Can an owner hand over ownership, or delete a family? | Not in this version. Add later when asked |
+| F4 | Can a member leave a family themselves? | Yes, simple "Leave family" (not for the owner) |
+| F5 | Name per family, phone/date of birth per person. OK? | Yes |
+| F6 | What if the first user (today's owner) wants a different name than "My Family"? | Migration uses "My Family"; owner renames it on first login |
+| F7 | Extra safety layer: database row-level security on top of the code checks (section 14)? | Not in the first build; add if you want a second lock |
+| F8 | Sign-up spam: is an email link enough, or also a CAPTCHA? | Email link plus rate limits first; add CAPTCHA only if abused |
+| F9 | Zoho sending limit: how many emails a day does your Zoho plan allow? | Please check; it caps sign-ups per day |
 
 ## 12. Future modules (not in MVP)
 
@@ -197,3 +271,24 @@ Where used
 - Footer on login/about screen: "Developed by VTeamTech".
 - (GUESS) Money in/out use green and a separate red for negative/warnings; the red is not a brand colour. Text on green must be checked for readability (use navy text on green, not white).
 - (GUESS) Light theme only in MVP.
+
+## 14. Risks of the families change
+
+| Risk | Why it matters | What we do |
+|---|---|---|
+| Data leaking between families | Money data is private. One missed filter shows another family's balances | Three locks: (1) the server decides the active family from the logged-in session, never from the page or a URL; (2) every table holds the family, and links between tables (entry to account, wallet to member and so on) are checked by the database so a row cannot point into another family; (3) automated leakage tests. Details below |
+| Spam or fake sign-ups | Open sign-up lets bots create accounts, fill the database, and burn your Zoho sending limit | Email must be verified before anything works; limit sign-ups and emails per address and per IP; unverified accounts deleted after 7 days; cap on families per person (F2) and on invites per family per day; CAPTCHA only if needed (F8) |
+| Finding out who has an account | Sign-up and login messages can reveal whether an email is registered | Same neutral message either way ("check your email") |
+| Wrong-family entry | Person with two families logs an expense in the wrong one | Family name always in the header; the app opens in the last used family |
+| Mistakes in the data move | All existing data must land in "My Family" with nothing lost | Full backup first; the move runs in one transaction (all or nothing); a check compares balances before and after, per account, to the paisa |
+| Invite abuse | Someone adds a stranger's email to a family to send them mail | The invite email is short and only sent from your Zoho address; invite limits per day; owner only |
+| Removed member still sees data | After removal, access must end immediately | Access is checked on every request against the current membership; deactivating ends it at once and ends their sessions |
+
+How leakage is tested (automated, run on every build)
+1. **Two-family test.** Create families A and B with a user in each, and some data in every table (accounts, wallets, entries, categories, investments, loans, allowances, cash counts, invites). Log in as A's owner and as A's member: open every screen and every report and check that no id, name or amount belonging to B appears.
+2. **Guess-the-id test.** As a user of A, request B's rows directly (an entry, account, loan, investment, member) by their ids on every route. The answer must be "not found", not "not allowed", so it does not even confirm they exist.
+3. **Two families, one person.** A person who is owner in A and plain member in B: after switching, they see only that family's data and only that role's rights.
+4. **Schema check.** A test lists every table in the database and fails if a table has no family column and is not on the short approved list (users, sessions, password resets).
+5. **Wrong-link check.** Try to insert an entry on an account of another family; the database must refuse it.
+6. **Removed member.** After deactivation, every request from them fails.
+7. **Existing money tests.** All current balance, transfer, wallet, investment and loan tests run again inside a family and must still pass unchanged.
