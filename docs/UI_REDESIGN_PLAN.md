@@ -244,3 +244,10 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Allowance edit page uses the shared form fields with a back link.
 - Unchanged: all figures (compared on the same synthetic data for owner, member, overspent and empty wallets), count, leakage, allowance rules and one-tap-pays-once, member visibility.
 - New test `test/wallets_screens.test.ts` (3 tests). Evidence in `docs/screenshots-ui-phase-4/`.
+
+## M. Phase 5 result (branch `ui-phase-5`, not pushed)
+
+- Investments list `/investments`: summary card (Current value, Invested, Gain or loss), one grouped list with name, current value, kind, invested, gain or loss in green/red, and "Closed" / "Value not updated" labels. Labelled New investment button replaces the floating plus; empty state with the same action.
+- Detail `/investments/:id`: kind and status labels, current value with its date, Invested / Taken out / Gain or loss rows, labelled Put in (only while active) and Take out buttons (only for people who may add entries), Update current value form, Value history, Money in and out, and a separated Mark as closed / Reopen area. New investment form uses the shared form fields with a back link.
+- Unchanged: all figures (compared on the same synthetic data for 8 investment pages: list, member list, empty list, LIC, FD, loss SIP, closed gold, member detail), valuation and gain rules, permissions. 404 plain-text pages left for phase 10.
+- New test `test/investments_screens.test.ts`. Evidence in `docs/screenshots-ui-phase-5/`. All other old-look pages are identical to before (only a live account balance differed, from synthetic test data, not markup).

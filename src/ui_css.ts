@@ -136,7 +136,11 @@ export const ui2css = `{}
 .ui2 .wcard .bn{margin:12px 0 0}
 .ui2 .wsec{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--border)}.ui2 .wsec h3{margin:0 0 6px;font-size:.8125rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text2)}
 .ui2 .wsec p{margin:0 0 8px;overflow-wrap:anywhere}.ui2 .wsec .f{margin-bottom:12px}.ui2 .wsec form>.btn{width:100%}
-@media(min-width:361px){.ui2 .trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ui2 .hero small{display:block;color:var(--text2);font-size:.875rem;font-weight:500}.ui2 .hero b.big{display:block;margin-top:2px;font-size:1.875rem;line-height:1.2;overflow-wrap:anywhere}
+.ui2 .trio.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}.ui2 .trio small{margin-bottom:2px}.ui2 .hero .trio b{font-size:1rem}
+.ui2 .kv b{font-variant-numeric:tabular-nums}.ui2 .lrow .t2 b{font-variant-numeric:tabular-nums}.ui2 .tags.plain{margin:0 0 12px}
+.ui2 form>.sect>.btn{width:100%}
+@media(min-width:361px){.ui2 .trio:not(.two){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.ui2 .seg a{padding:0 8px;font-size:.875rem}.ui2 .donut{flex-direction:column;align-items:stretch}.ui2 .sect .donut svg{align-self:center}.ui2 .legend{flex:none;width:100%}}
 @media(max-width:699px){.ui2 .metrics.stack{grid-template-columns:1fr}}
 @media(max-width:340px){.ui2 .tabs a{font-size:.65rem;padding:0}}

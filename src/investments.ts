@@ -4,7 +4,8 @@ import { canAdd, INV_MINE, INV_SEE, myAccounts, UserError } from './ledger.ts';
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
-import { html, icon, Raw } from './views.ts';
+import { chip, empty, field, group, html, icon, Raw } from './views.ts';
+import type { Ui2 } from './views.ts';
 
 export const KINDS = { fd: 'Fixed deposit', mutual_fund: 'Mutual fund', stock: 'Stock', gold: 'Gold', ppf: 'PPF / NPS', insurance: 'Insurance policy (maturity)', other: 'Other' } as const;
 
@@ -85,7 +86,7 @@ export async function setStatus(pool: Db, a: Actor, id: string, status: 'active'
 
 type Ctx = {
   pool: Db;
-  page: (res: Response, title: string, body: Raw) => unknown;
+  page: (res: Response, title: string, body: Raw, ui2?: Ui2) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   needLogin: RequestHandler;
 };
@@ -104,21 +105,20 @@ export function registerInvestments(app: Express, { pool, page, flash, needLogin
   app.get('/investments', needLogin, async (_req, res) => {
     const list = await listInvestments(pool, res.locals.me);
     const t = totalReturns(list);
-    page(res, 'Investments', html`${list.length ? html`<div class="card"><div class="row"><span class="muted">Invested</span><b>${formatPaise(t.invested)}</b></div>
-<div class="row"><span class="muted">Current value</span><b>${formatPaise(t.current)}</b></div>
-<div class="row"><span class="muted">Gain or loss</span>${gainTxt(t)}</div></div>` : html`<p class="muted">No investments yet. Tap + to add one.</p>`}
-${list.map((i) => html`<a class="card row ${i.status === 'closed' ? 'off' : ''}" href="/investments/${i.id}" style="color:inherit;text-decoration:none"><div class="lead">${icon('investment')}<div><b>${i.name}</b>
-<div class="muted">${KINDS[i.kind]}${i.status === 'closed' ? ' · closed' : ''} · Invested ${formatPaise(i.invested)}</div></div></div>
-<div style="text-align:right"><b>${formatPaise(i.current)}</b><div>${gainTxt(i)}</div></div></a>`)}
-<a class="fab" href="/investments/new" aria-label="New investment" title="New investment">+</a>`);
+    page(res, 'Investments', html`${list.length ? html`<section class="sect hero"><small>Current value</small><b class="big num">${formatPaise(t.current)}</b>
+<div class="trio two"><div><small>Invested</small><b>${formatPaise(t.invested)}</b></div><div><small>Gain or loss</small>${gainTxt(t)}</div></div></section>
+${group(list.map((i) => html`<a class="lrow" href="/investments/${i.id}"><div class="top"><span class="t1">${i.name}</span><span class="num">${formatPaise(i.current)}</span></div>
+<div class="t2">${KINDS[i.kind]} · Invested ${formatPaise(i.invested)}</div><div class="t2">Gain or loss ${gainTxt(i)}</div>
+${i.status === 'closed' || !i.valued ? html`<div class="tags">${i.status === 'closed' ? chip('Closed') : ''}${i.valued ? '' : chip('Value not updated', 'warn')}</div>` : ''}</a>`))}`
+      : empty('No investments yet', 'Add one to track what you put in and what it is worth.', { href: '/investments/new', label: 'New investment' })}`, { action: { href: '/investments/new', label: 'New investment' } });
   });
 
   app.get('/investments/new', needLogin, (_req, res) =>
-    page(res, 'New investment', html`<form method="post" action="/investments"><label>Name</label><input name="name" maxlength="80" required autofocus placeholder="LIC Jeevan Anand, SBI FD">
-<label>Type</label><select name="kind">${Object.entries(KINDS).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>
-<label>Note (optional)</label><input name="note" maxlength="200">
-<p class="muted">Money you put in comes from the + button (Invest). Interest or dividends you receive: record them as Take out, so they count as the return and not as income.</p>
-<div class="actions"><a class="cancel" href="/investments">Cancel</a><button>Save</button></div></form>`));
+    page(res, 'New investment', html`<form method="post" action="/investments"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" maxlength="80" required autofocus placeholder="LIC Jeevan Anand, SBI FD">`)}
+${field({ id: 'kind', label: 'Type' }, html`<select id="kind" name="kind">${Object.entries(KINDS).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>`)}
+${field({ id: 'note', label: 'Note', optional: true }, html`<input id="note" name="note" maxlength="200">`)}</section>
+<p class="hint2">Money you put in comes from Add entry (Invest). Interest or dividends you receive: record them as Take out, so they count as the return and not as income.</p>
+<div class="actions"><a class="btn sec" href="/investments">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/investments', label: 'Investments' }, form: true }));
 
   app.post('/investments', needLogin, async (req, res) => {
     try {
@@ -140,17 +140,17 @@ ${list.map((i) => html`<a class="card row ${i.status === 'closed' ? 'off' : ''}"
     const txns = (await pool.query(
       `select t.txn_date d, t.subtype, t.amount_paise amt, m.name who, t.note from transactions t join members m on m.id = t.created_by
         where t.investment_id = $1 and t.voided_at is null order by t.txn_date desc, t.created_at desc limit 100`, [id])).rows;
-    page(res, i.name, html`<p class="muted">${KINDS[i.kind]}${i.status === 'closed' ? ' · closed' : ''}${i.note ? ` · ${i.note}` : ''}</p>
-<div class="card"><div class="row"><span class="muted">Invested</span><b>${formatPaise(i.invested)}</b></div>
-<div class="row"><span class="muted">Taken out (incl. interest)</span><b>${formatPaise(i.withdrawn)}</b></div>
-<div class="row"><span class="muted">Current value${i.valued ? ` (as of ${formatDate(i.valueOn!)})` : ' (not updated)'}</span><b>${formatPaise(i.current)}</b></div>
-<div class="row"><span class="muted">Gain or loss</span>${gainTxt(i)}</div></div>
-${i.mine ? html`<div class="actions">${i.status === 'active' ? html`<a class="cancel" href="/add?type=investment&inv=${i.id}&sub=put_in">Put in</a>` : ''}<a class="cancel" href="/add?type=investment&inv=${i.id}&sub=take_out">Take out</a></div>
-<h2>Update current value</h2><form class="card" method="post" action="/investments/${i.id}/value"><label>Value today (₹)</label><input name="value" inputmode="decimal" required autocomplete="off">
-<label>As of</label><input name="date" type="date" value="${today()}" max="${today()}" required><button>Save value</button></form>` : ''}
-<h2>Value history</h2>${vals.length ? vals.map((v) => html`<div class="card row"><span>${formatDate(v.as_of)}</span><b>${formatPaise(v.value_paise)}</b></div>`) : html`<p class="muted">No value entered yet.</p>`}
-<h2>Money in and out</h2>${txns.length ? txns.map((x) => html`<div class="card row"><div><b>${x.subtype === 'put_in' ? 'Put in' : 'Taken out'}</b><div class="muted">${formatDate(x.d)} · ${x.who}${x.note ? ` · ${x.note}` : ''}</div></div><b>${formatPaise(x.amt)}</b></div>`) : html`<p class="muted">Nothing recorded yet.</p>`}
-${i.mine ? html`<form method="post" action="/investments/${i.id}/status"><input type="hidden" name="status" value="${i.status === 'active' ? 'closed' : 'active'}"><button class="danger">${i.status === 'active' ? 'Mark as closed' : 'Reopen'}</button></form>` : ''}`);
+    page(res, i.name, html`<div class="tags plain">${chip(KINDS[i.kind], 'navy')}${i.status === 'closed' ? chip('Closed') : ''}${i.valued ? '' : chip('Value not updated', 'warn')}</div>${i.note ? html`<p class="hint2">${i.note}</p>` : ''}
+<section class="sect hero"><small>Current value${i.valued ? ` (as of ${formatDate(i.valueOn!)})` : ' (not updated)'}</small><b class="big num">${formatPaise(i.current)}</b></section>
+<div class="group"><div class="kv"><span>Invested</span><b class="num">${formatPaise(i.invested)}</b></div>
+<div class="kv"><span>Taken out (incl. interest)</span><b class="num">${formatPaise(i.withdrawn)}</b></div>
+<div class="kv"><span>Gain or loss</span>${gainTxt(i)}</div></div>
+${i.mine ? html`<div class="acts2">${i.status === 'active' ? html`<a class="btn sec" href="/add?type=investment&inv=${i.id}&sub=put_in">Put in</a>` : ''}<a class="btn sec" href="/add?type=investment&inv=${i.id}&sub=take_out">Take out</a></div>
+<h2>Update current value</h2><form method="post" action="/investments/${i.id}/value"><section class="sect">${field({ id: 'value', label: 'Value today (₹)' }, html`<input id="value" name="value" inputmode="decimal" required autocomplete="off">`)}
+${field({ id: 'vdate', label: 'As of' }, html`<input id="vdate" name="date" type="date" value="${today()}" max="${today()}" required>`)}<button class="btn">Save value</button></section></form>` : ''}
+<h2>Value history</h2>${vals.length ? group(vals.map((v) => html`<div class="kv"><span>${formatDate(v.as_of)}</span><b class="num">${formatPaise(v.value_paise)}</b></div>`)) : html`<p class="muted plain">No value entered yet.</p>`}
+<h2>Money in and out</h2>${txns.length ? group(txns.map((x) => html`<div class="lrow"><div class="top"><span class="t1">${x.subtype === 'put_in' ? 'Put in' : 'Taken out'}</span><span class="num">${formatPaise(x.amt)}</span></div><div class="t2">${formatDate(x.d)} · ${x.who}${x.note ? ` · ${x.note}` : ''}</div></div>`)) : html`<p class="muted plain">Nothing recorded yet.</p>`}
+${i.mine ? html`<div class="zone"><form method="post" action="/investments/${i.id}/status"><input type="hidden" name="status" value="${i.status === 'active' ? 'closed' : 'active'}"><button class="btn ${i.status === 'active' ? 'danger' : 'sec'}">${i.status === 'active' ? 'Mark as closed' : 'Reopen'}</button></form></div>` : ''}`, { back: { href: '/investments', label: 'Investments' } });
   });
 
   app.post('/investments/:id/value', needLogin, (req, res) => {
