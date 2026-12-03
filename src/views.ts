@@ -102,11 +102,9 @@ header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-i
 .tabs{position:sticky;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:#6B7280;font-size:.7rem;font-weight:500;text-decoration:none;border-top:3px solid transparent}
 .tabs a svg{width:24px;height:24px}.tabs a.on{color:#0B2A55;font-weight:700;border-top-color:#6BBF59;background:#ECF8E9}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}.stat{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.7rem .9rem;border-left:4px solid var(--c)}
-.stat .k{display:flex;align-items:center;gap:.4rem;color:#6B7280;font-size:.85rem;font-weight:600}.stat b{display:block;font-size:1.15rem;color:#1F2937;margin-top:.2rem}.stat small{color:#9CA3AF;font-size:.72rem}
-.donut{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.card .donut svg{width:150px;flex-shrink:0}
+.donut{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .legend{list-style:none;padding:0;margin:.3rem 0;flex:1;min-width:150px;font-size:.88rem}.legend li{display:flex;align-items:center;gap:.5rem;padding:.2rem 0}.legend b{margin-left:auto}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.row-legend{display:flex;gap:1rem}.card svg{width:100%;height:auto}
+.row-legend{display:flex;gap:1rem}
 .hbar{margin:.55rem 0}.hbar .t{display:flex;align-items:center;gap:.5rem;font-size:.9rem}.hbar .t b{margin-left:auto}.hbar .t svg{width:18px;height:18px;color:#6B7280}
 .hbar .tr{height:8px;background:#F3F4F6;border-radius:4px;margin-top:.25rem}.hbar .tr i{display:block;height:100%;background:#0B2A55;border-radius:4px}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.4rem}
@@ -121,7 +119,6 @@ details.me{position:relative}summary{list-style:none;cursor:pointer}summary::-we
 .menu button{margin-top:.6rem;width:100%}.menu a{display:flex;align-items:center;gap:.75rem;min-height:44px;padding:0 .4rem;border-radius:8px;color:#374151;font-weight:500;text-decoration:none}.menu a.on{color:#0B2A55;font-weight:700}.menu .fs{display:flex;justify-content:space-between;gap:.5rem;margin:0;background:none;color:#374151;font-weight:500;min-height:44px;align-items:center;text-align:left}.menu .fs.on{color:#0B2A55;font-weight:700}.menu .fs small{color:#9CA3AF;font-weight:400}.menu .sec{color:#9CA3AF;font-size:.7rem;font-weight:600;letter-spacing:.1em;margin:.6rem 0 0}.menu hr{border:0;border-top:1px solid #E5E7EB;margin:.5rem 0}
 main{flex:1;min-width:0;max-width:680px;margin:0 auto;padding:1rem}
 h1{color:#0B2A55;font-size:1.3rem}h2{color:#0B2A55;font-size:1.05rem;margin-top:1.5rem}
-.card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}
 .row{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}
 .muted{color:#6B7280;font-size:.9rem}.neg{color:#B91C1C}
 label{display:block;margin:.6rem 0 .2rem;font-weight:600;font-size:.9rem}
@@ -129,47 +126,33 @@ input,select{width:100%;padding:.6rem;border:1px solid #E5E7EB;border-radius:8px
 button{background:#0B2A55;color:#fff;border:0;border-radius:8px;padding:.6rem 1rem;font:inherit;font-weight:600;cursor:pointer;margin-top:.8rem}
 button.link{background:none;color:#0B2A55;padding:0;margin:0;text-decoration:underline}
 main form button:not(.link):not(.ib){width:100%;padding:.75rem 1rem;font-size:1rem}
-button.danger{background:#fff;color:#B91C1C;border:1px solid #B91C1C}
-form.card button{margin-top:1rem}
-.fam-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem}.fam-row.cur{border-color:#6BBF59;background:#F4FBF2}.fam-row form{margin:0}.badge{background:#6BBF59;color:#fff;font-size:.75rem;font-weight:700;border-radius:999px;padding:.2rem .7rem}button.sm{width:auto;margin:0;padding:.5rem 1.1rem}
+button.danger{background:#fff;color:#B91C1C;border:1px solid #B91C1C}button.sm{width:auto;margin:0;padding:.5rem 1.1rem}
 details.acc{background:#fff;border:1px solid #E5E7EB;border-radius:10px;margin:.6rem 0}details.acc summary{padding:.9rem 1rem;font-weight:600;color:#0B2A55;min-height:44px}details.acc form{padding:0 1rem 1rem}details.acc button{margin-top:1rem}
 details.acc.top{background:none;border:0}details.acc.top>summary{padding:0 0 .6rem}details.acc.top>form{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:0 1rem 1rem;margin-bottom:.8rem}details.acc>summary{display:flex;justify-content:space-between;align-items:center;gap:.8rem;list-style:none;cursor:pointer}details.acc.cur{border-color:#6BBF59;background:#F4FBF2}details.acc.cur>summary{padding:.8rem 1rem}.chip{display:inline-flex;align-items:center;gap:.35rem;color:#0B2A55;font-weight:600;font-size:.9rem;border:1px solid #D1D5DB;background:#fff;border-radius:999px;padding:.35rem .8rem;white-space:nowrap}.chip .ic{width:16px;height:16px}
-svg.ic{width:20px;height:20px;flex-shrink:0}
-.ib{background:none;color:#0B2A55;padding:.4rem;margin:0;display:inline-flex;border-radius:8px}.ib:hover{background:#ECF8E9}
-.acts{display:flex;align-items:center}.lead{display:flex;align-items:center;gap:.6rem}.off{opacity:.5;text-decoration:line-through}
+svg.ic{width:20px;height:20px;flex-shrink:0}.lead{display:flex;align-items:center;gap:.6rem}.off{opacity:.5;text-decoration:line-through}
 .actions{display:flex;gap:.6rem;margin-top:1rem}.actions>*{flex:1;margin:0!important}
 a.cancel{display:flex;align-items:center;justify-content:center;border:1px solid #E5E7EB;border-radius:8px;padding:.75rem 1rem;color:#0B2A55;font-weight:600;text-decoration:none;background:#fff}
 a.icon{color:#0B2A55;display:inline-flex;padding:.4rem;border-radius:8px}a.icon:hover{background:#ECF8E9}
-.fab{z-index:1;position:fixed;right:1.2rem;bottom:5.6rem;width:56px;height:56px;border-radius:50%;background:#6BBF59;color:#0B2A55;font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .tag{background:#6BBF59;color:#0B2A55;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:600}
 .ok{background:#ECF8E9;border:1px solid #6BBF59;padding:.6rem 1rem;border-radius:8px}
 .err{background:#FEF2F2;border:1px solid #B91C1C;color:#B91C1C;padding:.6rem 1rem;border-radius:8px}
 form.inline{display:inline}
-.alt{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;color:#0B2A55;font-weight:600;text-decoration:none;border-radius:8px}.alt:hover{background:#ECF8E9}
 .tag.g{background:#E5E7EB;color:#374151}.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}.nm{overflow-wrap:anywhere}
 a.rem{display:block;color:inherit;text-decoration:none}a.rem .row{flex-wrap:nowrap}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;padding:0;margin:0;flex-shrink:0}
 label.opt{display:flex;align-items:center;gap:.6rem;min-height:44px;margin:0;font-weight:500}label.grow{flex:1}.mrow{display:flex;align-items:center;gap:.5rem}.mrow select{width:auto;min-height:44px;max-width:45%}
-[hidden]{display:none!important}.actions.col{flex-direction:column}a.danger-link{color:#B91C1C}
+[hidden]{display:none!important}.actions.col{flex-direction:column}
 .bell{position:relative;flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#0B2A55;border-radius:50%;margin-right:-.4rem}.bell:hover{background:#ECF8E9}.bell svg{width:24px;height:24px}
 .bell b{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#B91C1C;color:#fff;font-size:.7rem;font-weight:700;line-height:18px;text-align:center}
 @media(max-width:380px){.bar{padding:.6rem .6rem;gap:.4rem}.bar .wm{font-size:1.2rem}.fam{max-width:30vw;padding:.25rem .5rem;font-size:.78rem}.bell{width:40px;margin-right:-.2rem}}
-a.stat{--c:#0B2A55;display:block;color:inherit;text-decoration:none;min-height:44px}a.stat.late{--c:#B91C1C}a.stat.late b{color:#B91C1C}.stat .k{flex-wrap:wrap}
-.tag.red{background:#FEE2E2;color:#B91C1C}.tag.navy{background:#E0E7F2;color:#0B2A55}button.ghost{background:#fff;color:#0B2A55;border:1px solid #0B2A55}.card .actions{margin-top:.6rem}.card .actions button{margin-top:0}.note{font-size:.85rem;color:#374151;margin:.4rem 0 0}
-.hint{text-align:center;font-size:.8rem;color:#9CA3AF;margin-top:1.2rem}
+.tag.red{background:#FEE2E2;color:#B91C1C}.tag.navy{background:#E0E7F2;color:#0B2A55}.note{font-size:.85rem;color:#374151;margin:.4rem 0 0}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0B2A55;outline-offset:2px}
 #rf input:not([type=checkbox]):not([type=radio]),#rf select{min-height:44px}#rf input,#rf select{accent-color:#0B2A55}
-.card .actions form:first-child:not(:last-child){flex:1.6}
 .seg.sm{gap:.3rem;margin-bottom:.6rem}.seg.sm a{min-height:40px;padding:.3rem .4rem;font-size:.85rem;border-radius:8px}
 .sub{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin:0 0 .6rem}.sub a{color:#0B2A55;font-weight:600;font-size:.85rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .kv{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.45rem 0}.kv+.kv{border-top:1px solid #F3F4F6}.kv>:first-child{flex:0 0 auto;color:#6B7280;font-size:.9rem}.kv>:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
-.card.kvs{padding-top:.35rem;padding-bottom:.35rem}.tool{display:flex;gap:.5rem;margin:0 0 .6rem}.tool>*{flex:1;margin:0}.tool form{display:flex}.tool form button{margin:0}
-.tb{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;width:100%;padding:0 .5rem;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#0B2A55;font:inherit;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer}.tb svg{width:18px;height:18px}
-.tool form button.tb{padding:0 .5rem;font-size:.9rem}.tb.danger{color:#B91C1C;border-color:#FECACA}
 .tag.sm{font-size:.72rem;padding:.05rem .45rem}.tag.lt{background:#ECF8E9;color:#2F7D1F}.rem .tags{margin-top:.3rem}.row.top{flex-wrap:nowrap;align-items:flex-start}.row.top>b:last-child:not(:first-child){flex:0 0 auto}
-.ncard .sub2{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.2rem}
-main .ncard .actions form button{min-height:44px;padding:.4rem .6rem;font-size:.9rem}main .tool form button.tb{padding:0 .5rem;font-size:.9rem}
-a.cancel`;
+`;
 
 const bell = (n: number) => html`<a class="bell" href="/notifications" aria-label="Notifications, ${n} pending" title="Notifications">${icon('bell')}${n ? html`<b>${n > 99 ? '99+' : n}</b>` : ''}</a>`;
 
@@ -181,47 +164,29 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=fal
 document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});
 d.addEventListener('toggle',function(){s.setAttribute('aria-expanded',d.open?'true':'false')});s.setAttribute('aria-expanded','false')})()</script>`;
 
-export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = '', ui2?: Ui2): string {
+export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = '', ui2: Ui2 = {}): string {
   const link = (href: string, label: string, ic: keyof typeof PATHS) => {
     const on = href === '/' ? path === '/' : path.startsWith(href);
-    return html`<a href="${href}" title="${label}" class="${on ? 'on' : ''}"${new Raw(ui2 && on ? ' aria-current="page"' : '')}>${icon(ic)}<span>${label}</span></a>`;
+    return html`<a href="${href}" title="${label}" class="${on ? 'on' : ''}"${new Raw(on ? ' aria-current="page"' : '')}>${icon(ic)}<span>${label}</span></a>`;
   };
   const [kind, ...msg] = (flash ?? '').split(':');
-  const nav = me ? html`<nav class="tabs"${new Raw(ui2 ? ' aria-label="Main"' : '')}>${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}</nav>` : '';
-  if (ui2) {
-    const sw = (me?.families ?? []).map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me!.familyId ? 'on' : ''}"${f.family_id === me!.familyId ? ' disabled aria-current="true"' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me!.familyId ? ' ✓' : ''}</small></button></form>`);
-    const menu = me ? html`<div class="menu"><div class="who"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<span class="muted">${me.isAdmin ? 'Owner' : 'Member'}</span>`}</div>
+  const nav = me ? html`<nav class="tabs" aria-label="Main">${link('/', 'Home', 'home')}${link('/entries', 'Entries', 'list')}${link('/wallets', 'Wallets', 'wallet')}${link('/investments', 'Investments', 'investment')}${link('/loans', 'Loans', 'loan')}</nav>` : '';
+  const sw = (me?.families ?? []).map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me!.familyId ? 'on' : ''}"${f.family_id === me!.familyId ? ' disabled aria-current="true"' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me!.familyId ? ' ✓' : ''}</small></button></form>`);
+  const menu = me ? html`<div class="menu"><div class="who"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<span class="muted">${me.isAdmin ? 'Owner' : 'Member'}</span>`}</div>
 ${me.families?.length ? html`<div class="sec">Family</div>${sw}${link('/families', 'Manage / create family', 'accounts')}` : ''}
 <div class="sec">Personal</div>${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'bell')}${link('/summary', 'Summary', 'chart')}
 ${me.isAdmin ? html`<div class="sec">Administration</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''}
 <form method="post" action="/logout"><button class="btn sec out">Log out</button></form></div>` : '';
-    const ph = html`<div class="ph"><h1>${title}</h1>${ui2.action ? html`<a class="btn ${ui2.action.kind ?? ''}" href="${ui2.action.href}">${ui2.action.kind ? '' : icon('plus')}${ui2.action.label}</a>` : ''}</div>`;
-    return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
+  const ph = html`<div class="ph"><h1>${title}</h1>${ui2.action ? html`<a class="btn ${ui2.action.kind ?? ''}" href="${ui2.action.href}">${ui2.action.kind ? '' : icon('plus')}${ui2.action.label}</a>` : ''}</div>`;
+  return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title} · VeeduPay</title>
 <style>${new Raw(css)}${new Raw(ui2css)}</style></head><body class="ui2"><a class="skip" href="#main">Skip to content</a>
 <header><div class="bar">${new Raw(wordmarkWeb)}${me?.familyName ? html`<span class="fam" title="Active family: ${me.familyName}">${me.familyName}</span>` : ''}${
-      me ? html`${me.reminders ? bell(me.reminders.overdue + me.reminders.upcoming) : ''}<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>${menu}</details>` : ''
-    }</div></header>
-<div class="shell"><main id="main"><div class="col${ui2.form ? ' form' : ''}${ui2.wide ? ' wide' : ''}">${flash ? html`<div class="bn ${kind === 'ok' ? 'good' : 'bad'}" role="${kind === 'ok' ? 'status' : 'alert'}">${icon(kind === 'ok' ? 'check' : 'alert')}<span>${msg.join(':')}</span></div>` : ''}${
-      ui2.back ? html`<a class="back" href="${ui2.back.href}"><span aria-hidden="true">‹</span> ${ui2.back.label}</a>` : ''}${ph}${body}</div></main></div>
-${nav}${me ? new Raw(MENU_JS) : ''}
-</body></html>`.s;
-  }
-  return html`<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · VeeduPay</title>
-<style>${new Raw(css)}</style></head><body>
-<header><div class="bar">${new Raw(wordmark)}${me?.familyName ? html`<span class="fam" title="Active family">${me.familyName}</span>` : ''}${
-    me
-      ? html`${me.reminders ? bell(me.reminders.overdue + me.reminders.upcoming) : ''}<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
-<div class="menu"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>`}<hr>
-${me.families?.length ? html`<div class="sec">FAMILY</div>${me.families.map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me.familyId ? 'on' : ''}"${f.family_id === me.familyId ? ' disabled' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me.familyId ? ' ✓' : ''}</small></button></form>`)}${link('/families', 'Manage / create family', 'accounts')}<hr>` : ''}
-${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'bell')}${link('/summary', 'Summary', 'chart')}${
-          me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
-        }<hr><form method="post" action="/logout"><button>Log out</button></form></div></details>`
-      : ''
+    me ? html`${me.reminders ? bell(me.reminders.overdue + me.reminders.upcoming) : ''}<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>${menu}</details>` : ''
   }</div></header>
-<div class="shell"><main>${flash ? html`<p class="${kind === 'ok' ? 'ok' : 'err'}">${msg.join(':')}</p>` : ''}<h1>${title}</h1>${body}</main></div>
-${nav}
+<div class="shell"><main id="main"><div class="col${ui2.form ? ' form' : ''}${ui2.wide ? ' wide' : ''}">${flash ? html`<div class="bn ${kind === 'ok' ? 'good' : 'bad'}" role="${kind === 'ok' ? 'status' : 'alert'}">${icon(kind === 'ok' ? 'check' : 'alert')}<span>${msg.join(':')}</span></div>` : ''}${
+    ui2.back ? html`<a class="back" href="${ui2.back.href}"><span aria-hidden="true">‹</span> ${ui2.back.label}</a>` : ''}${ph}${body}</div></main></div>
+${nav}${me ? new Raw(MENU_JS) : ''}
 </body></html>`.s;
 }
 

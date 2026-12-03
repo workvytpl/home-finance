@@ -1,8 +1,7 @@
-// New-look styles (docs/UI_REDESIGN_PLAN.md D1/D2). Sent ONLY on pages that opt in with layout(..., ui2), after the old CSS, and every rule
-// sits under `.ui2` so an unmigrated page cannot change. Phase 11 deletes the old CSS and this prefix.
-// `.btn.btn` doubles the class on purpose: it must beat the old `main form button:not(.link):not(.ib)` rule without !important.
-// The old CSS ends with a bare `a.cancel` selector; the leading `{}` closes it as an empty rule so this file parses on its own.
-export const ui2css = `{}
+// Styles for the whole app (docs/UI_REDESIGN_PLAN.md). Sent after the base CSS in views.ts on every page.
+// Every rule sits under `.ui2` (the body class); the prefix is kept so these rules still win over the base CSS.
+// `.btn.btn` doubles the class on purpose: it must beat the base `main form button:not(.link):not(.ib)` rule without !important.
+export const ui2css = `
 :root{--navy:#0B2A55;--green:#6BBF59;--canvas:#F6F7F9;--surface:#fff;--text:#1F2937;--text2:#5B6473;--border:#E5E7EB;--ctl:#7A8494;
 --pos:#217A35;--pos-bg:#E8F5EA;--danger:#B91C1C;--danger-bg:#FEF2F2;--warn:#925400;--warn-bg:#FFF4E0;--navy-bg:#E6ECF5;--grey-bg:#EEF0F3;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-card:14px;--r-ctl:12px}
