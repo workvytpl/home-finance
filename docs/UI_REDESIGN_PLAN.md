@@ -277,3 +277,9 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Floating plus removed on Accounts and Categories. 403 and 404 pages are left for phase 10.
 - Unchanged: all amounts, form fields and destinations (compared page by page: amounts, form actions and field names identical on all 14 captured pages), owner-only access, limits and messages.
 - New test `test/admin_screens.test.ts` (3 tests). Evidence in `docs/screenshots-ui-phase-8/`.
+
+## Q. Phase 9 result (branch `ui-phase-9`, not pushed)
+
+- Summary `/summary`: month selector in the same form as Home (Show button without scripts), a grouped overview (Income, Expenses, Savings) with right-aligned amounts, a separate "Not expenses" group (Investment net, Loan money in, Loan money out) with the open-loan sentence under it, and By category / By member / By account sections using the existing bars. Section names, order and wording are unchanged. No new charts.
+- Unchanged: all totals and splits (every amount and every bar width compared for owner, member without access, view-only, empty family and an empty month: identical), transfers/investments/loans kept out of spend, month fallback for a bad month.
+- No new CSS: only phase 1 to 8 primitives. New test `test/summary_screen.test.ts` (2 tests). Evidence in `docs/screenshots-ui-phase-9/`.
