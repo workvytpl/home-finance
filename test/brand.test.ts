@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.ts';
 import { testPool } from './helpers.ts';
-import { inviteEmail } from '../src/views.ts';
+import { addedEmail, inviteEmail } from '../src/views.ts';
 
 test('the app is called VeeduPay on the login page and in email subjects and bodies', async () => {
   const pool = await testPool();
@@ -14,9 +14,12 @@ test('the app is called VeeduPay on the login page and in email subjects and bod
     assert.match(login, /<title>Log in · VeeduPay<\/title>/);
     assert.match(login, /#0B2A55">Veedu<\/span><span style="color:#6BBF59">Pay</);
     await fetch(`${base}/signup`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: 'new@x.test' }) });
-    assert.equal(sent[0]?.subject, 'Confirm your email for VeeduPay');
+    assert.equal(sent[0]?.subject, 'Account Activation');
     assert.match(sent[0]!.html, /Veedu/);
     assert.match(inviteEmail('A', 'http://x'), /VeeduPay/);
+    assert.match(sent[0]!.html, /Rgds,<br>VeeduPay Team<\/p><\/div>$/); // every email ends with the sign-off
+    assert.match(inviteEmail('A', 'http://x'), /Rgds,<br>VeeduPay Team<\/p><\/div>$/);
+    assert.match(addedEmail('A', 'F', 'http://x'), /Rgds,<br>VeeduPay Team<\/p><\/div>$/);
     assert.doesNotMatch(login + sent[0]!.html, /HMS|Houseer|Home Management/);
   } finally {
     server.close();

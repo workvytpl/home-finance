@@ -10,7 +10,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const verifyEmail = (link: string, minutes: number): string => html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
 <p>${new Raw(wordmark)}</p><p>Open the link to confirm your email and choose a password. It works once and expires in ${minutes} minutes. If you did not ask for this, ignore this email.</p>
 <p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Confirm my email</a></p>
-<p style="color:#6B7280;font-size:12px">Developed by VTeamTech</p></div>`.s;
+<p>Rgds,<br>VeeduPay Team</p></div>`.s;
 
 /**
  * Sign-up step 1: email only. Nothing is revealed about whether the address is already registered, and nothing is
@@ -33,7 +33,7 @@ export async function requestSignup(db: Db, send: Mailer, appUrl: string, email:
       [u.id, hashToken(token), settings().linkMinutes]);
     return true;
   });
-  if (ok) await send(email, 'Confirm your email for VeeduPay', verifyEmail(`${appUrl}/verify/${token}`, settings().linkMinutes));
+  if (ok) await send(email, 'Account Activation', verifyEmail(`${appUrl}/verify/${token}`, settings().linkMinutes));
 }
 
 export const verificationValid = async (db: Db, token: string): Promise<boolean> =>

@@ -1,6 +1,6 @@
 # Send real emails with Zoho Mail (India)
 
-Without these settings the app sends to the local test inbox (http://localhost:8025). With them, invites and password-reset links go out from `info@vteamtech.in`.
+Without these settings the app sends to the local test inbox (http://localhost:8025). With them, invites and password-reset links go out from `info@vteamtech.in`, shown in the inbox as **VeeduPay**. Subjects: Account Activation (sign-up and invite), Password Reset, Added to a family. Every email ends with "Rgds, VeeduPay Team".
 
 ## One-time setup (about 10 minutes)
 

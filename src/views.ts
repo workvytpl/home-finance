@@ -158,7 +158,7 @@ export function addedEmail(name: string, family: string, link: string): string {
 <p>${new Raw(wordmark)}</p><p>Hi ${name},</p>
 <p>You were added to the family <b>${family}</b>. You can already use it with your usual login. Open the menu and choose Switch family.</p>
 <p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Open the app</a></p>
-<p style="color:#6B7280;font-size:12px">Developed by VTeamTech</p></div>`.s;
+<p>Rgds,<br>VeeduPay Team</p></div>`.s;
 }
 
 export function inviteEmail(name: string, link: string): string {
@@ -166,5 +166,5 @@ export function inviteEmail(name: string, link: string): string {
 <p>${new Raw(wordmark)}</p><p>Hi ${name},</p>
 <p>You have been invited to VeeduPay. Open the link to verify your email and set a password. It works for 7 days.</p>
 <p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Accept invite</a></p>
-<p style="color:#6B7280;font-size:12px">Developed by VTeamTech</p></div>`.s;
+<p>Rgds,<br>VeeduPay Team</p></div>`.s;
 }

@@ -69,6 +69,7 @@ type Env = Record<string, string | undefined>;
 export function zohoMailer(env: Env, f: typeof fetch = fetch): Mailer {
   const { ZOHO_CLIENT_ID: id, ZOHO_CLIENT_SECRET: secret, ZOHO_REFRESH_TOKEN: refresh } = env;
   const from = env.ZOHO_FROM ?? 'info@vteamtech.in';
+  const fromName = `VeeduPay <${from}>`; // shows as "VeeduPay" in the inbox; account lookup below still uses the bare address
   let token = '';
   let expires = 0;
   let accountId = env.ZOHO_ACCOUNT_ID ?? '';
@@ -97,7 +98,7 @@ export function zohoMailer(env: Env, f: typeof fetch = fetch): Mailer {
     await call(`https://mail.zoho.in/api/accounts/${accountId}/messages`, {
       method: 'POST',
       headers: { ...h, 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ fromAddress: from, toAddress: to, subject, content: html, mailFormat: 'html' }),
+      body: JSON.stringify({ fromAddress: fromName, toAddress: to, subject, content: html, mailFormat: 'html' }),
     });
   };
 }

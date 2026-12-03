@@ -26,7 +26,7 @@ test('refreshes token, looks up account, sends the right payload, caches the tok
   const sends = calls.filter((c) => c.url === 'https://mail.zoho.in/api/accounts/42/messages');
   assert.equal(sends.length, 2);
   assert.equal((sends[0]!.init.headers as Record<string, string>).authorization, 'Zoho-oauthtoken tok1');
-  assert.deepEqual(JSON.parse(sends[0]!.init.body as string), { fromAddress: 'info@vteamtech.in', toAddress: 'a@x.test', subject: 'Hi', content: '<b>yo</b>', mailFormat: 'html' });
+  assert.deepEqual(JSON.parse(sends[0]!.init.body as string), { fromAddress: 'VeeduPay <info@vteamtech.in>', toAddress: 'a@x.test', subject: 'Hi', content: '<b>yo</b>', mailFormat: 'html' });
 });
 
 test('failed send throws without leaking secrets', async () => {
