@@ -282,19 +282,32 @@ The money tests in section 7 run again per family. New ones: the seven leakage t
 
 ### 9.9 Open questions
 
-Answered by you (PRD section 11): F1 add at once; F2 max 3 families; F3 skipped (no ownership handover or family delete); F4 member can leave; F5 name per family, phone and date of birth per person; F6 "My Family"; F8 CAPTCHA needed. Still open: F7 row-level security (not in the first build unless you say so), F9 the daily email cap number, and whether invite links also drop from 7 days to 10 minutes.
+Answered by you (PRD section 11): F1 add at once; F2 max 3 families; F3 skipped (no ownership handover or family delete); F4 member can leave; F5 name per family, phone and date of birth per person; F6 "My Family"; F8 CAPTCHA deferred to v3; F9 daily email cap starts at 50; invite links stay 7 days. Still open: F7 row-level security (not in the first build unless you say so).
 
 
-### 9.10 Email links, CAPTCHA and limits (decided)
+### 9.10 Email links and limits (decided; CAPTCHA deferred to v3)
 
 | Table / setting | Definition | Notes |
 |---|---|---|
 | `email_verifications` (NEW) | id, user_id (fk), token_hash (unique), expires_at, used_at?, created_at | Same shape as `password_resets`. Link valid 10 minutes, once only. A new request sets `used_at` on older unused rows, so only the newest link works |
 | `password_resets` | unchanged shape | Expiry changes from 60 to 10 minutes (code constant `RESET_MINUTES` becomes 10). The "used" check already exists |
-| `invites` | add created_at if missing (needed for the wait) | Expiry stays 7 days unless you decide otherwise. Re-inviting voids older links (already so) |
+| `invites` | add created_at if missing (needed for the wait) | Expiry stays 7 days (DECIDED). Re-inviting voids older links (already so) |
 | 60-second wait | No new column: before sending, look at the newest row's `created_at` for that person (or invited email); if under 60 seconds old, refuse with "wait a moment" and send nothing | Applies to verification, reset and invite links. The check and the insert happen in one transaction so two quick taps cannot both pass |
 | Used or expired link | Looked up by token hash; rejected if `used_at` is set, `expires_at` has passed, or the row was replaced | Using it marks `used_at` in the same statement as the action (compare-and-set), so a second click cannot reuse it |
 | `email_log` (NEW, small) | id, to_email, kind, sent_at | Counts emails sent today against `MAX_EMAILS_PER_DAY`, and per-address and per-IP limits. Rows older than 30 days are purged. No message text stored |
-| Settings (environment) | `MAX_EMAILS_PER_DAY` (suggested 100), `MAX_FAMILIES_PER_USER` (3), `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `LINK_MINUTES` (10), `RESEND_SECONDS` (60) | Never hard-coded, so they can change without a rebuild. The Turnstile keys are secrets |
+| Settings (environment) | `MAX_EMAILS_PER_DAY` (starts at 50, the Zoho daily limit), `MAX_FAMILIES_PER_USER` (3), `LINK_MINUTES` (10), `RESEND_SECONDS` (60) | Never hard-coded, so they can change without a rebuild. |
 
-Tests added: verification and reset links fail after 10 minutes, fail on second use, and an older link fails once a newer one is issued; a second request within 60 seconds sends nothing; the daily cap blocks sending; a failed CAPTCHA blocks sign-up. Existing reset tests that assume 60 minutes must be updated.
+Tests added: verification and reset links fail after 10 minutes, fail on second use, and an older link fails once a newer one is issued; a second request within 60 seconds sends nothing; the daily cap blocks sending; CAPTCHA tests wait for v3 (Turnstile keys and tests are future work). Existing reset tests that assume 60 minutes must be updated.
+
+### 9.11 Step 1 as built (data move, migration 009)
+
+Done: `migrations/009_families.sql`. Differences from 9.5, all to keep step 1 invisible:
+
+| Point | What was built |
+|---|---|
+| Backup | `scripts/backup-db.sh` (full dump to `~/hms-backups`). The migration starts with `-- requires-backup`: on a database that already has data, the app refuses to apply it unless started with `HMS_MIGRATE_CONFIRMED=yes`, so an app restart cannot change real data before a backup |
+| Check | Row counts of 15 tables, every account balance, and money totals (ledger, transactions, investment values, loans) are taken first and compared at the end, to the paisa. Any difference raises an error and the transaction rolls back |
+| Empty database | The migration always creates "My Family" (even with no data), so the seeded starter categories have a family. Its `created_by` is empty if the owner has not accepted the invite yet (column is nullable). Step 3 moves the starter list into "create a family" and removes the empty-install family |
+| Temporary shortcut | `family_id` columns default to `default_family()` (the one family), so existing screens keep working unchanged. Step 2 removes the function and the defaults and passes the active family on every insert |
+| Added | `families`; `family_id` on members, invites, accounts, account_access, categories, transactions, ledger_entries, allowance_rules, allowance_confirmations, cash_counts, investments, investment_values, loans, sessions; `users.last_family_id`; unique (family_id, id) on the six parent tables and composite foreign keys for every link between data tables; one owner per family; unique (family_id, user_id) on members; category names unique per family |
+| Not in step 1 | Moving phone and date of birth to `users` (needs the profile page to change, so it is part of 8.5). Invites' `created_at` and the new email tables (step 3) |

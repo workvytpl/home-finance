@@ -28,6 +28,7 @@ services:
       SMTP_PORT: "1025"
       APP_URL: http://localhost:3000
       RECEIPTS_DIR: /data/receipts
+      HMS_MIGRATE_CONFIRMED: ${HMS_MIGRATE_CONFIRMED:-}
       ADMIN_NAME: ${ADMIN_NAME:-Owner}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-owner@example.com}
       ZOHO_CLIENT_ID: ${ZOHO_CLIENT_ID:-}
