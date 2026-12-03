@@ -117,7 +117,7 @@ export function registerProfile(app: Express, { pool, send, appUrl, page, flash,
 
   app.get('/forgot', (_req, res) => page(res, 'Forgot password', html`<p class="muted">Enter your email. If it has a login, we send a link to choose a new password.</p>
 <form method="post"><label>Email</label><input name="email" type="email" required autocomplete="username"><button>Send reset link</button></form>
-<p><a href="/login">← Back to log in</a></p>`));
+<a class="alt" href="/login">Back to log in</a>`));
 
   app.post('/forgot', async (req, res) => {
     // Same answer whether or not the email exists; a mail failure must not reveal it either.

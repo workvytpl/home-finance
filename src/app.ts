@@ -78,8 +78,8 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     res.locals.me ? res.redirect('/') : page(res, 'Log in', html`
 <form method="post" action="/login"><label>Email</label><input name="email" type="email" required autocomplete="username">
 <label>Password</label><input name="password" type="password" required autocomplete="current-password"><button>Log in</button></form>
-<p><a href="/forgot">Forgot password?</a></p>
-<p class="muted">Sign-up is by invite only. Ask the owner to invite you.</p>`));
+<a class="alt" href="/forgot">Forgot password?</a>
+<p class="hint">Sign-up is by invite only. Ask the owner to invite you.</p>`));
 
   app.post('/login', async (req, res) => {
     const row = (await pool.query(

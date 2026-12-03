@@ -121,7 +121,9 @@ a.icon{color:#0B2A55;display:inline-flex;padding:.4rem;border-radius:8px}a.icon:
 .tag{background:#6BBF59;color:#0B2A55;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:600}
 .ok{background:#ECF8E9;border:1px solid #6BBF59;padding:.6rem 1rem;border-radius:8px}
 .err{background:#FEF2F2;border:1px solid #B91C1C;color:#B91C1C;padding:.6rem 1rem;border-radius:8px}
-form.inline{display:inline}`;
+form.inline{display:inline}
+.alt{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;color:#0B2A55;font-weight:600;text-decoration:none;border-radius:8px}.alt:hover{background:#ECF8E9}
+.hint{text-align:center;font-size:.8rem;color:#9CA3AF;margin-top:1.2rem}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
   const link = (href: string, label: string, ic: keyof typeof PATHS) =>
