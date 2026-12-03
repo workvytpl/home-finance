@@ -20,7 +20,7 @@ import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
-import { catIcon, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
+import { catIcon, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import type { Ui2 } from './views.ts';
 import type { Me } from './views.ts';
 
@@ -182,29 +182,31 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     const bal = await balances(pool, accs.map((a) => a.id));
     const invTotal = totalReturns(await listInvestments(pool, me));
     const loans = outstanding(await listLoans(pool, me));
-    const stat = (label: string, ic: 'income' | 'expense' | 'investment' | 'loan', v: number, color: string, soon = '') =>
-      html`<div class="stat" style="--c:${color}"><span class="k">${icon(ic)}${label}</span><b>${formatPaise(v)}</b>${soon ? html`<small>${soon}</small>` : ''}</div>`;
+    const metric = (label: string, ic: 'income' | 'expense' | 'investment' | 'loan', v: number, soon = '') =>
+      html`<div class="m"><span class="k">${icon(ic)}${label}</span><b>${formatPaise(v)}</b>${soon ? html`<small>${soon}</small>` : ''}</div>`;
     const topCat = d.categories[0]?.total ?? 1;
     const rem = me.reminders;
-    page(res, `Hello, ${me.name}`, html`${rem ? html`<div class="card"><b>Reminders</b><div class="stats">
-<a class="stat ${rem.overdue ? 'late' : ''}" href="/notifications?tab=overdue"><span class="k">Overdue</span><b>${rem.overdue}</b></a>
-<a class="stat" href="/notifications?tab=upcoming"><span class="k">Upcoming (Next 15 Days)</span><b>${rem.upcoming}</b></a></div></div>` : ''}<form method="get" action="/"><input type="month" name="month" value="${month}" onchange="this.form.submit()"></form>
-<div class="stats">${stat('Income', 'income', d.income, COLORS.income)}${stat('Expense', 'expense', d.expense, COLORS.expense)}
-${stat('Investment', 'investment', d.investment, COLORS.investment, `Value now ${formatPaise(invTotal.current)}`)}${stat('Loan', 'loan', loans.taken, COLORS.loan, `You owe. Owed to you ${formatPaise(loans.given)}`)}</div>
-<p class="muted">Totals come from entries you can see. Transfers are not counted as income or expense.</p>
-<h2>Where the month went</h2><div class="card">${donut([
+    const noEntries = d.income + d.expense + Math.max(0, d.investment) === 0;
+    page(res, `Hello, ${me.name}`, html`<div class="dash">
+<div class="top-blk">${rem ? html`<div class="strip" role="group" aria-label="Reminders">
+<a class="${rem.overdue ? 'late' : ''}" href="/notifications?tab=overdue"><span class="k">Overdue</span><b>${rem.overdue}</b></a>
+<a href="/notifications?tab=upcoming"><span class="k">Next 15 days</span><b>${rem.upcoming}</b></a></div>` : ''}
+<form method="get" action="/" class="month"><label class="sr" for="month">Month</label><input id="month" type="month" name="month" value="${month}" onchange="this.form.submit()"><noscript><button class="btn sec">Show</button></noscript></form>
+<div class="metrics${[d.income, d.expense, d.investment, loans.taken].some((v) => formatPaise(v).length > 12) ? ' stack' : ''}">${metric('Income', 'income', d.income)}${metric('Expense', 'expense', d.expense)}
+${metric('Investment', 'investment', d.investment, `Value now ${formatPaise(invTotal.current)}`)}${metric('Loan', 'loan', loans.taken, `You owe. Owed to you ${formatPaise(loans.given)}`)}</div>
+<p class="hint2">Totals come from entries you can see. Transfers are not counted as income or expense.</p></div>
+<section><h2>Where the month went</h2><div class="sect">${noEntries ? html`<p class="muted plain">No entries in this month.</p>` : donut([
       { label: 'Income', value: d.income, color: COLORS.income }, { label: 'Expense', value: d.expense, color: COLORS.expense },
-      { label: 'Investment', value: Math.max(0, d.investment), color: COLORS.investment }])}</div>
-<h2>Last 6 months</h2><div class="card">${bars(d.series)}</div>
-<h2>Expense by category</h2><div class="card">${d.categories.length ? d.categories.map((c) => html`<div class="hbar"><div class="t">${catIcon({ icon: c.icon, type: 'expense' })}${c.name}<b>${formatPaise(c.total)}</b></div>
-<div class="tr"><i style="width:${Math.max(2, Math.round((c.total / topCat) * 100))}%"></i></div></div>`) : html`<p class="muted">No expenses in this month.</p>`}</div>
-<h2>Accounts</h2>${accs.map((a) => {
+      { label: 'Investment', value: Math.max(0, d.investment), color: COLORS.investment }])}</div></section>
+<section><h2>Last 6 months</h2><div class="sect">${bars(d.series)}</div></section>
+<section><h2>Expense by category</h2><div class="sect">${d.categories.length ? d.categories.map((c) => html`<div class="hbar"><div class="t">${catIcon({ icon: c.icon, type: 'expense' })}<span class="nm">${c.name}</span><b>${formatPaise(c.total)}</b></div>
+<div class="tr"><i style="width:${Math.max(2, Math.round((c.total / topCat) * 100))}%"></i></div></div>`) : html`<p class="muted plain">No expenses in this month.</p>`}</div></section>
+<section><h2>Accounts</h2>${group(accs.map((a) => {
       const b = bal.get(a.id) ?? 0;
-      return html`<div class="card row"><div class="lead">${icon(a.kind as 'bank')}<div><b>${a.name}</b>
-<div class="muted">${a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
-<div class="${canSee(a.role) && b < 0 ? 'neg' : ''}">${canSee(a.role) ? formatPaise(b) : '—'}</div></div>`;
-    })}
-<a class="fab" href="/add" aria-label="Add entry" title="Add entry">+</a>`);
+      return html`<div class="lrow acc"><div class="lead">${icon(a.kind as 'bank')}<div class="who2"><span class="t1">${a.name}</span>
+<div class="t2">${a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
+<span class="num ${canSee(a.role) && b < 0 ? 'neg' : ''}">${canSee(a.role) ? formatPaise(b) : '—'}</span></div>`;
+    }))}</section></div>`, { action: { href: '/add', label: 'Add entry' }, wide: true });
   });
 
   // ---------- members (owner) ----------

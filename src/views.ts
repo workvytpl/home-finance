@@ -174,7 +174,7 @@ a.cancel`;
 const bell = (n: number) => html`<a class="bell" href="/notifications" aria-label="Notifications, ${n} pending" title="Notifications">${icon('bell')}${n ? html`<b>${n > 99 ? '99+' : n}</b>` : ''}</a>`;
 
 /** Opt-in to the new look (docs/UI_REDESIGN_PLAN.md D2). Without it a page renders exactly as before. */
-export type Ui2 = { action?: { href: string; label: string; kind?: 'sec' }; back?: { href: string; label: string }; form?: boolean };
+export type Ui2 = { action?: { href: string; label: string; kind?: 'sec' }; back?: { href: string; label: string }; form?: boolean; wide?: boolean };
 
 const MENU_JS = `<script>(function(){var d=document.querySelector('details.me');if(!d)return;var s=d.querySelector('summary');
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}});
@@ -202,7 +202,7 @@ ${me.isAdmin ? html`<div class="sec">Administration</div>${link('/accounts', 'Ac
 <header><div class="bar">${new Raw(wordmarkWeb)}${me?.familyName ? html`<span class="fam" title="Active family: ${me.familyName}">${me.familyName}</span>` : ''}${
       me ? html`${me.reminders ? bell(me.reminders.overdue + me.reminders.upcoming) : ''}<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>${menu}</details>` : ''
     }</div></header>
-<div class="shell"><main id="main"><div class="col${ui2.form ? ' form' : ''}">${flash ? html`<div class="bn ${kind === 'ok' ? 'good' : 'bad'}" role="${kind === 'ok' ? 'status' : 'alert'}">${icon(kind === 'ok' ? 'check' : 'alert')}<span>${msg.join(':')}</span></div>` : ''}${
+<div class="shell"><main id="main"><div class="col${ui2.form ? ' form' : ''}${ui2.wide ? ' wide' : ''}">${flash ? html`<div class="bn ${kind === 'ok' ? 'good' : 'bad'}" role="${kind === 'ok' ? 'status' : 'alert'}">${icon(kind === 'ok' ? 'check' : 'alert')}<span>${msg.join(':')}</span></div>` : ''}${
       ui2.back ? html`<a class="back" href="${ui2.back.href}"><span aria-hidden="true">‹</span> ${ui2.back.label}</a>` : ''}${ph}${body}</div></main></div>
 ${nav}${me ? new Raw(MENU_JS) : ''}
 </body></html>`.s;

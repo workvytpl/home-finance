@@ -223,3 +223,10 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Migrated: Reminders list, new, edit, detail, sharing, archive confirm, 403/404 pages, Notifications (tab label is now History, `tab=done` unchanged, "latest 50" wording). Floating plus removed on Reminders only.
 - Decisions applied as recommended: D1 to D5, D7, D8. D6 (404 page) belongs to a later phase. D3: darker green wordmark on new-look pages only; emails and old pages unchanged.
 - Evidence: `docs/screenshots-ui-phase-1/` (before/after, measurements in `after-report.json`).
+
+## J. Phase 2 result (branch `ui-phase-2`, not pushed)
+
+- Home `/` rebuilt on the phase 1 primitives: greeting plus labelled Add entry, compact reminders strip (above the month), month selector (with a Show button when scripts are off), 2x2 metrics (stacked when an amount is very long), existing charts, category bars and accounts in the same order. Floating plus removed from Home. Two columns from 900 px, content width 1120 px.
+- Figures unchanged: compared on the same synthetic data, every amount on Home is identical for owner, member, view-only, empty family and an old month. Only difference: in a month with no entries the donut and its three "₹0.00 0%" legend rows are replaced by "No entries in this month."
+- Fixed on the way: the old Home overflowed sideways at 320 to 414 px with very large amounts (31 to 36 px); now 0.
+- New test `test/home.test.ts` (3 tests). Evidence in `docs/screenshots-ui-phase-2/`.

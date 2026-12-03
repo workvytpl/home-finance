@@ -147,8 +147,8 @@ test('bell, Home card and Centre always show the same numbers, and the Home mont
     assert.deepEqual(await home(who[n]!, '?month=2020-01').then((x) => [x.overdue, x.upcoming, x.bell]), [o, u, o + u], `${n} with an old month`);
   }
   const t = (await home(who.ben!)).text;
-  assert.ok(t.indexOf('Reminders</b>') < t.indexOf('type="month"')); // card sits above the month filter
-  assert.match(t, /Upcoming \(Next 15 Days\)/);
+  assert.ok(t.indexOf('aria-label="Reminders"') < t.indexOf('type="month"')); // card sits above the month filter
+  assert.match(t, /Next 15 days/);
   const b = (await who.ben!.get('/notifications?tab=overdue')).text;
   assert.match(b, /Overdue (<span class=\"ct\">)?\d/); assert.match(b, /Upcoming (<span class=\"ct\">)?\d/); // labels carry the same counts
 });
