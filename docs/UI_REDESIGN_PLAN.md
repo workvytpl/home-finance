@@ -259,3 +259,10 @@ Nothing in this plan changes functionality, business logic, financial calculatio
 - Shared CSS: the key-value rows (`.kv`) now let a long label wrap and keep the amount visible (also applies to Investments detail).
 - Unchanged: all figures (compared on the same synthetic data for 8 loan pages: list, member list, empty list, taken, given, overdue with a very long lender name and a 25 crore total, closed, new), repayment and remaining maths, permissions. 404 plain-text page left for phase 10.
 - New test `test/loans_screens.test.ts` (2 tests). Evidence in `docs/screenshots-ui-phase-6/`. Other old-look pages (accounts, categories, families, members, profile and their new-forms) are identical to before; the Summary page differs only by amounts because the synthetic data now has extra loans.
+
+## O. Phase 7 result (branch `ui-phase-7`, not pushed)
+
+- Profile `/profile`: two grouped sections. The family name heading holds First name ("Shown to this family only"); Personal details holds Phone number and Date of birth (both marked optional, "the same in all your families" said once under each) and Email. Email is shown as a read-only grey field with "Your sign-in email. It cannot be changed here." (it was a disabled-looking input before). Save is a normal labelled button.
+- Unchanged: fields, names, validation messages, what is saved where (name per family, phone and date of birth per person), no email change. Forgot and reset password pages left for phase 10.
+- Shared CSS: read-only inputs get a grey look under `.ui2`.
+- New test `test/profile_screen.test.ts`: values shown, email read-only and not submitted, save, bad date saves nothing. Evidence in `docs/screenshots-ui-phase-7/`. Other old-look pages identical to before (Summary differs only by amounts from the extra synthetic loans).

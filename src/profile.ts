@@ -3,7 +3,8 @@ import type { Db } from './db.ts';
 import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken } from './auth.ts';
 import { formatDate } from './money.ts';
-import { html, Raw, wordmark } from './views.ts';
+import { field, html, Raw, wordmark } from './views.ts';
+import type { Ui2 } from './views.ts';
 import { locked, reserveEmail, settings, tooSoon } from './limits.ts';
 
 export class ProfileError extends Error {}
@@ -92,7 +93,7 @@ export async function resetPassword(pool: Db, token: string, pw: string): Promis
 
 type Ctx = {
   pool: Db; send: Mailer; appUrl: string;
-  page: (res: Response, title: string, body: Raw) => unknown;
+  page: (res: Response, title: string, body: Raw, ui2?: Ui2) => unknown;
   flash: (res: Response, kind: 'ok' | 'err', msg: string) => unknown;
   bad: (res: Response, back: string, msg: string) => unknown;
   needLogin: RequestHandler;
@@ -102,10 +103,11 @@ export function registerProfile(app: Express, { pool, send, appUrl, page, flash,
   app.get('/profile', needLogin, async (_req, res) => {
     const m = (await pool.query(
       `select m.name, u.phone, u.date_of_birth::text dob, u.email from members m join users u on u.id = m.user_id where m.id = $1`, [res.locals.me.memberId])).rows[0];
-    page(res, 'My profile', html`<form class="card" method="post" action="/profile"><label>First name (in ${res.locals.me.familyName})</label><input name="name" value="${m.name}" maxlength="80" required>
-<label>Phone number (same in all your families)</label><input name="phone" type="tel" value="${m.phone ?? ''}" maxlength="20" autocomplete="tel">
-<label>Date of birth (DD/MM/YYYY, same in all your families)</label><input name="dob" value="${m.dob ? formatDate(m.dob) : ''}" placeholder="25/12/1990" inputmode="numeric" maxlength="10">
-<label>Email</label><input value="${m.email}" disabled><button>Save</button></form>`);
+    page(res, 'My profile', html`<form method="post" action="/profile"><h2>${res.locals.me.familyName}</h2><section class="sect">${field({ id: 'name', label: 'First name', help: 'Shown to this family only.' }, html`<input id="name" name="name" value="${m.name}" maxlength="80" required autocomplete="given-name">`)}</section>
+<h2>Personal details</h2><section class="sect">${field({ id: 'phone', label: 'Phone number', optional: true, help: 'The same in all your families.' }, html`<input id="phone" name="phone" type="tel" value="${m.phone ?? ''}" maxlength="20" autocomplete="tel">`)}
+${field({ id: 'dob', label: 'Date of birth', optional: true, help: 'DD/MM/YYYY. The same in all your families.' }, html`<input id="dob" name="dob" value="${m.dob ? formatDate(m.dob) : ''}" placeholder="25/12/1990" inputmode="numeric" maxlength="10" autocomplete="bday">`)}
+${field({ id: 'email', label: 'Email', help: 'Your sign-in email. It cannot be changed here.' }, html`<input id="email" value="${m.email}" readonly aria-readonly="true">`)}</section>
+<button class="btn">Save</button></form>`, { form: true });
   });
 
   app.post('/profile', needLogin, async (req, res) => {
