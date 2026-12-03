@@ -126,6 +126,12 @@ export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth>
   return { state: 'on', month, areas, totals: totals(lines, areas.flatMap((a) => a.unbudgeted)), target: sum(lines.map((l) => Math.max(l.effective, 0))) };
 }
 
+/** For the Add entry hints: what is left in each budgeted category of a month (empty when the budget is off). Sums only. */
+export async function categoryLeft(pool: Db, month: string): Promise<Map<string, { name: string; effective: number; remaining: number }>> {
+  const m = await budgetMonth(pool, month);
+  return new Map(m.state === 'on' ? m.areas.flatMap((a) => a.lines).map((l) => [l.categoryId, { name: l.name, effective: l.effective, remaining: l.remaining }]) : []);
+}
+
 /** Actual income of the month (non-voided income only): the only input coverage needs besides the target. */
 export async function monthIncome(pool: Db, month: string): Promise<number> {
   return safe(Number((await pool.query(

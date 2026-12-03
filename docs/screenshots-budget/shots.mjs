@@ -2,10 +2,12 @@
 import { chromium } from 'playwright';
 const out = process.argv[2] ?? '.';
 const B = 'http://localhost:3199';
-const sizes = [[320, 700], [390, 844], [768, 1024], [1280, 800]];
+const sizes = (process.env.SIZES ?? '320,390,768,1280').split(',').map((w) => [Number(w), 800]);
 const shots = [
   ['owner', '/budgets', 'budget-owner'], ['member', '/budgets', 'budget-member'], ['owner', '/budgets/settings', 'settings-owner'],
   ['empty', '/budgets', 'budget-off-owner'], ['empty', '/budgets/settings', 'setup-first-time'],
+  ['owner', '/', 'home-owner'], ['member', '/', 'home-member'], ['empty', '/', 'home-budget-off'],
+  ['owner', '/add?type=expense', 'add-expense'], ['member', '/add?type=expense', 'add-expense-member'], ['owner', '/add?type=income', 'add-income'],
 ];
 const browser = await chromium.launch({ channel: 'chrome' });
 const report = [];

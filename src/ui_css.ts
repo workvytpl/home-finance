@@ -155,6 +155,7 @@ export const ui2css = `
 /* Budget (shared additions): progress bar with an "over" state, coverage line, category blocks in the setup form */
 .ui2 .pbar{height:8px;margin-top:8px;border-radius:999px;background:var(--grey-bg);overflow:hidden}.ui2 .pbar i{display:block;height:100%;min-width:2px;border-radius:999px;background:var(--navy)}
 .ui2 .pbar.over i{background:var(--danger)}.ui2 .pbar.cov i{background:var(--green)}.ui2 .pbar.cov.over i{background:var(--green)}
+.ui2 .bhome{margin:0 0 8px}.ui2 .shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ui2 .shead h2{margin:16px 0 8px}.ui2 .blink{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-decoration:none;color:var(--navy);font-weight:600}
 .ui2 .hero b.big.num{text-align:left}.ui2 .hero .of{display:block;margin-top:2px;font-size:.9375rem;font-weight:500;color:var(--text2)}.ui2 .covtxt{margin:8px 0 0;font-weight:600;color:var(--text)}
 .ui2 .bline .lead{display:flex;gap:10px;align-items:flex-start;flex:1 1 9rem;min-width:0}.ui2 .bline .lead svg{flex:none;margin-top:2px;color:var(--text2)}.ui2 .bline .num{overflow-wrap:anywhere;text-align:right}
 .ui2 .bcat+.bcat{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}.ui2 .hint2.tight{margin-top:0}

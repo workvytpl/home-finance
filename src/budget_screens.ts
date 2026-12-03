@@ -2,8 +2,8 @@ import type { Express, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
 import { UserError } from './ledger.ts';
 import { addMonths } from './ledger.ts';
-import { AREAS, budgetMonth, budgetStatus, CARRY, coverage, disableBudget, lastChange, monthIncome, planAsOf, savePlan } from './budgets.ts';
-import type { Area, Carry, Line } from './budgets.ts';
+import { AREAS, budgetMonth, budgetStatus, CARRY, coverage, disableBudget, lastChange, monthIncome, pctBp, planAsOf, savePlan } from './budgets.ts';
+import type { Area, Carry, Coverage, Line } from './budgets.ts';
 import { formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
 import { banner, catIcon, chip, empty, field, group, html, Raw } from './views.ts';
@@ -27,6 +27,26 @@ const left = (r: number) => (r >= 0 ? `Left ${formatPaise(r)}` : `Over by ${form
 /** Bar: purely visual and capped at full; the words next to it carry the meaning. */
 const bar = (bp: number | null, cls = '') => bp === null ? '' : html`<div class="pbar ${bp > 10000 ? 'over' : ''} ${cls}" role="img" aria-label="${pct(bp)} used"><i style="width:${Math.min(100, bp / 100)}%"></i></div>`;
 
+const heroHtml = (cov: Coverage) => cov.kind === 'none'
+  ? html`<section class="sect hero"><small>Monthly budget coverage</small><b class="big">No budget allocated</b><p class="hint2">Income is compared with the budget once at least one category has an amount.</p></section>`
+  : html`<section class="sect hero"><small>Monthly budget coverage</small><b class="big num">${formatPaise(cov.income)} <span class="of">received of ${formatPaise(cov.target)} needed</span></b>
+${bar(cov.coverageBp, 'cov')}<p class="t2 covtxt">${pct(cov.coverageBp)} covered · ${cov.shortfall > 0 ? html`${formatPaise(cov.shortfall)} still needed (${pct(cov.shortfallBp)})` : cov.surplus > 0 ? html`${formatPaise(cov.surplus)} more than needed (${pct(cov.surplusBp)})` : 'Exactly covered'}</p>
+<p class="hint2">Counts income only, not account balances or borrowed money.</p></section>`;
+
+/** Home: the coverage block and a three-row summary for the chosen month. Empty (nothing at all) when the budget is off for that month. Sums only, same for owner and members. */
+export async function homeBudget(pool: Db, month: string): Promise<Raw | ''> {
+  const m = await budgetMonth(pool, month);
+  if (m.state === 'off') return '';
+  const cov = coverage(m.target, await monthIncome(pool, month));
+  return html`<section class="bhome">${heroHtml(cov)}
+<div class="shead"><h2>Family budget</h2><a class="blink" href="/budgets?month=${month}">View budget <span aria-hidden="true">›</span></a></div>
+${group(m.areas.map((a) => {
+    const t = a.totals, none = t.effective === 0 && t.totalActual === 0, bp = pctBp(t.totalActual, t.effective);
+    return html`<div class="lrow bline"><div class="top"><span class="t1">${AREA_NAME[a.area]}</span><span class="num ${t.remaining < 0 ? 'neg' : ''}">${none ? 'No amounts set' : `${formatPaise(t.totalActual)} of ${formatPaise(t.effective)}`}</span></div>
+${none ? '' : html`<div class="t2">${left(t.remaining)}</div>`}${bar(bp)}</div>`;
+  }))}</section>`;
+}
+
 export function registerBudgets(app: Express, { pool, page, flash, needLogin, needAdmin }: Ctx) {
   // ---------- the budget for a month: everyone in the family, sums only ----------
   app.get('/budgets', needLogin, async (req, res) => {
@@ -45,11 +65,7 @@ export function registerBudgets(app: Express, { pool, page, flash, needLogin, ne
     }
     const income = await monthIncome(pool, month), cov = coverage(m.target, income);
     const t = m.totals;
-    const hero = cov.kind === 'none'
-      ? html`<section class="sect hero"><small>Monthly budget coverage</small><b class="big">No budget allocated</b><p class="hint2">Income is compared with the budget once at least one category has an amount.</p></section>`
-      : html`<section class="sect hero"><small>Monthly budget coverage</small><b class="big num">${formatPaise(cov.income)} <span class="of">received of ${formatPaise(cov.target)} needed</span></b>
-${bar(cov.coverageBp, 'cov')}<p class="t2 covtxt">${pct(cov.coverageBp)} covered · ${cov.shortfall > 0 ? html`${formatPaise(cov.shortfall)} still needed (${pct(cov.shortfallBp)})` : cov.surplus > 0 ? html`${formatPaise(cov.surplus)} more than needed (${pct(cov.surplusBp)})` : 'Exactly covered'}</p>
-<p class="hint2">Counts income only, not account balances or borrowed money.</p></section>`;
+    const hero = heroHtml(cov);
     const kv = (k: string, v: string, cls = '') => html`<div class="kv"><span>${k}</span><b class="num ${cls}">${v}</b></div>`;
     const areaBlock = (a: (typeof m.areas)[number]) => html`<h2>${AREA_NAME[a.area]}</h2><p class="hint2 tight">${AREA_NOTE[a.area]}</p>
 ${a.lines.length || a.unbudgeted.length ? group([...a.lines.map((l) => lineRow(l)),

@@ -11,6 +11,7 @@ import type { Actor, NewEntry } from './ledger.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
 import { INV_MINE, LOAN_MINE } from './ledger.ts';
+import { categoryLeft } from './budgets.ts';
 import { banner, catIcon, empty, field, group, html, icon, Raw, seg } from './views.ts';
 import type { Ui2 } from './views.ts';
 
@@ -46,6 +47,8 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
     if (!accs.length) return page(res, 'Add entry', empty('You have no account to add entries to.', 'Ask the owner for access.'), { back: { href: '/entries', label: 'Entries' }, form: true });
     const last = /^[0-9a-f-]{36}$/.test(String(req.headers.cookie?.match(/lastacc=([^;]+)/)?.[1])) ? req.headers.cookie!.match(/lastacc=([^;]+)/)![1] : '';
     const cats = type === 'transfer' || type === 'loan' ? [] : (await pool.query('select id, name from categories where type = $1 and active order by name', [type])).rows;
+    const bud = type === 'expense' || type === 'investment' ? await categoryLeft(pool, today().slice(0, 7)) : new Map(); // budget left this month, only when budgeting is on
+    const hint = (id: string) => { const l = bud.get(id); return l ? ` (${l.remaining >= 0 ? `${formatPaise(l.remaining)} left` : `over by ${formatPaise(-l.remaining)}`})` : ''; };
     const invs = type !== 'investment' ? [] : (await pool.query(`select i.id, i.name from investments i where $1::text is null and i.status = 'active' and ${INV_MINE} order by i.name`, [null, me.isAdmin, me.memberId])).rows;
     const loans = type !== 'loan' ? [] : (await pool.query(`select l.id, l.counterparty, l.direction from loans l where $1::text is null and l.status = 'active' and ${LOAN_MINE} order by l.counterparty`, [null, me.isAdmin, me.memberId])).rows;
     const wantLoan = String(req.query.loan ?? '');
@@ -66,7 +69,7 @@ ${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><optio
       ? html`${sl('loan', 'Loan', html`<select id="loan" name="loan">${loans.map((l) => html`<option value="${l.id}" ${sel(l.id === wantLoan)}>${l.counterparty} (${l.direction === 'taken' ? 'you owe' : 'owes you'})</option>`)}</select>`)}
 ${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(String(req.query.sub) === 'repayment')}>Repayment</option></select>`)}`
       : banner('warn', html`No loan yet. <a href="/loans/new">Add one first</a>.`)) : ''}${sl('account', type === 'income' ? 'Into account' : type === 'investment' || type === 'loan' ? 'Account' : 'Paid from', html`<select id="account" name="account">${opts()}</select>`)}
-${type === 'loan' ? '' : sl('category', 'Category', html`<select id="category" name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`)}`}
+${type === 'loan' ? '' : sl('category', 'Category', html`<select id="category" name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}${hint(c.id)}</option>`)}</select>`, bud.size ? { help: 'Family budget left this month is shown beside each category. It never stops you from saving.' } : {})}`}
 ${members.length ? sl('member', 'Spent by', html`<select id="member" name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select>`, { help: "Wallet spends are always recorded for the wallet's owner." }) : ''}
 ${sl('date', 'Date', html`<input id="date" name="date" type="date" value="${today()}" required>`)}
 ${sl('note', 'Note', html`<input id="note" name="note" maxlength="200">`, { optional: true })}
@@ -103,7 +106,12 @@ ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async funct
       const r = await addEntry(pool, res.locals.me, entry);
       if (saved && r.duplicate) await unlink(path.join(receiptsDir, saved)).catch(() => {}); // double tap: keep the first photo only
       res.cookie('lastacc', entry.accountId, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 86400_000 });
-      flash(res, 'ok', r.duplicate ? 'Already saved.' : ['Saved.', ...r.warnings].join(' '));
+      let note = ''; // the budget line for this entry's month; the entry is already saved, so a failure here changes nothing
+      if (!r.duplicate && entry.categoryId && (entry.type === 'expense' || (entry.type === 'investment' && entry.subtype === 'put_in'))) {
+        const l = (await categoryLeft(pool, entry.date.slice(0, 7)).catch(() => null))?.get(entry.categoryId);
+        if (l) note = `${l.name}: ${l.remaining >= 0 ? `${formatPaise(l.remaining)} left of ${formatPaise(l.effective)}` : `over budget by ${formatPaise(-l.remaining)}`} for ${entry.date.slice(0, 7).split('-').reverse().join('/')}.`;
+      }
+      flash(res, 'ok', r.duplicate ? 'Already saved.' : ['Saved.', ...r.warnings, note].filter(Boolean).join(' '));
       res.redirect('/entries');
     } catch (e) {
       if (saved) await unlink(path.join(receiptsDir, saved)).catch(() => {});
