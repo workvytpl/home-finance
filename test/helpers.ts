@@ -1,6 +1,6 @@
 // Tests do not wait 60 seconds between links, and the sign-up address limit stays out of the way; tests of those limits set their own.
-process.env.RESEND_SECONDS ??= '0';
-process.env.MAX_SIGNUPS_PER_IP_HOUR ??= '1000';
+process.env.RESEND_SECONDS ||= '0';
+process.env.MAX_SIGNUPS_PER_IP_HOUR ||= '1000';
 import { familyDb, makePool, migrate } from '../src/db.ts';
 import type { Db, Pool } from '../src/db.ts';
 

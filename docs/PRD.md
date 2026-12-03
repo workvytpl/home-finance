@@ -1,8 +1,8 @@
-# Home Management System (HMS): Product Requirements (DRAFT v0.4: families)
+# Home Management System (HMS): Product Requirements (v0.4: families, built)
 
 Developed by: VTeamTech
 Production URL: hms.vteamtech.in
-Status: draft for review. v0.4 adds **families** (section 4A, 14 and build step 8). The families change is a proposal and needs your approval before any build; the rest is as built.
+Status: v0.4 **families is built** (sections 4A, 14 and build step 8, all six steps done). What is written here matches what was built; DATA_MODEL section 9 lists the details per step.
 Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption, please confirm or correct. **(OPEN)** = a question, listed again at the end.
 
 ## 1. What this is
@@ -78,7 +78,7 @@ Rules for members (unchanged, now "in that family")
 - Only the owner can: create/close accounts, manage categories, invite, change roles, record loans (owner only in MVP). Investments: anyone with add access to the paying account. One owner per family. Every member has a login.
 - (GUESS) Nothing is ever hard-deleted. "Delete" means void.
 
-## 4A. Families (NEW, proposed, needs your approval)
+## 4A. Families (BUILT, steps 8.1 to 8.6)
 
 | # | Rule | Status |
 |---|---|---|
@@ -210,7 +210,7 @@ Loans
 
 Both are in the MVP; investments first, then loans (DECIDED).
 
-Families (v0.4, PROPOSED, only after you approve): added as step 8 after the existing modules. It touches every table, so it is split into small steps and the existing tests must pass at each one.
+Families (v0.4, BUILT): added as step 8 after the existing modules. It touches every table, so it is split into small steps and the existing tests must pass at each one.
 
 | Step | Module | Includes | Visible change |
 |---|---|---|---|
@@ -218,8 +218,8 @@ Families (v0.4, PROPOSED, only after you approve): added as step 8 after the exi
 | 8.2 | Scope every query | Every screen and query only sees the active family. Add database row-level security as a second lock, and the two-family leakage tests. **BUILT** (DATA_MODEL 9.12) | None (still one family) |
 | 8.3 | Open sign-up | Public sign-up, email verification (10-minute one-time link), the link rules in section 4B (this also changes the existing password reset), spam limits, "no family yet" screen. Remove `ADMIN_EMAIL`. **BUILT** (DATA_MODEL 9.13) | Sign-up page; reset link now expires in 10 minutes |
 | 8.4 | Create and switch | Create a family, Switch family menu, family name in header, owner renames, member leaves. **BUILT** (migration 012; `src/families.ts`; `/families` page) | New menu items |
-| 8.5 | Invite existing users | Invite adds someone who already has a login, no password step; per-family names; profile split | Invite behaves differently. **BUILT** (migration 013; `addExistingUser` in `src/people.ts`) |
-| 8.6 | Wrap-up | Docs, README, Zoho sending limits check, full leakage test pass | None |
+| 8.5 | Invite existing users | Invite adds someone who already has a login, no password step; per-family names; profile split | Invite behaves differently. **BUILT** (migration 013; `addExistingUser` in `src/people.ts`; DATA_MODEL 9.15) |
+| 8.6 | Wrap-up | Docs, README, Zoho sending limits check, full leakage test pass. **BUILT** (DATA_MODEL 9.16) | None |
 
 Each step is its own build thread and ends with the usual report.
 

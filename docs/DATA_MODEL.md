@@ -1,6 +1,6 @@
-# Home Management System (HMS): Data Model (DRAFT v0.4: families)
+# Home Management System (HMS): Data Model (v0.4: families, built)
 
-Status: draft for review. Sections 1 to 8 describe what is built. **Section 9 is the proposed families change** and needs your approval before any build.
+Status: sections 1 to 8 describe the single-family base. **Section 9 is the families change, now fully built**: 9.1 to 9.10 are the design, 9.11 to 9.16 say what was actually built in each step (where they differ, the "as built" sections win).
 Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = question for you (also in PRD.md section 11).
 
 ## 1. Core rules
@@ -189,9 +189,7 @@ Still open
 
 Future (not in MVP): a recurring-expense reminder module. It would add a table of reminders (name, amount, repeat rule, next due date, completed dates) with no ledger entries of its own.
 
-## 9. Families (PROPOSED, needs your approval)
-
-Step 5 built (migration 013): `phone` and `date_of_birth` now live on `users` and are gone from `members`. An invite to an email with a verified login inserts (or reactivates) the member row in the inviting family at once, with its wallet and the chosen `account_access`, and logs one `added` row in `email_log` (same 60-second wait and hourly/daily caps as invites); no `invites` row is made.
+## 9. Families (BUILT, steps 1 to 6)
 
 Idea in one line: reuse the existing `members` table as the "membership" (a person inside one family), add a `families` table, and put `family_id` on every table that holds household data. Smallest change that meets the 7 decisions.
 
@@ -350,3 +348,25 @@ Done: `migrations/011_signup.sql`, `src/signup.ts`, `src/limits.ts`, changes in 
 ### 9.14 Switch, rename, leave (step 8.4, BUILT)
 
 Migration 012 adds two owner-run functions: `my_families(uid)` (the families a person is an active member of, with role) and `rename_family(uid, fid, name)` (owner only). Switching sets `sessions.family_id` and `users.last_family_id`, only to a family in `my_families`. Leaving sets the person's own `members.active = false` (not the owner); history stays. A session whose family no longer has the person active falls back to their last family, else the "no family" page.
+
+### 9.15 Step 5 as built (invite existing logins, profile split)
+
+Done: `migrations/013_person_profile.sql`, `addExistingUser` in `src/people.ts`, `src/profile.ts`, `test/invite_existing.test.ts`, `test/profile_move.test.ts`.
+
+| Point | What was built |
+|---|---|
+| Profile split | `phone` and `date_of_birth` live on `users` and are gone from `members`. The migration copies them first (the family used last wins if a person had different values in two families), checks nothing was lost, then drops the old columns; any gap rolls everything back. The name stays per family (`members.name`) |
+| Invite to a verified login | Inserts (or reactivates, if the person had left) the member row in the inviting family at once, with its own wallet and the chosen `account_access`. No `invites` row, no password step. One `added` row goes to `email_log` and the person gets the "you were added" email. Same 60-second wait and hourly/daily caps as other emails; when refused nothing is added |
+| Invite to a new or unverified address | Unchanged: member row without a user, an `invites` row, 7-day link |
+
+### 9.16 Step 6 as built (wrap-up)
+
+No new tables. Checked and done:
+
+| Point | Result |
+|---|---|
+| Leakage tests | `test/scoping.test.ts` now also sends every write route (edit, status, access, rename, toggle, resend, confirm, allowance, void, value, switch family) with the other family's ids, and checks nothing in that family changed and none of its text came back. It also checks the family pages list only the person's own families, and a person in two families sees both and no third |
+| Leftovers | No `ADMIN_EMAIL`, `ADMIN_NAME`, `default_family()` or invite-only wording is left in code, screens, emails or README. The old names appear only in these docs and in migrations 009/010, as history of what was removed |
+| Settings | All environment settings are listed in `.env.example` and in the README table (for the Coolify deploy): `DATABASE_URL`, `APP_URL`, `APP_DB_PASSWORD`, `RECEIPTS_DIR`, `MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`, `MAX_FAMILIES_PER_USER`, `MAX_SIGNUPS_PER_IP_HOUR`, `LINK_MINUTES`, `RESEND_SECONDS`, `HMS_MIGRATE_CONFIRMED`, the Zoho values and `SMTP_HOST`/`SMTP_PORT` (local test inbox only). `docker-compose.yml` passes them through |
+| Production notes | Set a real `APP_DB_PASSWORD` (the default is for local testing only). The database owner role must be a superuser (see 9.12). Before the first start on a database that already has data, take a backup (`scripts/backup-db.sh`) and start once with `HMS_MIGRATE_CONFIRMED=yes` |
+

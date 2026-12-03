@@ -197,3 +197,46 @@ test('login opens the last family used, and a removed member is locked out at on
   assert.equal((await one(pool.owner, `select count(*)::int n from sessions where user_id = $1 and family_id = $2`, [u, A])).n, 1);
   await pool.owner.query('update members set active = true where id = $1', [fam.B.member]);
 });
+
+test('writes with B\'s ids from A\'s owner change nothing in B and leak no B text; the family pages show only the person\'s own families', async () => {
+  const snapshot = async () => JSON.stringify((await Promise.all(['accounts', 'account_access', 'categories', 'allowance_rules', 'allowance_confirmations', 'cash_counts', 'investments', 'investment_values', 'loans', 'members', 'invites', 'transactions', 'ledger_entries']
+    .map((t) => pool.owner.query(`select * from ${t} where family_id = $1 order by 1`, [B])))).map((r) => r.rows));
+  const before = await snapshot();
+  const u = await makeUser('writer@x.test', fam.A.owner);
+  const a = await visit(u, A);
+  const sid = newToken();
+  await pool.owner.query(`insert into sessions (token_hash, user_id, family_id, expires_at) values ($1, $2, $3, now() + interval '1 day')`, [hashToken(sid), u, A]);
+  const send = async (url: string, form: Record<string, string> = {}) => {
+    const r = await fetch(base + url, { method: 'POST', redirect: 'manual', headers: { cookie: `sid=${sid}`, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(form) });
+    const text = await r.text();
+    assert.doesNotMatch(text, /Beta/, url);
+    return r.status;
+  };
+  await send(`/accounts/${fam.B.bank}/edit`, { name: 'hacked', opening: '1' });
+  await send(`/accounts/${fam.B.bank}/status`, { status: 'closed' });
+  await send(`/accounts/${fam.B.bank}/access`, { [`role_${fam.B.member}`]: 'view' });
+  await send(`/categories/${fam.B.cat}/rename`, { name: 'hacked', icon: '' });
+  await send(`/categories/${fam.B.cat}/toggle`);
+  await send(`/members/${fam.B.member}/resend`);
+  await send(`/wallets/${fam.B.member}/confirm`);
+  await send(`/wallets/${fam.B.member}/allowance`, { amount: '1', day: '1', account: fam.B.bank, active: '1' });
+  await send(`/loans/${fam.B.loan}/status`, { status: 'closed' });
+  await send(`/investments/${fam.B.inv}/value`, { value: '1', date: '2026-12-03' });
+  await send(`/investments/${fam.B.inv}/status`, { status: 'closed' });
+  await send(`/entries/${fam.B.txn}/void`);
+  await send('/families/switch', { id: B }); // A's person is not in B: refused
+  await send('/wallets/count', { amount: '1' });
+  assert.equal(await snapshot(), before);
+  assert.equal((await one(pool.owner, `select family_id from sessions where token_hash = $1`, [hashToken(sid)])).family_id, A);
+  // GET pages that take a B id
+  for (const g of [`/wallets/${fam.B.member}/allowance`]) assert.equal((await a(g)).status, 404, g);
+  // the family pages show only the families this person is in
+  const fp = await a('/families');
+  assert.match(fp.text, /My Family/);
+  assert.doesNotMatch(fp.text, /Family B/);
+  // a person in both families sees both names, and no third family
+  const both = await visit(await makeUser('both2@x.test', fam.A.owner, fam.B.member), B);
+  const bp = await both('/families');
+  assert.match(bp.text, /My Family/);
+  assert.match(bp.text, /Family B/);
+});

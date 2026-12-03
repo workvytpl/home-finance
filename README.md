@@ -24,3 +24,20 @@ docker compose down                          # stop (data kept); add -v to wipe 
 ```
 
 `node_modules` and the database live in Docker, not in this folder.
+
+## Settings (for the Coolify deploy)
+
+Set these as environment variables. The full list with comments is in `.env.example`; the defaults suit local testing.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `DATABASE_URL` | none (required) | PostgreSQL address, owner role (must be a superuser): migrations and start-up only |
+| `APP_URL` | `http://localhost:3000` | Address used in email links |
+| `APP_DB_PASSWORD` | `hms_app` | Password of the app's own database role. **Set a real one in production** |
+| `RECEIPTS_DIR` | `./receipts` | Where receipt photos are kept. Use a persistent volume |
+| `MAX_EMAILS_PER_HOUR` / `MAX_EMAILS_PER_DAY` | 60 / 500 | Caps on all emails the app sends |
+| `MAX_FAMILIES_PER_USER` | 3 | Families one person can create |
+| `MAX_SIGNUPS_PER_IP_HOUR` | 10 | Sign-up attempts per network address per hour |
+| `LINK_MINUTES` / `RESEND_SECONDS` | 10 / 60 | How long verification and reset links last; wait before another link |
+| `HMS_MIGRATE_CONFIRMED` | empty | `yes` only for the first start after a backup on a database that already has data |
+| `ZOHO_*` | empty | Real email, see `docs/ZOHO_SETUP.md` |
