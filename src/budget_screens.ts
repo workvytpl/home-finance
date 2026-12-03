@@ -1,8 +1,8 @@
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
-import { UserError } from './ledger.ts';
+import { LOAN_MINE, UserError } from './ledger.ts';
 import { addMonths } from './ledger.ts';
-import { AREAS, budgetMonth, budgetStatus, CARRY, coverage, disableBudget, lastChange, monthIncome, pctBp, planAsOf, savePlan } from './budgets.ts';
+import { AREAS, budgetMonth, cancelScheduledBudget, budgetStatus, CARRY, coverage, disableBudget, lastChange, monthIncome, pctBp, planAsOf, savePlan } from './budgets.ts';
 import type { Area, Carry, Coverage, Line } from './budgets.ts';
 import { formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
@@ -47,7 +47,56 @@ ${none ? '' : html`<div class="t2">${left(t.remaining)}</div>`}${bar(bp)}</div>`
   }))}</section>`;
 }
 
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export type EntryQ = { type?: string; sub?: string; category?: string; loan?: string; date?: string };
+export type BudgetLine = { name: string; month: string; budgeted: boolean; effective: number; carry: number; used: number; remaining: number; pctBp: number | null };
+
+/**
+ * The budget that an entry being typed would count toward, for its date's month. Only expenses, investment put-ins and repayments of loans taken
+ * count (same rule as the totals); anything else, an unbudgeted month or a hidden loan gives null. Sums only: no accounts, people or notes.
+ */
+export async function budgetLine(pool: Db, me: { isAdmin: boolean; memberId: string }, q: EntryQ): Promise<BudgetLine | { noCategory: true } | null> {
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(q.date ?? '') ? q.date! : today();
+  const month = date.slice(0, 7);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return null;
+  let cat = q.category ?? '';
+  if (q.type === 'investment' && q.sub === 'take_out') return null; // contributions only
+  if (q.type === 'loan') {
+    if (q.sub !== 'repayment' || !UUID_RE.test(q.loan ?? '')) return null;
+    const l = (await pool.query(`select l.category_id, l.direction from loans l where l.id = $1 and ${LOAN_MINE}`, [q.loan, me.isAdmin, me.memberId])).rows[0];
+    if (!l || l.direction !== 'taken') return null; // loans given are never counted
+    if (!l.category_id) return { noCategory: true };
+    cat = l.category_id;
+  } else if (q.type !== 'expense' && q.type !== 'investment') return null;
+  if (!UUID_RE.test(cat)) return null;
+  const m = await budgetMonth(pool, month);
+  if (m.state === 'off') return null;
+  const ln = m.areas.flatMap((a) => a.lines).find((x) => x.categoryId === cat);
+  if (ln) return { name: ln.name, month, budgeted: true, effective: ln.effective, carry: ln.carry, used: ln.actual, remaining: ln.remaining, pctBp: ln.pctBp };
+  const name = (await pool.query('select name from categories where id = $1', [cat])).rows[0]?.name;
+  return name ? { name, month, budgeted: false, effective: 0, carry: 0, used: 0, remaining: 0, pctBp: null } : null;
+}
+
+/** The block under the category or loan field on Add entry (and the fragment the page refreshes). Empty when nothing applies. */
+export async function entryBudgetHtml(pool: Db, me: { isAdmin: boolean; memberId: string }, q: EntryQ): Promise<Raw | ''> {
+  const b = await budgetLine(pool, me, q);
+  if (!b) return '';
+  if ('noCategory' in b) return html`<div class="bind"><div class="bh">Budget</div><p class="hint2 tight">This loan has no budget category, so its repayments show as not budgeted. The owner can set one on the loan.</p></div>`;
+  if (!b.budgeted) return html`<div class="bind"><div class="bh">Budget for ${b.name} · ${label(b.month)}</div><p class="hint2 tight">No amount is set for this category in ${label(b.month)}. It counts under Not budgeted.</p></div>`;
+  return html`<div class="bind"><div class="bh">Budget for ${b.name} · ${label(b.month)}</div>
+<dl class="bkv"><div><dt>Allocated</dt><dd>${formatPaise(b.effective)}</dd></div><div><dt>Used so far</dt><dd>${formatPaise(b.used)}</dd></div><div><dt>${b.remaining >= 0 ? 'Left' : 'Over by'}</dt><dd class="${b.remaining < 0 ? 'neg' : ''}">${formatPaise(Math.abs(b.remaining))}</dd></div></dl>
+${bar(b.pctBp)}<p class="hint2 tight">${b.carry !== 0 ? `Allocated includes ${formatPaise(Math.abs(b.carry))} ${b.carry > 0 ? 'carried in' : 'of overspending taken off'}. ` : ''}Before this entry. It never stops you from saving.</p></div>`;
+}
+
 export function registerBudgets(app: Express, { pool, page, flash, needLogin, needAdmin }: Ctx) {
+  // ---------- the live block on Add entry: a small HTML fragment, sums only, same visibility as the Budget page ----------
+  app.get('/budgets/hint', needLogin, async (req, res) => {
+    const q = req.query, me = res.locals.me;
+    const frag = await entryBudgetHtml(pool, me, { type: String(q.type ?? ''), sub: String(q.sub ?? ''), category: String(q.category ?? ''), loan: String(q.loan ?? ''), date: String(q.date ?? '') }).catch(() => null);
+    res.set('Cache-Control', 'no-store').type('html').send(frag ? frag.s : '');
+  });
+
   // ---------- the budget for a month: everyone in the family, sums only ----------
   app.get('/budgets', needLogin, async (req, res) => {
     const me = res.locals.me;
@@ -57,7 +106,7 @@ export function registerBudgets(app: Express, { pool, page, flash, needLogin, ne
     const picker = html`<form method="get" action="/budgets" class="month"><label class="sr" for="month">Month</label><input id="month" type="month" name="month" value="${month}" onchange="this.form.submit()"><noscript><button class="btn sec">Show</button></noscript></form>`;
     const ui: Ui2 = me.isAdmin ? { action: { href: '/budgets/settings', label: 'Manage budget', kind: 'sec' } } : {};
     if (m.state === 'off') {
-      const any = (await pool.query('select 1 from budget_periods limit 1')).rowCount;
+      const any = (await pool.query('select 1 from budget_periods where cancelled_at is null limit 1')).rowCount;
       const title = !any ? 'Budgeting is not set up' : st.on && st.start! > month ? `The budget starts in ${label(st.start!)}` : 'No budget in this month';
       const text = !any ? (me.isAdmin ? 'Set a monthly amount for each category and see what is left as the month goes on.' : 'The owner has not set up a family budget yet.')
         : st.on && st.start! > month ? 'Earlier months are not created.' : 'The budget was off in this month.';
@@ -102,14 +151,15 @@ ${m.areas.map(areaBlock)}
 ${st.on ? html`<p class="hint2">${st.eff === st.cur ? `This is the first budget month, so changes apply to ${label(st.cur)}.` : `Changes apply from ${label(st.eff)}. Earlier months keep what they had.`}</p>`
       : html`<section class="sect"><h2>Start</h2>${field({ id: 'start', label: 'First budget month', help: 'This month includes entries already made in it. Earlier months are not created.' },
         html`<select id="start" name="start"><option value="${st.cur}" ${new Raw(start === st.cur ? 'selected' : '')}>${label(st.cur)} (this month)</option><option value="${addMonths(st.cur, 1)}" ${new Raw(start !== st.cur ? 'selected' : '')}>${label(addMonths(st.cur, 1))} (next month)</option></select>`)}</section>`}
-${AREAS.map((area) => html`<section class="sect"><h2>${AREA_NAME[area]}</h2>${cats.filter((c) => c.type === area).length ? cats.filter((c) => c.type === area).map((c) => html`<div class="bcat">
+${AREAS.map((area) => { const cs = cats.filter((c) => c.type === area), n = cs.filter((c) => v(c, 'amt') !== '').length;
+  return html`<details class="barea" ${new Raw(area === 'expense' || (vals && n) ? 'open' : '')}><summary><span>${AREA_NAME[area]}<br><span class="sub">${cs.length} categories · ${n} with an amount</span></span></summary>${cs.length ? cs.map((c) => html`<div class="bcat">
 ${field({ id: `amt_${c.id}`, label: `${c.name}${c.active ? '' : ' (hidden)'}: monthly amount (₹)`, help: 'Leave empty for no budget. 0 is a budget of zero.' },
         html`<input id="amt_${c.id}" name="amt_${c.id}" inputmode="decimal" autocomplete="off" value="${v(c, 'amt')}">`)}
 ${field({ id: `carry_${c.id}`, label: `${c.name}: leftovers` },
         html`<select id="carry_${c.id}" name="carry_${c.id}">${CARRY.map((k) => html`<option value="${k}" ${new Raw(v(c, 'carry') === k ? 'selected' : '')}>${CARRY_NAME[k]}</option>`)}</select>`)}</div>`)
-      : html`<p class="muted plain">No ${AREA_NAME[area].toLowerCase()} categories. The owner can add them on the Categories page.</p>`}</section>`)}
+      : html`<p class="muted plain">No ${AREA_NAME[area].toLowerCase()} categories. The owner can add them on the Categories page.</p>`}</details>`; })}
 <div class="actions"><a class="btn sec" href="/budgets">Cancel</a><button class="btn">Review changes</button></div></form>
-${st.on ? html`<p class="lnks"><a href="/budgets/disable">Switch the budget off</a></p>` : ''}`, { back: { href: '/budgets', label: 'Budget' }, form: true });
+${st.on ? html`<p class="lnks"><a href="/budgets/disable">${st.start! > st.cur ? 'Cancel the scheduled budget' : 'Switch the budget off'}</a></p>` : ''}`, { back: { href: '/budgets', label: 'Budget' }, form: true });
   };
 
   app.get('/budgets/settings', needAdmin, async (_req, res) => settingsPage(res));
@@ -179,14 +229,19 @@ ${changes.length ? group(changes.map(({ c, it, was }) => html`<div class="lrow">
   app.get('/budgets/disable', needAdmin, async (_req, res) => {
     const st = await budgetStatus(pool);
     if (!st.on) return void res.redirect('/budgets/settings');
-    page(res, 'Switch the budget off', html`${st.start! > st.cur ? banner('warn', 'The budget has not started yet. You can switch it off from its first month.') : ''}
-<section class="sect"><p>The budget will stop after ${label(st.cur)}. Past months stay as they are. If you switch it on again later it starts fresh, with nothing carried over.</p></section>
-<form method="post" action="/budgets/disable"><input type="hidden" name="rev" value="${(await lastChange(pool)) ?? ''}"><div class="actions"><a class="btn sec" href="/budgets/settings">Keep the budget</a><button class="btn danger">Switch off</button></div></form>`,
+    const sched = st.start! > st.cur; // scheduled: it has not started, so it can be cancelled
+    page(res, sched ? 'Cancel the scheduled budget' : 'Switch the budget off', html`<section class="sect"><p>${sched
+      ? `The budget is set to start in ${label(st.start!)}. Cancelling removes the schedule and the amounts you typed for it. No entries, balances or earlier budgets change. You can set it up again at any time.`
+      : `The budget will stop after ${label(st.cur)}. Past months stay as they are. If you switch it on again later it starts fresh, with nothing carried over.`}</p></section>
+<form method="post" action="/budgets/disable"><input type="hidden" name="rev" value="${(await lastChange(pool)) ?? ''}"><div class="actions"><a class="btn sec" href="/budgets/settings">Keep the budget</a><button class="btn danger">${sched ? 'Cancel scheduled budget' : 'Switch off'}</button></div></form>`,
       { back: { href: '/budgets/settings', label: 'Manage budget' }, form: true });
   });
-
   app.post('/budgets/disable', needAdmin, async (req, res) => {
-    try { await disableBudget(pool, res.locals.me, String(req.body.rev ?? '') || null); flash(res, 'ok', 'The budget is off after this month.'); } catch (e) {
+    try {
+      const st = await budgetStatus(pool), rev = String(req.body.rev ?? '') || null;
+      if (st.on && st.start! > st.cur) { await cancelScheduledBudget(pool, res.locals.me, rev); flash(res, 'ok', 'The scheduled budget is cancelled.'); }
+      else { await disableBudget(pool, res.locals.me, rev); flash(res, 'ok', 'The budget is off after this month.'); }
+    } catch (e) {
       if (!(e instanceof UserError)) throw e;
       flash(res, 'err', e.message);
     }

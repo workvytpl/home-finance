@@ -29,7 +29,7 @@ async function family(name: string, people: [string, boolean][]) {
     ms[n] = await createMember(db, n, admin);
     const u = (await owner.query(`insert into users (email, password_hash, email_verified_at, last_family_id) values ($1, 'x', now(), $2) returning id`, [`${n.toLowerCase()}-${id.slice(0, 4)}@example.test`, id])).rows[0].id;
     await owner.query('update members set user_id = $1 where id = $2', [u, ms[n]]);
-    const t = newToken(); sid[admin ? (name === 'Empty Family' ? 'empty' : name === 'History Family' ? 'history' : 'owner') : 'member'] = t;
+    const t = newToken(); sid[admin ? (name === 'Empty Family' ? 'empty' : name === 'History Family' ? 'history' : name === 'Scheduled Family' ? 'scheduled' : 'owner') : 'member'] = t;
     await owner.query(`insert into sessions (token_hash, user_id, family_id, expires_at) values ($1, $2, $3, now() + interval '1 day')`, [hashToken(t), u, id]);
   }
   return { id, db, ms };
@@ -74,9 +74,18 @@ await he(ago(3), await hc('Groceries'), 1400000); await he(ago(2), await hc('Gro
 await he(ago(2), await hc('Rent'), 2000000); await he(ago(1), await hc('Groceries'), 1000000); await he(T, await hc('Groceries'), 250000);
 console.log('history months', ago(3), ago(2), ago(1));
 
+// Scheduled family: a budget that starts next month and has not begun, so it can be cancelled.
+const sc = await family('Scheduled Family', [['Sana', true]]);
+const scCat = async (n: string) => (await sc.db.query('select id from categories where name = $1', [n])).rows[0].id;
+const nextMonth = (() => { const d = new Date(T.slice(0, 7) + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + 1); return d.toISOString().slice(0, 7); })();
+await savePlan(sc.db, { memberId: sc.ms.Sana!, isAdmin: true }, { start: nextMonth, items: [{ categoryId: await scCat('Rent'), basePaise: 1800000, carry: 'reset' }, { categoryId: await scCat('Groceries'), basePaise: 900000, carry: 'unused' }] });
+// ids the browser script needs to open Add entry on a given category or loan (synthetic data only)
+const ids = { groceries: await cat('Groceries'), fuel: await cat('Fuel'), utilities: await cat('Utilities'), mutual: await cat('Mutual fund'), loan, school, salary: await cat('Salary') };
+
 const app = createApp({ pool, send: async () => {}, appUrl: 'http://localhost:3199', receiptsDir: './receipts' });
 http.createServer((req, res) => {
-  const m = /^\/__login\/(owner|member|empty|history)$/.exec(req.url ?? '');
+  const m = /^\/__login\/(owner|member|empty|history|scheduled)$/.exec(req.url ?? '');
   if (m) { res.writeHead(302, { 'set-cookie': `sid=${sid[m[1]!]}; Path=/; HttpOnly`, location: '/budgets' }); return void res.end(); }
+  if (req.url === '/__ids') { res.writeHead(200, { 'content-type': 'application/json' }); return void res.end(JSON.stringify(ids)); }
   app(req, res);
 }).listen(3199, () => console.log('ready on 3199'));

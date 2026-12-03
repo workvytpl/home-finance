@@ -1,4 +1,4 @@
-# Proposed addition to CLAUDE.md (NOT applied; needs the owner's approval)
+# Earlier proposal (superseded: the owner approved the Phase 5 wording and it is now applied in `CLAUDE.md`)
 
 The `VeeduPay project instructions` in `CLAUDE.md` already hold the section "7. UI/UX standard". Proposed addition for the budget module, as one new bullet under it:
 

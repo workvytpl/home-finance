@@ -88,19 +88,21 @@ test('AT-18: switching the Home month changes the budget card, never the reminde
   assert.equal((await one(`select count(*)::int n from budget_allocations where effective_month < $1`, [`${CUR}-01`])).n, 0);
 });
 
-test('Add entry: the budget left is beside each expense and investment category, never for income or transfer, and never blocks saving', async () => {
-  const exp = (await go('asha', '/add?type=expense')).text;
-  assert.match(txt(exp), /Groceries \(₹2,200\.00 left\)/); assert.match(txt(exp), /Rent \(₹25,000\.00 left\)/);
-  assert.match(exp, /Family budget left this month/);
-  assert.doesNotMatch(txt(exp), /Utilities \(/); // not budgeted: no hint, no made-up zero
-  assert.match(txt((await go('owner', '/add?type=investment')).text), /Mutual fund \(₹10,000\.00 left\)/);
-  for (const t of ['income', 'transfer']) assert.doesNotMatch(txt((await go('owner', `/add?type=${t}`)).text), /left\)|over by|Family budget left/);
+test('Add entry: the budget block sits under the category (names only in the list), never for income or transfer, and never blocks saving', async () => {
+  const exp = txt((await go('asha', `/add?type=expense&category=${cat.Groceries}`)).text);
+  assert.match(exp, /Budget for Groceries · /); assert.match(exp, /Allocated ₹12,000\.00 Used so far ₹9,800\.00 Left ₹2,200\.00/);
+  assert.doesNotMatch(exp, /Groceries \(₹|Rent \(₹/); // the dropdown holds names only
+  assert.match(txt((await go('asha', `/add?type=expense&category=${cat.Rent}`)).text), /Allocated ₹25,000\.00 Used so far ₹0\.00 Left ₹25,000\.00/);
+  assert.match(txt((await go('asha', `/add?type=expense&category=${cat.Utilities}`)).text), /No amount is set for this category/); // not budgeted: no made-up zero
+  assert.match(txt((await go('owner', `/add?type=investment&category=${cat['Mutual fund']}`)).text), /Budget for Mutual fund · .*Left ₹10,000\.00/);
+  assert.doesNotMatch(txt((await go('owner', `/add?type=investment&subtype=take_out&category=${cat['Mutual fund']}`)).text), /Budget for|Allocated/); // take-outs are not contributions
+  for (const t of ['income', 'transfer']) assert.doesNotMatch(txt((await go('owner', `/add?type=${t}`)).text), /Budget for|Allocated|Over by/);
   const before = (await one(`select count(*)::int n from transactions`)).n;
   const r = await go('asha', '/add', { type: 'expense', client_id: randomUUID(), amount: '2,500', account: bank, category: cat.Groceries!, date: T });
   assert.equal(r.status, 302);
   assert.equal((await one(`select count(*)::int n from transactions`)).n, before + 1); // over budget, saved anyway
   assert.match(r.flash, /^ok:Saved\./); assert.match(r.flash, /Groceries: over budget by ₹300\.00 for /);
-  assert.match(txt((await go('asha', '/add?type=expense')).text), /Groceries \(over by ₹300\.00\)/);
+  assert.match(txt((await go('asha', `/add?type=expense&category=${cat.Groceries}`)).text), /Over by ₹300\.00/);
   assert.match(txt((await go('owner', '/')).text), /Expenses ₹12,500\.00 of ₹37,000\.00/); // Home, Budget and the hint all moved together
   const un = await go('asha', '/add', { type: 'expense', client_id: randomUUID(), amount: '10', account: bank, category: cat.Medical!, date: T });
   assert.equal(un.status, 302); assert.doesNotMatch(un.flash, /budget/i); // unbudgeted: plain Saved, no budget sentence

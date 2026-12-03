@@ -74,7 +74,7 @@ const totals = (lines: Line[], unb: Unbudgeted[]): Totals => {
  */
 export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth> {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new UserError('Enter a valid month.');
-  const periods: Period[] = (await pool.query('select start_month::text s, end_month::text e from budget_periods order by start_month')).rows.map((r) => ({ start: ym(r.s), end: r.e ? ym(r.e) : null }));
+  const periods: Period[] = (await pool.query('select start_month::text s, end_month::text e from budget_periods where cancelled_at is null order by start_month')).rows.map((r) => ({ start: ym(r.s), end: r.e ? ym(r.e) : null }));
   const inPeriod = (m: string) => periods.findIndex((p) => p.start <= m && (p.end === null || m <= p.end));
   if (!periods.length || inPeriod(month) < 0) return { state: 'off', month };
 
@@ -126,12 +126,6 @@ export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth>
   return { state: 'on', month, areas, totals: totals(lines, areas.flatMap((a) => a.unbudgeted)), target: sum(lines.map((l) => Math.max(l.effective, 0))) };
 }
 
-/** For the Add entry hints: what is left in each budgeted category of a month (empty when the budget is off). Sums only. */
-export async function categoryLeft(pool: Db, month: string): Promise<Map<string, { name: string; effective: number; remaining: number }>> {
-  const m = await budgetMonth(pool, month);
-  return new Map(m.state === 'on' ? m.areas.flatMap((a) => a.lines).map((l) => [l.categoryId, { name: l.name, effective: l.effective, remaining: l.remaining }]) : []);
-}
-
 /** Actual income of the month (non-voided income only): the only input coverage needs besides the target. */
 export async function monthIncome(pool: Db, month: string): Promise<number> {
   return safe(Number((await pool.query(
@@ -176,7 +170,7 @@ const audit = (q: Q, actor: Actor, action: string, categoryId: string | null, ef
 /** Where the budget stands: on or off, its first month, and the month a change made now takes effect (this month only in the very first month). */
 export async function budgetStatus(pool: Db, now = today()): Promise<{ on: boolean; start: string | null; cur: string; eff: string }> {
   const cur = now.slice(0, 7);
-  const p = (await pool.query('select start_month::text s from budget_periods where end_month is null')).rows[0];
+  const p = (await pool.query('select start_month::text s from budget_periods where end_month is null and cancelled_at is null')).rows[0];
   const start = p ? ym(p.s) : null;
   return { on: !!p, start, cur, eff: start === cur ? cur : addMonths(cur, 1) };
 }
@@ -191,8 +185,8 @@ export async function planAsOf(pool: Db, month: string): Promise<Map<string, { b
 async function enableIn(q: Q, actor: Actor, startMonth: string, now: string): Promise<void> {
   const cur = now.slice(0, 7);
   if (!MONTH.test(startMonth) || (startMonth !== cur && startMonth !== addMonths(cur, 1))) throw new UserError('Start this month or next month.');
-  if ((await q('select 1 from budget_periods where end_month is null')).rowCount) throw new UserError('The budget is already on.');
-  if ((await q('select 1 from budget_periods where end_month >= $1', [`${startMonth}-01`])).rowCount) throw new UserError('Choose a month after the last time the budget was on.');
+  if ((await q('select 1 from budget_periods where end_month is null and cancelled_at is null')).rowCount) throw new UserError('The budget is already on.');
+  if ((await q('select 1 from budget_periods where cancelled_at is null and end_month >= $1', [`${startMonth}-01`])).rowCount) throw new UserError('Choose a month after the last time the budget was on.');
   await q('insert into budget_periods (start_month, created_by) values ($1, $2)', [`${startMonth}-01`, actor.memberId]);
   await audit(q, actor, 'enable', null, `${startMonth}-01`, null, { start: startMonth });
 }
@@ -208,11 +202,24 @@ export async function disableBudget(pool: Db, actor: Actor, basedOn?: string | n
   owner(actor);
   const cur = now.slice(0, 7);
   await change(pool, basedOn, async (q) => {
-    const p = (await q('select id, start_month::text s from budget_periods where end_month is null')).rows[0];
+    const p = (await q('select id, start_month::text s from budget_periods where end_month is null and cancelled_at is null')).rows[0];
     if (!p) throw new UserError('The budget is already off.');
     if (ym(p.s) > cur) throw new UserError('The budget has not started yet. You can switch it off from its first month.');
     await q('update budget_periods set end_month = $2 where id = $1', [p.id, `${cur}-01`]);
     await audit(q, actor, 'disable', null, `${cur}-01`, { start: ym(p.s) }, { end: cur });
+  });
+}
+
+/** Cancel a scheduled budget that has not started. Nothing is deleted: the period is marked cancelled and its future amounts are set inactive; money, past months and started budgets are untouched. */
+export async function cancelScheduledBudget(pool: Db, actor: Actor, basedOn?: string | null, now = today()): Promise<void> {
+  owner(actor);
+  await change(pool, basedOn, async (q) => {
+    const p = (await q('select id, start_month::text s from budget_periods where end_month is null and cancelled_at is null')).rows[0];
+    if (!p) throw new UserError('There is no scheduled budget to cancel.');
+    if (ym(p.s) <= now.slice(0, 7)) throw new UserError('The budget has already started. Switch it off instead.');
+    const n = (await q('update budget_allocations set active = false where effective_month >= $1 and active', [p.s])).rowCount;
+    await q('update budget_periods set cancelled_at = now() where id = $1', [p.id]);
+    await audit(q, actor, 'cancel', null, p.s, { start: ym(p.s), amounts: n }, null);
   });
 }
 
@@ -242,7 +249,7 @@ export async function savePlan(pool: Db, actor: Actor, p: { start?: string; item
   owner(actor);
   return change(pool, basedOn, async (q) => {
     if (p.start) await enableIn(q, actor, p.start, now);
-    const per = (await q('select start_month::text s from budget_periods where end_month is null')).rows[0];
+    const per = (await q('select start_month::text s from budget_periods where end_month is null and cancelled_at is null')).rows[0];
     if (!per) throw new UserError('Switch the budget on first.');
     const eff = ym(per.s) === now.slice(0, 7) ? now.slice(0, 7) : addMonths(now.slice(0, 7), 1);
     const cur = new Map((await q(`select distinct on (category_id) category_id, base_paise, carry_mode, active from budget_allocations where effective_month <= $1 order by category_id, effective_month desc`, [`${eff}-01`])).rows.map((r: any) => [r.category_id, r]));
@@ -268,7 +275,7 @@ async function allocIn(q: Q, actor: Actor, a: Alloc, active: boolean, now: strin
   if (!UUID.test(a.categoryId)) throw new UserError('Choose a category.');
   const cat = (await q(`select type, active from categories where id = $1`, [a.categoryId])).rows[0]; // other families' ids are invisible here
   if (!cat || !AREAS.includes(cat.type) || (active && !cat.active)) throw new UserError('Choose a category.');
-  const per = (await q('select start_month::text s from budget_periods where end_month is null')).rows[0];
+  const per = (await q('select start_month::text s from budget_periods where end_month is null and cancelled_at is null')).rows[0];
   if (!per) throw new UserError('Switch the budget on first.');
   if (eff < ym(per.s)) throw new UserError('That is before the budget started.');
   if (eff === cur && ym(per.s) !== cur) throw new UserError('A change to this month is not allowed. It takes effect from next month.');

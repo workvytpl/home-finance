@@ -166,7 +166,7 @@ d.addEventListener('toggle',function(){s.setAttribute('aria-expanded',d.open?'tr
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = '', ui2: Ui2 = {}): string {
   const link = (href: string, label: string, ic: keyof typeof PATHS) => {
-    const on = href === '/' ? path === '/' : path.startsWith(href);
+    const on = href === '/' ? path === '/' : (path === href || path.startsWith(href + '/')) && !(href === '/budgets' && path.startsWith('/budgets/settings')); // one current link: Budget settings is not also Budget
     return html`<a href="${href}" title="${label}" class="${on ? 'on' : ''}"${new Raw(on ? ' aria-current="page"' : '')}>${icon(ic)}<span>${label}</span></a>`;
   };
   const [kind, ...msg] = (flash ?? '').split(':');

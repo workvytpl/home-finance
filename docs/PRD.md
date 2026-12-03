@@ -175,7 +175,8 @@ Optional per family; only the owner sets it up. Detail and evidence: `docs/BUDGE
 | Coverage | Income received this month against the amounts needed this month (rupees and percent). Counts income only |
 | Who sees what | Everyone sees sums and each category's left amount; never accounts, people or notes. Only the owner changes anything |
 | Entries | Never blocked, even when over budget. Add entry shows "left" beside each category |
-| Switch off and on | History stays; on again starts a new period, no back-fill, no carry across the gap |
+| Switch off and on | History stays; on again starts a new period, no back-fill, no carry across the gap. A scheduled budget that has not started can be cancelled |
+| On Add entry | A block under the category (or loan repayment) shows allocated, used and left for the entry's month; put-ins only for investments; loans taken only. Works without JavaScript |
 | Not built | Alerts or notifications, one-month override screen, weekly or yearly budgets, per-account or per-member budgets |
 
 ## 5. Transaction types

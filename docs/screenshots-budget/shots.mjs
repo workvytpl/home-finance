@@ -3,17 +3,23 @@ import { chromium } from 'playwright';
 const out = process.argv[2] ?? '.';
 const B = 'http://localhost:3199';
 const sizes = (process.env.SIZES ?? '320,360,390,414,768,1024,1280').split(',').map((w) => [Number(w), 800]);
+const ids = await (await fetch(`${B}/__ids`)).json();
 const shots = [
   ['owner', '/budgets', 'budget-owner'], ['member', '/budgets', 'budget-member'], ['owner', '/budgets/settings', 'settings-owner'],
   ['empty', '/budgets', 'budget-off-owner'], ['empty', '/budgets/settings', 'setup-first-time'],
   ['owner', '/', 'home-owner'], ['member', '/', 'home-member'], ['empty', '/', 'home-budget-off'],
   ['history', '/budgets', 'history-current'], ['history', '/budgets?month=MONTH-1', 'history-last-month'], ['history', '/budgets?month=MONTH-2', 'history-two-months-ago'], ['history', '/budgets?month=MONTH-3', 'history-first-month'], ['history', '/budgets?month=MONTH-4', 'history-before-start'],
+  ['owner', `/add?type=expense&category=${ids.groceries}`, 'add-expense-block'], ['owner', `/add?type=expense&category=${ids.fuel}`, 'add-expense-block-over'], ['owner', `/add?type=expense&category=${ids.utilities}`, 'add-expense-block-unbudgeted'],
+  ['owner', `/add?type=investment&sub=put_in&category=${ids.mutual}`, 'add-investment-putin'], ['owner', `/add?type=investment&sub=take_out&category=${ids.mutual}`, 'add-investment-takeout'],
+  ['owner', `/add?type=loan&sub=repayment&loan=${ids.loan}`, 'add-loan-repayment'], ['owner', `/add?type=loan&sub=disburse&loan=${ids.loan}`, 'add-loan-money-in'],
+  ['member', `/add?type=expense&category=${ids.groceries}`, 'add-expense-block-member'],
+  ['scheduled', '/budgets', 'scheduled-budget-page'], ['scheduled', '/budgets/settings', 'scheduled-settings'], ['scheduled', '/budgets/disable', 'scheduled-cancel-confirm'],
   ['owner', '/add?type=expense', 'add-expense'], ['member', '/add?type=expense', 'add-expense-member'], ['owner', '/add?type=income', 'add-income'],
 ];
 const browser = await chromium.launch({ channel: 'chrome' });
 const report = [];
 const mo = (n) => { const d = new Date(); d.setUTCMonth(d.getUTCMonth() - n, 1); return d.toISOString().slice(0, 7); };
-for (const who of ['owner', 'member', 'empty', 'history']) {
+for (const who of ['owner', 'member', 'empty', 'history', 'scheduled']) {
   for (const [w, h] of sizes) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
     const page = await ctx.newPage();

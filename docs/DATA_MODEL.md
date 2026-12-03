@@ -402,4 +402,5 @@ How it behaves
 - **No stored totals.** Used amounts, carry and coverage are computed from transactions on every request, so a backdated entry or void is reflected immediately.
 - **Money:** integer paise; percentages in basis points, display only.
 - **Isolation:** `family_id default current_family()`, composite foreign keys, forced RLS policy `family_lock`, `hms_app` has no delete rights on the new tables. The scoping test covers them.
-- **Rollback:** `docs/BUDGET_MODULE_PLAN.md` section 6.
+- **Cancel (migration 016):** `budget_periods.cancelled_at`; a period can be cancelled only while open and not started, once; cancelled periods are ignored by every read and never change. Audit action `cancel` added. Rollback in the migration's comments.
+- **Rollback of 015:** `docs/BUDGET_MODULE_PLAN.md` section 6.
