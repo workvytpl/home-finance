@@ -1,6 +1,6 @@
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db, Pool } from './db.ts';
-import { html, Raw } from './views.ts';
+import { html, icon, Raw } from './views.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -41,12 +41,12 @@ export function registerFamilies(app: Express, { pool, page, flash, bad, needLog
 <p class="muted">Pick the family you want to work in. Everything on screen belongs to the current family.</p>
 ${fams.map((f) => html`<div class="card fam-row ${f.family_id === me.familyId ? 'cur' : ''}"><div><b>${f.name}</b><div class="muted">${f.is_admin ? 'Owner' : 'Member'}</div></div>
 ${f.family_id === me.familyId ? html`<span class="badge">Current</span>` : html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="sm">Switch</button></form>`}</div>`)}
-<h2>Manage</h2>
+<div class="tools">
 ${me.isAdmin
-  ? html`<details class="acc"><summary>Rename "${me.familyName}"</summary><form method="post" action="/families/rename"><input name="name" maxlength="80" required value="${me.familyName}" aria-label="Family name"><button>Save name</button></form></details>`
-  : html`<details class="acc"><summary>Leave "${me.familyName}"</summary><form method="post" action="/families/leave"><p class="muted">You lose access to this family. Your past entries stay, and the owner can add you back.</p><button class="danger">Leave this family</button></form></details>`}
-<details class="acc"><summary>+ Create a new family</summary><form method="post" action="/family"><label>Family name</label><input name="family" maxlength="80" required placeholder="Our Family">
-<label>Your first name</label><input name="name" maxlength="80" required value="${me.name}"><button>Create family</button></form></details>`);
+  ? html`<details class="acc"><summary>${icon('pencil')}Rename</summary><form method="post" action="/families/rename"><input name="name" maxlength="80" required value="${me.familyName}" aria-label="Family name"><button>Save name</button></form></details>`
+  : html`<details class="acc"><summary>${icon('leave')}Leave</summary><form method="post" action="/families/leave"><p class="muted">You lose access to ${me.familyName}. Your past entries stay, and the owner can add you back.</p><button class="danger">Leave this family</button></form></details>`}
+<details class="acc"><summary>${icon('plus')}Create</summary><form method="post" action="/family"><label>Family name</label><input name="family" maxlength="80" required placeholder="Our Family">
+<label>Your first name</label><input name="name" maxlength="80" required value="${me.name}"><button>Create family</button></form></details></div>`);
   });
 
   app.post('/families/switch', needLogin, async (req, res) => {

@@ -16,6 +16,9 @@ export function html(strings: TemplateStringsArray, ...vals: unknown[]): Raw {
 
 
 const PATHS = {
+  pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  leave: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
   home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   accounts: '<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
   members: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -113,6 +116,7 @@ button.danger{background:#fff;color:#B91C1C;border:1px solid #B91C1C}
 form.card button{margin-top:1rem}
 .fam-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem}.fam-row.cur{border-color:#6BBF59;background:#F4FBF2}.fam-row form{margin:0}.badge{background:#6BBF59;color:#fff;font-size:.75rem;font-weight:700;border-radius:999px;padding:.2rem .7rem}button.sm{width:auto;margin:0;padding:.5rem 1.1rem}
 details.acc{background:#fff;border:1px solid #E5E7EB;border-radius:10px;margin:.6rem 0}details.acc summary{padding:.9rem 1rem;font-weight:600;color:#0B2A55;min-height:44px}details.acc form{padding:0 1rem 1rem}details.acc button{margin-top:1rem}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}.tools details.acc{margin:0}.tools details[open]{flex-basis:100%;order:9}.tools summary{display:flex;align-items:center;gap:.5rem;list-style:none}.tools summary .ic{width:20px;height:20px}
 svg.ic{width:20px;height:20px;flex-shrink:0}
 .ib{background:none;color:#0B2A55;padding:.4rem;margin:0;display:inline-flex;border-radius:8px}.ib:hover{background:#ECF8E9}
 .acts{display:flex;align-items:center}.lead{display:flex;align-items:center;gap:.6rem}.off{opacity:.5;text-decoration:line-through}
