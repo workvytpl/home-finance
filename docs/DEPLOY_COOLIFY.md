@@ -22,20 +22,17 @@
 
 1. **New Resource → Docker Image** (under "Docker Based"). Do **not** pick the GitHub repository options; those build on the server.
 2. Image: `ghcr.io/workvytpl/home-finance`, Tag: `latest`. Pick your server and click **Continue**.
-3. If the package is **Private**, first do "Registry login" below, otherwise the pull fails with "unauthorized".
+3. The package is **Public**, so Coolify needs no login (see "Public package" below).
 4. Open the app → **Configuration → General**: Port Exposes `3000`. **Domains**: `https://hms.vteamtech.in` (Coolify gets the HTTPS certificate itself).
 5. **Persistent Storage → Add**: volume, destination path `/data/receipts`. Without it receipt photos vanish at every deploy.
 6. **Health check**: the image has one built in (`/healthz`). Nothing to set. If you enable Coolify's own check, use path `/healthz`, port 3000.
 7. Set the limits in **Resource Limits** (see "Resource limits" below), then do Step 3.
 
-### Registry login (only if the package is Private)
+### Public package (chosen: no login needed)
 
-1. GitHub → your profile picture → **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**. Tick only `read:packages`. Copy the token.
-2. Coolify has no separate "Registries" screen in every version. In recent versions: **Servers → your server → Docker Registry** (or Settings → Registries), add: Registry `ghcr.io`, Username `workvytpl`, Password the token. If your version has no such screen, run once on the server: `docker login ghcr.io -u workvytpl` and paste the token as the password.
+GitHub → your profile → **Packages → home-finance → Package settings → Danger Zone → Change visibility → Public**. Anyone can then pull the image, so no secret may be in it (none is: all secrets are Coolify variables). Coolify needs nothing more.
 
-### Public package (no login)
-
-GitHub → your profile → **Packages → home-finance → Package settings → Danger Zone → Change visibility → Public**. Anyone can then pull the image, so make sure no secret is in the image (none is: all secrets are Coolify variables). Coolify needs nothing more.
+*Optional, only if you ever make it Private:* create a GitHub classic token with only `read:packages`, then in Coolify add a Docker registry login for `ghcr.io` (user `workvytpl`, password the token), or run `docker login ghcr.io -u workvytpl` once on the server.
 
 ## Step 3. Environment variables
 
@@ -101,7 +98,7 @@ Layers are cached between runs, so after the first build (a few minutes) a build
 What you must set up once:
 1. **Pushing the workflow file.** GitHub refuses a push that adds or changes a file under `.github/workflows/` unless the token has the **Workflow** permission (classic token: tick `workflow`; fine-grained: Workflows → Read and write). Or add the file in the GitHub web page.
 2. Repository **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions** (needed to publish the image).
-3. After the first push to `main`, open the **Actions** tab and check the run is green, then **Packages → home-finance** shows the image. Set it Public or keep it Private (see Step 2).
+3. After the first push to `main`, open the **Actions** tab and check the run is green, then **Packages → home-finance** shows the image. Set it **Public** (see Step 2).
 
 ## Updating (how Coolify picks up a new image)
 
@@ -120,7 +117,9 @@ What you must set up once:
 
 These are enforced by Docker when the container runs, so they are set in Coolify (or in the compose file), **not** in the Dockerfile. The Dockerfile only does what it can: Node is told to stay under 384 MB (`NODE_OPTIONS`), runs as a non-root user, stops cleanly (tini + SIGTERM) and has a health check.
 
-**Starting values for a small family app (tune them).** Two services together reserve 1 CPU and 1 GB at most, so the server should have **at least 2 CPU cores and 2 GB RAM free** for them. Tell us the real server size and what else runs on it and we will adjust.
+**Shared server: why the limits matter.** Other apps run on the same Coolify server. Without limits, one busy or buggy container can eat all memory or CPU and slow or kill the others. The limits below keep VeeduPay inside a fixed box, and the PostgreSQL `max_connections = 40` cap stops it from hogging database slots and its memory. VeeduPay can use at most **1 CPU and 1 GB RAM** in total (app + database). Make sure the server still has that much free after your other apps, and keep the other apps' own limits too.
+
+**Chosen values (512 MB and 0.5 CPU each).**
 
 | Setting (Coolify → resource → **Resource Limits**) | App | PostgreSQL |
 |---|---|---|
