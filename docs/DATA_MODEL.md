@@ -26,7 +26,7 @@ Marks: **(DECIDED)** = you confirmed. **(GUESS)** = my assumption. **(OPEN)** = 
 | `users` | id, email (unique), password_hash, email_verified_at?, created_at | One per login |
 | `members` | id, name, phone?, date_of_birth?, is_admin, user_id? (unique, fk users), active | A person in the household. user_id is empty only until the invite is accepted; every member has a login (DECIDED). Exactly one admin (DECIDED). Phone and date of birth are optional, edited by the member on their own profile (DECIDED) |
 | `invites` | id, email, member_id (fk), token_hash, expires_at, accepted_at?, invited_by (fk members) | Sign-up only works with a valid invite. Token stored hashed |
-| `password_resets` | id, user_id (fk), token_hash (unique), expires_at, used_at?, created_at | Forgot password. One-time link, 60 minutes, only the hash is stored; asking again voids older links; using it ends all the user's sessions |
+| `password_resets` | id, user_id (fk), token_hash (unique), expires_at, used_at?, created_at | Forgot password. One-time link, only the hash is stored; asking again voids older links; using it ends all the user's sessions. **Built with 60 minutes and no wait; proposed change to 10 minutes and a 60-second wait (section 9.10)** |
 | `sessions` | token_hash (pk), user_id (fk), expires_at, created_at | Decided in Setup: random cookie token, only its hash is stored, 30 days. No login library; passwords use scrypt |
 
 ### Accounts and access
@@ -264,7 +264,7 @@ Notes
 
 | Rule | How |
 |---|---|
-| Sign-up is open, email must be verified | `users.email_verified_at` required before a session is allowed. Unverified users cannot create a family or be added to one (an invite waits until verification) |
+| Sign-up is open, email must be verified | `users.email_verified_at` required before a session is allowed (verified through a 10-minute one-time link, section 9.10). Unverified users cannot create a family or be added to one (an invite waits until verification) |
 | Creating a family | One transaction: insert family, insert the creator's member row (is_admin), their wallet account, and copy the starter categories. Cap on families per creator (PRD F2) |
 | Inviting an existing user | Insert a member row with `user_id` set; no password step; an info email is sent |
 | Inviting a new email | Member row with `user_id` empty and an invite, as today. When the person signs up and verifies the same email, pending member rows for that email are linked to the new user |
@@ -282,4 +282,19 @@ The money tests in section 7 run again per family. New ones: the seven leakage t
 
 ### 9.9 Open questions
 
-Same list as PRD section 11 (F1 to F9). The data-model ones are F1 (accept before being added), F3 (ownership handover and family delete), F5 (name per family, phone and date of birth per person) and F7 (row-level security).
+Answered by you (PRD section 11): F1 add at once; F2 max 3 families; F3 skipped (no ownership handover or family delete); F4 member can leave; F5 name per family, phone and date of birth per person; F6 "My Family"; F8 CAPTCHA needed. Still open: F7 row-level security (not in the first build unless you say so), F9 the daily email cap number, and whether invite links also drop from 7 days to 10 minutes.
+
+
+### 9.10 Email links, CAPTCHA and limits (decided)
+
+| Table / setting | Definition | Notes |
+|---|---|---|
+| `email_verifications` (NEW) | id, user_id (fk), token_hash (unique), expires_at, used_at?, created_at | Same shape as `password_resets`. Link valid 10 minutes, once only. A new request sets `used_at` on older unused rows, so only the newest link works |
+| `password_resets` | unchanged shape | Expiry changes from 60 to 10 minutes (code constant `RESET_MINUTES` becomes 10). The "used" check already exists |
+| `invites` | add created_at if missing (needed for the wait) | Expiry stays 7 days unless you decide otherwise. Re-inviting voids older links (already so) |
+| 60-second wait | No new column: before sending, look at the newest row's `created_at` for that person (or invited email); if under 60 seconds old, refuse with "wait a moment" and send nothing | Applies to verification, reset and invite links. The check and the insert happen in one transaction so two quick taps cannot both pass |
+| Used or expired link | Looked up by token hash; rejected if `used_at` is set, `expires_at` has passed, or the row was replaced | Using it marks `used_at` in the same statement as the action (compare-and-set), so a second click cannot reuse it |
+| `email_log` (NEW, small) | id, to_email, kind, sent_at | Counts emails sent today against `MAX_EMAILS_PER_DAY`, and per-address and per-IP limits. Rows older than 30 days are purged. No message text stored |
+| Settings (environment) | `MAX_EMAILS_PER_DAY` (suggested 100), `MAX_FAMILIES_PER_USER` (3), `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `LINK_MINUTES` (10), `RESEND_SECONDS` (60) | Never hard-coded, so they can change without a rebuild. The Turnstile keys are secrets |
+
+Tests added: verification and reset links fail after 10 minutes, fail on second use, and an older link fails once a newer one is issued; a second request within 60 seconds sends nothing; the daily cap blocks sending; a failed CAPTCHA blocks sign-up. Existing reset tests that assume 60 minutes must be updated.

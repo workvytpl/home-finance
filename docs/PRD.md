@@ -94,12 +94,12 @@ How it works for the user
 - **Always one active family.** Everything on screen (Home, Entries, Wallets, Summary, Investments, Loans, Members) belongs to the active family. There is no combined view across families.
 - **Switching.** Top-right menu shows the active family name and a "Switch family" list (family name plus your role there). Choosing one reloads the app in that family. The app remembers the last family used and opens it next time.
 - **Always visible.** The header shows the active family's name, so nobody logs an expense in the wrong family by mistake.
-- **Creating a family.** Menu, "Create a family": enter a name. The app creates it with you as owner, your wallet, and the starter category list. (OPEN: a limit on how many families one person may create, see section 11.)
+- **Creating a family.** Menu, "Create a family": enter a name. The app creates it with you as owner, your wallet, and the starter category list. A person can create at most 3 families (DECIDED; a setting).
 - **Inviting.** Owner enters the member's name and email, as today.
   - New email: the person gets an email, verifies, sets a password, and joins.
-  - Email that already has a login: the person is added to the family at once and gets a "you were added to <family>" email. No password step. The family appears in their Switch family list. (OPEN: should they have to accept first? see section 11.)
+  - Email that already has a login: the person is added to the family at once and gets a "you were added to <family>" email. No password step. The family appears in their Switch family list. (DECIDED: no acceptance step.)
 - **Names and profile.** The name shown inside a family is set per family (so "Uncle" can be "Ravi" elsewhere). Phone and date of birth belong to the person, not the family, and are edited once on the profile page.
-- **Leaving / removing.** The owner can deactivate a member in their family (history stays, nothing deleted). Deleting a family and handing over ownership are not in this version (OPEN, section 11).
+- **Leaving / removing.** The owner can deactivate a member in their family (history stays, nothing deleted). A member can leave a family themselves (not the owner). Deleting a family and handing over ownership are skipped for now (DECIDED).
 
 What changes for existing screens
 
@@ -113,6 +113,34 @@ What changes for existing screens
 | Accounts, Members and invites, Categories | Owner of the active family only. Invite adds existing users without a password step |
 | Profile | Name stays per family; phone and date of birth are per person |
 | Everything else | Unchanged |
+
+## 4B. Email links, CAPTCHA and sending limits (NEW, decided)
+
+Link rules (apply to email verification, password reset and member invites)
+
+| Rule | Email verification | Password reset | Member invite |
+|---|---|---|---|
+| Works for | 10 minutes (DECIDED) | 10 minutes (DECIDED) | 7 days today; shorten? (OPEN, section 11) |
+| Works how many times | Once. A used link never works again (DECIDED) | Once (DECIDED) | Once (already so) |
+| Asking for a new link | At most one per 60 seconds per person (DECIDED, same wait as the others) | At most one per 60 seconds per person (DECIDED) | At most one per 60 seconds per invited email (DECIDED) |
+| New link requested | Older links stop working at once | Older links stop working at once (already so) | Older links stop working at once (already so) |
+
+- If someone asks too soon, they see "Please wait a moment before asking again" with no extra email sent.
+- An expired, used or replaced link shows one clear message and a button to ask for a new link.
+- **The existing password reset must change** to match: today it lasts 60 minutes and has no 60-second wait. The change is part of build step 8.3.
+- Using a reset link still ends all the person's other sessions (already so).
+
+CAPTCHA (DECIDED: needed)
+- Shown on the sign-up form, and on "send me a reset link" and "resend verification" forms, so bots cannot trigger emails.
+- Proposed service: **Cloudflare Turnstile**, free, no puzzle for most people. The server checks the result by calling Cloudflare over plain HTTPS (no new library).
+- This is an external service, so it **needs your approval** before build. You will need to create a free Cloudflare account and a Turnstile site for hms.vteamtech.in; the two keys (site key, secret key) go in the environment settings, never in the code. For local testing Cloudflare provides test keys that always pass.
+- If Cloudflare is unreachable, sign-up pauses with a "try again later" message (it does not skip the check).
+
+Daily email cap (answer to F9, my suggestion)
+- A single setting `MAX_EMAILS_PER_DAY` (environment, not fixed in code), counting all verification, reset, invite and "you were added" emails sent by the app. When reached, new requests show "try again tomorrow" and nobody is emailed.
+- Suggested starting value: **100 a day**, and in any case lower than your Zoho plan's daily limit (please check it; free Zoho Mail plans are limited, and a paid plan allows more).
+- Per person and per network address limits sit under the daily cap (for example 5 sign-ups per hour per address), also as settings.
+- The owner of the app can raise the cap later by changing the setting, no rebuild.
 
 ## 5. Transaction types
 
@@ -190,7 +218,7 @@ Families (v0.4, PROPOSED, only after you approve): added as step 8 after the exi
 |---|---|---|---|
 | 8.1 | Data move | Back up. Add family and membership tables, move all existing data into "My Family", add the family column to every table | None |
 | 8.2 | Scope every query | Every screen and query only sees the active family. Add the two-family leakage tests | None (still one family) |
-| 8.3 | Open sign-up | Public sign-up, email verification, spam limits, "no family yet" screen. Remove `ADMIN_EMAIL` | Sign-up page |
+| 8.3 | Open sign-up | Public sign-up, CAPTCHA, email verification (10-minute one-time link), the link rules in section 4B (this also changes the existing password reset), spam limits, "no family yet" screen. Remove `ADMIN_EMAIL` | Sign-up page; reset link now expires in 10 minutes |
 | 8.4 | Create and switch | Create a family, Switch family menu, family name in header | New menu items |
 | 8.5 | Invite existing users | Invite adds someone who already has a login, no password step; per-family names; profile split | Invite behaves differently |
 | 8.6 | Wrap-up | Docs, README, Zoho sending limits check, full leakage test pass | None |
@@ -231,19 +259,23 @@ Every module ends with a small test of the money logic and a report of what chan
 
 Also decided: one owner per family; every member has a login.
 
-Families (v0.4), open questions for you:
+Families (v0.4), your answers
 
-| # | Question | My suggestion |
+| # | Question | Answer |
 |---|---|---|
-| F1 | Invited person who already has a login: added at once, or must accept first? | Added at once (as you decided), with an email telling them; they can leave the family from their menu |
-| F2 | Limit on families one person can create? | 3 for now, raise on request. Stops sign-up abuse |
-| F3 | Can an owner hand over ownership, or delete a family? | Not in this version. Add later when asked |
-| F4 | Can a member leave a family themselves? | Yes, simple "Leave family" (not for the owner) |
-| F5 | Name per family, phone/date of birth per person. OK? | Yes |
-| F6 | What if the first user (today's owner) wants a different name than "My Family"? | Migration uses "My Family"; owner renames it on first login |
-| F7 | Extra safety layer: database row-level security on top of the code checks (section 14)? | Not in the first build; add if you want a second lock |
-| F8 | Sign-up spam: is an email link enough, or also a CAPTCHA? | Email link plus rate limits first; add CAPTCHA only if abused |
-| F9 | Zoho sending limit: how many emails a day does your Zoho plan allow? | Please check; it caps sign-ups per day |
+| F1 | Invited person who already has a login: added at once, or accept first? | **Added at once**, with an email telling them (DECIDED) |
+| F2 | Limit on families one person can create | **3** (DECIDED). Kept as a setting so it can be raised |
+| F3 | Ownership handover and deleting a family | **Skipped** for now (DECIDED). Not in this version |
+| F4 | Member can leave a family themselves | **Yes** (DECIDED). Not available to the owner |
+| F5 | Name per family; phone and date of birth per person | **Yes** (DECIDED) |
+| F6 | Existing data goes into a family called "My Family", owner renames it | **Yes** (DECIDED) |
+| F7 | Database row-level security as a second lock | Not asked yet; stays **not in the first build** (GUESS). Add later if you want |
+| F8 | CAPTCHA on sign-up | **Needed** (DECIDED). Cloudflare Turnstile, see section 4B. External service: needs your approval and keys before build |
+| F9 | Zoho daily sending limit | You asked me to suggest. See section 4B: a daily cap that is a setting, not fixed in code. **Please check your Zoho plan's limit** and set the cap below it (OPEN) |
+
+Still open for you
+1. Invite links currently last 7 days. You gave 10 minutes only for the email verification and password reset links. Keep invites at 7 days, or shorten them too? (My suggestion: keep 7 days, since an invited person may not open the email the same day. The 60 second wait between new invite links applies either way.)
+2. The Zoho sending cap number (F9), once you know your plan's limit.
 
 ## 12. Future modules (not in MVP)
 
@@ -277,7 +309,7 @@ Where used
 | Risk | Why it matters | What we do |
 |---|---|---|
 | Data leaking between families | Money data is private. One missed filter shows another family's balances | Three locks: (1) the server decides the active family from the logged-in session, never from the page or a URL; (2) every table holds the family, and links between tables (entry to account, wallet to member and so on) are checked by the database so a row cannot point into another family; (3) automated leakage tests. Details below |
-| Spam or fake sign-ups | Open sign-up lets bots create accounts, fill the database, and burn your Zoho sending limit | Email must be verified before anything works; limit sign-ups and emails per address and per IP; unverified accounts deleted after 7 days; cap on families per person (F2) and on invites per family per day; CAPTCHA only if needed (F8) |
+| Spam or fake sign-ups | Open sign-up lets bots create accounts, fill the database, and burn your Zoho sending limit | Email must be verified before anything works; CAPTCHA on sign-up (4B); one new link per 60 seconds; limits per address and per IP; a daily cap on emails sent; unverified accounts deleted after 7 days; cap of 3 families per person and a limit on invites per family per day |
 | Finding out who has an account | Sign-up and login messages can reveal whether an email is registered | Same neutral message either way ("check your email") |
 | Wrong-family entry | Person with two families logs an expense in the wrong one | Family name always in the header; the app opens in the last used family |
 | Mistakes in the data move | All existing data must land in "My Family" with nothing lost | Full backup first; the move runs in one transaction (all or nothing); a check compares balances before and after, per account, to the paisa |
