@@ -35,6 +35,7 @@ function readSchedule(b: Record<string, unknown>): Fields {
     const last = new Date(Date.UTC(Number(str(b.month).slice(0, 4)), Number(str(b.month).slice(5)), 0)).getUTCDate();
     start = `${str(b.month)}-${String(Math.min(dayOfMonth, last)).padStart(2, '0')}`;
   }
+  if (frequency === 'monthly' && !start) throw new ReminderError('Enter the day of the month and a starting month.');
   return { name: str(b.name), amountPaise, frequency, n: Number(b.n), unit: str(b.unit) as Fields['unit'], start, dayOfMonth, end: frequency === 'once' ? null : str(b.end) || null };
 }
 
@@ -49,18 +50,21 @@ function readShare(b: Record<string, unknown>): Share {
   return { scope, allPermission: b.all_permission === 'edit' ? 'edit' : 'view', members };
 }
 
+const plural = (n: number, w: string, many = `${w}s`) => `${n} ${n === 1 ? w : many}`;
 const nextOf = (r: Row, t: string) => nextDue(rule(r), t);
 const statusWord = (r: Row, t: string) => r.status === 'paused' ? 'Paused' : r.status === 'archived' ? 'Archived' : r.end_date && r.end_date < t ? 'Ended' : 'Active';
+const freqShort = (r: Row) => { const f = (r as unknown as { frequency: keyof typeof FREQ_LABEL }).frequency; return f === 'custom' ? (r.interval_n === 1 ? `Every ${r.interval_unit}` : `Every ${r.interval_n} ${r.interval_unit}s`) : FREQ_LABEL[f]; };
 const sentence = (r: Row) => describe({ frequency: (r as unknown as { frequency: string }).frequency, n: r.interval_n, unit: r.interval_unit, start: r.start_date, dayOfMonth: r.day_of_month, end: r.end_date });
 
 const FORM_JS = new Raw(`<script>(function(){var f=document.getElementById('rf');if(!f)return;
-var KEYS=['frequency','n','unit','start','day','month','end'];
+var seq=0,KEYS=['frequency','n','unit','start','day','month','end'];
 function sync(){var v=f.elements.frequency?f.elements.frequency.value:'',s=f.elements.scope?f.elements.scope.value:'';
 f.querySelectorAll('[data-f]').forEach(function(e){e.hidden=e.dataset.f.split(' ').indexOf(v)<0});
 f.querySelectorAll('[data-s]').forEach(function(e){e.hidden=e.dataset.s!==s});
+f.querySelectorAll('.mrow').forEach(function(r){var c=r.querySelector('input[type=checkbox]'),x=r.querySelector('select');if(c&&x)x.hidden=!c.checked});
 var st=document.getElementById('startlabel');if(st)st.textContent=v==='once'?'Date':'First due date';
 if(!f.elements.frequency)return;var q=new URLSearchParams();KEYS.forEach(function(k){if(f.elements[k])q.set(k,f.elements[k].value)});if(f.dataset.edit)q.set('edit','1');
-fetch('/reminders/preview?'+q).then(function(r){return r.json()}).then(function(j){var o=document.getElementById('pv');o.textContent='';
+var my=++seq;fetch('/reminders/preview?'+q).then(function(r){return r.json()}).then(function(j){if(my!==seq)return;var o=document.getElementById('pv');o.textContent='';
 function p(t,c){var e=document.createElement('p');e.textContent=t;if(c)e.className=c;o.appendChild(e)}
 if(j.error){p(j.error,'muted');return}p(j.sentence);p('Next dates: '+j.dates.join(' · '),'muted');if(j.overdue)p('This will create '+j.overdue+' overdue item'+(j.overdue>1?'s':'')+'.','err')}).catch(function(){})}
 f.addEventListener('input',sync);f.addEventListener('change',sync);sync()})()</script>`);
@@ -109,13 +113,13 @@ export function registerReminders(app: Express, { pool, page, flash, needLogin }
     const tab = ['active', 'paused', 'archived'].includes(String(req.query.status)) ? String(req.query.status) : 'active';
     const list = await listVisible(pool, me(res), tab);
     const seg = (k: string, l: string) => html`<a href="/reminders?status=${k}" class="${tab === k ? 'on' : ''}">${l}</a>`;
-    page(res, 'Reminders', html`<div class="seg">${seg('active', 'Active')}${seg('paused', 'Paused')}${seg('archived', 'Archived')}</div>
+    page(res, 'Reminders', html`<div class="seg sm">${seg('active', 'Active')}${seg('paused', 'Paused')}${seg('archived', 'Archived')}</div>
 ${list.length ? list.map((r) => {
       const nd = r.status === 'active' || r.status === 'paused' ? nextOf(r, t) : null;
-      return html`<a class="card rem" href="/reminders/${r.id}"><div class="row"><b class="nm">${r.name}</b>${r.amount_paise ? html`<b>${formatPaise(r.amount_paise)}</b>` : ''}</div>
-<div class="muted">${sentence(r)}</div>
-<div class="muted">${r.status === 'archived' ? 'Archived' : nd ? html`Next due ${formatDate(nd)}` : 'No more dates'}</div>
-<div class="tags"><span class="tag ${r.share_scope === 'private' ? 'g' : ''}">${r.share_scope === 'private' ? 'Private' : html`Shared · ${r.shared} ${r.shared === 1 ? 'person' : 'people'}`}</span><span class="tag ${statusWord(r, t) === 'Active' ? '' : 'g'}">${statusWord(r, t)}</span></div></a>`;
+      const sw = statusWord(r, t);
+      return html`<a class="card rem" href="/reminders/${r.id}"><div class="row top"><b class="nm">${r.name}</b>${r.amount_paise ? html`<b>${formatPaise(r.amount_paise)}</b>` : ''}</div>
+<div class="muted">${freqShort(r)} · ${r.status === 'archived' ? 'Archived' : nd ? html`Next due ${formatDate(nd)}` : 'No more dates'}</div>
+<div class="tags"><span class="tag sm ${r.share_scope === 'private' ? 'g' : 'navy'}">${r.share_scope === 'private' ? 'Private' : html`Shared · ${r.shared} ${r.shared === 1 ? 'person' : 'people'}`}</span>${sw === 'Active' ? '' : html`<span class="tag sm g">${sw}</span>`}</div></a>`;
     }) : html`<div class="card"><p>${tab === 'active' ? 'Create your first reminder.' : `No ${tab} reminders.`}</p>${tab === 'active' ? html`<a class="alt" href="/reminders/new">New reminder</a>` : ''}</div>`}
 <a class="fab" href="/reminders/new" aria-label="New reminder" title="New reminder">+</a>`);
   }));
@@ -125,7 +129,7 @@ ${list.length ? list.map((r) => {
     try {
       const f = readSchedule({ ...req.query, name: 'x' });
       const t = today();
-      const { n, unit, day } = validate(f, t);
+      const { n, unit, day } = validate(f, t, !req.query.edit); // editing an old reminder keeps its old first date
       const r: Rule = { start: f.start, dayOfMonth: day, n, unit, end: f.end };
       const dates = datesBetween(r, addDays(f.start, -1), '9999-12-31', 5).map(formatDate);
       const overdue = req.query.edit ? 0 : datesBetween(r, addDays(f.start, -1), addDays(t, -1)).length;
@@ -163,22 +167,22 @@ ${detailFields(v)}${shareFields(await members(res), shareOf(v))}${summaryBox}
     const hist = (await pool.query(
       `select o.due_date d, n.status s from reminder_occurrences o left join reminder_notifications n on n.occurrence_id = o.id and n.member_id = $2
         where o.reminder_id = $1 and o.skipped_at is null and o.due_date <= $3 order by o.due_date desc limit 10`, [id, res.locals.me.memberId, addDays(t, 15)])).rows;
-    const histWord = (d: string, s: string | null) => s === 'completed' ? 'Completed' : s === 'cleared' ? 'Cleared' : s !== 'pending' ? '–' : d < t ? 'Overdue' : d === t ? 'Due today' : 'Upcoming';
+    const histChip = (d: string, st: string | null) => st === 'completed' ? ['Completed', 'lt'] : st === 'cleared' ? ['Cleared', 'g'] : st !== 'pending' ? ['No notification', 'g'] : d < t ? ['Overdue', 'red'] : d === t ? ['Due today', 'navy'] : ['Upcoming', 'navy'];
     const nd = row.status === 'archived' ? null : nextOf(row, t), r = row as Row & { name: string; amount_paise: number | null };
-    const sharedWith = row.share_scope === 'private' ? 'Only the person who created it.' : row.share_scope === 'all' ? `All family members (${PERM[row.all_permission as 'view']}).` : '';
-    page(res, r.name, html`<div class="card"><div class="row"><span class="muted">Amount</span><b>${r.amount_paise ? formatPaise(r.amount_paise) : 'Not set'}</b></div>
-<div><span class="muted">Repeats</span><div>${sentence(row)}</div></div>
-<div class="row"><span class="muted">Next due</span><b>${nd ? formatDate(nd) : row.status === 'archived' ? 'Archived' : 'No more dates'}</b></div>
-${row.end_date ? html`<div class="row"><span class="muted">End date</span><span>${formatDate(row.end_date)}</span></div>` : ''}
-<div class="row"><span class="muted">Status</span><span class="tag ${statusWord(row, t) === 'Active' ? '' : 'g'}">${statusWord(row, t)}</span></div>
-<div class="row"><span class="muted">Created by</span><span>${creator}</span></div></div>
-<div class="card"><b>${row.share_scope === 'private' ? 'Private' : 'Shared with'}</b>
-${sharedWith ? html`<p class="muted">${sharedWith}</p>` : who.map((w) => html`<div class="row"><span>${w.name}</span><span class="muted">${PERM[w.permission as 'view']}</span></div>`)}</div>
-<h2>Recent dates</h2>${hist.length ? hist.map((x) => html`<div class="card row"><b>${formatDate(x.d)}</b><span class="tag ${x.s === 'completed' ? '' : 'g'}">${histWord(x.d, x.s)}</span></div>`) : html`<p class="muted">No dates yet.</p>`}
-<div class="actions col">${can(role, 'edit') && row.status !== 'archived' ? html`<a class="cancel" href="/reminders/${id}/edit">Edit</a>` : ''}
-${can(role, 'sharing') && row.status !== 'archived' ? html`<a class="cancel" href="/reminders/${id}/sharing">Sharing</a>` : ''}</div>
-${can(role, 'status') && row.status !== 'archived' ? html`<form method="post" action="/reminders/${id}/status"><input type="hidden" name="action" value="${row.status === 'paused' ? 'resume' : 'pause'}"><button>${row.status === 'paused' ? 'Resume' : 'Pause'}</button></form>
-<a class="alt danger-link" href="/reminders/${id}/archive">Archive</a>` : ''}`);
+    const sw = statusWord(row, t);
+    const visible = row.share_scope === 'private' ? `Only ${row.created_by === res.locals.me.memberId ? 'you' : creator}` : row.share_scope === 'all' ? `All family members (${PERM[row.all_permission as 'view']})` : `${plural(who.length + 1, 'person', 'people')}`;
+    const live = row.status !== 'archived';
+    page(res, r.name, html`<div class="tool">${live && can(role, 'edit') ? html`<a class="tb" href="/reminders/${id}/edit">${icon('edit')}Edit</a>` : ''}${live && can(role, 'sharing') ? html`<a class="tb" href="/reminders/${id}/sharing">${icon('members')}Sharing</a>` : ''}${live && can(role, 'status') ? html`<form method="post" action="/reminders/${id}/status"><input type="hidden" name="action" value="${row.status === 'paused' ? 'resume' : 'pause'}"><button class="tb">${icon(row.status === 'paused' ? 'play' : 'pause')}${row.status === 'paused' ? 'Resume' : 'Pause'}</button></form>` : ''}</div>
+<div class="card kvs"><div class="kv"><span>Amount</span><b>${r.amount_paise ? formatPaise(r.amount_paise) : 'Not set'}</b></div>
+<div class="kv"><span>Repeats</span><span>${sentence(row)}</span></div>
+<div class="kv"><span>Next due</span><b>${nd ? formatDate(nd) : row.status === 'archived' ? 'Archived' : 'No more dates'}</b></div>
+${row.end_date ? html`<div class="kv"><span>Ends</span><span>${formatDate(row.end_date)}</span></div>` : ''}
+<div class="kv"><span>Status</span><span class="tag sm ${sw === 'Active' ? 'lt' : 'g'}">${sw}</span></div>
+<div class="kv"><span>Created by</span><span>${creator}</span></div>
+<div class="kv"><span>${row.share_scope === 'private' ? 'Private' : 'Shared with'}</span><span>${visible}</span></div></div>
+${row.share_scope === 'selected' ? html`<div class="card kvs">${who.map((w) => html`<div class="kv"><span class="nm" style="color:inherit;font-size:1rem">${w.name}</span><span class="muted">${PERM[w.permission as 'view']}</span></div>`)}</div>` : ''}
+<h2>Recent dates</h2>${hist.length ? html`<div class="card kvs">${hist.map((x) => { const [w, c] = histChip(x.d, x.s)!; return html`<div class="kv"><b>${formatDate(x.d)}</b><span class="tag sm ${c}">${w}</span></div>`; })}</div>` : html`<p class="muted">No dates yet.</p>`}
+${live && can(role, 'status') ? html`<div class="tool" style="margin-top:1.2rem"><a class="tb danger" href="/reminders/${id}/archive">${icon('archive')}Archive this reminder</a></div>` : ''}`);
   }));
 
   // ---------- edit ----------
@@ -248,7 +252,7 @@ ${detailFields(v)}
   const TABS = ['overdue', 'upcoming', 'done'] as const;
   type Tab = typeof TABS[number];
   const tabOf = (v: unknown): Tab | null => (TABS as readonly string[]).includes(String(v)) ? String(v) as Tab : null;
-  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  
   const DOUBLE_TAP = new Raw(`<script>document.addEventListener('submit',function(e){var b=e.target.querySelector('button');if(b)setTimeout(function(){b.disabled=true},0)});window.addEventListener('pageshow',function(){document.querySelectorAll('button:disabled').forEach(function(b){b.disabled=false})})</script>`);
   const act = (id: string, what: 'complete' | 'clear' | 'undo', tab: Tab, label: string, cls = '') =>
     html`<form method="post" action="/notifications/${id}/${what}"><input type="hidden" name="tab" value="${tab}"><button class="${cls}">${label}</button></form>`;
@@ -257,20 +261,20 @@ ${detailFields(v)}
     const t = today(), mid = me(res).memberId, c = res.locals.me.reminders ?? { overdue: 0, upcoming: 0 };
     const tab = tabOf(req.query.tab) ?? (c.overdue || !c.upcoming ? 'overdue' : 'upcoming');
     const seg = (k: Tab, l: string) => html`<a href="/notifications?tab=${k}" class="${tab === k ? 'on' : ''}">${l}</a>`;
-    const head = html`<a class="alt" href="/reminders">Manage Reminders</a>
-<div class="seg">${seg('overdue', `Overdue ${c.overdue}`)}${seg('upcoming', `Upcoming ${c.upcoming}`)}${seg('done', 'Completed')}</div>`;
-    const status = (r: string) => r === 'paused' ? html`<span class="tag g">Paused</span>` : r === 'archived' ? html`<span class="tag g">Archived</span>` : '';
-    const top = (x: { name: string; amount_paise: number | null }) => html`<div class="row"><b class="nm">${x.name}</b>${x.amount_paise ? html`<b>${formatPaise(x.amount_paise)}</b>` : ''}</div>`;
+    const head = html`<div class="seg sm">${seg('overdue', `Overdue ${c.overdue}`)}${seg('upcoming', `Upcoming ${c.upcoming}`)}${seg('done', 'Completed')}</div>
+<div class="sub"><span class="muted">${tab === 'done' ? 'Cleared means only hidden.' : 'Clear only hides it for you.'}</span><a href="/reminders">Manage reminders ›</a></div>`;
+    const status = (r: string) => r === 'paused' ? html`<span class="tag sm g">Paused</span>` : r === 'archived' ? html`<span class="tag sm g">Archived</span>` : '';
+    const top = (x: { name: string; amount_paise: number | null }) => html`<div class="row top"><b class="nm">${x.name}</b>${x.amount_paise ? html`<b>${formatPaise(x.amount_paise)}</b>` : ''}</div>`;
 
     if (tab === 'done') {
       const list = (await pool.query(
         `select n.id, n.status, n.acted_at, o.due_date, o.skipped_at is null can_undo, r.name, r.amount_paise
            from reminder_notifications n join reminder_occurrences o on o.id = n.occurrence_id join reminders r on r.id = o.reminder_id
           where n.member_id = $1 and n.status in ('completed', 'cleared') order by n.acted_at desc, n.id limit 50`, [mid])).rows;
-      return void page(res, 'Notifications', html`${head}<p class="muted">Your latest 50. <b>Completed</b> means you did the task. <b>Cleared</b> means you only hid the notification.</p>
-${list.length ? list.map((x) => html`<div class="card">${top(x)}<div class="muted">Due ${formatDate(x.due_date)}</div>
-<div class="tags"><span class="tag ${x.status === 'completed' ? '' : 'g'}">${x.status === 'completed' ? 'Completed' : 'Cleared'}</span></div>
-<p class="note">${x.status === 'completed' ? 'Completed' : 'Cleared'} on ${when(x.acted_at)}</p>
+      return void page(res, 'Notifications', html`${head}
+${list.length ? list.map((x) => html`<div class="card ncard">${top(x)}
+<div class="sub2"><span class="muted">Due ${formatDate(x.due_date)}</span><span class="tag sm ${x.status === 'completed' ? 'lt' : 'g'}">${x.status === 'completed' ? 'Completed' : 'Cleared'}</span></div>
+<div class="sub2"><span class="note">${x.status === 'completed' ? 'Completed' : 'Cleared'} on ${when(x.acted_at)}</span></div>
 ${x.can_undo ? html`<div class="actions">${act(x.id, 'undo', 'done', 'Undo', 'ghost')}</div>` : ''}</div>`)
       : html`<div class="card"><p>No completed or cleared reminders yet.</p></div>`}${DOUBLE_TAP}`);
     }
@@ -284,11 +288,10 @@ ${x.can_undo ? html`<div class="actions">${act(x.id, 'undo', 'done', 'Undo', 'gh
     const theirs = list.length ? (await pool.query(
       `select n.occurrence_id, m.name, n.acted_at from reminder_notifications n join members m on m.id = n.member_id
         where n.occurrence_id = any($1::uuid[]) and n.member_id <> $2 and n.status = 'completed' order by n.acted_at`, [list.map((x) => x.occurrence_id), mid])).rows : [];
-    page(res, 'Notifications', html`${head}<p class="muted"><b>Mark as completed</b> means the task is done. <b>Clear</b> only hides the notification for you. Nobody else is affected.</p>
-${list.length ? list.map((x) => html`<div class="card">${top(x)}
-<div class="muted">Due ${formatDate(x.due_date)}${tab === 'upcoming' && x.days < 0 ? ` · In ${plural(-x.days, 'day')}` : ''}</div>
-<div class="tags">${tab === 'overdue' ? html`<span class="tag red">Overdue · ${plural(x.days, 'day')} overdue</span>` : html`<span class="tag navy">${x.days === 0 ? 'Due today' : 'Upcoming'}</span>`}${status(x.rstatus)}</div>
-${theirs.filter((o) => o.occurrence_id === x.occurrence_id).map((o) => html`<p class="note">${o.name} marked this as completed on ${when(o.acted_at)}</p>`)}
+    page(res, 'Notifications', html`${head}
+${list.length ? list.map((x) => html`<div class="card ncard">${top(x)}
+<div class="sub2"><span class="muted">Due ${formatDate(x.due_date)}</span>${tab === 'overdue' ? html`<span class="tag sm red">${plural(x.days, 'day')} overdue</span>` : html`<span class="tag sm navy">${x.days === 0 ? 'Due today' : `In ${plural(-x.days, 'day')}`}</span>`}</div>
+${status(x.rstatus)}${theirs.filter((o) => o.occurrence_id === x.occurrence_id).map((o) => html`<p class="note">${o.name} marked this as completed on ${when(o.acted_at)}</p>`)}
 <div class="actions">${act(x.id, 'complete', tab, 'Mark as completed')}${act(x.id, 'clear', tab, 'Clear', 'ghost')}</div></div>`)
       : html`<div class="card"><p>${tab === 'overdue' ? 'No overdue reminders.' : 'No upcoming reminders in the next 15 days.'}</p></div>`}${DOUBLE_TAP}`);
   }));

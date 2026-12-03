@@ -77,6 +77,8 @@ Purpose: lets an outside AI that has never seen this project write a precise, sa
 | Wallets | `/wallets`, `POST /wallets/count`, `/wallets/:id/allowance`, `POST /wallets/:id/confirm` |
 | Investments | `/investments`, `/investments/new`, `/investments/:id`, `POST …/value`, `POST …/status` |
 | Loans | `/loans`, `/loans/new`, `/loans/:id`, `POST …/status` |
+| Reminders | `/reminders` (`?status=` active, paused or archived), `/reminders/new`, `GET /reminders/preview` (live sentence, read only), `POST /reminders`, `/reminders/:id`, `/reminders/:id/edit`, `/reminders/:id/sharing`, `/reminders/:id/archive` (confirmation page), `POST /reminders/:id/status` (pause, resume, archive) |
+| Notification Centre | `/notifications` (`?tab=` overdue, upcoming or done), `POST /notifications/:id/complete`, `/clear`, `/undo` |
 | Summary | `/summary` |
 | Owner only | `/members`, `POST /members/invite`, `/members/:id/resend`, `/accounts…`, `/categories…` |
 | Families / profile | `/families`, `POST /families/switch`, `/families/rename`, `/families/leave`, `/profile` |
@@ -186,8 +188,9 @@ Purpose: lets an outside AI that has never seen this project write a precise, sa
 |---|---|
 | Home (`/`) | Month filter; account and own-wallet balances; month income, expense, savings; investments and loans cards; donut of expense by category; 6-month income/expense bars (server-drawn SVG); quick Add button |
 | Summary (`/summary`) | Monthly: income, expenses, savings (income − expenses); investment net (put in − take out) shown beside, never added to spend; loan lines; expense by category, by member, by account |
-| Bottom tab bar | Home, Entries, Wallets, Investments, Loans |
-| Header menu (avatar) | Family switcher, My profile, Summary; owner section: Accounts, Members, Categories; Log out |
+| Bottom tab bar | Home, Entries, Wallets, Investments, Loans (unchanged by reminders) |
+| Reminders and bell | Header bell with count badge, Notification Centre, Reminder Management, Home "Reminders" card. Notification-only, never touches money. Full behaviour: PRD section 4C; tables: DATA_MODEL 9.17; review report: `docs/REMINDERS_MODULE_HANDOVER.md` |
+| Header menu (avatar) | Family switcher, My profile, Reminders, Summary; owner section: Accounts, Members, Categories; Log out |
 | Inter font | Self-hosted woff2 (latin 400 to 700), one-year cache, no external font request |
 | Email | Zoho Mail API (India) when `ZOHO_*` are set, else a local SMTP test inbox (Mailpit). Sender name "VeeduPay", subjects "Account Activation", "Password Reset", "Added to a family", sign-off "Rgds, VeeduPay Team" |
 
@@ -195,7 +198,7 @@ Purpose: lets an outside AI that has never seen this project write a precise, sa
 
 ## 5. Data model summary
 
-Postgres, 13 migrations. Primary keys are `uuid`. Details and column lists: `docs/DATA_MODEL.md` (sections 2 and 9; section 9 as-built wins).
+Postgres, 14 migrations. Primary keys are `uuid`. Details and column lists: `docs/DATA_MODEL.md` (sections 2 and 9; section 9 as-built wins).
 
 | Table | One line | Key relations |
 |---|---|---|
@@ -219,6 +222,11 @@ Postgres, 13 migrations. Primary keys are `uuid`. Details and column lists: `doc
 | `investments` | Name, kind, status | family |
 | `investment_values` | Hand-typed value history (investment, date) | investment |
 | `loans` | Direction, counterparty, total, paid before, dates, status | family |
+| `reminders` | Reminder definition and schedule, creator, status, sharing scope, generation cursor | family; creator → member. No money link |
+| `reminder_members` | People a "selected" reminder is shared with, with view or edit | reminder, member |
+| `reminder_occurrences` | One row per due date; `unique (reminder_id, due_date)`; `skipped_at` hides without deleting | reminder |
+| `reminder_notifications` | Each person's own status for each date: pending, completed, cleared, withdrawn | occurrence, member |
+| `reminder_actions` | Insert-only log of completed, cleared, undone | notification |
 
 Transaction types: `income`, `expense`, `transfer`, `investment` (subtype `put_in`/`take_out`), `loan` (subtype `disburse`/`repayment`). Ledger signs: income +, expense −, transfer −/+, put_in −, take_out +, loan taken disburse + / repayment −, loan given disburse − / repayment +.
 
@@ -252,7 +260,7 @@ Needs Docker Desktop. `node_modules` and the database live in Docker, not in the
 | Task | Command |
 |---|---|
 | Start app + database + test inbox | `docker compose up -d --build` then open http://localhost:3000 (test inbox http://localhost:8025) |
-| Tests | `docker compose run --rm app npm test` (about 106 test cases in 18 files; runs serially against a throwaway `hms_test` database; needs the database service up) |
+| Tests | `docker compose run --rm app npm test` (see the real count in docs/REMINDERS_MODULE_HANDOVER.md section F; 23 files; runs serially against a throwaway `hms_test` database; needs the database service up) |
 | Type check | `docker compose run --rm app npm run typecheck` |
 | Stop (keep data) / wipe | `docker compose down` / `docker compose down -v` |
 | Back up before a data-changing migration | `scripts/backup-db.sh`, then start once with `HMS_MIGRATE_CONFIRMED=yes` |
@@ -317,6 +325,7 @@ Local branch `handover-doc` (this document) is also not pushed.
 | Migration 009 left a temporary "one family default" shortcut, removed in 010 | History only |
 | Coolify steps and the GitHub workflow are untested in real life; receipts folder has no automatic backup | Deploy guide |
 | Docs (`PRD.md`, `DATA_MODEL.md`) still contain pre-families text in places (e.g. "admin", invite-only wording); section 9 of DATA_MODEL and this file win | Docs |
+| Reminders: no email, push, SMS or WhatsApp; no restore of an archived reminder; no ownership transfer when a creator leaves; privacy between members of one family is enforced in module SQL and tests, not by a database lock; reminders list shows only a short schedule on cards (full sentence on the details page); no favicon (browser asks `/favicon.ico`, answered 404) | `docs/REMINDERS_MODULE_HANDOVER.md` G |
 | Zoho token helper and setup are manual (about 10 minutes) | `docs/ZOHO_SETUP.md` |
 | Public address `hms.vteamtech.in` kept although the app is now called VeeduPay | PRD decision 8 |
 
@@ -391,6 +400,6 @@ What changed, what was tested, what was skipped. Update docs/PRD.md and docs/DAT
 
 | Feature | Idea (from the PRD, not designed in detail) |
 |---|---|
-| **Reminders (recurring expenses)** | Users add recurring items (rent, bills, subscriptions) as **reminders only**. Nothing is paid or recorded automatically. When paid, the user marks the reminder completed; possibly also creates the real expense entry from it. Would need a new table (name, amount, repeat rule, next due date, completed dates) and no ledger entries of its own. Needs data model approval first |
+| ~~Reminders (recurring expenses)~~ | **BUILT** on branches `reminders-1` to `reminders-4` (not pushed): notification-only; it does **not** create the expense. Possible later ideas: a "Record as expense" button that only opens the normal Add screen pre-filled; email or push alerts. Each needs approval first |
 | **Budgets** | Listed as out of scope so far; no design exists. Would likely compare monthly spend by category against a limit. Needs a full proposal and approval |
 | Also parked | Loan interest/EMI, store mobile app, CAPTCHA (v3), Excel export, tax reports |

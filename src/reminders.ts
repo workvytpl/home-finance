@@ -128,7 +128,11 @@ export async function createReminder(db: Db, me: Me, f: NewReminder, today: stri
       `insert into reminders (created_by, name, amount_paise, frequency, interval_n, interval_unit, start_date, day_of_month, end_date, generated_through, client_id)
        values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) on conflict (family_id, client_id) do nothing returning id`,
       [me.memberId, name, f.amountPaise ?? null, f.frequency, n, unit, f.start, day, f.end ?? null, addDays(f.start, -1), f.clientId])).rows[0];
-    if (!row) return (await c.query('select id from reminders where client_id = $1 and created_by = $2', [f.clientId, me.memberId])).rows[0].id; // double tap on Save
+    if (!row) { // double tap on Save (same person), or somebody else's client id (refused, never a crash)
+      const same = (await c.query('select id from reminders where client_id = $1 and created_by = $2', [f.clientId, me.memberId])).rows[0];
+      if (!same) throw new ReminderError('Please try again.');
+      return same.id;
+    }
     await writeSharing(c, row.id, me, f);
     await c.query('select 1 from reminders where id = $1 for update', [row.id]);
     await generate(c, row.id, today);

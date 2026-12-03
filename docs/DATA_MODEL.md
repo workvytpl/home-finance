@@ -187,7 +187,7 @@ Decided: cash counts included; loans are simple (total, paid, remaining, period;
 Still open
 1. Investment interest/dividends: as a take-out (assumed) or as income? (Not sure yet; assumption stays.)
 
-Future (not in MVP): a recurring-expense reminder module. It would add a table of reminders (name, amount, repeat rule, next due date, completed dates) with no ledger entries of its own.
+Reminders are BUILT (section 9.17). They have no link to the ledger and create no ledger entries.
 
 ## 9. Families (BUILT, steps 1 to 6)
 
@@ -370,3 +370,21 @@ No new tables. Checked and done:
 | Settings | All environment settings are listed in `.env.example` and in the README table (for the Coolify deploy): `DATABASE_URL`, `APP_URL`, `APP_DB_PASSWORD`, `RECEIPTS_DIR`, `MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`, `MAX_FAMILIES_PER_USER`, `MAX_SIGNUPS_PER_IP_HOUR`, `LINK_MINUTES`, `RESEND_SECONDS`, `HMS_MIGRATE_CONFIRMED`, the Zoho values and `SMTP_HOST`/`SMTP_PORT` (local test inbox only). `docker-compose.yml` passes them through |
 | Production notes | Set a real `APP_DB_PASSWORD` (the default is for local testing only). The database owner role must be a superuser (see 9.12). Before the first start on a database that already has data, take a backup (`scripts/backup-db.sh`) and start once with `HMS_MIGRATE_CONFIRMED=yes` |
 
+### 9.17 Reminders (migration 014, BUILT in reminders-1 to reminders-4)
+
+Five new family tables, tables only (no existing table or row changed, so no `requires-backup` gate). Every one has `family_id uuid not null default current_family()`, `unique (family_id, id)` where it is referenced, composite foreign keys, row-level security enabled **and forced**, and the `family_lock` policy. All five are in the `TABLES` list of `test/scoping.test.ts`, so the schema test proves the lock. None references `transactions`, `ledger_entries`, `accounts`, wallets, loans or investments.
+
+| Table | Purpose | Key columns and rules |
+|---|---|---|
+| `reminders` | The definition | `created_by` (composite FK to members), `name` (1 to 80, trimmed), `amount_paise` (null or 1 to 1e13), `frequency` (once, weekly, monthly, quarterly, half_yearly, yearly, custom), `interval_n` (1 to 365), `interval_unit` (day, week, month, year; null for once), `start_date`, `day_of_month` (the day originally chosen), `end_date` (null or >= start), `status` (active, paused, archived), `share_scope` (private, all, selected), `all_permission` (view, edit), `generated_through` (cursor: every date up to here is created or deliberately skipped), `client_id`. A check ties each preset to its interval. `unique (family_id, client_id)` stops a double Save. Index `(family_id, status, generated_through)` for the cheap top-up check |
+| `reminder_members` | Who a "selected" reminder is shared with | PK `(reminder_id, member_id)`, `permission` view or edit. "All" is a setting on the reminder, so it has no rows here |
+| `reminder_occurrences` | One row per due date | `unique (reminder_id, due_date)` is the duplicate rule. `skipped_at` is set (never deleted) when a pause, archive or schedule change hides a future date |
+| `reminder_notifications` | One row per person per occurrence: the independent status | `unique (occurrence_id, member_id)`. `status` pending, completed, cleared or withdrawn; check that `acted_at` is null exactly while pending. Partial index on pending rows |
+| `reminder_actions` | Insert-only history | `action` completed, cleared or undone with `acted_at`. The code never updates or deletes these rows |
+
+How it behaves
+- **Generation:** no worker. On every authenticated page request one query checks whether any active reminder of the family is behind `today + 15`. If so, each is locked (`for update`), the missing dates are inserted with `on conflict do nothing`, one notification per current recipient is inserted the same way, and the cursor moves. Capped at 1,000 dates per reminder per run (the next request continues). "Today" is always passed in from TypeScript (`today()`, Asia/Kolkata); SQL `current_date` is never used.
+- **Concurrency:** the row lock, the two unique keys and guarded one-statement updates (`update ... where status = <expected>`) make parallel top-ups, double taps and simultaneous actions safe. Only the first tap writes an action row.
+- **Private from the owner:** `family_lock` knows only the family. Privacy between members of one family is enforced in the module's SQL (one shared visibility test) and by tests. The hosting or database administrator can always read the database.
+- **Money:** the module has no import of the ledger code; a test scans the source for ledger words and another snapshots every non-reminder table before and after every reminder action.
+- **Rollback:** drop the five tables in reverse order (nothing else depends on them).

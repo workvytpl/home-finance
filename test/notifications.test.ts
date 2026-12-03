@@ -73,7 +73,7 @@ test('Centre: login needed, empty states say the exact words, Manage Reminders l
   assert.match(o, /No overdue reminders\./);
   assert.match((await who.dan!.get('/notifications?tab=upcoming')).text, /No upcoming reminders in the next 15 days\./);
   assert.match((await who.dan!.get('/notifications?tab=done')).text, /No completed or cleared reminders yet\./);
-  assert.match(o, /<a class="alt" href="\/reminders">Manage Reminders<\/a>/);
+  assert.match(o, /<a href="\/reminders">Manage reminders ›<\/a>/);
   assert.match(o, /Overdue 0/); assert.match(o, /Upcoming 0/);
   assert.match(o, /aria-label="Notifications, 0 pending"[^>]*>(<svg[^]*?<\/svg>)<\/a><details class="me">/); // directly before the avatar menu, no badge
   assert.equal((await who.dan!.get('/notifications?tab=bogus')).status, 200); // unknown tab falls back
@@ -82,11 +82,11 @@ test('Centre: login needed, empty states say the exact words, Manage Reminders l
 test('Overdue: oldest first with days overdue; Upcoming: soonest first, Due today, every weekly date; text labels not colour only', async () => {
   const o = (await who.ben!.get('/notifications?tab=overdue')).text;
   assert.deepEqual(dueOrder(o), [formatDate(addDays(T, -14)), formatDate(addDays(T, -7))]);
-  assert.match(o, /Overdue · 14 days overdue/); assert.match(o, /Overdue · 7 days overdue/);
+  assert.match(o, /14 days overdue/); assert.match(o, /7 days overdue/);
   assert.match(o, /₹799\.00/); assert.match(o, /Mark as completed/); assert.match(o, />Clear</);
   const u = (await who.ben!.get('/notifications?tab=upcoming')).text;
   assert.deepEqual(dueOrder(u), [T, addDays(T, 7), addDays(T, 14)].map(formatDate)); // a weekly reminder shows every date in the window
-  assert.match(u, /Due today/); assert.match(u, /In 7 days/); assert.match(u, /Upcoming/);
+  assert.match(u, /Due today/); assert.match(u, /In 7 days/); assert.match(u, /Upcoming <b>|Upcoming \d/);
   assert.equal(cards(o), 2); assert.equal(cards(u), 3);
 });
 
@@ -109,8 +109,8 @@ test('each person is independent: one member completes, clears and undoes, the o
   assert.equal(cards(benSees), 1); assert.doesNotMatch(benSees, /asha (marked|cleared)/); assert.doesNotMatch(benSees, /Cleared/);
   // Completed tab: own history, labelled
   const ad = (await who.asha!.get('/notifications?tab=done')).text, bd = (await who.ben!.get('/notifications?tab=done')).text;
-  assert.match(ad, /<span class="tag g">Cleared<\/span>/); assert.match(ad, /Cleared on \d\d\/\d\d\/\d{4} \d\d:\d\d/); assert.doesNotMatch(ad, /ben marked/); assert.doesNotMatch(ad, /Completed on/);
-  assert.match(bd, /<span class="tag ">Completed<\/span>/); assert.match(bd, /Completed on \d\d\/\d\d\/\d{4} \d\d:\d\d/); assert.doesNotMatch(bd, /<span class="tag g">Cleared/); assert.match(bd, />Undo</);
+  assert.match(ad, /<span class="tag sm g">Cleared<\/span>/); assert.match(ad, /Cleared on \d\d\/\d\d\/\d{4} \d\d:\d\d/); assert.doesNotMatch(ad, /ben marked/); assert.doesNotMatch(ad, /Completed on/);
+  assert.match(bd, /<span class="tag sm lt">Completed<\/span>/); assert.match(bd, /Completed on \d\d\/\d\d\/\d{4} \d\d:\d\d/); assert.doesNotMatch(bd, /<span class="tag sm g">Cleared/); assert.match(bd, />Undo</);
   // Undo puts it back where today's date says; the other person is untouched again
   const u = await who.ben!.post(`/notifications/${b7}/undo`, { tab: 'done' });
   assert.equal(u.loc, '/notifications?tab=done'); assert.equal(u.flash, 'ok:Restored to Overdue.');

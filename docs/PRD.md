@@ -140,6 +140,28 @@ Daily email cap (answer to F9, DECIDED)
 - Per person and per network address limits sit under the daily cap (for example 5 sign-ups per hour per address), also as settings.
 - The owner of the app can raise the cap later by changing the setting, no rebuild.
 
+## 4C. Reminders and Notification Centre (BUILT, reminders-1 to reminders-4)
+
+Notification only. A reminder never creates an entry, never touches an account, wallet, loan or investment, and never records a payment. "Mark as completed" means "I did the task", nothing else. (An older line in this file said completing could also create the expense. That is **not** built and **not** planned.)
+
+| Topic | What it does |
+|---|---|
+| Where | Header bell (before the avatar) with a count badge (99+ cap) opens the Notification Centre `/notifications`. Reminder Management is `/reminders`, linked from the avatar menu and from the Centre ("Manage reminders"). Home has a "Reminders" card (Overdue and Next 15 days) above the month filter, never filtered by month. The bottom bar is unchanged |
+| A reminder | Name (up to 80 characters), optional expected amount (INR, integer paise, informational only), how often, first due date, optional end date, who can see it |
+| How often | One-time, Weekly, Monthly (day 1 to 31 and starting month), Quarterly, Half-yearly, Yearly (all take a first due date), Custom (every 1 to 365 days, weeks, months or years). The form shows only the fields that apply and a live sentence ("On the 31st of every month, starting 31/01/2027.") with the next 5 dates and, for a past first date, "This will create N overdue items" |
+| Rules | Every date is counted from the first date, never from the previous one, so late or early completion changes nothing. A 29th/30th/31st uses the last day of a short month and returns to its day later; 29 February becomes 28 February in non-leap years. End date is inclusive. Nothing waits for an earlier date to be completed. First due date may be at most 12 months in the past. Dates are India (Asia/Kolkata) days shown DD/MM/YYYY |
+| Who sees it | **Private** (only the creator, not even the owner; others get "not found"), **All family members** (new members get later items only), or **Selected members** (active members only). The creator always keeps access |
+| Permissions | Creator: everything, and the only one who changes sharing. View and edit: edit, pause, resume, archive. View only: see. Everybody who is a recipient can complete, clear and undo **their own** notification, whatever the reminder permission is. Nobody can touch someone else's notification |
+| Occurrences | Each due date is stored once; each recipient has their own notification for it with their own status: pending, completed, cleared (or withdrawn if they were removed before the date). Other people see "Asha marked this as completed on dd/mm/yyyy hh:mm" but never someone else's Cleared |
+| Notification Centre | **Overdue** (before today, no limit, oldest first, "N days overdue"), **Upcoming** (today to today + 15 days, every occurrence on its own card, "Due today" or "In N days"), **Completed** (this person's latest 50, labelled Completed or Cleared, with the time and Undo). Actions: Mark as completed, Clear, Undo. Undo puts the item back in Overdue or Upcoming by today's date, or hides it until it enters the window |
+| Lifecycle | Active, Paused, Archived (plus "Ended" shown when the end date has passed). Pause: future dates are hidden (kept, not deleted), overdue items stay, and the paused days are never back-filled after Resume. Resume: continues the original schedule. Archive: asks for confirmation, is final (no restore), stops new dates, keeps history, and overdue items stay actionable |
+| Editing | Name and amount apply at once. A changed schedule applies from tomorrow; today and earlier dates stay. Sharing changes: new people get items due today or later; removed people lose unactioned items due today or later and keep overdue items and history |
+| Catching up | There is no background job. Whenever any page is opened the app tops up every active reminder of that family from where it stopped to today + 15 days. After weeks of nobody opening the app, the first page creates all the missed dates as Overdue |
+| Leaving | A member who is deactivated loses access at once and gets nothing new; their history stays; if they return they see their own reminders again. If a creator leaves, the reminder is not transferred: private ones stay hidden, shared ones carry on for the others, View and edit people can still edit, pause or archive, and nobody can change sharing until the creator returns |
+| Not built (on purpose) | Email, push, SMS, WhatsApp alerts; automatic payment or expense recording; loan, investment or budget links; restore of an archived reminder; reminder times of day; ownership transfer |
+
+Known limitations are listed in docs/REMINDERS_MODULE_HANDOVER.md section G.
+
 ## 5. Transaction types
 
 | Type | Effect | In spend reports? |
@@ -277,7 +299,7 @@ Decided since: invite links stay valid 7 days; email limits are 60 per hour and 
 
 | Module | Idea |
 |---|---|
-| Recurring expenses | Users add recurring expenses (rent, bills, subscriptions) as reminders only. Nothing is paid or recorded automatically. When they have paid, they mark the reminder as completed (GUESS: they can also add the real expense entry from it) |
+| Reminders: ideas not built | See 4C. Reminders are BUILT and notification-only. Possible later ideas (none designed, each needs your approval): a "Record as expense" button that opens the normal Add screen pre-filled (never automatic), email / push / WhatsApp alerts, a reminder linked to a loan EMI, restoring an archived reminder, handing a reminder to someone when its creator leaves |
 | Loan interest / EMI | Optional detail on loans |
 | Store mobile app | Reuses the same backend |
 

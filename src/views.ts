@@ -59,6 +59,9 @@ const PATHS = {
   paperclip: '<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
   coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>',
   bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+  pause: '<line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/>',
+  play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+  archive: '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
   loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
 };
 export const icon = (name: keyof typeof PATHS): Raw =>
@@ -144,7 +147,20 @@ label.opt{display:flex;align-items:center;gap:.6rem;min-height:44px;margin:0;fon
 @media(max-width:380px){.bar{padding:.6rem .6rem;gap:.4rem}.bar .wm{font-size:1.2rem}.fam{max-width:30vw;padding:.25rem .5rem;font-size:.78rem}.bell{width:40px;margin-right:-.2rem}}
 a.stat{--c:#0B2A55;display:block;color:inherit;text-decoration:none;min-height:44px}a.stat.late{--c:#B91C1C}a.stat.late b{color:#B91C1C}.stat .k{flex-wrap:wrap}
 .tag.red{background:#FEE2E2;color:#B91C1C}.tag.navy{background:#E0E7F2;color:#0B2A55}button.ghost{background:#fff;color:#0B2A55;border:1px solid #0B2A55}.card .actions{margin-top:.6rem}.card .actions button{margin-top:0}.note{font-size:.85rem;color:#374151;margin:.4rem 0 0}
-.hint{text-align:center;font-size:.8rem;color:#9CA3AF;margin-top:1.2rem}`;
+.hint{text-align:center;font-size:.8rem;color:#9CA3AF;margin-top:1.2rem}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0B2A55;outline-offset:2px}
+#rf input:not([type=checkbox]):not([type=radio]),#rf select{min-height:44px}#rf input,#rf select{accent-color:#0B2A55}
+.card .actions form:first-child:not(:last-child){flex:1.6}
+.seg.sm{gap:.3rem;margin-bottom:.6rem}.seg.sm a{min-height:40px;padding:.3rem .4rem;font-size:.85rem;border-radius:8px}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin:0 0 .6rem}.sub a{color:#0B2A55;font-weight:600;font-size:.85rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.kv{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.45rem 0}.kv+.kv{border-top:1px solid #F3F4F6}.kv>:first-child{flex:0 0 auto;color:#6B7280;font-size:.9rem}.kv>:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
+.card.kvs{padding-top:.35rem;padding-bottom:.35rem}.tool{display:flex;gap:.5rem;margin:0 0 .6rem}.tool>*{flex:1;margin:0}.tool form{display:flex}.tool form button{margin:0}
+.tb{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;width:100%;padding:0 .5rem;border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#0B2A55;font:inherit;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer}.tb svg{width:18px;height:18px}
+.tool form button.tb{padding:0 .5rem;font-size:.9rem}.tb.danger{color:#B91C1C;border-color:#FECACA}
+.tag.sm{font-size:.72rem;padding:.05rem .45rem}.tag.lt{background:#ECF8E9;color:#2F7D1F}.rem .tags{margin-top:.3rem}.row.top{flex-wrap:nowrap;align-items:flex-start}.row.top>b:last-child:not(:first-child){flex:0 0 auto}
+.ncard .sub2{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.2rem}
+main .ncard .actions form button{min-height:44px;padding:.4rem .6rem;font-size:.9rem}main .tool form button.tb{padding:0 .5rem;font-size:.9rem}
+a.cancel`;
 
 const bell = (n: number) => html`<a class="bell" href="/notifications" aria-label="Notifications, ${n} pending" title="Notifications">${icon('bell')}${n ? html`<b>${n > 99 ? '99+' : n}</b>` : ''}</a>`;
 
