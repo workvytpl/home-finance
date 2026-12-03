@@ -37,16 +37,15 @@ type Ctx = {
 export function registerFamilies(app: Express, { pool, page, flash, bad, needLogin }: Ctx) {
   app.get('/families', needLogin, (_req, res) => {
     const me = res.locals.me, fams: FamilyRow[] = me.families;
+    const action = me.isAdmin
+      ? html`<form method="post" action="/families/rename"><input name="name" maxlength="80" required value="${me.familyName}" aria-label="Family name"><button>Save name</button></form>`
+      : html`<form method="post" action="/families/leave"><p class="muted">You lose access to ${me.familyName}. Your past entries stay, and the owner can add you back.</p><button class="danger">Leave this family</button></form>`;
     page(res, 'My families', html`
-<p class="muted">Pick the family you want to work in. Everything on screen belongs to the current family.</p>
-${fams.map((f) => html`<div class="card fam-row ${f.family_id === me.familyId ? 'cur' : ''}"><div><b>${f.name}</b><div class="muted">${f.is_admin ? 'Owner' : 'Member'}</div></div>
-${f.family_id === me.familyId ? html`<span class="badge">Current</span>` : html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="sm">Switch</button></form>`}</div>`)}
-<div class="tools">
-${me.isAdmin
-  ? html`<details class="acc"><summary>${icon('pencil')}Rename</summary><form method="post" action="/families/rename"><input name="name" maxlength="80" required value="${me.familyName}" aria-label="Family name"><button>Save name</button></form></details>`
-  : html`<details class="acc"><summary>${icon('leave')}Leave</summary><form method="post" action="/families/leave"><p class="muted">You lose access to ${me.familyName}. Your past entries stay, and the owner can add you back.</p><button class="danger">Leave this family</button></form></details>`}
-<details class="acc"><summary>${icon('plus')}Create</summary><form method="post" action="/family"><label>Family name</label><input name="family" maxlength="80" required placeholder="Our Family">
-<label>Your first name</label><input name="name" maxlength="80" required value="${me.name}"><button>Create family</button></form></details></div>`);
+<details class="acc top"><summary><span class="muted">Pick the family to work in.</span><span class="chip">${icon('plus')}Create</span></summary><form method="post" action="/family"><label>Family name</label><input name="family" maxlength="80" required placeholder="Our Family">
+<label>Your first name</label><input name="name" maxlength="80" required value="${me.name}"><button>Create family</button></form></details>
+${fams.map((f) => f.family_id === me.familyId
+  ? html`<details class="acc cur"><summary class="fam-row"><div><b>${f.name}</b><div class="muted">${f.is_admin ? 'Owner' : 'Member'} · Current</div></div><span class="chip" title="${me.isAdmin ? 'Rename' : 'Leave'}">${icon(me.isAdmin ? 'pencil' : 'leave')}${me.isAdmin ? 'Edit' : 'Leave'}</span></summary>${action}</details>`
+  : html`<div class="card fam-row"><div><b>${f.name}</b><div class="muted">${f.is_admin ? 'Owner' : 'Member'}</div></div><form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="sm">Switch</button></form></div>`)}`);
   });
 
   app.post('/families/switch', needLogin, async (req, res) => {
