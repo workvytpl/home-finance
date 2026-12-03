@@ -15,6 +15,7 @@ import { registerProfile } from './profile.ts';
 import { registerSignup } from './signup.ts';
 import { myFamilies, registerFamilies } from './families.ts';
 import { LimitError } from './limits.ts';
+import { registerReminders } from './reminder_screens.ts';
 import { registerSummary } from './summary.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
@@ -401,6 +402,7 @@ ${members.length ? members.map((m) => html`<label>${m.name}</label><select name=
   registerSignup(app, { pool, send, appUrl, page, bad, flash, needUser, startSession });
   registerProfile(app, { pool, send, appUrl, page, flash, bad, needLogin });
   registerLoans(app, { pool, page, flash, needLogin });
+  registerReminders(app, { pool, page, flash, needLogin });
   registerSummary(app, { pool, page, needLogin });
   registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
 

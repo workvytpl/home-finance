@@ -16,14 +16,14 @@ export type NewReminder = Share & {
   name: string; amountPaise?: number | null; frequency: keyof typeof FREQUENCIES | 'custom'; n?: number; unit?: 'day' | 'week' | 'month' | 'year';
   start: string; dayOfMonth?: number; end?: string | null; clientId: string;
 };
-type Row = { id: string; created_by: string; status: string; share_scope: string; all_permission: string; start_date: string; day_of_month: number;
+export type Row = { id: string; created_by: string; status: string; share_scope: string; all_permission: string; start_date: string; day_of_month: number;
   interval_n: number; interval_unit: Rule['unit']; end_date: string | null; generated_through: string };
 
 const ACTIONS = { edit: ['creator', 'edit'], status: ['creator', 'edit'], sharing: ['creator'], see: ['creator', 'edit', 'view'] } as const;
 /** The permission table (plan 3.7). Own notifications are separate: they need no role, only being the notification's person. */
 export const can = (role: Role, action: keyof typeof ACTIONS): boolean => (ACTIONS[action] as readonly Role[]).includes(role);
 
-const rule = (r: Row): Rule => ({ start: r.start_date, dayOfMonth: r.day_of_month, n: r.interval_n, unit: r.interval_unit, end: r.end_date });
+export const rule = (r: Row): Rule => ({ start: r.start_date, dayOfMonth: r.day_of_month, n: r.interval_n, unit: r.interval_unit, end: r.end_date });
 
 async function tx<T>(db: Db, fn: (c: Tx) => Promise<T>): Promise<T> {
   const c = await db.connect();
@@ -60,11 +60,13 @@ async function need(db: Db | Tx, me: Me, id: string, action: keyof typeof ACTION
   return a;
 }
 
-/** Reminders this person may see (creator, or shared with them). Same visibility test as access(). */
-export async function listVisible(db: Db, me: Me, status?: string): Promise<{ id: string; name: string; role: Role }[]> {
+/** Reminders this person may see (creator, or shared with them), with their role and how many people it is shared with. Same visibility test as access(). */
+export async function listVisible(db: Db, me: Me, status?: string): Promise<(Row & { name: string; amount_paise: number | null; frequency: string; role: Role; shared: number })[]> {
   return (await db.query(
-    `select r.id, r.name, case when r.created_by = $1 then 'creator' when r.share_scope = 'all' then r.all_permission
-        else (select rm.permission from reminder_members rm where rm.reminder_id = r.id and rm.member_id = $1) end as role
+    `select r.*, case when r.created_by = $1 then 'creator' when r.share_scope = 'all' then r.all_permission
+        else (select rm.permission from reminder_members rm where rm.reminder_id = r.id and rm.member_id = $1) end as role,
+        case r.share_scope when 'selected' then (select count(*)::int from reminder_members rm where rm.reminder_id = r.id)
+          when 'all' then (select count(*)::int - 1 from members m where m.active) else 0 end as shared
        from reminders r
       where exists (select 1 from members m where m.id = $1 and m.active) and ($2::text is null or r.status = $2)
         and (r.created_by = $1 or r.share_scope = 'all' or (r.share_scope = 'selected' and exists (select 1 from reminder_members rm where rm.reminder_id = r.id and rm.member_id = $1)))
@@ -85,7 +87,8 @@ async function generate(c: Tx, id: string, today: string): Promise<void> {
   const dates = datesBetween(rule(r), r.generated_through, upTo); // capped at 1000 per run; the next request continues
   const capped = dates.length === 1000;
   for (const d of dates) {
-    const occ = (await c.query(`insert into reminder_occurrences (reminder_id, due_date) values ($1, $2) on conflict (reminder_id, due_date) do nothing returning id`, [id, d])).rows[0];
+    const occ = (await c.query(`insert into reminder_occurrences (reminder_id, due_date) values ($1, $2)
+      on conflict (reminder_id, due_date) do update set skipped_at = null where reminder_occurrences.skipped_at is not null returning id`, [id, d])).rows[0];
     if (occ) await c.query(`insert into reminder_notifications (occurrence_id, member_id) select $2, x.id from (${RECIPIENTS}) x on conflict (occurrence_id, member_id) do nothing`, [id, occ.id]);
   }
   await c.query('update reminders set generated_through = $2 where id = $1', [id, capped ? dates[dates.length - 1] : upTo]);
@@ -101,18 +104,25 @@ export async function topUp(db: Db, today: string): Promise<void> {
   });
 }
 
-export async function createReminder(db: Db, me: Me, f: NewReminder, today: string): Promise<string> {
+/** Checks the fields of a reminder and returns the cleaned values. `backdate` = check the 12-month limit on the first due date. */
+export function validate(f: Omit<NewReminder, 'clientId' | 'scope'>, today: string, backdate = true) {
   const name = f.name.trim();
   if (!name || name.length > 80) throw new ReminderError('Enter a name, up to 80 characters.');
   if (f.amountPaise != null && (!Number.isInteger(f.amountPaise) || f.amountPaise <= 0 || f.amountPaise > MAX_PAISE)) throw new ReminderError('Enter an amount above zero, or leave it empty.');
+  if (f.frequency !== 'custom' && !(f.frequency in FREQUENCIES)) throw new ReminderError('Choose how often it repeats.');
   const preset = f.frequency === 'custom' ? { n: f.n ?? 0, unit: f.unit } : FREQUENCIES[f.frequency];
   const n = preset.n, unit = preset.unit ?? null;
-  if (f.frequency === 'custom' && (!Number.isInteger(n) || n < 1 || n > 365 || !unit)) throw new ReminderError('Repeat every 1 to 365 days, weeks, months or years.');
-  if (!/^\d{4}-\d\d-\d\d$/.test(f.start)) throw new ReminderError('Enter the first due date.');
-  if (f.start < addMonths(today, -12)) throw new ReminderError('The first due date can be at most 12 months in the past.');
+  if (f.frequency === 'custom' && (!Number.isInteger(n) || n < 1 || n > 365 || !unit || !['day', 'week', 'month', 'year'].includes(unit))) throw new ReminderError('Repeat every 1 to 365 days, weeks, months or years.');
+  if (!/^\d{4}-\d\d-\d\d$/.test(f.start) || addDays(f.start, 0) !== f.start) throw new ReminderError('Enter the first due date.');
+  if (backdate && f.start < addMonths(today, -12)) throw new ReminderError('The first due date can be at most 12 months in the past.');
   if (f.end && f.end < f.start) throw new ReminderError('The end date cannot be before the first due date.');
   const day = f.dayOfMonth ?? Number(f.start.slice(8));
   if (!Number.isInteger(day) || day < 1 || day > 31) throw new ReminderError('Enter a day of the month from 1 to 31.');
+  return { name, n, unit, day };
+}
+
+export async function createReminder(db: Db, me: Me, f: NewReminder, today: string): Promise<string> {
+  const { name, n, unit, day } = validate(f, today);
   return tx(db, async (c) => {
     const row = (await c.query(
       `insert into reminders (created_by, name, amount_paise, frequency, interval_n, interval_unit, start_date, day_of_month, end_date, generated_through, client_id)
@@ -151,6 +161,24 @@ export async function setSharing(db: Db, me: Me, id: string, s: Share, today: st
   });
 }
 
+/** Creator or View & Edit. Name and amount apply at once. A changed schedule applies from tomorrow: today and earlier stay as they are, later unactioned dates of the old schedule are hidden. */
+export async function editReminder(db: Db, me: Me, id: string, f: Omit<NewReminder, 'clientId' | 'scope'>, today: string): Promise<void> {
+  const { name, n, unit, day } = validate(f, today, false);
+  await tx(db, async (c) => {
+    const { row } = await need(c, me, id, 'edit', true);
+    if (row.status === 'archived') throw new ReminderError('This reminder is archived.');
+    const old = (await c.query('select frequency from reminders where id = $1', [id])).rows[0].frequency;
+    const same = old === f.frequency && row.interval_n === n && row.interval_unit === unit && row.start_date === f.start && row.day_of_month === day && row.end_date === (f.end ?? null);
+    if (!same && f.start < addMonths(today, -12)) throw new ReminderError('The first due date can be at most 12 months in the past.');
+    await c.query(`update reminders set name = $2, amount_paise = $3, updated_at = now() where id = $1`, [id, name, f.amountPaise ?? null]);
+    if (same) return;
+    await c.query(`update reminders set frequency = $2, interval_n = $3, interval_unit = $4, start_date = $5, day_of_month = $6, end_date = $7, generated_through = $8 where id = $1`,
+      [id, f.frequency, n, unit, f.start, day, f.end ?? null, today]);
+    await c.query('update reminder_occurrences set skipped_at = now() where reminder_id = $1 and due_date > $2 and skipped_at is null', [id, today]);
+    await generate(c, id, today);
+  });
+}
+
 /** Pause, resume or archive. Creator or View & Edit. Archive is final. Skipped dates are hidden, never deleted. */
 export async function setStatus(db: Db, me: Me, id: string, to: 'pause' | 'resume' | 'archive', today: string): Promise<void> {
   await tx(db, async (c) => {
@@ -158,9 +186,8 @@ export async function setStatus(db: Db, me: Me, id: string, to: 'pause' | 'resum
     if (row.status === 'archived') throw new ReminderError('This reminder is archived.');
     if (to === 'resume' && row.status === 'active') return;
     if (to === 'resume') {
-      // the paused days are never back-filled: start again from today. Dates from today on that pause hid come back.
+      // the paused days are never back-filled: start again from today (generate() brings back the dates the pause hid)
       await c.query(`update reminders set status = 'active', generated_through = $2, updated_at = now() where id = $1`, [id, addDays(today, -1)]);
-      await c.query('update reminder_occurrences set skipped_at = null where reminder_id = $1 and due_date >= $2', [id, today]);
       await generate(c, id, today);
       return;
     }

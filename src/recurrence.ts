@@ -58,3 +58,29 @@ export function parseDate(input: string): string | null {
   const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
   return mo >= 1 && mo <= 12 && d >= 1 && d <= daysIn(y, mo) ? iso(y, mo, d) : null;
 }
+
+/** The first due date on or after `from`, or null when the schedule has ended. */
+export function nextDue(r: Rule, from: string): string | null {
+  for (let k = 0; k < 20000; k++) {
+    const d = dueDate(r, k);
+    if (d === null || d >= from) return d;
+  }
+  return null;
+}
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ordinal = (d: number) => `${d}${d % 100 >= 11 && d % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][d % 10] ?? 'th'}`;
+const dmy = (s: string) => s.split('-').reverse().join('/');
+
+/** The schedule as one plain sentence, e.g. "On the 31st of every month, starting 31/01/2027." */
+export function describe(f: { frequency: string; n: number; unit: Unit | null; start: string; dayOfMonth: number; end?: string | null }): string {
+  const [y, m, d] = split(f.start);
+  const every = f.n === 1 ? `Every ${f.unit}` : `Every ${f.n} ${f.unit}s`;
+  const base = f.frequency === 'once' ? `Once, on ${dmy(f.start)}.`
+    : f.frequency === 'weekly' ? `Every ${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, starting ${dmy(f.start)}.`
+    : f.frequency === 'monthly' ? `On the ${ordinal(f.dayOfMonth)} of every month, starting ${dmy(f.start)}.`
+    : f.frequency === 'yearly' ? `Every year on ${f.dayOfMonth} ${MONTHS[m - 1]}, starting ${dmy(f.start)}.`
+    : `${every}, starting ${dmy(f.start)}.`;
+  return f.end ? `${base} Ends on ${dmy(f.end)}.` : base;
+}

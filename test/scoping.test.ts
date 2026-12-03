@@ -158,7 +158,8 @@ test('the same client_id in two families does not clash or reveal anything', asy
 test('guess-the-id: A\'s people get "not found" for B\'s rows on every route, and no B text appears anywhere', async () => {
   const a = await visit(await makeUser('a-owner@x.test', fam.A.owner), A);
   const guesses = [`/accounts/${fam.B.bank}`, `/categories/${fam.B.cat}`, `/investments/${fam.B.inv}`, `/loans/${fam.B.loan}`, `/receipts/${fam.B.txn}`,
-    `/accounts/${fam.B.bank}/edit`, `/entries/${fam.B.txn}/void`];
+    `/accounts/${fam.B.bank}/edit`, `/entries/${fam.B.txn}/void`,
+    `/reminders/${fam.B.reminder}`, `/reminders/${fam.B.reminder}/edit`, `/reminders/${fam.B.reminder}/sharing`, `/reminders/${fam.B.reminder}/archive`];
   for (const g of guesses) {
     const r = await a(g);
     assert.ok([404, 302, 303, 405].includes(r.status), `${g} -> ${r.status}`);
@@ -166,11 +167,13 @@ test('guess-the-id: A\'s people get "not found" for B\'s rows on every route, an
   }
   assert.equal((await a(`/accounts/${fam.B.bank}`)).status, 404);
   assert.equal((await a(`/categories/${fam.B.cat}`)).status, 404);
-  for (const page of ['/', '/entries', '/wallets', '/summary?month=2026-12', '/investments', '/loans', '/members', '/accounts', '/categories', '/profile', '/add']) {
+  for (const g of ['', '/edit', '/sharing', '/archive']) assert.equal((await a(`/reminders/${fam.B.reminder}${g}`)).status, 404, g);
+  assert.equal((await a(`/reminders/${fam.A.reminder}`)).status, 200);
+  for (const page of ['/', '/entries', '/wallets', '/summary?month=2026-12', '/investments', '/loans', '/members', '/accounts', '/categories', '/profile', '/add', '/reminders']) {
     const r = await a(page);
     assert.equal(r.status, 200, page);
     assert.doesNotMatch(r.text, /Beta/, page); // none of B's names appear
-    if (['/entries', '/accounts', '/investments', '/loans', '/members', '/categories'].includes(page)) assert.match(r.text, /Alpha/, page);
+    if (['/entries', '/accounts', '/investments', '/loans', '/members', '/categories', '/reminders'].includes(page)) assert.match(r.text, /Alpha/, page);
   }
   // and the reverse, as B's plain member
   const bm = await visit(await makeUser('b-member@x.test', fam.B.member), B);

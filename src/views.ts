@@ -58,6 +58,7 @@ const PATHS = {
   gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
   paperclip: '<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
   coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>',
+  bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
   loan: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7"/>',
 };
 export const icon = (name: keyof typeof PATHS): Raw =>
@@ -133,6 +134,11 @@ a.icon{color:#0B2A55;display:inline-flex;padding:.4rem;border-radius:8px}a.icon:
 .err{background:#FEF2F2;border:1px solid #B91C1C;color:#B91C1C;padding:.6rem 1rem;border-radius:8px}
 form.inline{display:inline}
 .alt{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;color:#0B2A55;font-weight:600;text-decoration:none;border-radius:8px}.alt:hover{background:#ECF8E9}
+.tag.g{background:#E5E7EB;color:#374151}.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}.nm{overflow-wrap:anywhere}
+a.rem{display:block;color:inherit;text-decoration:none}a.rem .row{flex-wrap:nowrap}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;padding:0;margin:0;flex-shrink:0}
+label.opt{display:flex;align-items:center;gap:.6rem;min-height:44px;margin:0;font-weight:500}label.grow{flex:1}.mrow{display:flex;align-items:center;gap:.5rem}.mrow select{width:auto;min-height:44px;max-width:45%}
+[hidden]{display:none!important}.actions.col{flex-direction:column}a.danger-link{color:#B91C1C}
 .hint{text-align:center;font-size:.8rem;color:#9CA3AF;margin-top:1.2rem}`;
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = ''): string {
@@ -147,7 +153,7 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
       ? html`<details class="me"><summary aria-label="Menu"><div class="av">${me.name.trim()[0]!.toUpperCase()}</div></summary>
 <div class="menu"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<div class="muted">${me.isAdmin ? 'Owner' : 'Member'}</div>`}<hr>
 ${me.families?.length ? html`<div class="sec">FAMILY</div>${me.families.map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me.familyId ? 'on' : ''}"${f.family_id === me.familyId ? ' disabled' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me.familyId ? ' ✓' : ''}</small></button></form>`)}${link('/families', 'Manage / create family', 'accounts')}<hr>` : ''}
-${link('/profile', 'My profile', 'members')}${link('/summary', 'Summary', 'chart')}${
+${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'bell')}${link('/summary', 'Summary', 'chart')}${
           me.isAdmin ? html`<div class="sec">ADMIN</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''
         }<hr><form method="post" action="/logout"><button>Log out</button></form></div></details>`
       : ''
