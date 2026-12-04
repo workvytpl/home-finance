@@ -1,6 +1,16 @@
-# Separate application-wide security task: CSRF protection (description only; no code written)
+# Application-wide security task: CSRF protection
 
-**Status:** open and **not started**. Pre-existing across the whole application, found during the budget module, which did not change it. Needs the owner's approval and its own thread before any work.
+**Status:** built on branch `csrf-protection`, tests green, **awaiting owner review and approval to merge** (gate G4 is met only once it is merged and released).
+
+**As built (no dependency, no schema change):**
+- `src/csrf.ts`, one gate (`csrfGuard`, used in `src/app.ts` right after the form parser) for every POST: the `Origin` (or, if absent, `Referer`) must be our own site, and the form must carry `_csrf`. Either failing gives 403 "Page expired" and nothing is saved.
+- Token = HMAC of the `sid` cookie (signed in) or of a plain `csrf` cookie (signed out: login, sign-up, forgot, reset, invite, verify). Nothing is stored; tokens are never in URLs and differ per session.
+- The hidden field is added to every `<form method="post">` in HTML replies by the gate, so no form can be missed. No-JS works unchanged. The only two script calls are GET reads and need no token.
+- Add entry (multipart): the token is checked right after the upload is read (`checkToken` in `src/entries.ts`); the Origin check still runs first.
+- Page opened before an update or after the cookie is cleared shows the "Page expired" message; reload and retry.
+- Tests: `test/csrf.test.ts` (missing, wrong, other-session, foreign Origin/Referer, every module's routes, multipart, sign-in, logout, family switch). Older tests get the token through a small wrapper in `test/helpers.ts`.
+
+**Original description below (kept for reference).**
 
 | Item | Detail |
 |---|---|

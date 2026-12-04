@@ -1,6 +1,18 @@
 // Tests do not wait 60 seconds between links, and the sign-up address limit stays out of the way; tests of those limits set their own.
 process.env.RESEND_SECONDS ||= '0';
 process.env.MAX_SIGNUPS_PER_IP_HOUR ||= '1000';
+import { csrfToken } from '../src/csrf.ts';
+/** The unmodified fetch, for the tests that send forged or token-less requests. */
+export const realFetch = globalThis.fetch;
+// Form posts in the older tests act like a real page: they add the form token that belongs to their cookie (or a csrf cookie when signed out).
+globalThis.fetch = ((url: string | URL, init: RequestInit = {}) => {
+  if (init.method !== 'POST' || !(init.body instanceof URLSearchParams || init.body instanceof FormData) || init.body.has('_csrf')) return realFetch(url, init);
+  const headers = { ...(init.headers as Record<string, string> | undefined) };
+  let key = /(?:^|;\s*)sid=([^;]+)/.exec(headers.cookie ?? '')?.[1] ?? /(?:^|;\s*)csrf=([^;]+)/.exec(headers.cookie ?? '')?.[1];
+  if (!key) { key = 'test-csrf-cookie'; headers.cookie = `${headers.cookie ? headers.cookie + '; ' : ''}csrf=${key}`; }
+  const body = init.body instanceof FormData ? init.body : new URLSearchParams(init.body); body.set('_csrf', csrfToken(key));
+  return realFetch(url, { ...init, headers, body });
+}) as typeof fetch;
 import { familyDb, makePool, migrate } from '../src/db.ts';
 import type { Db, Pool } from '../src/db.ts';
 

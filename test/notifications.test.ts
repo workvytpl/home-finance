@@ -208,7 +208,9 @@ test('only your own notification can be changed: others, the owner, other famili
     for (const a of ['complete', 'clear', 'undo']) assert.equal((await who[n]!.post(`/notifications/${id}/${a}`)).status, 404, `${n} ${a}`);
   assert.equal(await status(his), 'pending');
   const anon = await fetch(`${base}/notifications/${mine}/complete`, { method: 'POST', redirect: 'manual' });
-  assert.equal(anon.status, 302); assert.equal(anon.headers.get('location'), '/login'); assert.equal(await status(mine), 'pending');
+  assert.equal(anon.status, 403); assert.equal(await status(mine), 'pending'); // a token-less post is refused before anything else
+  const anon2 = await fetch(`${base}/notifications/${mine}/complete`, { method: 'POST', redirect: 'manual', body: new URLSearchParams() });
+  assert.equal(anon2.status, 302); assert.equal(anon2.headers.get('location'), '/login'); assert.equal(await status(mine), 'pending');
   // a wrong tab value is ignored
   assert.equal((await who.asha!.post(`/notifications/${mine}/undo`, { tab: '<x>' })).loc, '/notifications?tab=overdue');
 });

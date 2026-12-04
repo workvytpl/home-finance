@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import multer from 'multer';
+import { checkToken } from './csrf.ts';
 import type { Express, Response } from 'express';
 import type { RequestHandler } from 'express';
 import { inFamily } from './db.ts';
@@ -88,7 +89,7 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
   });
 
   app.post('/add', needLogin, (req, res, next) =>
-    upload(req, res, (err) => (err ? bad(res, '/add', err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 2 MB).' : 'Could not read the upload.') : inFamily(res.locals.me.familyId, next))), // the upload stream drops the request's family, so set it again
+    upload(req, res, (err) => (err ? bad(res, '/add', err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 2 MB).' : 'Could not read the upload.') : checkToken(req, res, () => inFamily(res.locals.me.familyId, next)))), // the upload stream drops the request's family, so set it again
   async (req, res) => {
     const b = req.body;
     const type = String(b.type);
