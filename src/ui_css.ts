@@ -96,6 +96,7 @@ export const ui2css = `
 .ui2 .zone{margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}.ui2 .zone p{margin:0 0 12px;color:var(--text2);font-size:.875rem}
 .ui2 .plain{margin:0 0 16px}
 @media(max-width:380px){.ui2 .bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));gap:4px}.ui2 .wm{font-size:1.2rem}.ui2 .fam{max-width:30vw;padding:4px 8px}.ui2 main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
+@media(max-width:260px){.ui2 .bar{flex-wrap:wrap;justify-content:flex-end}.ui2 .bar .wm,.ui2 .fam{flex:1 0 100%;max-width:none}.ui2 header{position:static}}
 .ui2 .col.wide{max-width:1120px}
 .ui2 .strip{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);margin:0 0 12px;overflow:hidden}
 .ui2 .strip a{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:44px;padding:10px 16px;color:inherit;text-decoration:none}.ui2 .strip a+a{border-left:1px solid var(--border)}.ui2 .strip a:hover{background:#F8FAFC}
