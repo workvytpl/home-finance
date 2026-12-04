@@ -2,6 +2,7 @@
 
 Written 03/12/2026, updated after Phase 5 and at closure.
 
+> V1.1 (account-wise utilization) is a separate incremental enhancement; see `docs/BUDGET_V1_1_HANDOVER.md`. This V1 record is unchanged.
 **Budget Module V1: Development complete. Staging acceptance: Pending. Production approval: Pending.** Nothing has been pushed, merged or deployed. No further Budget module development is planned.
 
 ## 1. Executive summary

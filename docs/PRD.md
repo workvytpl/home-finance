@@ -359,3 +359,16 @@ How leakage is tested (automated, run on every build)
 5. **Wrong-link check.** Try to insert an entry on an account of another family; the database must refuse it.
 6. **Removed member.** After deactivation, every request from them fails.
 7. **Existing money tests.** All current balance, transfer, wallet, investment and loan tests run again inside a family and must still pass unchanged.
+
+## 4E. Account-wise utilization (Budget V1.1, incremental on 4D; build branch `budget-v1-1-build`, not pushed; owner acceptance pending)
+
+An analysis filter on the existing Budget page. The family budget, utilization, remaining, carry, coverage and Home are unchanged. Plan: `docs/BUDGET_V1_1_PLAN.md`; evidence: `docs/BUDGET_V1_1_HANDOVER.md`; checklist: `docs/BUDGET_V1_1_ACCEPTANCE.md`.
+
+| Topic | What it does |
+|---|---|
+| Selector | All accounts (default), My accounts (own wallet plus allowed accounts the person has recorded a counted entry on), Custom. Saved per person per family |
+| Who may analyze | Owner: every account. Member: own wallet and accounts with View access. Add and Add-own-edit never grant analysis. Closed accounts with counted spending are listed as Closed |
+| Category cards | Family figures as before, plus "Selected accounts" amount and percent of the family budget (none for unbudgeted or zero budgets) and a collapsed "By account" list under the chosen area |
+| Summary | Collapsed "Account-wise utilization": per selected account Expenses, Investments, Loan repayments (all three areas) |
+| Drill-down | Each account amount opens Entries filtered by month, account, area and category; Back returns to the same month and area |
+| Not built | Per-account budgets, carry or remaining; new account types; Home changes |

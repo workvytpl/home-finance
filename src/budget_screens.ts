@@ -233,7 +233,7 @@ ${rows.length ? html`<details class="barea"><summary><span>By account <span clas
     res.status(error ? 400 : 200);
     page(res, st.on ? 'Manage budget' : 'Set up budget', html`${error ? banner('bad', error) : ''}
 <form method="post" action="/budgets/settings"><input type="hidden" name="step" value="review"><input type="hidden" name="rev" value="${rev}">
-<section class="sect"><h2>Who sees what</h2><p class="hint2 tight">Everyone in the family sees the budget totals for each category, including spending on accounts they cannot open. They never see who paid, which account, or any entry details.</p></section>
+<section class="sect"><h2>Who sees what</h2><p class="hint2 tight">Everyone in the family sees the budget totals for each category, including spending on accounts they cannot open. They never see who paid or any notes. Account names and amounts appear only for accounts a person can already see (their own wallet and accounts shared with View access).</p></section>
 ${st.on ? html`<p class="hint2">${st.eff === st.cur ? `This is the first budget month, so changes apply to ${label(st.cur)}.` : `Changes apply from ${label(st.eff)}. Earlier months keep what they had.`}</p>`
       : html`<section class="sect"><h2>Start</h2>${field({ id: 'start', label: 'First budget month', help: 'This month includes entries already made in it. Earlier months are not created.' },
         html`<select id="start" name="start"><option value="${st.cur}" ${new Raw(start === st.cur ? 'selected' : '')}>${label(st.cur)} (this month)</option><option value="${addMonths(st.cur, 1)}" ${new Raw(start !== st.cur ? 'selected' : '')}>${label(addMonths(st.cur, 1))} (next month)</option></select>`)}</section>`}

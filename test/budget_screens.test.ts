@@ -60,7 +60,7 @@ test('before setup: the owner is invited to set up, a member sees a neutral mess
   assert.equal((await go('asha', '/budgets/disable', {})).status, 403);
   assert.deepEqual(await counts(), { a: 0, u: 0, p: 0 });
   const set = txt((await go('owner', '/budgets/settings')).text);
-  assert.match(set, /Who sees what/); assert.match(set, /never see who paid, which account/);
+  assert.match(set, /Who sees what/); assert.match(set, /never see who paid or any notes. Account names and amounts appear only for accounts a person can already see/);
   assert.match(set, /First budget month/); assert.match(set, /Rent: monthly amount/); assert.match(set, /Mutual fund: monthly amount/); assert.match(set, /EMI: monthly amount/);
   assert.doesNotMatch(set, /Salary: monthly amount/); // income is not a planning area
   assert.match(set, /Loan repayments/); assert.match(set, /Carry unused money and overspending/);

@@ -404,3 +404,9 @@ How it behaves
 - **Isolation:** `family_id default current_family()`, composite foreign keys, forced RLS policy `family_lock`, `hms_app` has no delete rights on the new tables. The scoping test covers them.
 - **Cancel (migration 016):** `budget_periods.cancelled_at`; a period can be cancelled only while open and not started, once; cancelled periods are ignored by every read and never change. Audit action `cancel` added. Rollback in the migration's comments.
 - **Rollback of 015:** `docs/BUDGET_MODULE_PLAN.md` section 6.
+
+## 10. Budget V1.1: saved account selection (migration 017)
+
+| Change | Detail |
+|---|---|
+| `members.budget_view jsonb` (nullable) | `{"mode":"all"\|"mine"\|"custom","accounts":[account ids]}`. A preference only, never money. A members row is one person in one family, so the choice is per person per family and is covered by the existing members row-level security. Every saved id is re-checked against current permissions on every page load. Rollback: `alter table members drop column budget_view;` |
