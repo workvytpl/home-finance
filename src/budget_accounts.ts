@@ -82,6 +82,11 @@ export async function loadSaved(pool: Db, memberId: string): Promise<Saved | nul
   return parseSaved((await pool.query('select budget_view v from members where id = $1', [memberId])).rows[0]?.v);
 }
 
+/** Forgets the saved choice: the page goes back to the default, All accounts. */
+export async function clearSelection(pool: Db, actor: Actor): Promise<void> {
+  await pool.query('update members set budget_view = null where id = $1', [actor.memberId]);
+}
+
 /** Saves the person's own choice. Every id must be one they may analyze now; nothing else is stored. */
 export async function saveSelection(pool: Db, actor: Actor, input: { mode: string; ids: string[] }, allowed: Choice[]): Promise<void> {
   const ok = new Set(allowed.map((a) => a.id));

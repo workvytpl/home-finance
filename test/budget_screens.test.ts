@@ -104,7 +104,7 @@ test('the Budget page: figures, coverage, over budget, no percentage at zero, no
     assert.match(t, /200% covered/); assert.match(t, /₹17,999\.50 more than needed \(100%\)/); // 36,000 against 18,000.50
     assert.match(t, /Rent ₹7,000\.00 of ₹10,000\.00 Left ₹3,000\.00 · 70% used/);
     assert.match(t, /Fuel ₹10\.00 of ₹0\.00 Over by ₹10\.00/); // a zero budget with spending: over, and no percent
-    assert.match(t, /Over by ₹10\.00 Rent/); // no percentage shown for Fuel
+    assert.match(t, /Over by ₹10\.00 (?:Selected accounts [^%]{0,400}?)?Rent/); // no percentage shown for Fuel (V1.1: a person who may analyze accounts also sees the selected-accounts line under the row, never a percentage of the zero budget)
     assert.match(t, /Utilities ₹250\.00 Not budgeted/); assert.match(t, /Includes ₹255\.00 in categories without a budget/);
     assert.match(t, /Monthly amounts ₹18,000\.50/); assert.match(t, /Spent or put in \(all\) ₹7,265\.00/);
     assert.match(t, /Left ₹10,735\.50/);
