@@ -1,6 +1,6 @@
 # Separate UI framework improvement: shared header overflows at very narrow widths
 
-Status: **open, not started. Not part of the Budget module.** Recorded for the shared shell (`src/views.ts`, `src/ui_css.ts`).
+Status: **fixed on branch `header-overflow-fix` (CSS only, awaiting review). Not part of the Budget module.** Recorded for the shared shell (`src/views.ts`, `src/ui_css.ts`).
 
 | Item | Detail |
 |---|---|

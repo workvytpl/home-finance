@@ -164,5 +164,9 @@ export const ui2css = `
 .ui2 details.barea{border-top:1px solid var(--border);padding:0}.ui2 details.barea>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;cursor:pointer;list-style:none;font-weight:600;color:var(--navy)}
 .ui2 details.barea>summary::-webkit-details-marker{display:none}.ui2 details.barea>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);flex:none;margin-right:4px}.ui2 details.barea[open]>summary::after{transform:rotate(-135deg)}
 .ui2 details.barea .sub{font-weight:400;font-size:.8125rem;color:var(--text2)}.ui2 .bcat+.bcat{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}.ui2 .hint2.tight{margin-top:0}
+/* Very narrow screens (phone at 200% zoom): nothing may be wider than the screen. Kept last so it wins. */
+.ui2 .bell{width:44px}.ui2 .btn.btn{max-width:100%}.ui2 .num{max-width:100%}.ui2 .actions{flex-wrap:wrap}.ui2 .actions>*{flex:1 1 auto}.ui2 .bkv{grid-template-columns:repeat(auto-fit,minmax(min(7.5rem,100%),1fr))}
+.ui2 .donut svg{max-width:100%;height:auto}
+@media(max-width:260px){.ui2 .strip{grid-template-columns:1fr}.ui2 .strip a+a{border-left:0;border-top:1px solid var(--border)}}
 @media(prefers-reduced-motion:reduce){.ui2 *{transition:none!important;animation:none!important}}
 `;
