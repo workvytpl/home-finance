@@ -1,6 +1,6 @@
 import type { Db } from './db.ts';
-import { addMonths, UserError } from './ledger.ts';
-import type { Actor } from './ledger.ts';
+import { addMonths, canSee, myAccounts, UserError } from './ledger.ts';
+import type { Actor, Role } from './ledger.ts';
 import { MAX_PAISE } from './money.ts';
 import { today } from './people.ts';
 
@@ -57,6 +57,14 @@ export type BudgetMonth =
   | { state: 'off'; month: string }
   | { state: 'on'; month: string; areas: AreaView[]; totals: Totals; target: number };
 
+/**
+ * The one rule for what the budget counts (aliases: t = transactions, l = loans joined on t.loan_id): non-voided expenses, investment put-ins and
+ * repayments of loans taken. Budget V1, the per-account analysis and the Entries drill-down all use this same text.
+ */
+export const COUNTED = `t.voided_at is null and (t.type = 'expense' or (t.type = 'investment' and t.subtype = 'put_in') or (t.type = 'loan' and t.subtype = 'repayment' and l.direction = 'taken'))`;
+/** The budget category an entry counts under: its own, or for a loan repayment the loan's category. */
+export const CAT_EXPR = `case t.type when 'loan' then l.category_id else t.category_id end`;
+
 const ym = (d: string) => d.slice(0, 7);
 const sum = (xs: number[]) => xs.reduce((s, x) => safe(s + x), 0);
 const totals = (lines: Line[], unb: Unbudgeted[]): Totals => {
@@ -86,10 +94,9 @@ export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth>
   const cats = new Map((await pool.query(`select id, name, icon, type from categories where type in ('expense', 'investment', 'loan')`)).rows.map((c) => [c.id, c]));
   const actual = new Map<string, number>(); // "month|area|category" -> paise
   for (const r of (await pool.query(
-    `select to_char(t.txn_date, 'YYYY-MM') m, t.type area, case t.type when 'loan' then l.category_id else t.category_id end cat, sum(t.amount_paise)::text s
+    `select to_char(t.txn_date, 'YYYY-MM') m, t.type area, ${CAT_EXPR} cat, sum(t.amount_paise)::text s
        from transactions t left join loans l on l.id = t.loan_id
-      where t.voided_at is null and t.txn_date >= $1 and t.txn_date < $2
-        and (t.type = 'expense' or (t.type = 'investment' and t.subtype = 'put_in') or (t.type = 'loan' and t.subtype = 'repayment' and l.direction = 'taken'))
+      where ${COUNTED} and t.txn_date >= $1 and t.txn_date < $2
       group by 1, 2, 3`, [`${first}-01`, `${addMonths(month, 1)}-01`])).rows)
     actual.set(`${r.m}|${r.area}|${r.cat ?? ''}`, safe(Number(r.s)));
 

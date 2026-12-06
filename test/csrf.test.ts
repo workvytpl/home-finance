@@ -72,7 +72,7 @@ test('missing, wrong, foreign-session token and foreign Origin/Referer are all r
 test('sample of every module: no token means 403 (and the session stays)', async () => {
   const a = await signUp('a', 'Alpha');
   const routes = ['/add', '/entries/1/void', '/loans', '/loans/1/status', '/investments', '/investments/1/value', '/wallets/count', '/wallets/1/allowance',
-    '/reminders', '/reminders/1/status', '/notifications/1/read', '/budgets/settings', '/budgets/disable', '/families/switch', '/families/rename', '/families/leave',
+    '/reminders', '/reminders/1/status', '/notifications/1/read', '/budgets/settings', '/budgets/disable', '/budgets/accounts', '/families/switch', '/families/rename', '/families/leave',
     '/profile', '/members/invite', '/accounts', '/categories', '/logout', '/family'];
   for (const p of routes) assert.equal((await post(p, {}, a)).status, 403, p);
   assert.equal((await realFetch(base + '/', { headers: { cookie: a } })).status, 200); // still signed in: logout did not run

@@ -88,3 +88,7 @@ On the restored copy: start the new code (015 and 016 apply), run `docs/BUDGET_R
 | Data itself damaged (rare) | Restore the pre-deploy backup into the database, then redeploy the matching code. | Everything entered after the backup is lost |
 
 `docs/BUDGET_ROLLBACK.sql` was tested on a throw-away PostgreSQL 17: migrate, add budget rows, run the script (tables and column gone), migrate again (tables and column back). It was not run on staging or production.
+
+## V1.1 addendum: migration 017 (account selection)
+
+V1.1 is a separate incremental release (`docs/BUDGET_V1_1_HANDOVER.md`). It adds migration `017_budget_view.sql` (one nullable column on `members`; no existing row changes). Same gates as above: backup (G1), restore test (G2) and rollback rehearsal (G3) before any deploy; production only with explicit owner approval. Rollback of the column: `alter table members drop column budget_view;` (the V1.1 code must be rolled back first or the Budget page will fail to read it).

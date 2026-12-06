@@ -13,6 +13,7 @@ import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
 import { INV_MINE, LOAN_MINE } from './ledger.ts';
 import { budgetLine, entryBudgetHtml } from './budget_screens.ts';
+import { CAT_EXPR, COUNTED } from './budgets.ts';
 import { banner, catIcon, empty, field, group, html, icon, Raw, seg } from './views.ts';
 import type { Ui2 } from './views.ts';
 
@@ -145,24 +146,36 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
     const accs = await myAccounts(pool, me);
     const role = new Map(accs.map((a) => [a.id, a.role]));
     const account = role.has(String(req.query.account)) ? String(req.query.account) : null;
+    // Drill-down from the Budget page: only entries the budget counts, for one area (or all) and optionally one category. Same rule text as the budget itself.
+    const bq = String(req.query.budget ?? '');
+    const budget = bq === 'all' || bq === 'expense' || bq === 'investment' || bq === 'loan' ? bq : null;
+    const cq = String(req.query.category ?? '');
+    const bcat = budget && (cq === 'none' || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cq)) ? cq : null;
+    const bcatName = bcat && bcat !== 'none' ? (await pool.query('select name from categories where id = $1', [bcat])).rows[0]?.name ?? null : null;
     const rows = (await pool.query(
       `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who, (select name from investments where id = t.investment_id) inv, (select counterparty from loans where id = t.loan_id) loan, t.subtype, t.receipt_path is not null has_receipt,
               (select json_agg(json_build_object('id', e.account_id, 'name', a.name, 'amt', e.amount_paise) order by e.amount_paise)
                  from ledger_entries e join accounts a on a.id = e.account_id where e.transaction_id = t.id) lines
-         from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id
+         from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id left join loans l on l.id = t.loan_id
         where to_char(t.txn_date, 'YYYY-MM') = $1 and ($2 or t.voided_at is null)
+          and ($5::text is null or (${COUNTED} and ($5 = 'all' or t.type = $5)))
+          and ($6::text is null or ($6 = 'none' and (${CAT_EXPR}) is null) or (${CAT_EXPR})::text = $6)
           and ($2 or t.created_by = $3 or exists (select 1 from ledger_entries e join accounts a on a.id = e.account_id
                  left join account_access ac on ac.account_id = a.id and ac.member_id = $3
                 where e.transaction_id = t.id and (a.member_id = $3 or ac.role = 'view')))
           and ($4::uuid is null or exists (select 1 from ledger_entries e where e.transaction_id = t.id and e.account_id = $4))
-        order by t.txn_date desc, t.created_at desc limit 300`,
-      [month, me.isAdmin, me.memberId, account],
+        order by t.txn_date desc, t.created_at desc limit 301`,
+      [month, me.isAdmin, me.memberId, account, budget, bcat],
     )).rows;
+    const more = rows.length > 300; // never let a long list quietly disagree with a budget figure
+    if (more) rows.length = 300;
     const canVoid = (r: (typeof rows)[number]) =>
       !r.voided_at && (me.isAdmin || (r.created_by === me.memberId && r.lines.every((l: { id: string }) => ['own', 'add_own_edit'].includes(role.get(l.id) ?? ''))));
     const canAddAny = accs.some((a) => a.status === 'active' && canAdd(a.role));
-    page(res, 'Entries', html`<form class="filters" method="get" action="/entries">
-<div class="f"><label class="sr" for="fm">Month</label><input id="fm" type="month" name="month" value="${month}" onchange="this.form.submit()"></div>
+    const AREA = { all: 'All areas', expense: 'Expenses', investment: 'Investments', loan: 'Loan repayments' } as const;
+    const backUi: Ui2 = budget ? { back: { href: `/budgets?month=${month}${budget === 'all' ? '' : `&area=${budget}`}`, label: 'Budget' } } : { action: { href: '/add', label: 'Add entry' } };
+    page(res, 'Entries', html`${budget ? html`<p class="hint2">Showing entries the budget counts: ${AREA[budget]}${bcat ? ` · ${bcat === 'none' ? 'no category' : bcatName ?? 'category'}` : ''}. <a href="/entries?month=${month}${account ? `&account=${account}` : ''}">Show all entries</a></p>` : ''}<form class="filters" method="get" action="/entries">
+${budget ? html`<input type="hidden" name="budget" value="${budget}">` : ''}${bcat ? html`<input type="hidden" name="category" value="${bcat}">` : ''}<div class="f"><label class="sr" for="fm">Month</label><input id="fm" type="month" name="month" value="${month}" onchange="this.form.submit()"></div>
 <div class="f"><label class="sr" for="fa">Account</label><select id="fa" name="account" onchange="this.form.submit()"><option value="">All accounts</option>${accs.filter((a) => canSee(a.role)).map((a) => html`<option value="${a.id}" ${sel(a.id === account)}>${a.name}</option>`)}</select></div><noscript><button class="btn sec">Show</button></noscript></form>
 ${rows.length ? group(rows.map((r) => {
       const L = r.lines as { name: string; amt: number }[];
@@ -174,7 +187,7 @@ ${rows.length ? group(rows.map((r) => {
 <div class="t2">${formatDate(r.d)} · ${where}${r.type === 'expense' ? ` · ${r.who}` : ''}${r.note ? ` · ${r.note}` : ''}</div>
 ${r.voided_at || r.has_receipt || canVoid(r) ? html`<div class="eacts">${r.voided_at ? html`<span class="tag sm g">Voided</span>` : ''}${r.has_receipt ? html`<a class="btn sec sm" href="/receipts/${r.id}" target="_blank">${icon('paperclip')}Receipt</a>` : ''}
 ${canVoid(r) ? html`<form class="inline" method="post" action="/entries/${r.id}/void" onsubmit="return confirm('Void this entry? It will stop counting in balances.')"><input type="hidden" name="month" value="${month}"><button class="btn danger sm">${icon('ban')}Void entry</button></form>` : ''}</div>` : ''}</div>`;
-    })) : account ? empty('No entries match this filter', 'Try another month or account.') : empty('No entries this month.', undefined, canAddAny ? { href: '/add', label: 'Add entry' } : undefined)}`, { action: { href: '/add', label: 'Add entry' } });
+    })) : account || budget ? empty('No entries match this filter', 'Try another month or account.') : empty('No entries this month.', undefined, canAddAny ? { href: '/add', label: 'Add entry' } : undefined)}${more ? html`<p class="hint2">Showing the latest 300 entries. Choose an account or a shorter list to see the rest.</p>` : ''}`, backUi);
   });
 
   app.post('/entries/:id/void', needLogin, async (req, res) => {
