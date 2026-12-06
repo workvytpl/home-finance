@@ -317,3 +317,9 @@ test('AC01/AC21: for every month, category and area, the family figure equals th
   assert.equal((await part('2090-11', ids)), total.totals.totalActual);
   assert.match(t, /Spent or put in \(all\) ₹[\d,]+\.\d\d/);
 });
+
+test('H2: the shared stylesheet keeps keyboard focus clear of the sticky bottom navigation (scroll padding at least the bar height)', async () => {
+  const w = await world(); const html = (await w.go('owner', '/budgets')).html;
+  const px = Number(/html\{scroll-padding-bottom:calc\((\d+)px \+ env\(safe-area-inset-bottom\)\)\}/.exec(html)?.[1]);
+  assert.ok(px >= 57 + 8, `scroll padding ${px}px`); // the bar is 57px tall; the real focus check is in docs/screenshots-budget-v1-1-hardening/checks.mjs
+});
