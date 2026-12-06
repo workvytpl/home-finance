@@ -248,16 +248,17 @@ test('AB-11/AC08-AC10: forged accounts, categories and filters expose nothing th
 });
 
 // A filter the page cannot honour (an account the viewer has no access to, a bad budget area, a bad category) is silently dropped by the Entries page, which then lists
-// everything the viewer may see. The owner asked that invalid filters never broaden the result. Recorded as a defect awaiting approval (BUDGET_V1_1_HANDOVER.md, defect H1);
-// marked todo so the suite stays green and the gap stays visible. Remove `todo` when the fix is approved and made.
-test('AB-11: an invalid or unauthorized filter returns no entries instead of widening to the viewer\'s whole list', { todo: 'defect H1: awaiting owner approval to change src/entries.ts' }, async () => {
+// everything the viewer may see. The owner asked that invalid filters never broaden the result: defect H1, fixed in src/entries.ts with the owner's approval.
+test('AB-11: an invalid or unauthorized filter returns no entries instead of widening to the viewer\'s whole list', async () => {
   const w = await world(); const M = '2090-10';
   await w.spend(w.acc.HDFC!, 'Groceries', 4000, '2090-10-03', 'hdfc-note'); await w.spend(w.acc.SBI!, 'Groceries', 7777, '2090-10-04');
   const q = (who: string, p: string) => w.go(who, `/entries?month=${M}&${p}`);
   for (const p of [`account=${w.acc.SBI}&budget=all`, `account=${w.acc.OTHER}&budget=expense`, `account=nope&budget=all`, `budget=zzz`, `budget=expense&category=%27%20or%201=1`]) {
     const r = await q('asha', p); assert.ok(!r.html.includes('hdfc-note'), `asha ${p} widened to her whole list`);
   }
-  const o = await q('owner', `budget=zzz`); assert.ok(!o.html.includes('hdfc-note'), 'owner: a bad area widened');
+  const o = await q('owner', `budget=zzz`); assert.ok(!o.html.includes('hdfc-note'), 'owner: a bad area widened'); assert.match(o.text, /No entries match this filter/);
+  const ok = await q('asha', `account=${w.acc.HDFC}&budget=expense`); assert.ok(ok.html.includes('hdfc-note')); // a valid filter still works
+  const plain = await q('owner', `account=&budget=`); assert.ok(plain.html.includes('hdfc-note')); // empty values (the Entries form with All accounts) are no filter
 });
 
 test('AC23: a disabled or scheduled budget keeps saved account choices, shows no account figures, and the choice returns when the budget is on again', async () => {

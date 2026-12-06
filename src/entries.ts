@@ -151,8 +151,10 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
     const budget = bq === 'all' || bq === 'expense' || bq === 'investment' || bq === 'loan' ? bq : null;
     const cq = String(req.query.category ?? '');
     const bcat = budget && (cq === 'none' || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cq)) ? cq : null;
+    // A filter that was asked for but cannot be honoured (no access to that account, unknown budget area or category) returns nothing, never the viewer's whole list.
+    const badFilter = (!!req.query.account && !account) || (!!bq && !budget) || (!!budget && !!cq && !bcat);
     const bcatName = bcat && bcat !== 'none' ? (await pool.query('select name from categories where id = $1', [bcat])).rows[0]?.name ?? null : null;
-    const rows = (await pool.query(
+    const rows = badFilter ? [] : (await pool.query(
       `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who, (select name from investments where id = t.investment_id) inv, (select counterparty from loans where id = t.loan_id) loan, t.subtype, t.receipt_path is not null has_receipt,
               (select json_agg(json_build_object('id', e.account_id, 'name', a.name, 'amt', e.amount_paise) order by e.amount_paise)
                  from ledger_entries e join accounts a on a.id = e.account_id where e.transaction_id = t.id) lines
@@ -187,7 +189,7 @@ ${rows.length ? group(rows.map((r) => {
 <div class="t2">${formatDate(r.d)} · ${where}${r.type === 'expense' ? ` · ${r.who}` : ''}${r.note ? ` · ${r.note}` : ''}</div>
 ${r.voided_at || r.has_receipt || canVoid(r) ? html`<div class="eacts">${r.voided_at ? html`<span class="tag sm g">Voided</span>` : ''}${r.has_receipt ? html`<a class="btn sec sm" href="/receipts/${r.id}" target="_blank">${icon('paperclip')}Receipt</a>` : ''}
 ${canVoid(r) ? html`<form class="inline" method="post" action="/entries/${r.id}/void" onsubmit="return confirm('Void this entry? It will stop counting in balances.')"><input type="hidden" name="month" value="${month}"><button class="btn danger sm">${icon('ban')}Void entry</button></form>` : ''}</div>` : ''}</div>`;
-    })) : account || budget ? empty('No entries match this filter', 'Try another month or account.') : empty('No entries this month.', undefined, canAddAny ? { href: '/add', label: 'Add entry' } : undefined)}${more ? html`<p class="hint2">Showing the latest 300 entries. Choose an account or a shorter list to see the rest.</p>` : ''}`, backUi);
+    })) : account || budget || badFilter ? empty('No entries match this filter', 'Try another month or account.') : empty('No entries this month.', undefined, canAddAny ? { href: '/add', label: 'Add entry' } : undefined)}${more ? html`<p class="hint2">Showing the latest 300 entries. Choose an account or a shorter list to see the rest.</p>` : ''}`, backUi);
   });
 
   app.post('/entries/:id/void', needLogin, async (req, res) => {
