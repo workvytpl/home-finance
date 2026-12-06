@@ -99,7 +99,7 @@ const css = `
 .wm{font-weight:800;letter-spacing:-.5px;font-size:1.4rem}
 header{background:#fff;border-bottom:3px solid #6BBF59;position:sticky;top:0;z-index:5}.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem}.bar .wm{flex:1 0 auto;white-space:nowrap}.fam{min-width:0;flex:0 1 auto;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;font-weight:600;color:#0B2A55;background:#ECF8E9;border-radius:999px;padding:.25rem .7rem}
 .shell{flex:1;display:flex;align-items:stretch}
-.tabs{position:sticky;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}.tabs{position:sticky;bottom:0;z-index:5;display:flex;background:#fff;border-top:1px solid #E5E7EB;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:#6B7280;font-size:.7rem;font-weight:500;text-decoration:none;border-top:3px solid transparent}
 .tabs a svg{width:24px;height:24px}.tabs a.on{color:#0B2A55;font-weight:700;border-top-color:#6BBF59;background:#ECF8E9}
 .donut{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
