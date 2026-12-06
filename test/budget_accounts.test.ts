@@ -117,7 +117,7 @@ test('AT-04/05/08/09/10/11/24/26: account rows add up to the family figures, usi
   assert.equal(per('OLD', 'expense', cat.Rent!), R(500)); // a closed account with spending is included
 });
 
-test('AT-04/06/07: the spec example. HDFC and SBI selected: 6,000 of 15,000 is 40%, the family figures and the 3,000 remaining do not move', async () => {
+test('AT-04/06/07: the spec example. HDFC and SBI selected: 6,000 of 12,000 family used is 50%, the family figures and the 3,000 remaining do not move', async () => {
   const before = await family();
   const g = before.areas.find((a) => a.area === 'expense')!.lines.find((l) => l.name === 'Groceries')!;
   assert.deepEqual([g.effective, g.actual, g.remaining, g.pctBp], [R(15000), R(12000), R(3000), 8000]);
