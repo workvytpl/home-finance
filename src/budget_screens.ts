@@ -26,7 +26,7 @@ const CARRY_NAME: Record<Carry, string> = { reset: 'Start fresh each month', unu
 const pct = (bp: number) => `${Math.round(bp / 10) / 10}%`;
 const left = (r: number) => (r >= 0 ? `Left ${formatPaise(r)}` : `Over by ${formatPaise(-r)}`);
 /** Bar: purely visual and capped at full; the words next to it carry the meaning. */
-const bar = (bp: number | null, cls = '') => bp === null ? '' : html`<div class="pbar ${bp > 10000 ? 'over' : ''} ${cls}" role="img" aria-label="${pct(bp)} used"><i style="width:${Math.min(100, bp / 100)}%"></i></div>`;
+const bar = (bp: number | null, cls = '', what = 'used') => bp === null ? '' : html`<div class="pbar ${bp > 10000 ? 'over' : ''} ${cls}" role="img" aria-label="${pct(bp)} ${what}"><i style="width:${Math.min(100, bp / 100)}%"></i></div>`;
 
 const heroHtml = (cov: Coverage) => cov.kind === 'none'
   ? html`<section class="sect hero"><small>Monthly budget coverage</small><b class="big">No budget allocated</b><p class="hint2">Income is compared with the budget once at least one category has an amount.</p></section>`
@@ -118,8 +118,8 @@ export function registerBudgets(app: Express, { pool, page, flash, needLogin, ne
     const hero = heroHtml(cov);
     const kv = (k: string, v: string, cls = '') => html`<div class="kv"><span>${k}</span><b class="num ${cls}">${v}</b></div>`;
     const areaBlock = (a: (typeof m.areas)[number]) => html`<h2>${AREA_NAME[a.area]}</h2><p class="hint2 tight">${AREA_NOTE[a.area]}</p>
-${a.lines.length || a.unbudgeted.length ? group([...a.lines.map((l) => html`<div class="bwrap">${lineRow(l)}${an ? acctBlock(an, a.area, l.categoryId, l.effective, month, area) : ''}</div>`),
-      ...a.unbudgeted.map((u) => html`<div class="bwrap"><div class="lrow"><div class="top"><span class="t1">${u.name}</span><span class="num">${formatPaise(u.actual)}</span></div><div class="t2">${chip('Not budgeted', 'g')} Counted in the totals</div></div>${an ? acctBlock(an, a.area, u.categoryId, null, month, area) : ''}</div>`),
+${a.lines.length || a.unbudgeted.length ? group([...a.lines.map((l) => html`<div class="bwrap">${lineRow(l)}${an ? acctBlock(an, a.area, l.categoryId, l.effective, l.actual, month, area) : ''}</div>`),
+      ...a.unbudgeted.map((u) => html`<div class="bwrap"><div class="lrow"><div class="top"><span class="t1">${u.name}</span><span class="num">${formatPaise(u.actual)}</span></div><div class="t2">${chip('Not budgeted', 'g')} Counted in the totals</div></div>${an ? acctBlock(an, a.area, u.categoryId, null, u.actual, month, area) : ''}</div>`),
       html`<div class="kv"><span>${AREA_NAME[a.area]} total</span><b class="num">${formatPaise(a.totals.totalActual)} of ${formatPaise(a.totals.effective)}</b></div>`])
       : html`<p class="muted plain">Nothing budgeted here yet.</p>`}`;
     const area: Area = (AREAS as readonly string[]).includes(String(req.query.area)) ? String(req.query.area) as Area : 'expense';
@@ -135,7 +135,7 @@ ${m.areas.map((a) => html`<section id="area-${a.area}">${areaBlock(a)}</section>
 
   // ---------- V1.1: account-wise analysis ----------
   const analysis = async (me: { memberId: string; isAdmin: boolean }, month: string) => {
-    const allowed = await analyzable(pool, me);
+    const allowed = await analyzable(pool, me, month);
     if (!allowed.length) return null;
     const saved = await loadSaved(pool, me.memberId);
     const sel = resolveSelection(saved, allowed, saved?.mode === 'mine' ? await myOwn(pool, me, allowed) : new Set<string>());
@@ -184,13 +184,14 @@ ${ids.length ? group([...an.allowed.filter((a) => per.has(a.id)).map((a) => {
   };
 
   /** Under a category: what the selected accounts paid, kept apart from the family figures above it. */
-  const acctBlock = (an: An, area: Area, cid: string | null, effective: number | null, month: string, activeArea: Area) => {
+  const acctBlock = (an: An, area: Area, cid: string | null, effective: number | null, familyUsed: number, month: string, activeArea: Area) => {
     if (!an.sel.ids.length || area !== activeArea) return ''; // account detail only under the chosen area; the summary above covers all three
     const rows = an.uses.filter((u) => u.area === area && u.categoryId === cid && u.paise !== 0);
     const total = rows.reduce((s, u) => s + u.paise, 0);
-    const p = effective !== null ? pctBp(total, effective) : null;
-    const note = effective === null ? 'Not budgeted, so no percentage' : effective <= 0 ? 'No percentage: the family budget is zero' : `${pct(p!)} of the family budget`;
-    return html`<div class="bsel"><div class="sline"><span>Selected accounts</span><b>${formatPaise(total)}</b></div><div class="sline"><span>${total === 0 ? 'Nothing from the selected accounts' : note}</span></div>${total === 0 ? '' : bar(p, 'sel')}
+    // Contribution = what the selected accounts paid ÷ what the whole family paid in this category (spec: 6,000 of 12,000 = 50%). Zero budgets keep showing no percentage (V1 rule).
+    const p = effective !== null && effective > 0 ? pctBp(total, familyUsed) : null;
+    const note = effective === null ? 'Not budgeted, so no percentage' : effective <= 0 ? 'No percentage: the family budget is zero' : p === null ? 'No percentage: the family has nothing counted here' : `${pct(p)} of the family's spending in this category`;
+    return html`<div class="bsel"><div class="sline"><span>Selected accounts</span><b>${formatPaise(total)}</b></div><div class="sline"><span>${total === 0 ? 'Nothing from the selected accounts' : note}</span></div>${total === 0 ? '' : bar(p, 'sel', 'of family spending')}
 ${rows.length ? html`<details class="barea"><summary><span>By account <span class="sub">(${rows.length})</span></span></summary>${group([...rows.sort((a, b) => b.paise - a.paise).map((u) => html`<a class="lrow" href="${entriesHref(month, u.accountId, area, cid)}"><div class="top"><span class="t1">${an.byId.get(u.accountId)!.name}</span><span class="num">${formatPaise(u.paise)}</span></div><div class="t2">View entries</div></a>`),
       html`<div class="kv"><span>Total selected</span><b class="num">${formatPaise(total)}</b></div>`])}</details>` : ''}</div>`;
   };
@@ -204,7 +205,7 @@ ${rows.length ? html`<details class="barea"><summary><span>By account <span clas
       const op = String(req.body.op ?? '');
       if (op === 'clear') { await clearSelection(pool, me); flash(res, 'ok', 'Selection cleared. Showing All accounts.'); }
       else {
-        await saveSelection(pool, me, { mode: op === 'all' ? 'all' : String(req.body.mode ?? ''), ids }, await analyzable(pool, me));
+        await saveSelection(pool, me, { mode: op === 'all' ? 'all' : String(req.body.mode ?? ''), ids }, await analyzable(pool, me, month));
         flash(res, 'ok', 'Account selection saved.');
       }
     } catch (e) {

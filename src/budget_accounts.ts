@@ -33,16 +33,18 @@ export const MAX_PICK = 200;
 
 /**
  * Accounts this person may analyze: the owner every account; a member their own wallet and accounts they have View on.
- * Add / add-own-edit access is for entering entries and does not allow analysis. A closed account is offered only if it has counted spending.
+ * Add / add-own-edit access is for entering entries and does not allow analysis. A closed account is offered only if it has counted spending in the given month (any month when none is given).
  */
-export async function analyzable(pool: Db, actor: Actor): Promise<Choice[]> {
+export async function analyzable(pool: Db, actor: Actor, month?: string): Promise<Choice[]> {
+  if (month !== undefined && !MONTH.test(month)) throw new UserError('Enter a valid month.');
   const seen = (await myAccounts(pool, actor)).filter((a) => canSee(a.role as Role));
   const closed = seen.filter((a) => a.status !== 'active').map((a) => a.id);
   const used = new Set<string>();
   if (closed.length)
     for (const r of (await pool.query(
       `select distinct e.account_id id from transactions t left join loans l on l.id = t.loan_id join ledger_entries e on e.transaction_id = t.id
-        where ${COUNTED} and e.account_id = any($1::uuid[])`, [closed])).rows) used.add(r.id);
+        where ${COUNTED} and e.account_id = any($1::uuid[]) and ($2::date is null or (t.txn_date >= $2::date and t.txn_date < $3::date))`,
+      [closed, month ? `${month}-01` : null, month ? `${addMonths(month, 1)}-01` : null])).rows) used.add(r.id);
   return seen.filter((a) => a.status === 'active' || used.has(a.id)).map((a) => ({ id: a.id, name: a.name, kind: a.kind, closed: a.status !== 'active' }));
 }
 

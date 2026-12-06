@@ -368,7 +368,7 @@ An analysis filter on the existing Budget page. The family budget, utilization, 
 |---|---|
 | Selector | All accounts (default), My accounts (own wallet plus allowed accounts the person has recorded a counted entry on), Custom. Saved per person per family |
 | Who may analyze | Owner: every account. Member: own wallet and accounts with View access. Add and Add-own-edit never grant analysis. Closed accounts with counted spending are listed as Closed |
-| Category cards | Family figures as before, plus "Selected accounts" amount and percent of the family budget (none for unbudgeted or zero budgets) and a collapsed "By account" list under the chosen area |
+| Category cards | Family figures as before, plus "Selected accounts" amount and its share of the family's spending in the category (selected used ÷ family used; none for unbudgeted or zero budgets) and a collapsed "By account" list under the chosen area |
 | Summary | Collapsed "Account-wise utilization": per selected account Expenses, Investments, Loan repayments (all three areas) |
 | Drill-down | Each account amount opens Entries filtered by month, account, area and category; Back returns to the same month and area |
 | Not built | Per-account budgets, carry or remaining; new account types; Home changes |

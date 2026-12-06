@@ -54,7 +54,7 @@ Migration 017: `alter table members add column budget_view jsonb;`. Nullable, no
 
 ## 7. Calculation method
 
-Selected utilization = sum of the selected, allowed accounts' rows. Percent = `pctBp(selected, effective family budget)`, shown only when the budget is above zero. Remaining, family utilization and carry come only from `budgetMonth`. Integer paise only.
+Selected utilization = sum of the selected, allowed accounts' rows. Percent (follow-up change, spec section on category rules) = `pctBp(selected used, family used)`, the selected accounts' share of the family's spending in that category (6,000 of 12,000 = 50%). Shown only for budgeted categories with a budget above zero and family spending above zero; unbudgeted and zero-budget categories still show no percentage (kept so the V1 zero-budget assertion is not weakened). The earlier version divided by the family budget (6,000 of 15,000 = 40%), which did not match the spec example. Remaining, family utilization and carry come only from `budgetMonth`. Integer paise only.
 
 ## 8. Permission enforcement (server side)
 
@@ -87,7 +87,7 @@ No eligible accounts, no selection, zero spending, closed accounts, revoked acce
 | Full suite | **234 tests, 234 pass, 0 fail, 0 skipped** (log: `docs/screenshots-budget-v1-1/final/test-run-final.log`). V1 baseline before work: 221 of 221 |
 | Typecheck | clean |
 | Security and family isolation | automated: foreign-family account refused, other-family login sees nothing, no secret names or ids in HTML for member and Add-only member |
-| Performance | automated query-count check only: the number of queries does not change with 12 more accounts; at most 4 queries for the new work. **No timing test on a large dataset was run** |
+| Performance | query-count check (at most 4 queries, unchanged by 12 more accounts) plus the follow-up timing test, section 24 |
 
 ## 17. Responsive and accessibility
 
@@ -105,7 +105,7 @@ B (7 widths: 320, 360, 390, 414, 768, 1024, 1280; 16 states): no horizontal over
 4. The category "By account" list shows only accounts with spending; zero-spending accounts appear in the summary with ₹0.
 5. Summary is cards at every width (no desktop table).
 6. No CSRF token on the new preference save (app-wide gap, `docs/SECURITY_TASK_CSRF.md`).
-7. Only a query-count performance test; no timing test.
+7. ~~Only a query-count performance test; no timing test.~~ Timing test added, section 24.
 
 ## 20. Outstanding
 
@@ -122,3 +122,33 @@ Roll the V1.1 code back first, then `alter table members drop column budget_view
 ## 23. Owner approval checklist
 
 See `docs/BUDGET_V1_1_ACCEPTANCE.md` (AT-40 and the manual items).
+
+## 24. Follow-up changes (branch `budget-v1-1-followup`, from `45f4b5c`; local only, not pushed)
+
+Full suite after these changes: **237 of 237 pass** (234 + 3 new), typecheck clean. Log: `docs/screenshots-budget-v1-1/final/test-run-followup.log`. Run in a throwaway Postgres 17 and Node 24 container, never against live data. No migration, dependency or schema change. No existing assertion weakened; six expected values changed to the spec's definition (list below).
+
+| # | Change | Where | Evidence |
+|---|---|---|---|
+| 1 | Contribution percentage = selected used / family used. Wording now "N% of the family's spending in this category"; the bar's accessible label says "of family spending" | `src/budget_screens.ts` (`acctBlock`, `bar`) | `test/budget_accounts.test.ts`: the 4000 bp assertion is now 5000 (6,000 of 12,000). Changed expected values: 80% to 100%, 40% to 50%, 50% to 100% (investment), 75% to 100% (loan), 26.7% to 33.3% (Asha, 4,000 of 12,000), all with the new wording |
+| 2 | A closed account is offered only if it has counted spending in the selected month (all-time only when no month is passed). Used by the page and by saving a selection | `analyzable(pool, actor, month?)` in `src/budget_accounts.ts` | new test "closed accounts follow the selected month". A saved choice naming an account that is not eligible in the viewed month is dropped for that view only; it is not rewritten, so it returns in a month where the account has spending |
+| 3 | Read-only reconciliation: `scripts/budget_reconcile.sql` returns four counts, all of which must be 0 (counted entries without a ledger line, their paise, with several lines, with a wrong amount) | new script, new test | `test/budget_v1_1_checks.test.ts`: legacy-shaped synthetic data (2016 to 2021 dates, closed account, uncategorized loan, voided, take-out, loan given) gives 0/0/0/0. To prove it can fail, a deliberate line-less 40.00 expense is inserted (commit-time check switched off for that row only) and the script reports 1 and 4,000 paise, then the row is removed. **Not run on real staging or production data. Run it there before release** |
+| 4 | Timing on a large synthetic month | same test file | below |
+
+### Timing (100,000 counted expenses in one month, 60 accounts, 80 categories, 20 budgeted; Docker on a Mac, single run, warm)
+
+| Step | Time |
+|---|---|
+| `budgetMonth` (family figures) | 158 ms |
+| `analyzable` | 3 ms |
+| `budgetByAccount` (all 60 accounts, one grouped query) | 197 ms |
+| `GET /budgets` full page, 5 runs | 376, 385, 388, 395, 453 ms; median 388 ms |
+| Page size | about 1.5 MB of HTML |
+
+Both totals equal the expected sum to the paisa. The test fails only above 3 s for the page or 2 s for a service call (regression guard, not a target).
+
+Findings that need a decision, none acted on:
+1. **Page size.** The collapsed "By account" lists put every account row of every category in the HTML (60 accounts x 80 categories gave 1.5 MB). Fine for a household; if a family could reach this size, the lists need a cap or on-demand loading.
+2. **No index on `ledger_entries(transaction_id)`** (V1 core, not V1.1). The commit-time ledger check looks up lines by transaction, so inserting entries slows as the ledger grows (loading 100,000 rows with the check on did not finish in 7 minutes, so the test loads with the check switched off and re-enables it). Reads here are unaffected (hash join). An index would be a migration, so it needs your approval.
+3. **Zero-budget categories** still show no percentage, although the spec's denominator is family used. Showing it would break the V1 assertion in `test/budget_screens.test.ts` ("never a percentage of the zero budget"). Say if you want it changed together with that assertion.
+
+Still undecided and unchanged: area switch, Entries-page drill-down, Select all / Clear behaviour, and the two loosened V1 assertions (section 19).

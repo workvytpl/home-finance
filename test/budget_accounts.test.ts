@@ -123,7 +123,7 @@ test('AT-04/06/07: the spec example. HDFC and SBI selected: 6,000 of 15,000 is 4
   assert.deepEqual([g.effective, g.actual, g.remaining, g.pctBp], [R(15000), R(12000), R(3000), 8000]);
   const uses = await budgetByAccount(db, M, [acc.HDFC!, acc.SBI!]);
   const selected = sumFor(uses, 'expense', cat.Groceries!);
-  assert.equal(selected, R(6000)); assert.equal(pctBp(selected, g.effective), 4000);
+  assert.equal(selected, R(6000)); assert.equal(pctBp(selected, g.actual), 5000); // contribution = selected used ÷ family used (6,000 of 12,000), not of the 15,000 budget
   assert.deepEqual(await family(), before); // choosing accounts changes nothing about the family
   assert.equal(await budgetByAccount(db, M, []).then((x) => x.length), 0); // nothing selected, nothing read
 });
@@ -134,6 +134,16 @@ test('who may analyze: owner everything incl. closed accounts with spending; mem
   assert.deepEqual(await names(asha()), ['Asha wallet', 'HDFC']);
   assert.deepEqual(await names(ravi()), ['Ravi wallet']); // Add on SBI lets him enter entries, not analyze it; his own wallet is always his
   assert.ok((await analyzable(db, owner())).find((a) => a.name === 'OLD')!.closed);
+});
+
+test('closed accounts follow the selected month: offered where they have counted spending that month, not in a month without', async () => {
+  const names = async (m?: string) => (await analyzable(db, owner(), m)).map((x) => x.name);
+  assert.ok((await names(M)).includes('OLD')); // Rent 500 this month
+  assert.ok(!(await names(addMonths(M, 1))).includes('OLD')); // closed, nothing counted next month
+  assert.ok(!(await names(M)).includes('NOSPEND'));
+  assert.ok((await names()).includes('OLD')); // no month given: any month
+  assert.ok((await go('owner', `/budgets?month=${M}`)).text.includes('OLD Closed'));
+  await assert.rejects(analyzable(db, owner(), '2026-13'), /valid month/);
 });
 
 test('"My accounts": own wallet plus allowed accounts the person has recorded a counted entry on, worked out live', async () => {
@@ -190,22 +200,22 @@ test('AT-37: the number of queries does not grow with accounts or categories', a
 test('AT-01/03/13/15/16/17/06/07: owner page. All accounts by default; choose two; the family figures stay; the choice stays across months, areas and a new login', async () => {
   const p0 = (await go('owner', `/budgets?month=${M}`)).text;
   assert.match(p0, /Accounts All accounts/); assert.match(p0, /Account-wise utilization/);
-  assert.match(p0, /Groceries ₹12,000\.00 of ₹15,000\.00 Left ₹3,000\.00 · 80% used/); assert.match(p0, /Selected accounts ₹12,000\.00 80% of the family budget/);
+  assert.match(p0, /Groceries ₹12,000\.00 of ₹15,000\.00 Left ₹3,000\.00 · 80% used/); assert.match(p0, /Selected accounts ₹12,000\.00 100% of the family's spending in this category/);
   const r = await go('owner', '/budgets/accounts', { mode: 'custom', acc: [acc.HDFC!, acc.SBI!], month: M, area: 'expense' });
   assert.equal(r.status, 302); assert.equal(r.loc, `/budgets?month=${M}&area=expense`);
   const p1 = (await go('owner', r.loc!)).text;
   assert.match(p1, /Accounts 2 accounts selected/);
   assert.match(p1, /Groceries ₹12,000\.00 of ₹15,000\.00 Left ₹3,000\.00 · 80% used/); // family figures identical
-  assert.match(p1, /Selected accounts ₹6,000\.00 40% of the family budget/);
+  assert.match(p1, /Selected accounts ₹6,000\.00 50% of the family's spending in this category/);
   assert.doesNotMatch(p1, /Left ₹9,000/); assert.doesNotMatch(p1, /Over by ₹9,000/);
   assert.match(p1, /Fuel ₹600\.00 of ₹10,000\.00/);
   const other = (await go('owner', `/budgets?month=${addMonths(M, 1)}&area=loan`)).text; // another month and area: the choice is kept
   assert.match(other, /Accounts 2 accounts selected/);
   const again = (await go('owner2', `/budgets?month=${M}&area=investment`)).text; // a fresh login of the same person
   assert.match(again, /Accounts 2 accounts selected/); assert.match(again, /Mutual fund ₹10,000\.00 of ₹20,000\.00/);
-  assert.match(again, /Selected accounts ₹10,000\.00 50% of the family budget/);
+  assert.match(again, /Selected accounts ₹10,000\.00 100% of the family's spending in this category/);
   const loans = (await go('owner', `/budgets?month=${M}&area=loan`)).text;
-  assert.match(loans, /Home loan ₹15,000\.00 of ₹20,000\.00/); assert.match(loans, /Selected accounts ₹15,000\.00 75% of the family budget/); // from SBI
+  assert.match(loans, /Home loan ₹15,000\.00 of ₹20,000\.00/); assert.match(loans, /Selected accounts ₹15,000\.00 100% of the family's spending in this category/); // from SBI
   assert.match(loans, /Loan repayments \(no category\) ₹200\.00/); // ICICI is not selected: no selected-accounts line for it
   const summary = (await go('owner', `/budgets?month=${M}`)).text;
   assert.match(summary, /Account-wise utilization .*2 accounts/);
@@ -235,7 +245,7 @@ test('AT-02/20/21/38: a member sees only accounts she may analyze, in the page a
   assert.match(r.text, /Asha wallet/); assert.match(r.text, /HDFC/);
   for (const secret of ['SBI', 'ICICI', 'OLD', 'NOSPEND', 'OtherFamilyBank', acc.SBI!, acc.ICICI!, acc.B1!]) assert.ok(!r.html.includes(secret), `leaks ${secret}`);
   assert.match(r.text, /Groceries ₹12,000\.00 of ₹15,000\.00 Left ₹3,000\.00/); // consolidated figures include accounts she cannot see
-  assert.match(r.text, /Selected accounts ₹4,000\.00 26.7% of the family budget/); // HDFC only (and her wallet has none in Groceries)
+  assert.match(r.text, /Selected accounts ₹4,000\.00 33.3% of the family's spending in this category/); // HDFC only (and her wallet has none in Groceries)
   for (const bad of [[acc.SBI!], [acc.B1!], ['x']]) {
     await go('asha', '/budgets/accounts', { mode: 'custom', acc: bad, month: M, area: 'expense' });
     assert.equal(await loadSaved(db, id.asha!), null, `refused ${bad}`);
