@@ -233,7 +233,7 @@ Browser coverage: Google Chrome (Chromium engine) via Playwright, scripts reprod
 | # | Item | Severity | Impact / next step |
 |---|---|---|---|
 | 1 | Shared header menu overflows at 195 px and 160 px wide (a phone at 200% zoom): 20 px and 55 px, on every page including Home | Medium for large-text users, outside the budget module | Fix in the shared shell as its own small task |
-| 2 | No CSRF tokens (app-wide, pre-existing) | Medium | Separate task `docs/SECURITY_TASK_CSRF.md`. **Must be resolved before public production release** (gate G4); not a gate for staging acceptance |
+| 2 | No CSRF tokens (app-wide, pre-existing) | Medium | Built on branch `csrf-protection` (see `docs/SECURITY_TASK_CSRF.md`); closed once merged. **Must be resolved before public production release** (gate G4); not a gate for staging acceptance |
 | 3 | Safari/WebKit, Firefox, real devices, screen readers not tested | Medium for a production sign-off | Test on a real iPhone and Android phone before release |
 | 4 | The native date-picker button inside date fields has no custom focus ring (the browser draws it) | Low | Browser-native |
 | 5 | The block shows figures before the entry being typed ("Before this entry"); there is no live preview that subtracts the typed amount | Low | The Saved message states the figure after saving |

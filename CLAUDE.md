@@ -10,4 +10,4 @@ Detailed reference: `docs/VEEDUPAY_UI_UX_REDESIGN.md`. Rollout plan: `docs/UI_RE
 
 **Budget module rules.** Budget figures are always derived from the ledger on demand, never stored or cached. Budget screens show family sums only; members never see accounts, people or notes. Only the owner changes a budget. Reuse the shared progress bar (`.pbar`) and primitives; a bar's meaning must always also be in words. Budget information on forms is a contextual block below the field, never text inside a dropdown option, and it must work without JavaScript.
 
-**Known security gap (separate task).** There are no CSRF tokens (only `SameSite=Lax`). Fix it as its own approved task (`docs/SECURITY_TASK_CSRF.md`); do not hide it inside feature work.
+**CSRF.** Every POST is guarded by `src/csrf.ts` (Origin check plus per-session form token, added to forms automatically). New POST forms must be rendered as HTML with `method="post"`; new test posts use the helpers in `test/helpers.ts`. See `docs/SECURITY_TASK_CSRF.md`.

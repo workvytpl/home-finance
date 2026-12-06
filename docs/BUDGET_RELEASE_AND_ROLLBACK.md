@@ -33,7 +33,7 @@ Neither file is marked `requires-backup`, so `HMS_MIGRATE_CONFIRMED` is **not** 
 | **G1. Verified backup** | A full database backup is taken immediately before the deploy that contains 015, is non-empty, and is downloaded to a second location | File name, size, time, who took it, where the copy is |
 | **G2. Successful isolated restore** | That same backup is restored into a **separate, throw-away database** (never the live one) and the restore finishes with no error. Row counts of the key tables equal the source's. The app starts against the restored copy and `/healthz` returns `ok` | Restore command output (exit 0), the count query output for source and restored copy side by side |
 | **G3. Rollback rehearsal** | On the restored copy: apply 015 and 016 (start the new code), then run `docs/BUDGET_ROLLBACK.sql`, then start the new code again | Output showing the tables gone after rollback and back after the restart |
-| **G4. CSRF resolved before public production release** | `docs/SECURITY_TASK_CSRF.md` is completed, tested and approved. It is **not** a gate for owner acceptance on staging, but it **is** a gate for any public production release | Approved CSRF task result |
+| **G4. CSRF resolved before public production release** | `docs/SECURITY_TASK_CSRF.md` is completed, tested and approved (built on branch `csrf-protection`, tests green; met once merged and released). It is **not** a gate for owner acceptance on staging, but it **is** a gate for any public production release | Approved CSRF task result |
 | **G5. Owner acceptance on staging** | `docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md` signed off | Signed checklist |
 | **G6. Production approval** | Explicit written owner approval to merge and deploy | The approval message |
 
