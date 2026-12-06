@@ -1,0 +1,218 @@
+{
+ "keyboard": {
+  "320x800": {
+   "stops": 68,
+   "focusUnderBottomNav": 13,
+   "stopsWithoutVisibleFocus": 1
+  },
+  "390x800": {
+   "stops": 68,
+   "focusUnderBottomNav": 10,
+   "stopsWithoutVisibleFocus": 1
+  },
+  "1280x800": {
+   "stops": 68,
+   "focusUnderBottomNav": 10,
+   "stopsWithoutVisibleFocus": 1
+  },
+  "320x480": {
+   "stops": 68,
+   "focusUnderBottomNav": 14,
+   "stopsWithoutVisibleFocus": 1
+  },
+  "selectorReachable": true,
+  "enterOpens": true,
+  "spaceChooses": "checkbox:false",
+  "applyWithEnter": "8 accounts selected",
+  "backWithEnterKeepsChoice": "/budgets?month=2026-12&area=loan | 8 accounts selected"
+ },
+ "javascriptDisabled": {
+  "scripts": "n/a",
+  "summaryOpensWithoutJs": true,
+  "applyCustom": "8 accounts selected",
+  "clear": "All accounts",
+  "selectAll": "All accounts",
+  "drillDownRows": 1,
+  "backUrl": "/budgets?month=2026-12&area=expense",
+  "breakdownOpens": true
+ },
+ "zoom": [
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "budget",
+   "overflowX": true,
+   "headerOverflow": false,
+   "elementsPastRightEdge": [
+    "LEGEND.",
+    "SPAN.acount"
+   ]
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "selector",
+   "overflowX": true,
+   "headerOverflow": false,
+   "elementsPastRightEdge": [
+    "LEGEND.",
+    "SPAN.acount"
+   ]
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "entries",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "budget",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "selector",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "entries",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "budget",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "selector",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "entries",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "budget",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "selector",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "entries",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "budget",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "selector",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "entries",
+   "overflowX": false,
+   "headerOverflow": false,
+   "elementsPastRightEdge": []
+  }
+ ],
+ "csrf": {
+  "before": "All accounts",
+  "valid": {
+   "status": 302,
+   "final": "/budgets?month=2026-12&area=expense",
+   "flash": true,
+   "selection": "8 accounts selected"
+  },
+  "missingToken": {
+   "status": 403,
+   "page": "Page expired",
+   "selectionAfter": "8 accounts selected",
+   "unchanged": true
+  },
+  "invalidToken": {
+   "status": 403,
+   "page": "Page expired",
+   "unchanged": true
+  },
+  "otherSessionsToken": {
+   "status": 403,
+   "unchanged": true
+  },
+  "foreignOrigin": 403,
+  "foreignOriginUnchanged": true,
+  "noTokenDirectPost": 403,
+  "noTokenDirectUnchanged": true,
+  "validDirectPost": 302,
+  "afterValidDirect": "All accounts",
+  "signedOutPost": 403,
+  "postFormsOnBudgetPage": [
+   true,
+   true,
+   true
+  ]
+ }
+}
