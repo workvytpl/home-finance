@@ -152,5 +152,16 @@ export const ui2css = `
 @media(max-width:340px){.ui2 .tabs a{font-size:.65rem;padding:0}}
 @media(max-width:420px){.ui2 .racts{flex-direction:column}.ui2 .racts form:first-child:not(:last-child){flex:1}}
 @media(min-width:900px){.ui2 .tabs a{max-width:180px}.ui2 .tabs{justify-content:center}}
+/* Budget (shared additions): progress bar with an "over" state, coverage line, category blocks in the setup form */
+.ui2 .pbar{height:10px;margin-top:8px;border-radius:999px;background:#E2E6EB;border:1px solid var(--ctl);box-sizing:border-box;overflow:hidden}.ui2 .pbar i{display:block;height:100%;min-width:2px;border-radius:999px;background:var(--navy)}
+.ui2 .pbar.over i{background:var(--danger)}.ui2 .pbar.cov i{background:var(--pos)}.ui2 .pbar.cov.over i{background:var(--pos)}
+.ui2 .bhome{margin:0 0 8px}.ui2 .shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ui2 .shead h2{margin:16px 0 8px}.ui2 .blink{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-decoration:none;color:var(--navy);font-weight:600}
+.ui2 .hero b.big.num{text-align:left}.ui2 .hero .of{display:block;margin-top:2px;font-size:.9375rem;font-weight:500;color:var(--text2)}.ui2 .covtxt{margin:8px 0 0;font-weight:600;color:var(--text)}
+.ui2 .bline .lead{display:flex;gap:10px;align-items:flex-start;flex:1 1 9rem;min-width:0}.ui2 .bline .lead svg{flex:none;margin-top:2px;color:var(--text2)}.ui2 .bline .num{overflow-wrap:anywhere;text-align:right}
+.ui2 .bind{margin:12px 0 16px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.ui2 .bind .bh{font-weight:600;overflow-wrap:anywhere}
+.ui2 .bkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:8px 12px;margin:8px 0 0}.ui2 .bkv dt{font-size:.8125rem;color:var(--text2)}.ui2 .bkv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.ui2 .bkv dd.neg{color:var(--danger)}
+.ui2 details.barea{border-top:1px solid var(--border);padding:0}.ui2 details.barea>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;cursor:pointer;list-style:none;font-weight:600;color:var(--navy)}
+.ui2 details.barea>summary::-webkit-details-marker{display:none}.ui2 details.barea>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);flex:none;margin-right:4px}.ui2 details.barea[open]>summary::after{transform:rotate(-135deg)}
+.ui2 details.barea .sub{font-weight:400;font-size:.8125rem;color:var(--text2)}.ui2 .bcat+.bcat{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}.ui2 .hint2.tight{margin-top:0}
 @media(prefers-reduced-motion:reduce){.ui2 *{transition:none!important;animation:none!important}}
 `;

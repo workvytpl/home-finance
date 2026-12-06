@@ -166,7 +166,7 @@ d.addEventListener('toggle',function(){s.setAttribute('aria-expanded',d.open?'tr
 
 export function layout(me: Me | undefined, title: string, body: Raw, flash?: string, path = '', ui2: Ui2 = {}): string {
   const link = (href: string, label: string, ic: keyof typeof PATHS) => {
-    const on = href === '/' ? path === '/' : path.startsWith(href);
+    const on = href === '/' ? path === '/' : (path === href || path.startsWith(href + '/')) && !(href === '/budgets' && path.startsWith('/budgets/settings')); // one current link: Budget settings is not also Budget
     return html`<a href="${href}" title="${label}" class="${on ? 'on' : ''}"${new Raw(on ? ' aria-current="page"' : '')}>${icon(ic)}<span>${label}</span></a>`;
   };
   const [kind, ...msg] = (flash ?? '').split(':');
@@ -174,8 +174,8 @@ export function layout(me: Me | undefined, title: string, body: Raw, flash?: str
   const sw = (me?.families ?? []).map((f) => html`<form method="post" action="/families/switch"><input type="hidden" name="id" value="${f.family_id}"><button class="fs ${f.family_id === me!.familyId ? 'on' : ''}"${f.family_id === me!.familyId ? ' disabled aria-current="true"' : ''}><span>${f.name}</span><small>${f.is_admin ? 'Owner' : 'Member'}${f.family_id === me!.familyId ? ' ✓' : ''}</small></button></form>`);
   const menu = me ? html`<div class="menu"><div class="who"><b>${me.name}</b>${me.name.trim().toLowerCase() === (me.isAdmin ? 'owner' : 'member') ? '' : html`<span class="muted">${me.isAdmin ? 'Owner' : 'Member'}</span>`}</div>
 ${me.families?.length ? html`<div class="sec">Family</div>${sw}${link('/families', 'Manage / create family', 'accounts')}` : ''}
-<div class="sec">Personal</div>${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'bell')}${link('/summary', 'Summary', 'chart')}
-${me.isAdmin ? html`<div class="sec">Administration</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}` : ''}
+<div class="sec">Personal</div>${link('/profile', 'My profile', 'members')}${link('/reminders', 'Reminders', 'bell')}${link('/summary', 'Summary', 'chart')}${link('/budgets', 'Budget', 'percent')}
+${me.isAdmin ? html`<div class="sec">Administration</div>${link('/accounts', 'Accounts', 'accounts')}${link('/members', 'Members', 'members')}${link('/categories', 'Categories', 'categories')}${link('/budgets/settings', 'Budget settings', 'percent')}` : ''}
 <form method="post" action="/logout"><button class="btn sec out">Log out</button></form></div>` : '';
   const ph = html`<div class="ph"><h1>${title}</h1>${ui2.action ? html`<a class="btn ${ui2.action.kind ?? ''}" href="${ui2.action.href}">${ui2.action.kind ? '' : icon('plus')}${ui2.action.label}</a>` : ''}</div>`;
   return html`<!doctype html><html lang="en"><head><meta charset="utf-8">

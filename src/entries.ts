@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import multer from 'multer';
+import { checkToken } from './csrf.ts';
 import type { Express, Response } from 'express';
 import type { RequestHandler } from 'express';
 import { inFamily } from './db.ts';
@@ -11,6 +12,7 @@ import type { Actor, NewEntry } from './ledger.ts';
 import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
 import { INV_MINE, LOAN_MINE } from './ledger.ts';
+import { budgetLine, entryBudgetHtml } from './budget_screens.ts';
 import { banner, catIcon, empty, field, group, html, icon, Raw, seg } from './views.ts';
 import type { Ui2 } from './views.ts';
 
@@ -34,6 +36,11 @@ function sniff(b: Buffer): keyof typeof MIME | null {
   if (b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP') return 'webp';
   return null;
 }
+/** Refreshes the budget block when the category, loan, kind of entry or date changes. Without scripts the "Update budget" button does the same with a page reload. */
+const BIND_JS = `<script>(function(){var f=document.querySelector('form[action="/add"]'),b=document.getElementById('bind');if(!f||!b||!window.fetch)return;var q=0;
+function u(){var e=f.elements,p=new URLSearchParams({type:e.type.value,category:e.category?e.category.value:'',loan:e.loan?e.loan.value:'',sub:e.subtype?e.subtype.value:'',date:e.date.value}),n=++q;
+fetch('/budgets/hint?'+p).then(function(r){return r.ok?r.text():''}).then(function(t){if(n===q)b.innerHTML=t}).catch(function(){})}
+['category','loan','subtype','date'].forEach(function(n){var x=f.elements[n];if(x)x.addEventListener('change',u)})})()</script>`;
 const MAX_RECEIPT = 2 * 1024 * 1024;
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_RECEIPT, files: 1 } }).single('receipt');
 
@@ -49,34 +56,40 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
     const invs = type !== 'investment' ? [] : (await pool.query(`select i.id, i.name from investments i where $1::text is null and i.status = 'active' and ${INV_MINE} order by i.name`, [null, me.isAdmin, me.memberId])).rows;
     const loans = type !== 'loan' ? [] : (await pool.query(`select l.id, l.counterparty, l.direction from loans l where $1::text is null and l.status = 'active' and ${LOAN_MINE} order by l.counterparty`, [null, me.isAdmin, me.memberId])).rows;
     const wantLoan = String(req.query.loan ?? '');
-    const wantInv = String(req.query.inv ?? '');
+    const wantInv = String(req.query.inv ?? req.query.investment ?? '');
+    const wantCat = String(req.query.category ?? ''), wantSub = String(req.query.subtype ?? req.query.sub ?? ''), wantDate = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.date)) ? String(req.query.date) : today();
+    const wantAcc = String(req.query.account ?? '');
+    const first = { category: wantCat || cats[0]?.id || '', loan: wantLoan || loans[0]?.id || '' };
+    const budget = await entryBudgetHtml(pool, me, { type, sub: wantSub, category: first.category, loan: first.loan, date: wantDate }); // what the page shows without scripts; the script refreshes it on change
+    const bindDiv = html`<div id="bind" aria-live="polite">${budget}</div>`;
     const members = me.isAdmin && type === 'expense' ? (await pool.query('select id, name from members where active order by name')).rows : [];
     const want = String(req.query.to ?? '');
-    const opts = (isTo = false) => accs.map((a, i) => html`<option value="${a.id}" ${sel(isTo ? (accs.some((x) => x.id === want) ? a.id === want : i === 1) : a.id === last)}>${a.name}</option>`);
+    const opts = (isTo = false) => accs.map((a, i) => html`<option value="${a.id}" ${sel(isTo ? (accs.some((x) => x.id === want) ? a.id === want : i === 1) : a.id === (wantAcc || last))}>${a.name}</option>`);
     const sl = (id: string, label: string, control: Raw, o: { optional?: boolean; help?: string } = {}) => field({ id, label, ...o }, control);
     page(res, 'Add entry', html`${seg(TYPES.map((t) => ({ href: `/add?type=${t}`, label: LABEL[t], on: t === type })), 'Entry type')}
 <form method="post" action="/add" enctype="multipart/form-data"><input type="hidden" name="type" value="${type}"><input type="hidden" name="client_id" value="${randomUUID()}">
-<section class="sect">${sl('amount', 'Amount (₹)', html`<div class="amtbox"><span class="cur" aria-hidden="true">₹</span><input id="amount" class="amt" name="amount" inputmode="decimal" placeholder="0" required autofocus autocomplete="off"></div>`)}
+<section class="sect">${sl('amount', 'Amount (₹)', html`<div class="amtbox"><span class="cur" aria-hidden="true">₹</span><input id="amount" class="amt" name="amount" inputmode="decimal" placeholder="0" required autofocus autocomplete="off" value="${String(req.query.amount ?? '').slice(0, 20)}"></div>`)}
 ${type === 'transfer'
     ? html`${sl('account', 'From', html`<select id="account" name="account">${opts()}</select>`)}${sl('to', 'To', html`<select id="to" name="to">${opts(true)}</select>`)}`
     : html`${type === 'investment' ? (invs.length
       ? html`${sl('investment', 'Investment', html`<select id="investment" name="investment">${invs.map((i) => html`<option value="${i.id}" ${sel(i.id === wantInv)}>${i.name}</option>`)}</select>`)}
-${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="put_in">Put in (money leaves the account)</option><option value="take_out" ${sel(String(req.query.sub) === 'take_out')}>Take out (maturity, interest, dividend)</option></select>`)}`
+${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="put_in">Put in (money leaves the account)</option><option value="take_out" ${sel(wantSub === 'take_out')}>Take out (maturity, interest, dividend)</option></select>`)}`
       : banner('warn', html`No investment yet. <a href="/investments/new">Add one first</a>.`)) : ''}${type === 'loan' ? (loans.length
       ? html`${sl('loan', 'Loan', html`<select id="loan" name="loan">${loans.map((l) => html`<option value="${l.id}" ${sel(l.id === wantLoan)}>${l.counterparty} (${l.direction === 'taken' ? 'you owe' : 'owes you'})</option>`)}</select>`)}
-${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(String(req.query.sub) === 'repayment')}>Repayment</option></select>`)}`
+${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(wantSub === 'repayment')}>Repayment</option></select>`)}${bindDiv}`
       : banner('warn', html`No loan yet. <a href="/loans/new">Add one first</a>.`)) : ''}${sl('account', type === 'income' ? 'Into account' : type === 'investment' || type === 'loan' ? 'Account' : 'Paid from', html`<select id="account" name="account">${opts()}</select>`)}
-${type === 'loan' ? '' : sl('category', 'Category', html`<select id="category" name="category">${cats.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`)}`}
+${type === 'loan' ? '' : sl('category', 'Category', html`<select id="category" name="category">${cats.map((c) => html`<option value="${c.id}" ${sel(c.id === wantCat)}>${c.name}</option>`)}</select>`)}${type === 'income' || type === 'loan' ? '' : bindDiv}`}
 ${members.length ? sl('member', 'Spent by', html`<select id="member" name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select>`, { help: "Wallet spends are always recorded for the wallet's owner." }) : ''}
-${sl('date', 'Date', html`<input id="date" name="date" type="date" value="${today()}" required>`)}
-${sl('note', 'Note', html`<input id="note" name="note" maxlength="200">`, { optional: true })}
+${sl('date', 'Date', html`<input id="date" name="date" type="date" value="${wantDate}" required>`)}
+${sl('note', 'Note', html`<input id="note" name="note" maxlength="200" value="${String(req.query.note ?? '').slice(0, 200)}">`, { optional: true })}
 ${sl('receipt', 'Receipt photo', html`<input id="receipt" name="receipt" type="file" accept="image/*">`, { optional: true, help: 'JPEG, PNG or WebP, up to 2 MB.' })}</section>
 ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async function(){var f=this.files[0];if(!f||!f.type.startsWith('image/'))return;var b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);c.toBlob(function(x){var d=new DataTransfer();d.items.add(new File([x],'receipt.jpg',{type:'image/jpeg'}));this.files=d.files}.bind(this),'image/jpeg',.7)}</script>`)}
+${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button class="btn sec" formmethod="get" formaction="/add" formnovalidate>Update budget</button></p></noscript>${new Raw(BIND_JS)}`}
 <div class="actions"><a class="btn sec" href="/entries">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/entries', label: 'Entries' }, form: true });
   });
 
   app.post('/add', needLogin, (req, res, next) =>
-    upload(req, res, (err) => (err ? bad(res, '/add', err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 2 MB).' : 'Could not read the upload.') : inFamily(res.locals.me.familyId, next))), // the upload stream drops the request's family, so set it again
+    upload(req, res, (err) => (err ? bad(res, '/add', err.code === 'LIMIT_FILE_SIZE' ? 'Photo is too large (max 2 MB).' : 'Could not read the upload.') : checkToken(req, res, () => inFamily(res.locals.me.familyId, next)))), // the upload stream drops the request's family, so set it again
   async (req, res) => {
     const b = req.body;
     const type = String(b.type);
@@ -103,7 +116,12 @@ ${new Raw(`<script>document.querySelector('[name=receipt]').onchange=async funct
       const r = await addEntry(pool, res.locals.me, entry);
       if (saved && r.duplicate) await unlink(path.join(receiptsDir, saved)).catch(() => {}); // double tap: keep the first photo only
       res.cookie('lastacc', entry.accountId, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 86400_000 });
-      flash(res, 'ok', r.duplicate ? 'Already saved.' : ['Saved.', ...r.warnings].join(' '));
+      let note = ''; // the budget line for this entry's month; the entry is already saved, so a failure here changes nothing
+      if (!r.duplicate) {
+        const l = await budgetLine(pool, res.locals.me, { type: entry.type, sub: entry.subtype, category: entry.categoryId, loan: entry.loanId, date: entry.date }).catch(() => null);
+        if (l && !('noCategory' in l) && l.budgeted) note = `${l.name}: ${l.remaining >= 0 ? `${formatPaise(l.remaining)} left of ${formatPaise(l.effective)}` : `over budget by ${formatPaise(-l.remaining)}`} for ${l.month.split('-').reverse().join('/')}.`;
+      }
+      flash(res, 'ok', r.duplicate ? 'Already saved.' : ['Saved.', ...r.warnings, note].filter(Boolean).join(' '));
       res.redirect('/entries');
     } catch (e) {
       if (saved) await unlink(path.join(receiptsDir, saved)).catch(() => {});

@@ -13,7 +13,7 @@ Purpose: lets an outside AI that has never seen this project write a precise, sa
 | Who uses it | Many separate "families". Each family has one owner (admin) and members (wife, uncle, etc.). One person has one login and can be in several families |
 | Country | India. Currency INR only (₹1,23,456.78 style). Dates DD/MM/YYYY. Time zone fixed Asia/Kolkata |
 | Device | Phones first (responsive web page, bottom tab bar). **Not** an installable app yet: no PWA manifest, no service worker, no offline |
-| Out of scope so far | Bank sync, statement import, budgets, multi-currency, store app, loan interest/EMI, CAPTCHA, ownership handover, deleting a family |
+| Out of scope so far | Bank sync, statement import, multi-currency, store app, loan interest/EMI, CAPTCHA, ownership handover, deleting a family |
 | Brand | Navy `#0B2A55`, green `#6BBF59`, text `#1F2937`, muted `#6B7280`, border `#E5E7EB`. Wordmark "Veedu" navy + "Pay" green. Font Inter. Light theme only |
 
 ---
@@ -401,5 +401,5 @@ What changed, what was tested, what was skipped. Update docs/PRD.md and docs/DAT
 | Feature | Idea (from the PRD, not designed in detail) |
 |---|---|
 | ~~Reminders (recurring expenses)~~ | **BUILT** on branches `reminders-1` to `reminders-4` (not pushed): notification-only; it does **not** create the expense. Possible later ideas: a "Record as expense" button that only opens the normal Add screen pre-filled; email or push alerts. Each needs approval first |
-| **Budgets** | Listed as out of scope so far; no design exists. Would likely compare monthly spend by category against a limit. Needs a full proposal and approval |
+| ~~Budgets~~ | **Budget Module V1: development complete; staging acceptance pending; production approval pending.** Branch `budget-final` (from `ui-phase-11`, not pushed); release gates incl. CSRF before public release in `docs/BUDGET_RELEASE_AND_ROLLBACK.md`; (`docs/BUDGET_STAGING_ACCEPTANCE_CHECKLIST.md`, `docs/BUDGET_RELEASE_AND_ROLLBACK.md`). See `docs/BUDGET_MODULE_HANDOVER.md`. Migrations 015 and 016 (016 = cancel a scheduled budget); files `src/budgets.ts`, `src/budget_screens.ts`; routes `/budgets`, `/budgets/settings`, `/budgets/disable`, `/loans/:id/category`. Not built: alerts, one-month override screen |
 | Also parked | Loan interest/EMI, store mobile app, CAPTCHA (v3), Excel export, tax reports |

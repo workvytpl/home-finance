@@ -18,9 +18,11 @@ import { LimitError } from './limits.ts';
 import { registerReminders } from './reminder_screens.ts';
 import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
+import { homeBudget, registerBudgets } from './budget_screens.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
 import { listLoans, outstanding, registerLoans } from './loans.ts';
 import { catIcon, chip, empty, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
+import { csrfGuard } from './csrf.ts';
 import type { Ui2 } from './views.ts';
 import type { Me } from './views.ts';
 
@@ -45,6 +47,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   // Inter font files come from the @fontsource/inter package, served by the app itself (no outside requests). File names never change, so cache for a year.
   app.use('/fonts', express.static(fileURLToPath(new URL('../node_modules/@fontsource/inter/files', import.meta.url)), { maxAge: '365d', immutable: true, index: false }));
   app.use(express.urlencoded({ extended: false }));
+  app.use(csrfGuard(appUrl));
   app.get('/healthz', async (_req, res) => { // for the Docker/Coolify health check: app up and database reachable
     try { await raw.query('select 1'); res.type('text').send('ok'); } catch { res.status(503).type('text').send('database down'); }
   });
@@ -191,6 +194,7 @@ ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2
 <a class="${rem.overdue ? 'late' : ''}" href="/notifications?tab=overdue"><span class="k">Overdue</span><b>${rem.overdue}</b></a>
 <a href="/notifications?tab=upcoming"><span class="k">Next 15 days</span><b>${rem.upcoming}</b></a></div>` : ''}
 <form method="get" action="/" class="month"><label class="sr" for="month">Month</label><input id="month" type="month" name="month" value="${month}" onchange="this.form.submit()"><noscript><button class="btn sec">Show</button></noscript></form>
+${await homeBudget(pool, month)}
 <div class="metrics${[d.income, d.expense, d.investment, loans.taken].some((v) => formatPaise(v).length > 12) ? ' stack' : ''}">${metric('Income', 'income', d.income)}${metric('Expense', 'expense', d.expense)}
 ${metric('Investment', 'investment', d.investment, `Value now ${formatPaise(invTotal.current)}`)}${metric('Loan', 'loan', loans.taken, `You owe. Owed to you ${formatPaise(loans.given)}`)}</div>
 <p class="hint2">Totals come from entries you can see. Transfers are not counted as income or expense.</p></div>
@@ -414,6 +418,7 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerLoans(app, { pool, page, flash, needLogin });
   registerReminders(app, { pool, page, flash, needLogin });
   registerSummary(app, { pool, page, needLogin });
+  registerBudgets(app, { pool, page, flash, needLogin, needAdmin });
   registerWallets(app, { pool, page, flash, bad, needLogin, needAdmin });
 
   // Unknown URL: a branded page instead of Express's plain "Cannot GET" (plan decision D6)
