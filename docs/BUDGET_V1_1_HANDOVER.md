@@ -1,154 +1,175 @@
-# Budget Module V1.1: Account-wise Utilization. Handover
+# VeeduPay Budget V1.1: Final Hardening Handover
 
-Written 04/12/2026. **Development complete for owner review (Gates 3 to 4). Owner acceptance (Gate 5): pending. Release (Gate 6): not started.** Nothing is pushed, merged or deployed. Plan: `docs/BUDGET_V1_1_PLAN.md` (approved 04/12/2026 with all four recommendations). The finalized Budget V1 records are unchanged.
+Prepared 06/12/2026 on branch `budget-v1-1-hardening` (cut from `ready-for-main` `2c98faa`). **Not pushed, not merged, not deployed. Staging has not been touched.**
+Replaces the earlier handover text (branch `budget-v1-1-build`, 234/237 tests, "40%" wording, "no CSRF token"). The older screenshots in `docs/screenshots-budget-v1-1/` (04/12/2026) are **superseded**; the current set is `docs/screenshots-budget-v1-1-hardening/final/`.
 
-Legend used throughout: **A** = automated test, **B** = scripted browser check (Chrome driven by Playwright against seeded synthetic data), **M** = manual, not yet done (owner), **C** = computed from the code or colour values, not measured on a device.
+**Evidence words.** *Tested (A)* = automated test, passed in the run in section 6. *Verified (B)* = scripted browser run on synthetic data, latest code, results in `final/browser-checks.json` and `final/browser-workflow-checks.json`. *Pending (M)* = needs a person, a device or staging.
 
-## 1. Executive summary
+## 1. Summary
 
-The Budget page has an account selector (All accounts, My accounts, Custom), a collapsed account-wise summary across all three areas, a "Selected accounts" line and a collapsed "By account" list under each category, and drill-down into the existing Entries page. Family figures come from the unchanged V1 calculation. 234 of 234 tests pass (221 existing + 13 new), typecheck clean. Four deviations from the plan or spec are listed in section 19 and need your decision.
-
-## 2. Branch and commits (local only)
-
-| Item | Value |
+| Item | Result |
 |---|---|
-| Branches | `budget-v1-1-plan` (from `budget-final` `dc3ffea`), `budget-v1-1-build` (from the plan branch) |
-| Commits on build | `06d6219` shared rule, per-account query, selection rules, Entries filters; `4fda387` screens, migration 017, tests; final commit: tip of `budget-v1-1-build` (docs, wording, screenshots, evidence), see `git log` |
-| Base | `budget-final`, which contains the finished UI redesign. It does not contain the later Coolify deployment merge (`ready-for-main`); merging the two is a separate release step |
+| Code changed | One defect fix, `src/entries.ts` (H1, approved by the owner, own commit `91ba0f0`). No schema, dependency or budget-calculation change. `package.json`, lockfile and `migrations/` identical to `2c98faa` |
+| Tests | **252 run, 252 pass** on the clean run; typecheck exit 0. Baseline 243. +9 new tests |
+| One flaky run | Run 1 of the same code failed `signup.test.ts` "a registered address gets the same answer and no email" (compares an `Expires` time to the second; failed across a second boundary). 3 of 3 reruns alone passed; run 2 of the whole suite passed. Not budget code. Logs: `final/test-run-1-with-flake.log`, `final/test-run.log` |
+| Screenshots | 22 states x 7 widths = **154** on the latest code, plus zoom and workflow images. 0 horizontal overflow, 0 undersized touch targets, 0 text-contrast failures, last content above the bottom bar in all |
+| Reconciliation | Script run on throwaway test data: all four counts 0. **Staging: pending, not run** (needs your separate approval) |
+| CSRF | Real-browser workflows on the preference save: valid saved; missing, invalid, other-session token and foreign Origin each refused with 403 and changed nothing |
+| Open defect | **H2: keyboard focus can land under the sticky bottom navigation** (section 5). Not fixed, needs your decision |
+| Not done | Safari/WebKit (skipped on your instruction), real phones and tablets, screen readers (section 7) |
+| Readiness | Ready for owner acceptance on staging **after** the H2 decision. Not ready for production (gates in `docs/BUDGET_RELEASE_AND_ROLLBACK.md`) |
 
-## 3. Requirements BA-01 to BA-18
+**Commits (oldest first):** `9cce6d7` test title only; `b8e92fd` 9 new tests; `2b24ef3` first screenshots and checks; `91ba0f0` H1 fix; `4f7cf4e` screenshots and checks re-run on the fixed code, test logs (**last code and evidence commit; `src/` is final here**). The documentation commit after it changes only `docs/`. **Exact final SHA: the tip of `budget-v1-1-hardening`, given in the report message and shown by `git rev-parse budget-v1-1-hardening`** (a file cannot contain the SHA of the commit that adds it).
 
-| ID | Status | Where | Evidence |
-|---|---|---|---|
-| BA-01 | Implemented | `budgetMonth` untouched | A: family figures identical before and after selection |
-| BA-02 | Implemented | selector `src/budget_screens.ts` | A, B |
-| BA-03 | Implemented | `analyzable()` owner = all | A (who may analyze) |
-| BA-04 | Implemented | member: own wallet + View | A, B (restricted member) |
-| BA-05 | Implemented | "Selected accounts" + "By account" | A, B |
-| BA-06 | Implemented | family lines unchanged | A |
-| BA-07 | Implemented | three areas | A (spec examples) |
-| BA-08 | Implemented | bank, cash, wallet (the only kinds that exist) | A |
-| BA-09 | Implemented | closed accounts with counted spending listed as Closed | A, B |
-| BA-10 | Implemented | existing `/budgets` page | B |
-| BA-11 | Implemented | `/entries?budget=...&category=...&account=...` | A |
-| BA-12 | Implemented | three modes | A |
-| BA-13 | Implemented | `members.budget_view` | A |
-| BA-14 | Implemented | saved on the server, address keeps month and area | A, B |
-| BA-15 | Implemented | unbudgeted categories included | A |
-| BA-16 | Implemented | collapsible summary, all three areas | A, B |
-| BA-17 | Implemented | `homeBudget` untouched | A (identical output) |
-| BA-18 | Implemented | V1 tests | A (all 221 pass; 2 assertions adjusted, section 19) |
+## 2. AB-01 to AB-14
 
-## 4. Architecture
-
-One counting rule. The V1 "what counts" conditions moved into two shared SQL texts (`COUNTED`, `CAT_EXPR` in `src/budgets.ts`). V1's query, the new per-account query and the Entries filter all use them. V1's query is otherwise unchanged. The per-account query (`budgetByAccount`, `src/budget_accounts.ts`) joins the single ledger line of each counted entry, reads one month, and receives only account ids the person may analyze. No second calculation engine, no stored totals.
-
-## 5. Files
-
-New: `src/budget_accounts.ts`, `migrations/017_budget_view.sql`, `test/budget_accounts.test.ts`, `docs/BUDGET_V1_1_PLAN.md`, `docs/BUDGET_V1_1_ACCEPTANCE.md`, `docs/BUDGET_V1_1_HANDOVER.md`, `docs/screenshots-budget-v1-1/` (seed, script, screenshots, logs).
-Modified: `src/budgets.ts` (shared rule only), `src/budget_screens.ts`, `src/entries.ts`, `src/ui_css.ts`, `test/budget_screens.test.ts` (two assertions, section 19), `CLAUDE.md` (approved wording), `docs/PRD.md` (4E), `docs/DATA_MODEL.md`, `docs/PROJECT_HANDOVER.md`, `docs/BUDGET_MODULE_HANDOVER.md` (one pointer), `docs/BUDGET_RELEASE_AND_ROLLBACK.md` (addendum).
-
-## 6. Database
-
-Migration 017: `alter table members add column budget_view jsonb;`. Nullable, no existing row changes, covered by the existing members row-level security. Rollback: `alter table members drop column budget_view;`. Applied only to throw-away test databases.
-
-## 7. Calculation method
-
-Selected utilization = sum of the selected, allowed accounts' rows. Percent (follow-up change, spec section on category rules) = `pctBp(selected used, family used)`, the selected accounts' share of the family's spending in that category (6,000 of 12,000 = 50%). Shown only for budgeted categories with a budget above zero and family spending above zero; unbudgeted and zero-budget categories still show no percentage (kept so the V1 zero-budget assertion is not weakened). The earlier version divided by the family budget (6,000 of 15,000 = 40%), which did not match the spec example. Remaining, family utilization and carry come only from `budgetMonth`. Integer paise only.
-
-## 8. Permission enforcement (server side)
-
-| Access | Analyze | In selector / page HTML |
+| ID | Requirement | Result |
 |---|---|---|
-| Owner | every account incl. closed with spending | yes |
-| Own wallet | yes | yes |
-| View | yes | yes |
-| Add, Add-own-edit, none | no | names never sent |
+| AB-01 | One consolidated family budget | Tested (A). Unchanged |
+| AB-02 | Account-wise utilization per category and month | Tested (A) |
+| AB-03 | Select all, Clear, Reset | **Approved deviation D2:** Select all = All accounts, Clear = forget saved choice; no empty selection, no separate Reset. Tested (A), Verified (B) |
+| AB-04 | Owner analyzes all accounts | Tested (A) |
+| AB-05 | Member analyzes only authorized accounts | Tested (A), Verified (B) |
+| AB-06 | Family and selected shown together | Tested (A), Verified (B) |
+| AB-07 | Filter on the Budget page only, all three areas | Tested (A). Area switch instead of tabs (D1) |
+| AB-08 | All account types including cash, wallets, archived | **Now Tested (A):** T1 seeds bank, cash, wallet and a closed account (previously cash was untested) |
+| AB-09 | Per user and family, survives login and month change, unauthorized removed | Tested (A) |
+| AB-10 | Expand category to see accounts | Tested (A), Verified (B) |
+| AB-11 | Drill-down to transactions with existing permissions | Tested (A). Opens the Entries page (D3). **H1 fixed:** bad or unauthorized filters now return nothing, not the whole list |
+| AB-12 | Unbudgeted and uncategorized loan repayments | Tested (A), Verified (B) |
+| AB-13 | Expenses, investment put-ins, repayments of loans taken | Tested (A) |
+| AB-14 | Calculations, carry, coverage, Home unchanged | Tested (A): all 243 earlier tests pass; no calculation code changed |
 
-Every account id from a form or saved value is validated against this set (`saveSelection`, `resolveSelection`). The page query receives only allowed ids. Evidence: A (member and Add-only pages searched for secret names and ids; foreign-family id refused; revoked access dropped at once). Note: every member has an own wallet, so an Add-only member sees only that wallet.
+## 3. AC01 to AC30
 
-## 9. Drill-down
+| AC | Result | Evidence |
+|---|---|---|
+| 01 first open, all selected, reconciles | Tested (A) | T8 (every month, category, area), AT-04/05/08 |
+| 02 HDFC+SBI example | Tested (A) | AT-04/06/07 (title corrected to 50%) |
+| 03 one / all / clear | Tested (A). Reset and empty selection are approved deviation D2 | T5 saves all, mine, custom, clear |
+| 04 month switch keeps selection | Tested (A), Verified (B) | owner page test; B drill-down return |
+| 05 logout/login restores | Tested (A) | AT-16/18/20/21 |
+| 06 different user/family | Tested (A) | same |
+| 07 revoked access | Tested (A), Verified (B) | AT-13..20; T6 revokes and rechecks page and drill-down; screenshot 17 |
+| 08 member limited | Tested (A), Verified (B) | screenshots 14, 15 |
+| 09 add-only | Tested (A), Verified (B) | screenshot 16; T6 |
+| 10 forged ids | Tested (A) | T6 (accounts, categories, areas, other family) |
+| 11 expand category and account | Tested (A) | AT-22/23/39 |
+| 12 restricted individual entries | By construction; Tested (A) via T6 | |
+| 13 cash and other types | **Now Tested (A)** | T1 |
+| 14 archived with history | Tested (A), Verified (B) | closed-by-month test; T1; screenshot 11 |
+| 15 expense without budget | Tested (A), Verified (B) | screenshot 09 |
+| 16 zero budget and overspend | Tested (A), Verified (B) | screenshot 09 (Rent over by ₹1,200.00) |
+| 17 investment put-in / take-out | Tested (A) | AT-04/05/08; T4 |
+| 18 loan taken / given / repayment | Tested (A) | same; T3, T4 |
+| 19 transfer, opening, valuation, income, reminder | **Now Tested (A)** | T4 (also at account level) |
+| 20 void, backdate, reclassify loan | **Now Tested (A)** | T2 (backdate, void, before start), T3 (category history and carry) |
+| 21 no double counting | Tested (A) on synthetic data; script run on throwaway data (0/0/0/0). **Staging data: pending** | T3, T8, reconcile script |
+| 22 negative carry and coverage unchanged | Tested (A) | V1 tests; AT-30/31/32 |
+| 23 disabled / scheduled / history | **Now Tested (A) with saved preferences** | T7; screenshots 21, 22 |
+| 24 no activity, no accounts | Tested (A), Verified (B) | screenshot 18 |
+| 25 long names, large INR | **Verified (B)** | screenshots 10, 13 at 7 widths (₹1,23,45,678.00 on a 100-character account name), 0 overflow |
+| 26 keyboard and no JavaScript | **Verified (B)** with finding H2. Screen reader not tested | section 5 |
+| 27 Home and Add entry unchanged | Tested (A) | AT-30/31/32 |
+| 28 large history, bounded queries | Tested (A) | AT-37, timing test |
+| 29 preference write changes nothing financial | **Now Tested (A)** | T5 (row count and checksum of 10 tables and all other member fields) |
+| 30 regression and typecheck | Tested (A) | 252/252, tsc 0 |
 
-`/entries?month&account&budget=expense|investment|loan|all&category=<id|none>`. Same `COUNTED` rule, voided excluded, existing Entries visibility still applies, address values ignored if invalid. "Back to Budget" is built by the server from the validated month and area; the selection is saved, so it returns unchanged. Entries now says "Showing the latest 300" when a list is cut. Evidence: A.
+## 4. Gap resolution (items listed in the earlier review)
 
-## 10. Persistence
+| # | Gap | Resolution |
+|---|---|---|
+| U1 | Screenshots predate merged code, old "40%" wording | Regenerated, 154 images on latest code, new folder; old set kept |
+| U2 | Docs stale (nothing pushed, branch, 234/237, CSRF) | `BUDGET_V1_1_HANDOVER.md` (this), `BUDGET_V1_1_ACCEPTANCE.md`, `BUDGET_RELEASE_AND_ROLLBACK.md`, `PRD.md`, `PROJECT_HANDOVER.md` corrected. `DATA_MODEL.md` already described migration 017; unchanged |
+| U3 | Test title said 40%, asserted 50% | Fixed, title only |
+| U4 | Acceptance AT-04 said 40% | Fixed |
+| U5 | Page size with very large account x category counts | Left as a documented limitation (no performance work, per scope) |
+| U6 | Cash account never tested | T1 |
+| 200% zoom after header fix | Verified (B), section 5 |
+| Contrast never measured | Measured, section 5 |
+| JavaScript-off never run | Run, section 5 |
+| Real-browser CSRF | Run locally; the owner's own check on staging is still pending (section 5) |
+| Reconciliation on real data | Pending staging approval |
 
-`members.budget_view` (option A of the plan). Default All accounts. Modes stored as words, so All and My follow account changes; Custom stores ids. Re-checked on every load. If every saved account is gone, All accounts is shown with a notice.
+## 5. Verification results
 
-## 11. Edge cases
+### 5.1 UI/UX (Chrome via Playwright, synthetic data, widths 320, 360, 390, 414, 768, 1024, 1280)
 
-No eligible accounts, no selection, zero spending, closed accounts, revoked access, new accounts, family switch, month and area switch, zero and unbudgeted budgets, uncategorized loans, voided and backdated entries, excluded entry types: handled as planned in plan section 7 and covered by A except where marked in `docs/BUDGET_V1_1_ACCEPTANCE.md`. Carry-forward and historical loan category behaviour are V1 code paths and untouched (existing V1 tests).
+States, each at all 7 widths: 01 default All; 02 selector open; 03 saved My; 04 saved Custom; 05 summary open; 06-08 expense, investment, loan breakdowns; 09 unbudgeted and overspent; 10 long account name and large INR; 11 archived account listed; 12-13 drill-down (also long name); 14-15 restricted member; 16 add-only member; 17 revoked permission; 18 empty; 19 error (invalid selection); 20 error (page expired); 21 budget switched off; 22 budget scheduled.
 
-## 12 to 16. Results (A)
+| Measure | Result (154 screenshots) |
+|---|---|
+| Horizontal overflow | 0 |
+| Last content above the bottom bar at the bottom of the page | 0 failures |
+| Touch targets under 44px | 0 |
+| Text contrast (4.5:1, 3:1 for large text), computed colours on real backgrounds | 0 failures. Lowest normal text 4.51:1 ("Nothing budgeted here yet"); lowest large text 3.5:1 (logo) |
+| Graphics (3:1) | Progress fill vs track 4.3:1, track edge 3.78:1, field border 3.53:1 (lowest). Overspent fill vs track 11.35:1 |
+| 200% zoom (layout = half-width viewport at 2x) | After the header fix: no overflow and no header overflow at 640, 384, 195 CSS px. At 160 CSS px (a 320px screen at 200%) the "n of m selected" legend extends past the edge by a few pixels; this is below the 320px reflow requirement, noted, not a defect. 400% of 1280 (320 CSS px): no overflow |
+| JavaScript disabled | Selector opens, custom Apply, Select all, Clear, drill-down and Back (keeps month and area), breakdown opens: all work |
+| Keyboard | Selector reachable by Tab, Enter opens, Apply and Back by Enter keep the choice, focus ring 2px solid on every stop but one (the unlabelled stop is a skip target) |
+| Screenshot note | Full-page captures show the sticky bottom bar once, part-way down; this is an artifact of capturing, not an overlap on the page |
+
+**Open defect H2 (needs your decision).** The bottom navigation is `position: sticky` and the page has no `scroll-padding-bottom`. When a person tabs down the page, the browser scrolls the focused control just into view, so it can sit under the bar. Measured by tabbing through 68 stops on `/budgets` with all sections open: focus under the bar at 320x800 for 13 stops, 390x800 for 10, 1280x800 for 10, 320x480 (keyboard-open height) for 14. For example, at 1280 "Apply" is at 751-795px while the bar starts at 743px. CLAUDE.md says fixed navigation must never block content or form actions. Likely fix: a shared-CSS rule `html { scroll-padding-bottom: <bar height + 8px> }`. That touches the shared stylesheet used by every page, so I did not make it. Not a regression of V1.1 (the same bar is on every page).
+
+### 5.2 Security
 
 | Check | Result |
 |---|---|
-| Acceptance AT-01 to AT-40 | see `docs/BUDGET_V1_1_ACCEPTANCE.md` |
-| Full suite | **234 tests, 234 pass, 0 fail, 0 skipped** (log: `docs/screenshots-budget-v1-1/final/test-run-final.log`). V1 baseline before work: 221 of 221 |
-| Typecheck | clean |
-| Security and family isolation | automated: foreign-family account refused, other-family login sees nothing, no secret names or ids in HTML for member and Add-only member |
-| Performance | query-count check (at most 4 queries, unchanged by 12 more accounts) plus the follow-up timing test, section 24 |
+| Valid token (real browser form submit) | 302, "Account selection saved", selection stored |
+| Token removed from the form | 403 "Page expired", selection unchanged |
+| Token altered | 403, unchanged |
+| Token from another person's session | 403, unchanged |
+| Valid token, foreign `Origin` header | 403, unchanged |
+| Direct POST without token / signed out | 403 / 403 |
+| Direct POST with valid token | 302, saved |
+| Every `method="post"` form on the Budget page carries a token | 3 of 3 |
+| Authorization | T5, T6 and AT-02/10/13/16/20/21/38/39 pass: forged accounts, categories, areas, another family, Add-only, revoked access |
+| **Pending (M, you):** same valid/missing/invalid steps once in your own browser on staging (HTTPS cookie flags) | Not done |
 
-## 17. Responsive and accessibility
+### 5.3 Reconciliation
 
-B (7 widths: 320, 360, 390, 414, 768, 1024, 1280; 16 states): no horizontal overflow in any of the 112 screenshots (`final/browser-checks.json`). Keyboard: Tab reaches the selector, a 2px solid focus outline shows, Enter opens it, Apply saves, Back from Entries returns with the choice kept. Touch targets: all labels, buttons, summaries and links are at least 44px high; the native checkbox and radio inputs are 22px inside 44px labels, as elsewhere in the app. 200% zoom: emulated with 160 and 195 CSS px wide screens; the page still scrolls sideways there because of the **existing app header** (account menu, 215px minimum, also on pages I did not change); my own content no longer adds overflow after a fix to the button row. **Not done:** contrast measured on rendered pixels (C only: segment colours are the existing navy, green and amber tokens, each above 3:1 against the bar track and with words and amounts beside them), screen reader test, real phone or tablet test, bottom-navigation overlap on a real device.
+`scripts/budget_reconcile.sql` is unchanged (one read-only select). On throwaway test data: `counted_without_ledger_line` 0, `paise_without_ledger_line` 0, `counted_with_several_lines` 0, `counted_with_wrong_amount` 0 (`final/reconcile-throwaway.txt`). **Staging: pending.** It needs your approval of staging access and of running it; I will prepare the exact read-only command first. Any non-zero count is reported, never repaired.
 
-## 18. Screenshots
+## 6. Automated tests
 
-`docs/screenshots-budget-v1-1/final/`: budget-default, account-selector, mode-all, mode-mine, mode-custom-selector, summary-collapsed, summary-expanded, expense-breakdown, investment-breakdown, loan-breakdown, unbudgeted-breakdown, drill-down, restricted-member, add-access-only-member, archived-account-listed, empty-zero-spending, each at 320, 360, 390, 414, 768, 1024, 1280; plus zoom-200 at 320 and 390. In full-page screenshots the fixed bottom navigation appears in the middle of tall pages; this is how the browser captures a fixed bar, not a layout fault. Seed: `seed-and-serve.ts` (synthetic data).
+`npx tsc` exit 0. `npm test`: **252 tests, 252 pass, 0 fail, 0 skipped, 0 todo** (`final/test-run.log`; first run with the unrelated flake kept in `final/test-run-1-with-flake.log`). Throwaway Postgres 17 container and Node 26, no live data.
 
-## 19. Deviations and limits (owner decision needed)
-
-1. **Area switch is not tabs.** V1 tests require all three areas to be on the page together, so the three areas stay stacked. The switch (Expenses, Investments, Loan repayments) chooses which area shows the account detail. The summary always covers all three areas.
-2. **Select all and Clear are buttons that save**, not scripts: a V1 test requires budget pages to add no script. Select all = All accounts. Clear selection = forget the saved choice (back to All accounts). Ticking boxes does not switch the choice to Custom by itself; the panel says so.
-3. **Two existing V1 assertions were adjusted, none removed:** (a) the Fuel row check `Over by ₹10.00 Rent` now allows the new "Selected accounts" line between the rows and still forbids any percentage; (b) the setup-page text check now matches the approved new "Who sees what" wording. Please review both in `test/budget_screens.test.ts`.
-4. The category "By account" list shows only accounts with spending; zero-spending accounts appear in the summary with ₹0.
-5. Summary is cards at every width (no desktop table).
-6. No CSRF token on the new preference save (app-wide gap, `docs/SECURITY_TASK_CSRF.md`).
-7. ~~Only a query-count performance test; no timing test.~~ Timing test added, section 24.
-
-## 20. Outstanding
-
-Owner functional and visual acceptance; the manual checks listed in section 17; merging with `ready-for-main` before release.
-
-## 21. Deployment prerequisites
-
-Backup, restore test, rollback rehearsal and migration 017 per `docs/BUDGET_RELEASE_AND_ROLLBACK.md`; CSRF task before public release; explicit owner approval.
-
-## 22. Rollback
-
-Roll the V1.1 code back first, then `alter table members drop column budget_view;`.
-
-## 23. Owner approval checklist
-
-See `docs/BUDGET_V1_1_ACCEPTANCE.md` (AT-40 and the manual items).
-
-## 24. Follow-up changes (branch `budget-v1-1-followup`, from `45f4b5c`; local only, not pushed)
-
-Full suite after these changes: **237 of 237 pass** (234 + 3 new), typecheck clean. Log: `docs/screenshots-budget-v1-1/final/test-run-followup.log`. Run in a throwaway Postgres 17 and Node 24 container, never against live data. No migration, dependency or schema change. No existing assertion weakened; six expected values changed to the spec's definition (list below).
-
-| # | Change | Where | Evidence |
-|---|---|---|---|
-| 1 | Contribution percentage = selected used / family used. Wording now "N% of the family's spending in this category"; the bar's accessible label says "of family spending" | `src/budget_screens.ts` (`acctBlock`, `bar`) | `test/budget_accounts.test.ts`: the 4000 bp assertion is now 5000 (6,000 of 12,000). Changed expected values: 80% to 100%, 40% to 50%, 50% to 100% (investment), 75% to 100% (loan), 26.7% to 33.3% (Asha, 4,000 of 12,000), all with the new wording |
-| 2 | A closed account is offered only if it has counted spending in the selected month (all-time only when no month is passed). Used by the page and by saving a selection | `analyzable(pool, actor, month?)` in `src/budget_accounts.ts` | new test "closed accounts follow the selected month". A saved choice naming an account that is not eligible in the viewed month is dropped for that view only; it is not rewritten, so it returns in a month where the account has spending |
-| 3 | Read-only reconciliation: `scripts/budget_reconcile.sql` returns four counts, all of which must be 0 (counted entries without a ledger line, their paise, with several lines, with a wrong amount) | new script, new test | `test/budget_v1_1_checks.test.ts`: legacy-shaped synthetic data (2016 to 2021 dates, closed account, uncategorized loan, voided, take-out, loan given) gives 0/0/0/0. To prove it can fail, a deliberate line-less 40.00 expense is inserted (commit-time check switched off for that row only) and the script reports 1 and 4,000 paise, then the row is removed. **Not run on real staging or production data. Run it there before release** |
-| 4 | Timing on a large synthetic month | same test file | below |
-
-### Timing (100,000 counted expenses in one month, 60 accounts, 80 categories, 20 budgeted; Docker on a Mac, single run, warm)
-
-| Step | Time |
+| Count | Tests |
 |---|---|
-| `budgetMonth` (family figures) | 158 ms |
-| `analyzable` | 3 ms |
-| `budgetByAccount` (all 60 accounts, one grouped query) | 197 ms |
-| `GET /budgets` full page, 5 runs | 376, 385, 388, 395, 453 ms; median 388 ms |
-| Page size | about 1.5 MB of HTML |
+| Baseline `2c98faa` | 243 |
+| `test/budget_v1_1_hardening.test.ts` | +9 = 252 |
 
-Both totals equal the expected sum to the paisa. The test fails only above 3 s for the page or 2 s for a service call (regression guard, not a target).
+New tests: T1 account types incl. cash (AB-08, AC13); T2 backdated entries (AC20); T3 loan category history and carry (AC20, AC21); T4 exclusions incl. reminders (AC19); T5 preference save changes nothing financial (AC29); T6 forged accounts, categories and filters (AB-11, AC08-10); H1 test: invalid or unauthorized filter returns no entries (AB-11); T7 disabled and scheduled with saved preferences (AC23); T8 family = sum of account rows for every month, category, area, any subset (AC01, AC21).
 
-Findings that need a decision, none acted on:
-1. **Page size.** The collapsed "By account" lists put every account row of every category in the HTML (60 accounts x 80 categories gave 1.5 MB). Fine for a household; if a family could reach this size, the lists need a cap or on-demand loading.
-2. **No index on `ledger_entries(transaction_id)`** (V1 core, not V1.1). The commit-time ledger check looks up lines by transaction, so inserting entries slows as the ledger grows (loading 100,000 rows with the check on did not finish in 7 minutes, so the test loads with the check switched off and re-enables it). Reads here are unaffected (hash join). An index would be a migration, so it needs your approval.
-3. **Zero-budget categories** still show no percentage, although the spec's denominator is family used. Showing it would break the V1 assertion in `test/budget_screens.test.ts` ("never a percentage of the zero budget"). Say if you want it changed together with that assertion.
+## 7. Remaining limitations (not done, not claimed)
 
-Still undecided and unchanged: area switch, Entries-page drill-down, Select all / Clear behaviour, and the two loosened V1 assertions (section 19).
+| Not done | Why |
+|---|---|
+| Safari/WebKit | Skipped on your instruction. **Not tested** |
+| Real iPhone, Android phone, tablet; real keyboard and safe-area behaviour | No device available |
+| Screen readers (VoiceOver, TalkBack, NVDA) | None available |
+| Reconciliation on staging | Awaiting your approval |
+| Your own browser CSRF check on staging | Yours to do |
+| Backup, restore and rollback rehearsal (G1-G3) | Release step, not run |
+| Page size at very large account x category counts (U5) | Documented, no optimization per scope |
+| H2 focus under the bottom bar | Awaiting decision |
+| Deferred enhancements | Inline expansion, true empty selection and Reset, zero-budget percentage, `ledger_entries(transaction_id)` index |
+
+## 8. Readiness
+
+| Stage | Assessment |
+|---|---|
+| Owner acceptance on staging | **Ready**, after you decide H2 and approve staging access for the reconciliation run |
+| Production | **Not ready, by design.** Needs staging acceptance, G1-G3 rehearsals, G4 (CSRF merged; real-browser check on staging), G5, G6, and your explicit approval. Branch is not pushed |
+
+## 9. Approved deviations (06/12/2026)
+
+D1 area switch instead of tabs; D2 Select all = All, Clear = forget, no empty selection or Reset; D3 drill-down opens the Entries page; D4 two V1 assertions loosened in `test/budget_screens.test.ts`. No unapproved deviations.
+
+## 10. Reproduce
+
+```
+DATABASE_URL=postgres://hms:hms@localhost:55432/hms npm test
+DATABASE_URL=postgres://hms:hms@localhost:55432/hms_shots node docs/screenshots-budget-v1-1-hardening/seed-and-serve.ts
+cd docs/screenshots-budget-v1-1-hardening && node shots.mjs final && node checks.mjs final   # needs playwright-core and Google Chrome
+```

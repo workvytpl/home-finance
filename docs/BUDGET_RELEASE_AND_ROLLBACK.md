@@ -1,6 +1,6 @@
 # Budget Module V1: release, migration, backup and rollback
 
-Status: **Budget Module V1: Development complete. Staging acceptance: Pending. Production approval: Pending.** Nothing has been pushed, merged or deployed.
+Status: **Budget Module V1 and V1.1: development complete. Staging acceptance: Pending. Production approval: Pending.** Nothing from the hardening branch is pushed, merged or deployed (see the V1.1 hardening status at the end of this file for what is already on `ready-for-main`).
 
 ## 1. What to release
 
@@ -92,3 +92,10 @@ On the restored copy: start the new code (015 and 016 apply), run `docs/BUDGET_R
 ## V1.1 addendum: migration 017 (account selection)
 
 V1.1 is a separate incremental release (`docs/BUDGET_V1_1_HANDOVER.md`). It adds migration `017_budget_view.sql` (one nullable column on `members`; no existing row changes). Same gates as above: backup (G1), restore test (G2) and rollback rehearsal (G3) before any deploy; production only with explicit owner approval. Rollback of the column: `alter table members drop column budget_view;` (the V1.1 code must be rolled back first or the Budget page will fail to read it).
+
+## V1.1 hardening status (06/12/2026)
+
+- **Branches and pushes.** Earlier text in this file saying nothing was pushed predates the Coolify and V1.1 merges. GitHub `ready-for-main` is at `2c98faa` (V1, CSRF, header fix, Coolify, V1.1 with migration 017); `main` is behind it. Final hardening is on local branch `budget-v1-1-hardening` (from `2c98faa`), **not pushed**; its tip is given in `docs/BUDGET_V1_1_HANDOVER.md`.
+- **G4 (CSRF).** Now merged into `ready-for-main` and unit-tested (`test/csrf.test.ts`); verified in a real browser on a local build for the account-preference save (valid, missing, invalid, other-session token and foreign Origin). **Still to do:** the same check once on staging over HTTPS by the owner, and release.
+- **Reconciliation.** `scripts/budget_reconcile.sql` (read-only) returned 0, 0, 0, 0 on throwaway test data. It has **not** been run on staging or production; that needs the owner's explicit approval of access and execution first. Any non-zero count is reported, never repaired by the script.
+- **Tests.** 252 of 252, typecheck clean. Open item H2 (focus under the bottom bar) is decided by the owner before release.
