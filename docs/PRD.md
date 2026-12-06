@@ -360,7 +360,7 @@ How leakage is tested (automated, run on every build)
 6. **Removed member.** After deactivation, every request from them fails.
 7. **Existing money tests.** All current balance, transfer, wallet, investment and loan tests run again inside a family and must still pass unchanged.
 
-## 4E. Account-wise utilization (Budget V1.1, incremental on 4D; branch `budget-v1-1-hardening` (final hardening, cut from `ready-for-main` `2c98faa`), not pushed; 252 of 252 tests; owner acceptance on staging pending; see `docs/BUDGET_V1_1_HANDOVER.md`)
+## 4E. Account-wise utilization (Budget V1.1, incremental on 4D; branch `budget-v1-1-hardening` (final hardening, cut from `ready-for-main` `2c98faa`), not pushed; 253 of 253 tests; owner acceptance on staging pending; see `docs/BUDGET_V1_1_HANDOVER.md`)
 
 An analysis filter on the existing Budget page. The family budget, utilization, remaining, carry, coverage and Home are unchanged. Plan: `docs/BUDGET_V1_1_PLAN.md`; evidence: `docs/BUDGET_V1_1_HANDOVER.md`; checklist: `docs/BUDGET_V1_1_ACCEPTANCE.md`.
 

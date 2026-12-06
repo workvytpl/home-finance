@@ -1412,7 +1412,7 @@
  {
   "name": "12-drilldown",
   "w": 320,
-  "url": "/entries?month=2026-12&account=df63b0eb-b21d-48d9-bded-5152b8a8190f&budget=expense&category=07197b5c-6dc0-4980-bdc3-5cb55fe05a61",
+  "url": "/entries?month=2026-12&account=6c704539-b851-4289-a6e5-c4fd8d94b904&budget=expense&category=18e580cf-5b22-4d9a-a59f-cdb3972967db",
   "status": null,
   "overflowX": false,
   "sw": 320,
@@ -1477,7 +1477,7 @@
  {
   "name": "13-drilldown-long-name-large-inr",
   "w": 320,
-  "url": "/entries?month=2026-12&account=3db8ddde-ab42-42f8-bf3b-e4576c17181c&budget=all",
+  "url": "/entries?month=2026-12&account=b77c5690-9155-4af1-9006-93b5043b862a&budget=all",
   "status": null,
   "overflowX": false,
   "sw": 320,
@@ -3826,7 +3826,7 @@
  {
   "name": "12-drilldown",
   "w": 360,
-  "url": "/entries?month=2026-12&account=df63b0eb-b21d-48d9-bded-5152b8a8190f&budget=expense&category=07197b5c-6dc0-4980-bdc3-5cb55fe05a61",
+  "url": "/entries?month=2026-12&account=6c704539-b851-4289-a6e5-c4fd8d94b904&budget=expense&category=18e580cf-5b22-4d9a-a59f-cdb3972967db",
   "status": null,
   "overflowX": false,
   "sw": 360,
@@ -3891,7 +3891,7 @@
  {
   "name": "13-drilldown-long-name-large-inr",
   "w": 360,
-  "url": "/entries?month=2026-12&account=3db8ddde-ab42-42f8-bf3b-e4576c17181c&budget=all",
+  "url": "/entries?month=2026-12&account=b77c5690-9155-4af1-9006-93b5043b862a&budget=all",
   "status": null,
   "overflowX": false,
   "sw": 360,
@@ -6240,7 +6240,7 @@
  {
   "name": "12-drilldown",
   "w": 390,
-  "url": "/entries?month=2026-12&account=df63b0eb-b21d-48d9-bded-5152b8a8190f&budget=expense&category=07197b5c-6dc0-4980-bdc3-5cb55fe05a61",
+  "url": "/entries?month=2026-12&account=6c704539-b851-4289-a6e5-c4fd8d94b904&budget=expense&category=18e580cf-5b22-4d9a-a59f-cdb3972967db",
   "status": null,
   "overflowX": false,
   "sw": 390,
@@ -6305,7 +6305,7 @@
  {
   "name": "13-drilldown-long-name-large-inr",
   "w": 390,
-  "url": "/entries?month=2026-12&account=3db8ddde-ab42-42f8-bf3b-e4576c17181c&budget=all",
+  "url": "/entries?month=2026-12&account=b77c5690-9155-4af1-9006-93b5043b862a&budget=all",
   "status": null,
   "overflowX": false,
   "sw": 390,
@@ -8654,7 +8654,7 @@
  {
   "name": "12-drilldown",
   "w": 414,
-  "url": "/entries?month=2026-12&account=df63b0eb-b21d-48d9-bded-5152b8a8190f&budget=expense&category=07197b5c-6dc0-4980-bdc3-5cb55fe05a61",
+  "url": "/entries?month=2026-12&account=6c704539-b851-4289-a6e5-c4fd8d94b904&budget=expense&category=18e580cf-5b22-4d9a-a59f-cdb3972967db",
   "status": null,
   "overflowX": false,
   "sw": 414,
@@ -8719,7 +8719,7 @@
  {
   "name": "13-drilldown-long-name-large-inr",
   "w": 414,
-  "url": "/entries?month=2026-12&account=3db8ddde-ab42-42f8-bf3b-e4576c17181c&budget=all",
+  "url": "/entries?month=2026-12&account=b77c5690-9155-4af1-9006-93b5043b862a&budget=all",
   "status": null,
   "overflowX": false,
   "sw": 414,
@@ -11068,7 +11068,7 @@
  {
   "name": "12-drilldown",
   "w": 768,
-  "url": "/entries?month=2026-12&account=df63b0eb-b21d-48d9-bded-5152b8a8190f&budget=expense&category=07197b5c-6dc0-4980-bdc3-5cb55fe05a61",
+  "url": "/entries?month=2026-12&account=6c704539-b851-4289-a6e5-c4fd8d94b904&budget=expense&category=18e580cf-5b22-4d9a-a59f-cdb3972967db",
   "status": null,
   "overflowX": false,
   "sw": 768,
@@ -11133,7 +11133,7 @@
  {
   "name": "13-drilldown-long-name-large-inr",
   "w": 768,
-  "url": "/entries?month=2026-12&account=3db8ddde-ab42-42f8-bf3b-e4576c17181c&budget=all",
+  "url": "/entries?month=2026-12&account=b77c5690-9155-4af1-9006-93b5043b862a&budget=all",
   "status": null,
   "overflowX": false,
   "sw": 768,
@@ -13482,7 +13482,7 @@
  {
   "name": "12-drilldown",
   "w": 1024,
-  "url": "/entries?month=2026-12&account=df63b0eb-b21d-48d9-bded-5152b8a8190f&budget=expense&category=07197b5c-6dc0-4980-bdc3-5cb55fe05a61",
+  "url": "/entries?month=2026-12&account=6c704539-b851-4289-a6e5-c4fd8d94b904&budget=expense&category=18e580cf-5b22-4d9a-a59f-cdb3972967db",
   "status": null,
   "overflowX": false,
   "sw": 1024,
@@ -13547,7 +13547,7 @@
  {
   "name": "13-drilldown-long-name-large-inr",
   "w": 1024,
-  "url": "/entries?month=2026-12&account=3db8ddde-ab42-42f8-bf3b-e4576c17181c&budget=all",
+  "url": "/entries?month=2026-12&account=b77c5690-9155-4af1-9006-93b5043b862a&budget=all",
   "status": null,
   "overflowX": false,
   "sw": 1024,
@@ -15896,7 +15896,7 @@
  {
   "name": "12-drilldown",
   "w": 1280,
-  "url": "/entries?month=2026-12&account=df63b0eb-b21d-48d9-bded-5152b8a8190f&budget=expense&category=07197b5c-6dc0-4980-bdc3-5cb55fe05a61",
+  "url": "/entries?month=2026-12&account=6c704539-b851-4289-a6e5-c4fd8d94b904&budget=expense&category=18e580cf-5b22-4d9a-a59f-cdb3972967db",
   "status": null,
   "overflowX": false,
   "sw": 1280,
@@ -15961,7 +15961,7 @@
  {
   "name": "13-drilldown-long-name-large-inr",
   "w": 1280,
-  "url": "/entries?month=2026-12&account=3db8ddde-ab42-42f8-bf3b-e4576c17181c&budget=all",
+  "url": "/entries?month=2026-12&account=b77c5690-9155-4af1-9006-93b5043b862a&budget=all",
   "status": null,
   "overflowX": false,
   "sw": 1280,

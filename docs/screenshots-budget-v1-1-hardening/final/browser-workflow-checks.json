@@ -2,22 +2,22 @@
  "keyboard": {
   "320x800": {
    "stops": 68,
-   "focusUnderBottomNav": 13,
+   "focusUnderBottomNav": 0,
    "stopsWithoutVisibleFocus": 1
   },
   "390x800": {
    "stops": 68,
-   "focusUnderBottomNav": 10,
+   "focusUnderBottomNav": 0,
    "stopsWithoutVisibleFocus": 1
   },
   "1280x800": {
    "stops": 68,
-   "focusUnderBottomNav": 10,
+   "focusUnderBottomNav": 0,
    "stopsWithoutVisibleFocus": 1
   },
   "320x480": {
    "stops": 68,
-   "focusUnderBottomNav": 14,
+   "focusUnderBottomNav": 2,
    "stopsWithoutVisibleFocus": 1
   },
   "selectorReachable": true,

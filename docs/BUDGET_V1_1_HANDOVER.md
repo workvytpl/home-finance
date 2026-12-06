@@ -9,17 +9,17 @@ Replaces the earlier handover text (branch `budget-v1-1-build`, 234/237 tests, "
 
 | Item | Result |
 |---|---|
-| Code changed | One defect fix, `src/entries.ts` (H1, approved by the owner, own commit `91ba0f0`). No schema, dependency or budget-calculation change. `package.json`, lockfile and `migrations/` identical to `2c98faa` |
-| Tests | **252 run, 252 pass** on the clean run; typecheck exit 0. Baseline 243. +9 new tests |
+| Code changed | Two defect fixes, each approved by the owner and in its own commit: H1 `src/entries.ts` (`91ba0f0`) and H2 one shared-CSS rule in `src/views.ts` (`9efe800`). No schema, dependency or budget-calculation change. `package.json`, lockfile and `migrations/` identical to `2c98faa` |
+| Tests | **253 run, 253 pass**; typecheck exit 0. Baseline 243. +10 new tests |
 | One flaky run | Run 1 of the same code failed `signup.test.ts` "a registered address gets the same answer and no email" (compares an `Expires` time to the second; failed across a second boundary). 3 of 3 reruns alone passed; run 2 of the whole suite passed. Not budget code. Logs: `final/test-run-1-with-flake.log`, `final/test-run.log` |
-| Screenshots | 22 states x 7 widths = **154** on the latest code, plus zoom and workflow images. 0 horizontal overflow, 0 undersized touch targets, 0 text-contrast failures, last content above the bottom bar in all |
+| Screenshots | 22 states x 7 widths = **154** on the latest code (re-run after the H2 fix), plus zoom and workflow images. 0 horizontal overflow, 0 undersized touch targets, 0 text-contrast failures, last content above the bottom bar in all |
 | Reconciliation | Script run on throwaway test data: all four counts 0. **Staging: pending, not run** (needs your separate approval) |
 | CSRF | Real-browser workflows on the preference save: valid saved; missing, invalid, other-session token and foreign Origin each refused with 403 and changed nothing |
-| Open defect | **H2: keyboard focus can land under the sticky bottom navigation** (section 5). Not fixed, needs your decision |
+| Defect H2 | **Fixed** (focus under the sticky bottom bar). One small residual at a 480px-high screen (section 5.1) |
 | Not done | Safari/WebKit (skipped on your instruction), real phones and tablets, screen readers (section 7) |
-| Readiness | Ready for owner acceptance on staging **after** the H2 decision. Not ready for production (gates in `docs/BUDGET_RELEASE_AND_ROLLBACK.md`) |
+| Readiness | Ready for owner acceptance on staging once you approve staging access for the reconciliation run. Not ready for production (gates in `docs/BUDGET_RELEASE_AND_ROLLBACK.md`) |
 
-**Commits (oldest first):** `9cce6d7` test title only; `b8e92fd` 9 new tests; `2b24ef3` first screenshots and checks; `91ba0f0` H1 fix; `4f7cf4e` screenshots and checks re-run on the fixed code, test logs (**last code and evidence commit; `src/` is final here**). The documentation commit after it changes only `docs/`. **Exact final SHA: the tip of `budget-v1-1-hardening`, given in the report message and shown by `git rev-parse budget-v1-1-hardening`** (a file cannot contain the SHA of the commit that adds it).
+**Commits (oldest first):** `9cce6d7` test title only; `b8e92fd` 9 new tests; `2b24ef3` first screenshots and checks; `91ba0f0` H1 fix; `4f7cf4e` screenshots re-run, logs; `3e567a1` first final handover; `9efe800` H2 fix; `3776696` H2 test; then the evidence and documentation commit that updates this file (**`src/` is final from `9efe800`**). The documentation commit after it changes only `docs/`. **Exact final SHA: the tip of `budget-v1-1-hardening`, given in the report message and shown by `git rev-parse budget-v1-1-hardening`** (a file cannot contain the SHA of the commit that adds it).
 
 ## 2. AB-01 to AB-14
 
@@ -69,11 +69,11 @@ Replaces the earlier handover text (branch `budget-v1-1-build`, 234/237 tests, "
 | 23 disabled / scheduled / history | **Now Tested (A) with saved preferences** | T7; screenshots 21, 22 |
 | 24 no activity, no accounts | Tested (A), Verified (B) | screenshot 18 |
 | 25 long names, large INR | **Verified (B)** | screenshots 10, 13 at 7 widths (₹1,23,45,678.00 on a 100-character account name), 0 overflow |
-| 26 keyboard and no JavaScript | **Verified (B)** with finding H2. Screen reader not tested | section 5 |
+| 26 keyboard and no JavaScript | **Verified (B)**; H2 found and fixed. Screen reader not tested | section 5 |
 | 27 Home and Add entry unchanged | Tested (A) | AT-30/31/32 |
 | 28 large history, bounded queries | Tested (A) | AT-37, timing test |
 | 29 preference write changes nothing financial | **Now Tested (A)** | T5 (row count and checksum of 10 tables and all other member fields) |
-| 30 regression and typecheck | Tested (A) | 252/252, tsc 0 |
+| 30 regression and typecheck | Tested (A) | 253/253, tsc 0 |
 
 ## 4. Gap resolution (items listed in the earlier review)
 
@@ -109,7 +109,7 @@ States, each at all 7 widths: 01 default All; 02 selector open; 03 saved My; 04 
 | Keyboard | Selector reachable by Tab, Enter opens, Apply and Back by Enter keep the choice, focus ring 2px solid on every stop but one (the unlabelled stop is a skip target) |
 | Screenshot note | Full-page captures show the sticky bottom bar once, part-way down; this is an artifact of capturing, not an overlap on the page |
 
-**Open defect H2 (needs your decision).** The bottom navigation is `position: sticky` and the page has no `scroll-padding-bottom`. When a person tabs down the page, the browser scrolls the focused control just into view, so it can sit under the bar. Measured by tabbing through 68 stops on `/budgets` with all sections open: focus under the bar at 320x800 for 13 stops, 390x800 for 10, 1280x800 for 10, 320x480 (keyboard-open height) for 14. For example, at 1280 "Apply" is at 751-795px while the bar starts at 743px. CLAUDE.md says fixed navigation must never block content or form actions. Likely fix: a shared-CSS rule `html { scroll-padding-bottom: <bar height + 8px> }`. That touches the shared stylesheet used by every page, so I did not make it. Not a regression of V1.1 (the same bar is on every page).
+**Defect H2: fixed (owner approved).** The bottom navigation is `position: sticky` and the page had no `scroll-padding-bottom`, so tabbing could leave the focused control under the bar (before the fix, on `/budgets` with all sections open, 68 tab stops: 13 under the bar at 320x800, 10 at 390x800, 10 at 1280x800, 14 at 320x480; for example "Apply" at 751-795px under a bar starting at 743px). Fix: one rule in the shared stylesheet, `html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}` (bar is 57px), commit `9efe800`; test T9 checks the rule is served. **After the fix, same check: 0 under the bar at 320x800, 390x800 and 1280x800; 2 at 320x480** (the "Budget" and "Log out" items of the top menu, which sit near the end of the page; not part of the V1.1 screens; not fixed, no further change made). Other pages gain the same scroll padding; no page layout changed (154 screenshots re-run: 0 overflow, 0 small targets, 0 text-contrast failures, content above the bar).
 
 ### 5.2 Security
 
@@ -132,14 +132,14 @@ States, each at all 7 widths: 01 default All; 02 selector open; 03 saved My; 04 
 
 ## 6. Automated tests
 
-`npx tsc` exit 0. `npm test`: **252 tests, 252 pass, 0 fail, 0 skipped, 0 todo** (`final/test-run.log`; first run with the unrelated flake kept in `final/test-run-1-with-flake.log`). Throwaway Postgres 17 container and Node 26, no live data.
+`npx tsc` exit 0. `npm test`: **253 tests, 253 pass, 0 fail, 0 skipped, 0 todo** (`final/test-run.log`, run after both fixes; an earlier run of the code before the H2 fix hit an unrelated flaky sign-up test, kept in `final/test-run-1-with-flake.log`). Throwaway Postgres 17 container and Node 26, no live data.
 
 | Count | Tests |
 |---|---|
 | Baseline `2c98faa` | 243 |
-| `test/budget_v1_1_hardening.test.ts` | +9 = 252 |
+| `test/budget_v1_1_hardening.test.ts` | +10 = 253 |
 
-New tests: T1 account types incl. cash (AB-08, AC13); T2 backdated entries (AC20); T3 loan category history and carry (AC20, AC21); T4 exclusions incl. reminders (AC19); T5 preference save changes nothing financial (AC29); T6 forged accounts, categories and filters (AB-11, AC08-10); H1 test: invalid or unauthorized filter returns no entries (AB-11); T7 disabled and scheduled with saved preferences (AC23); T8 family = sum of account rows for every month, category, area, any subset (AC01, AC21).
+New tests: T1 account types incl. cash (AB-08, AC13); T2 backdated entries (AC20); T3 loan category history and carry (AC20, AC21); T4 exclusions incl. reminders (AC19); T5 preference save changes nothing financial (AC29); T6 forged accounts, categories and filters (AB-11, AC08-10); H1 test: invalid or unauthorized filter returns no entries (AB-11); T7 disabled and scheduled with saved preferences (AC23); T8 family = sum of account rows for every month, category, area, any subset (AC01, AC21); T9 (H2) shared stylesheet scroll padding clears the bottom bar.
 
 ## 7. Remaining limitations (not done, not claimed)
 
@@ -152,14 +152,14 @@ New tests: T1 account types incl. cash (AB-08, AC13); T2 backdated entries (AC20
 | Your own browser CSRF check on staging | Yours to do |
 | Backup, restore and rollback rehearsal (G1-G3) | Release step, not run |
 | Page size at very large account x category counts (U5) | Documented, no optimization per scope |
-| H2 focus under the bottom bar | Awaiting decision |
+| Two top-menu items still sit under the bar at a 480px-high screen (residual of H2) | Not part of the V1.1 screens; noted |
 | Deferred enhancements | Inline expansion, true empty selection and Reset, zero-budget percentage, `ledger_entries(transaction_id)` index |
 
 ## 8. Readiness
 
 | Stage | Assessment |
 |---|---|
-| Owner acceptance on staging | **Ready**, after you decide H2 and approve staging access for the reconciliation run |
+| Owner acceptance on staging | **Ready**, after you approve staging access for the reconciliation run |
 | Production | **Not ready, by design.** Needs staging acceptance, G1-G3 rehearsals, G4 (CSRF merged; real-browser check on staging), G5, G6, and your explicit approval. Branch is not pushed |
 
 ## 9. Approved deviations (06/12/2026)

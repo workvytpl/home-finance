@@ -2,7 +2,7 @@
 
 Separate from the finalized V1 checklist. A = automated test in `test/budget_accounts.test.ts` (unless named otherwise), B = scripted browser check (`docs/screenshots-budget-v1-1/`), M = manual, still to do.
 
-**Updated 06/12/2026 (final hardening, branch `budget-v1-1-hardening`).** New tests are in `test/budget_v1_1_hardening.test.ts` (H = those tests, T1..T8); screenshots and browser checks are the current set `docs/screenshots-budget-v1-1-hardening/final/` (the 04/12 set in `docs/screenshots-budget-v1-1/` is superseded). Full suite 252 of 252, typecheck clean. AT ids map to the spec's AC01..AC30 in `docs/BUDGET_V1_1_HANDOVER.md`.
+**Updated 06/12/2026 (final hardening, branch `budget-v1-1-hardening`).** New tests are in `test/budget_v1_1_hardening.test.ts` (H = those tests, T1..T8); screenshots and browser checks are the current set `docs/screenshots-budget-v1-1-hardening/final/` (the 04/12 set in `docs/screenshots-budget-v1-1/` is superseded). Full suite 253 of 253, typecheck clean. AT ids map to the spec's AC01..AC30 in `docs/BUDGET_V1_1_HANDOVER.md`.
 
 | AT | Status | Evidence |
 |---|---|---|
@@ -37,9 +37,9 @@ Separate from the finalized V1 checklist. A = automated test in `test/budget_acc
 | 31 carry unchanged | Pass | V1 tests (all pass) |
 | 32 coverage unchanged | Pass | V1 tests |
 | 33 setup unchanged | Pass | V1 tests; one wording assertion updated (handover 19.3) |
-| 34 V1 regression tests | Pass | All V1 tests still pass (2 assertions adjusted, approved D4); full suite 252 of 252 |
+| 34 V1 regression tests | Pass | All V1 tests still pass (2 assertions adjusted, approved D4); full suite 253 of 253 |
 | 35 responsive layouts | Partial | B on the latest code: 22 states x 7 widths, 0 overflow, 0 small targets, content clear of the bottom bar. **M**: real devices, Safari/WebKit (not tested) |
-| 36 accessibility | Partial | B: contrast measured (text lowest 4.51:1, graphics lowest 3.53:1), 200% zoom, keyboard, JavaScript off. **Open defect H2:** keyboard focus can sit under the sticky bottom bar (owner decision pending). **M**: screen reader (not tested) |
+| 36 accessibility | Partial | B: contrast measured (text lowest 4.51:1, graphics lowest 3.53:1), 200% zoom, keyboard, JavaScript off. H2 (focus under the sticky bottom bar) fixed and re-checked: 0 stops under the bar at 320, 390 and 1280 wide. **M**: screen reader (not tested) |
 | 37 performance | Pass | A query count does not grow with accounts or categories; timing test on 100,000 counted entries (follow-up) |
 | 38 no unauthorized data in HTML | Pass | A |
 | 39 return keeps context | Pass | A (back link), B (selection kept) |
