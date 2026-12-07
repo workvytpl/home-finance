@@ -1,0 +1,1535 @@
+[
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 26,
+  "page": "inv-list",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 26,
+  "page": "inv-list-member",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-list-empty",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-valued",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-unvalued",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-loss",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-closed",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-detail-member",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 161,
+  "page": "inv-new",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Fixed depositMutua",
+    "h": 43,
+    "w": 288
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 26,
+  "page": "inv-list",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 26,
+  "page": "inv-list-member",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-list-empty",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-valued",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-unvalued",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-loss",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-closed",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-detail-member",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 161,
+  "page": "inv-new",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Fixed depositMutua",
+    "h": 43,
+    "w": 328
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 26,
+  "page": "inv-list",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 26,
+  "page": "inv-list-member",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-list-empty",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-valued",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-unvalued",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-loss",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-closed",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-detail-member",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 161,
+  "page": "inv-new",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Fixed depositMutua",
+    "h": 43,
+    "w": 358
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 25,
+  "page": "inv-list",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 25,
+  "page": "inv-list-member",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-list-empty",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-valued",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-unvalued",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-loss",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-closed",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 679,
+  "page": "inv-detail-member",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 181,
+  "page": "inv-new",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Fixed depositMutua",
+    "h": 43,
+    "w": 382
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 204,
+  "page": "inv-list",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 204,
+  "page": "inv-list-member",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "inv-list-empty",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-valued",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-unvalued",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-loss",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-closed",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "inv-detail-member",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 361,
+  "page": "inv-new",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Fixed depositMutua",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 204,
+  "page": "inv-list",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 204,
+  "page": "inv-list-member",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "inv-list-empty",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-valued",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-unvalued",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-loss",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-closed",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "inv-detail-member",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 361,
+  "page": "inv-new",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Fixed depositMutua",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 204,
+  "page": "inv-list",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 204,
+  "page": "inv-list-member",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "inv-list-empty",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-valued",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-unvalued",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-loss",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 16,
+  "page": "inv-detail-closed",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 839,
+  "page": "inv-detail-member",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 361,
+  "page": "inv-new",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "select:Fixed depositMutua",
+    "h": 43,
+    "w": 648
+   }
+  ]
+ }
+]

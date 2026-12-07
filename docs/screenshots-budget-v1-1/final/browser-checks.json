@@ -1,0 +1,2150 @@
+{
+ "report": [
+  {
+   "name": "budget-default",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "account-selector",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-all",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-mine",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" checked=\"\" styl",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-custom-selector",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-collapsed",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-expanded",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "expense-breakdown",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "investment-breakdown",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "loan-breakdown",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "unbudgeted-breakdown",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "drill-down",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": []
+  },
+  {
+   "name": "restricted-member",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-"
+   ]
+  },
+  {
+   "name": "add-access-only-member",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "archived-account-listed",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "empty-zero-spending",
+   "w": 320,
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"8c89e5f6-a379-412a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"471d4ef9-72d9-4012-"
+   ]
+  },
+  {
+   "name": "budget-default",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "account-selector",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-all",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-mine",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" checked=\"\" styl",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-custom-selector",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-collapsed",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-expanded",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "expense-breakdown",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "investment-breakdown",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "loan-breakdown",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "unbudgeted-breakdown",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "drill-down",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": []
+  },
+  {
+   "name": "restricted-member",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-"
+   ]
+  },
+  {
+   "name": "add-access-only-member",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "archived-account-listed",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "empty-zero-spending",
+   "w": 360,
+   "overflowX": false,
+   "sw": 360,
+   "cw": 360,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"8c89e5f6-a379-412a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"471d4ef9-72d9-4012-"
+   ]
+  },
+  {
+   "name": "budget-default",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "account-selector",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-all",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-mine",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" checked=\"\" styl",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-custom-selector",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-collapsed",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-expanded",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "expense-breakdown",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "investment-breakdown",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "loan-breakdown",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "unbudgeted-breakdown",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "drill-down",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": []
+  },
+  {
+   "name": "restricted-member",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-"
+   ]
+  },
+  {
+   "name": "add-access-only-member",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "archived-account-listed",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "empty-zero-spending",
+   "w": 390,
+   "overflowX": false,
+   "sw": 390,
+   "cw": 390,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"8c89e5f6-a379-412a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"471d4ef9-72d9-4012-"
+   ]
+  },
+  {
+   "name": "budget-default",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "account-selector",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-all",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-mine",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" checked=\"\" styl",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-custom-selector",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-collapsed",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-expanded",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "expense-breakdown",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "investment-breakdown",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "loan-breakdown",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "unbudgeted-breakdown",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "drill-down",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": []
+  },
+  {
+   "name": "restricted-member",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-"
+   ]
+  },
+  {
+   "name": "add-access-only-member",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "archived-account-listed",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "empty-zero-spending",
+   "w": 414,
+   "overflowX": false,
+   "sw": 414,
+   "cw": 414,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"8c89e5f6-a379-412a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"471d4ef9-72d9-4012-"
+   ]
+  },
+  {
+   "name": "budget-default",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "account-selector",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-all",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-mine",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" checked=\"\" styl",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-custom-selector",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-collapsed",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-expanded",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "expense-breakdown",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "investment-breakdown",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "loan-breakdown",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "unbudgeted-breakdown",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "drill-down",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": []
+  },
+  {
+   "name": "restricted-member",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-"
+   ]
+  },
+  {
+   "name": "add-access-only-member",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "archived-account-listed",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "empty-zero-spending",
+   "w": 768,
+   "overflowX": false,
+   "sw": 768,
+   "cw": 768,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"8c89e5f6-a379-412a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"471d4ef9-72d9-4012-"
+   ]
+  },
+  {
+   "name": "budget-default",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "account-selector",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-all",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-mine",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" checked=\"\" styl",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-custom-selector",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-collapsed",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-expanded",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "expense-breakdown",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "investment-breakdown",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "loan-breakdown",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "unbudgeted-breakdown",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "drill-down",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": []
+  },
+  {
+   "name": "restricted-member",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-"
+   ]
+  },
+  {
+   "name": "add-access-only-member",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "archived-account-listed",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "empty-zero-spending",
+   "w": 1024,
+   "overflowX": false,
+   "sw": 1024,
+   "cw": 1024,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"8c89e5f6-a379-412a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"471d4ef9-72d9-4012-"
+   ]
+  },
+  {
+   "name": "budget-default",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "account-selector",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-all",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-mine",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" checked=\"\" styl",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "mode-custom-selector",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-collapsed",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "summary-expanded",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "expense-breakdown",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "investment-breakdown",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "loan-breakdown",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" checked=\"\" st",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "unbudgeted-breakdown",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "drill-down",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": []
+  },
+  {
+   "name": "restricted-member",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-"
+   ]
+  },
+  {
+   "name": "add-access-only-member",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "archived-account-listed",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"de548ae4-ed50-4e70-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"c0f5c244-7537-4b61-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"66323ff2-2c0d-4fe2-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"9e46c515-eb77-4961-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"4d66d98b-e759-4a78-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"5e4a664f-8199-4c4a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"fa593fe4-132a-45aa-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"b49c14ad-826b-499e-"
+   ]
+  },
+  {
+   "name": "empty-zero-spending",
+   "w": 1280,
+   "overflowX": false,
+   "sw": 1280,
+   "cw": 1280,
+   "h1": 1,
+   "small": [
+    "<input type=\"radio\" name=\"mode\" value=\"all\" checked=\"\" style",
+    "<input type=\"radio\" name=\"mode\" value=\"mine\" style=\"\">",
+    "<input type=\"radio\" name=\"mode\" value=\"custom\" style=\"\">",
+    "<input type=\"checkbox\" name=\"acc\" value=\"8c89e5f6-a379-412a-",
+    "<input type=\"checkbox\" name=\"acc\" value=\"471d4ef9-72d9-4012-"
+   ]
+  }
+ ],
+ "extra": {
+  "focusReachesSelector": true,
+  "focusOutline": "solid 2px",
+  "opensWithKeyboard": true,
+  "afterApplyUrl": "http://localhost:3199/budgets?month=2026-12&area=loan",
+  "afterApplyLabel": "7 accounts selected",
+  "backUrl": "http://localhost:3199/budgets?month=2026-12&area=loan",
+  "backLabel": "7 accounts selected",
+  "overflowAtZoom200Equiv320": true,
+  "overflowAtZoom200Equiv390": true
+ }
+}

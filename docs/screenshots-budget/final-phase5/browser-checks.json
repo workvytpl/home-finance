@@ -1,0 +1,371 @@
+[
+ {
+  "check": "zoom200",
+  "label": "desktop-200",
+  "who": "owner",
+  "path": "/budgets",
+  "overflowPx": 0
+ },
+ {
+  "check": "zoom200",
+  "label": "desktop-200",
+  "who": "member",
+  "path": "/budgets",
+  "overflowPx": 0
+ },
+ {
+  "check": "zoom200",
+  "label": "desktop-200",
+  "who": "owner",
+  "path": "/budgets/settings",
+  "overflowPx": 0
+ },
+ {
+  "check": "zoom200",
+  "label": "desktop-200",
+  "who": "owner",
+  "path": "/add",
+  "overflowPx": 0
+ },
+ {
+  "check": "zoom200",
+  "label": "desktop-200",
+  "who": "owner",
+  "path": "/add",
+  "overflowPx": 0
+ },
+ {
+  "check": "zoom200",
+  "label": "desktop-200",
+  "who": "owner",
+  "path": "/",
+  "overflowPx": 0
+ },
+ {
+  "check": "zoom200",
+  "label": "desktop-200",
+  "who": "scheduled",
+  "path": "/budgets/disable",
+  "overflowPx": 0
+ },
+ {
+  "check": "zoom200",
+  "label": "phone390-200",
+  "who": "owner",
+  "path": "/budgets",
+  "overflowPx": 20
+ },
+ {
+  "check": "zoom200",
+  "label": "phone390-200",
+  "who": "member",
+  "path": "/budgets",
+  "overflowPx": 20
+ },
+ {
+  "check": "zoom200",
+  "label": "phone390-200",
+  "who": "owner",
+  "path": "/budgets/settings",
+  "overflowPx": 20
+ },
+ {
+  "check": "zoom200",
+  "label": "phone390-200",
+  "who": "owner",
+  "path": "/add",
+  "overflowPx": 20
+ },
+ {
+  "check": "zoom200",
+  "label": "phone390-200",
+  "who": "owner",
+  "path": "/add",
+  "overflowPx": 20
+ },
+ {
+  "check": "zoom200",
+  "label": "phone390-200",
+  "who": "owner",
+  "path": "/",
+  "overflowPx": 20
+ },
+ {
+  "check": "zoom200",
+  "label": "phone390-200",
+  "who": "scheduled",
+  "path": "/budgets/disable",
+  "overflowPx": 20
+ },
+ {
+  "check": "zoom200",
+  "label": "phone320-200",
+  "who": "owner",
+  "path": "/budgets",
+  "overflowPx": 55
+ },
+ {
+  "check": "zoom200",
+  "label": "phone320-200",
+  "who": "member",
+  "path": "/budgets",
+  "overflowPx": 55
+ },
+ {
+  "check": "zoom200",
+  "label": "phone320-200",
+  "who": "owner",
+  "path": "/budgets/settings",
+  "overflowPx": 55
+ },
+ {
+  "check": "zoom200",
+  "label": "phone320-200",
+  "who": "owner",
+  "path": "/add",
+  "overflowPx": 55
+ },
+ {
+  "check": "zoom200",
+  "label": "phone320-200",
+  "who": "owner",
+  "path": "/add",
+  "overflowPx": 55
+ },
+ {
+  "check": "zoom200",
+  "label": "phone320-200",
+  "who": "owner",
+  "path": "/",
+  "overflowPx": 55
+ },
+ {
+  "check": "zoom200",
+  "label": "phone320-200",
+  "who": "scheduled",
+  "path": "/budgets/disable",
+  "overflowPx": 55
+ },
+ {
+  "check": "keyboard",
+  "w": 390,
+  "reachedSave": true,
+  "stops": 11,
+  "allRing": false,
+  "noRing": [
+   "INPUT:date"
+  ],
+  "blockChangedWithCategory": true
+ },
+ {
+  "check": "keyboard",
+  "w": 1280,
+  "reachedSave": true,
+  "stops": 11,
+  "allRing": false,
+  "noRing": [
+   "INPUT:date"
+  ],
+  "blockChangedWithCategory": true
+ },
+ {
+  "check": "nav-overlap",
+  "label": "small phone",
+  "path": "/budgets/settings",
+  "btnBottom": 411,
+  "navTop": 511,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "small phone",
+  "path": "/add",
+  "btnBottom": 487,
+  "navTop": 511,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "small phone",
+  "path": "/budgets/disable",
+  "btnBottom": 465,
+  "navTop": 511,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "phone",
+  "path": "/budgets/settings",
+  "btnBottom": 687,
+  "navTop": 787,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "phone",
+  "path": "/add",
+  "btnBottom": 763,
+  "navTop": 787,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "phone",
+  "path": "/budgets/disable",
+  "btnBottom": 393,
+  "navTop": 787,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "phone with keyboard open (short viewport)",
+  "path": "/budgets/settings",
+  "btnBottom": 173,
+  "navTop": 273,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "phone with keyboard open (short viewport)",
+  "path": "/add",
+  "btnBottom": 249,
+  "navTop": 273,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "phone with keyboard open (short viewport)",
+  "path": "/budgets/disable",
+  "btnBottom": 249,
+  "navTop": 273,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "desktop",
+  "path": "/budgets/settings",
+  "btnBottom": 643,
+  "navTop": 743,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "desktop",
+  "path": "/add",
+  "btnBottom": 719,
+  "navTop": 743,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "nav-overlap",
+  "label": "desktop",
+  "path": "/budgets/disable",
+  "btnBottom": 348,
+  "navTop": 743,
+  "visible": true,
+  "overlaps": false
+ },
+ {
+  "check": "live-block",
+  "groceries": "Budget for Groceries · December 2026 Allocated ₹12,000.00 Used so far ₹9,800.00 Left ₹2,20",
+  "fuel": "Budget for Fuel · December 2026 Allocated ₹4,000.00 Used so far ₹4,600.00 Over by ₹600.00 ",
+  "oldDate": "",
+  "backToToday": "Budget for Fuel · December 2026 Allocated ₹4,000.00 Used so "
+ },
+ {
+  "check": "live-block-investment",
+  "putIn": "Budget for Mutual fund · December 2026 Allocated ₹10,000.00 Used so fa",
+  "afterTakeOut": ""
+ },
+ {
+  "check": "no-js",
+  "blockShown": true,
+  "afterUpdate": "Budget for Fuel · December 2026 Allocated ₹4,000.00 Used so ",
+  "categoryKept": true
+ },
+ {
+  "check": "bar-contrast",
+  "bars": [
+   {
+    "cls": "pbar  cov",
+    "fillVsTrack": 4.3,
+    "edgeVsPage": 3.78
+   },
+   {
+    "cls": "pbar  ",
+    "fillVsTrack": 11.35,
+    "edgeVsPage": 3.78
+   },
+   {
+    "cls": "pbar over ",
+    "fillVsTrack": 5.16,
+    "edgeVsPage": 3.78
+   }
+  ]
+ },
+ {
+  "check": "groups",
+  "w": 320,
+  "openByDefault": 1,
+  "openAfterTap": 3
+ },
+ {
+  "check": "menu-current",
+  "w": 320,
+  "path": "/budgets",
+  "current": "/budgets"
+ },
+ {
+  "check": "menu-current",
+  "w": 320,
+  "path": "/budgets/settings",
+  "current": "/budgets/settings"
+ },
+ {
+  "check": "groups",
+  "w": 390,
+  "openByDefault": 1,
+  "openAfterTap": 3
+ },
+ {
+  "check": "menu-current",
+  "w": 390,
+  "path": "/budgets",
+  "current": "/budgets"
+ },
+ {
+  "check": "menu-current",
+  "w": 390,
+  "path": "/budgets/settings",
+  "current": "/budgets/settings"
+ },
+ {
+  "check": "groups",
+  "w": 1280,
+  "openByDefault": 1,
+  "openAfterTap": 3
+ },
+ {
+  "check": "menu-current",
+  "w": 1280,
+  "path": "/budgets",
+  "current": "/budgets"
+ },
+ {
+  "check": "menu-current",
+  "w": 1280,
+  "path": "/budgets/settings",
+  "current": "/budgets/settings"
+ }
+]

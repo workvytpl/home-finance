@@ -1,0 +1,12 @@
+Budget Module V1 final record (03/12/2026)
+
+Status: Budget Module V1: Development complete. Staging acceptance: Pending. Production approval: Pending.
+
+Branch:                 budget-final (local only; not pushed, merged or deployed)
+Base:                   ui-phase-11 at 18a3ecb (finished redesign)
+Final code commit:      d585a72144999cbb4b5a71d439dd4e6f04daeedd  (application code, migrations and tests frozen here)
+Final documentation:    976c41b9d918c6c072b85f46bf1fd41a961405e0  (documentation only, on top of the code commit)
+Branch tip:             the commit that adds this file, directly on top of the line above.
+                        Verify with:  git rev-parse budget-final   and   git log --oneline -3 budget-final
+Migrations:             015_budgets.sql, then 016_budget_cancel.sql
+Tests at final code commit: 221 of 221 pass, typecheck exit 0 (docs/screenshots-budget/final-phase5/test-run-final.log)
