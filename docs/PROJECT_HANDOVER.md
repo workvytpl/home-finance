@@ -48,7 +48,7 @@ Purpose: lets an outside AI that has never seen this project write a precise, sa
 | `src/families.ts` | My families page, switch, rename, leave |
 | `src/people.ts` | Create member, send invite, add an existing login to a family |
 | `src/limits.ts` | Link wait, email caps, per-IP limit, a lock helper |
-| `src/mail.ts` | Mailer: Zoho Mail API when configured, else local SMTP test inbox |
+| `src/mail.ts` | Mailer: Zoho Mail API when configured, else prints to console (not in production) |
 | `src/auth.ts`, `src/money.ts` | Password hashing and tokens; rupee parsing/formatting (`parseRupees`, `formatPaise`, `MAX_PAISE` = ₹100 billion) |
 | `src/views.ts` | `html` template tag (auto-escapes), CSS string, icons, `layout()` (header, bottom tab bar), email templates |
 | `migrations/001…013_*.sql` | Database history, run once each in name order |
@@ -192,7 +192,7 @@ Purpose: lets an outside AI that has never seen this project write a precise, sa
 | Reminders and bell | Header bell with count badge, Notification Centre, Reminder Management, Home "Reminders" card. Notification-only, never touches money. Full behaviour: PRD section 4C; tables: DATA_MODEL 9.17; review report: `docs/REMINDERS_MODULE_HANDOVER.md` |
 | Header menu (avatar) | Family switcher, My profile, Reminders, Summary; owner section: Accounts, Members, Categories; Log out |
 | Inter font | Self-hosted woff2 (latin 400 to 700), one-year cache, no external font request |
-| Email | Zoho Mail API (India) when `ZOHO_*` are set, else a local SMTP test inbox (Mailpit). Sender name "VeeduPay", subjects "Account Activation", "Password Reset", "Added to a family", sign-off "Rgds, VeeduPay Team" |
+| Email | Zoho Mail API (India) when `ZOHO_*` are set, else the email is printed to the console outside production (nothing is printed in production; sending fails). Sender name "VeeduPay", subjects "Account Activation", "Password Reset", "Added to a family", sign-off "Rgds, VeeduPay Team" |
 
 ---
 
@@ -259,7 +259,7 @@ Needs Docker Desktop. `node_modules` and the database live in Docker, not in the
 
 | Task | Command |
 |---|---|
-| Start app + database + test inbox | `docker compose up -d --build` then open http://localhost:3000 (test inbox http://localhost:8025) |
+| Start app + database | `docker compose up -d --build` then open http://localhost:3000 |
 | Tests | `docker compose run --rm app npm test` (see the real count in docs/REMINDERS_MODULE_HANDOVER.md section F; 23 files; runs serially against a throwaway `hms_test` database; needs the database service up) |
 | Type check | `docker compose run --rm app npm run typecheck` |
 | Stop (keep data) / wipe | `docker compose down` / `docker compose down -v` |
@@ -282,7 +282,6 @@ Needs Docker Desktop. `node_modules` and the database live in Docker, not in the
 | `LINK_MINUTES` / `RESEND_SECONDS` | 10 / 60 | Link life and resend wait |
 | `HMS_MIGRATE_CONFIRMED` | empty | `yes` only once, after a backup, for `requires-backup` migrations on a database with data |
 | `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_ACCOUNT_ID`, `ZOHO_FROM` | empty / `info@vteamtech.in` | Real email (see `docs/ZOHO_SETUP.md`). Secrets never go in git or chat |
-| `SMTP_HOST`, `SMTP_PORT` | unset | Local test inbox only; not for production |
 
 ---
 

@@ -1,63 +1,4 @@
-import net from 'node:net';
-
 export type Mailer = (to: string, subject: string, html: string) => Promise<void>;
-
-/** Tiny SMTP sender for the local test inbox (Mailpit). Used when Zoho is not configured. */
-export function smtpMailer(host: string, port: number): Mailer {
-  return (to, subject, html) =>
-    new Promise((resolve, reject) => {
-      const sock = net.connect(port, host);
-      let buf = '';
-      let waiting: ((code: number) => void) | null = null;
-      sock.on('data', (d) => {
-        buf += d.toString();
-        for (const line of buf.split('\r\n')) {
-          if (/^\d{3} /.test(line)) {
-            buf = '';
-            waiting?.(Number(line.slice(0, 3)));
-          }
-        }
-      });
-      sock.on('error', reject);
-      const expect = (ok: number) =>
-        new Promise<void>((res, rej) => {
-          waiting = (code) => (code === ok ? res() : rej(new Error(`SMTP ${code}`)));
-        });
-      const say = async (line: string, ok: number) => {
-        const p = expect(ok);
-        sock.write(line + '\r\n');
-        await p;
-      };
-      (async () => {
-        await expect(220);
-        await say('EHLO hms', 250);
-        await say('MAIL FROM:<no-reply@hms.local>', 250);
-        await say(`RCPT TO:<${to}>`, 250);
-        await say('DATA', 354);
-        const body = Buffer.from(html).toString('base64').replace(/(.{76})/g, '$1\r\n');
-        await say(
-          [
-            'From: VeeduPay <no-reply@hms.local>',
-            `To: ${to}`,
-            `Subject: =?UTF-8?B?${Buffer.from(subject).toString('base64')}?=`,
-            'MIME-Version: 1.0',
-            'Content-Type: text/html; charset=utf-8',
-            'Content-Transfer-Encoding: base64',
-            '',
-            body,
-            '.',
-          ].join('\r\n'),
-          250,
-        );
-        await say('QUIT', 221);
-        sock.end();
-        resolve();
-      })().catch((e) => {
-        sock.destroy();
-        reject(e);
-      });
-    });
-}
 
 type Env = Record<string, string | undefined>;
 
@@ -103,12 +44,20 @@ export function zohoMailer(env: Env, f: typeof fetch = fetch): Mailer {
   };
 }
 
-/** Zoho when its three secrets are set, otherwise the local test inbox. */
+/** Zoho when its three secrets are set. Otherwise: outside production the email is printed to the console (local sign-up); in production sending fails, nothing is printed (links are secrets). */
 export function chooseMailer(env: Env, f: typeof fetch = fetch): Mailer {
   if (env.ZOHO_CLIENT_ID && env.ZOHO_CLIENT_SECRET && env.ZOHO_REFRESH_TOKEN) {
     console.log('Email: sending through Zoho Mail');
     return zohoMailer(env, f);
   }
-  console.log('Email: Zoho not configured, using the local test inbox');
-  return smtpMailer(env.SMTP_HOST ?? 'mailpit', Number(env.SMTP_PORT ?? '1025'));
+  if (env.NODE_ENV === 'production') {
+    console.log('Email: Zoho not configured, emails will fail');
+    return async () => {
+      throw new Error('Email is not configured (Zoho)');
+    };
+  }
+  console.log('Email: Zoho not configured, emails are printed to this console');
+  return async (to, subject, html) => {
+    console.log(`\n--- Email to ${to} | ${subject}\n${html}\n---`);
+  };
 }

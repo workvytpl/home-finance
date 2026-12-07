@@ -33,3 +33,18 @@ test('failed send throws without leaking secrets', async () => {
   const f = (async (url: string) => (url.includes('oauth') ? new Response('{}', { status: 400 }) : json({}))) as unknown as typeof fetch;
   await assert.rejects(zohoMailer(env, f)('a@x.test', 's', 'h'), (e: Error) => /HTTP 400/.test(e.message) && !/sec|ref/.test(e.message));
 });
+
+test('no Zoho: production fails to send, otherwise prints the email', async () => {
+  const { chooseMailer } = await import('../src/mail.ts');
+  const log = console.log;
+  const lines: string[] = [];
+  console.log = (...a) => void lines.push(a.join(' '));
+  try {
+    await assert.rejects(chooseMailer({ NODE_ENV: 'production' })('a@x.in', 'S', '<p>secret-link</p>'));
+    await chooseMailer({})('a@x.in', 'S', '<p>link</p>');
+  } finally {
+    console.log = log;
+  }
+  assert.ok(!lines.some((l) => l.includes('secret-link')));
+  assert.ok(lines.some((l) => l.includes('a@x.in') && l.includes('<p>link</p>')));
+});

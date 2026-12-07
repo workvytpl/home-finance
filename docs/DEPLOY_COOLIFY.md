@@ -52,7 +52,7 @@ Set these on the app (Configuration → Environment Variables). Mark the secrets
 | `HMS_MIGRATE_CONFIRMED` | Leave **unset**. See "Updates that change data" below | No |
 | `MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`, `MAX_FAMILIES_PER_USER`, `MAX_SIGNUPS_PER_IP_HOUR`, `LINK_MINUTES`, `RESEND_SECONDS` | Optional. Defaults are 60, 500, 3, 10, 10, 60 | No |
 
-`PORT` is already 3000 in the image; do not set it. Do not set `SMTP_HOST` or `SMTP_PORT` (local test inbox only).
+`PORT` is already 3000 in the image; do not set it.
 
 ## How the two database users work
 

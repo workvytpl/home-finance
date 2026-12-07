@@ -13,10 +13,6 @@ services:
       test: ["CMD", "pg_isready", "-U", "hms"]
       interval: 2s
       retries: 30
-  mailpit:            # catches all outgoing mail; read it at http://localhost:8025
-    image: axllent/mailpit
-    ports:
-      - "8025:8025"
   app:
     build:
       context: .
@@ -26,8 +22,6 @@ services:
       - "3000:3000"
     environment:
       DATABASE_URL: postgres://hms:hms@db:5432/hms
-      SMTP_HOST: mailpit
-      SMTP_PORT: "1025"
       APP_URL: http://localhost:3000
       RECEIPTS_DIR: /data/receipts
       HMS_MIGRATE_CONFIRMED: ${HMS_MIGRATE_CONFIRMED:-}
