@@ -1,0 +1,2573 @@
+[
+ {
+  "page": "list-populated",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 93
+   }
+  ]
+ },
+ {
+  "page": "list-paused",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Active",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a.on:Paused",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 93
+   }
+  ]
+ },
+ {
+  "page": "list-archived",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Active",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a.on:Archived",
+    "h": 40,
+    "w": 93
+   }
+  ]
+ },
+ {
+  "page": "list-empty",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 93
+   }
+  ]
+ },
+ {
+  "page": "new-default",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-monthly",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-custom",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-selected",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c8dc9930-3e6c-440c-a189-62d1f7af0f14",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c575c48f-baa3-4aa8-85a0-9e3e691cda3f",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_394c3642-63c2-40a4-b7f0-9f8a514cb762",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_828aca61-f9ae-4138-9b04-4843781f9421",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-error",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "detail-private",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-viewonly",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-shared-many",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-paused",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-archived",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "edit",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "sharing",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c8dc9930-3e6c-440c-a189-62d1f7af0f14",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c575c48f-baa3-4aa8-85a0-9e3e691cda3f",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_394c3642-63c2-40a4-b7f0-9f8a514cb762",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_828aca61-f9ae-4138-9b04-4843781f9421",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "archive-confirm",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "forbidden",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "notfound",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-overdue",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-upcoming",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-done",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-overdue",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-upcoming",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-done",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "home-card",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54",
+   "small.: \"Value now ₹0.00\" 2.54",
+   "small.: \"You owe. Owed to you ₹0.00\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "home-card-empty",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54",
+   "small.: \"Value now ₹0.00\" 2.54",
+   "small.: \"You owe. Owed to you ₹0.00\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "menu-open",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 93
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 93
+   }
+  ]
+ },
+ {
+  "page": "list-populated",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "list-paused",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Active",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a.on:Paused",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "list-archived",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Active",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a.on:Archived",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "list-empty",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "new-default",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-monthly",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-custom",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-selected",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c8dc9930-3e6c-440c-a189-62d1f7af0f14",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c575c48f-baa3-4aa8-85a0-9e3e691cda3f",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_394c3642-63c2-40a4-b7f0-9f8a514cb762",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_828aca61-f9ae-4138-9b04-4843781f9421",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-error",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "detail-private",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-viewonly",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-shared-many",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-paused",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-archived",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "edit",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "sharing",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c8dc9930-3e6c-440c-a189-62d1f7af0f14",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c575c48f-baa3-4aa8-85a0-9e3e691cda3f",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_394c3642-63c2-40a4-b7f0-9f8a514cb762",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_828aca61-f9ae-4138-9b04-4843781f9421",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "archive-confirm",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "forbidden",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "notfound",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-overdue",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Overdue 31",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Upcoming 19",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "centre-upcoming",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 31",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a.on:Upcoming 19",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "centre-done",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 31",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Upcoming 19",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a.on:Completed",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-overdue",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Overdue 0",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Upcoming 0",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-upcoming",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 0",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a.on:Upcoming 0",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-done",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 0",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Upcoming 0",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a.on:Completed",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "home-card",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54",
+   "small.: \"Value now ₹0.00\" 2.54",
+   "small.: \"You owe. Owed to you ₹0.00\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "home-card-empty",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54",
+   "small.: \"Value now ₹0.00\" 2.54",
+   "small.: \"You owe. Owed to you ₹0.00\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "menu-open",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 106
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 106
+   }
+  ]
+ },
+ {
+  "page": "list-populated",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "list-paused",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Active",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a.on:Paused",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "list-archived",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Active",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a.on:Archived",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "list-empty",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "new-default",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-monthly",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-custom",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-selected",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c8dc9930-3e6c-440c-a189-62d1f7af0f14",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c575c48f-baa3-4aa8-85a0-9e3e691cda3f",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_394c3642-63c2-40a4-b7f0-9f8a514cb762",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_828aca61-f9ae-4138-9b04-4843781f9421",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "new-error",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "detail-private",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-viewonly",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-shared-many",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-paused",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "detail-archived",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "edit",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "sharing",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:scope",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c8dc9930-3e6c-440c-a189-62d1f7af0f14",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_c575c48f-baa3-4aa8-85a0-9e3e691cda3f",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_394c3642-63c2-40a4-b7f0-9f8a514cb762",
+    "h": 22,
+    "w": 22
+   },
+   {
+    "t": "input:m_828aca61-f9ae-4138-9b04-4843781f9421",
+    "h": 22,
+    "w": 22
+   }
+  ]
+ },
+ {
+  "page": "archive-confirm",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "forbidden",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "notfound",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "centre-overdue",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Overdue 31",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Upcoming 19",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "centre-upcoming",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 31",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a.on:Upcoming 19",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "centre-done",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 31",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Upcoming 19",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a.on:Completed",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-overdue",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Overdue 0",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Upcoming 0",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-upcoming",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 0",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a.on:Upcoming 0",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Completed",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "centre-empty-done",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a:Overdue 0",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Upcoming 0",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a.on:Completed",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ },
+ {
+  "page": "home-card",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54",
+   "small.: \"Value now ₹0.00\" 2.54",
+   "small.: \"You owe. Owed to you ₹0.00\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "home-card-empty",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54",
+   "small.: \"Value now ₹0.00\" 2.54",
+   "small.: \"You owe. Owed to you ₹0.00\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "page": "menu-open",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   },
+   {
+    "t": "a.on:Active",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Paused",
+    "h": 40,
+    "w": 213
+   },
+   {
+    "t": "a:Archived",
+    "h": 40,
+    "w": 213
+   }
+  ]
+ }
+]

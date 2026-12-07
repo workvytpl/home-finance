@@ -1,0 +1,842 @@
+[
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1436,
+  "page": "sum-owner",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1272,
+  "page": "sum-member",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1005,
+  "page": "sum-empty",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1025,
+  "page": "sum-old",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1089,
+  "page": "sum-unc",
+  "width": 320,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1351,
+  "page": "sum-owner",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1187,
+  "page": "sum-member",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 930,
+  "page": "sum-empty",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 930,
+  "page": "sum-old",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1014,
+  "page": "sum-unc",
+  "width": 360,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1351,
+  "page": "sum-owner",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1187,
+  "page": "sum-member",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 869,
+  "page": "sum-empty",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 869,
+  "page": "sum-old",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 983,
+  "page": "sum-unc",
+  "width": 390,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1321,
+  "page": "sum-owner",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1157,
+  "page": "sum-member",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 869,
+  "page": "sum-empty",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 869,
+  "page": "sum-old",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 983,
+  "page": "sum-unc",
+  "width": 414,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1199,
+  "page": "sum-owner",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1036,
+  "page": "sum-member",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 828,
+  "page": "sum-empty",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 828,
+  "page": "sum-old",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 913,
+  "page": "sum-unc",
+  "width": 768,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1199,
+  "page": "sum-owner",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1036,
+  "page": "sum-member",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 828,
+  "page": "sum-empty",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 828,
+  "page": "sum-old",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 913,
+  "page": "sum-unc",
+  "width": 1024,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1199,
+  "page": "sum-owner",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 1036,
+  "page": "sum-member",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:A",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 828,
+  "page": "sum-empty",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:L",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 828,
+  "page": "sum-old",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Owner ✓\" 2.54",
+   "small.: \"Member\" 2.54",
+   "div.sec: \"ADMIN\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:R",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ },
+ {
+  "tabsClipped": [],
+  "lastActionAboveNav": true,
+  "lastGap": 913,
+  "page": "sum-unc",
+  "width": 1280,
+  "overflowPx": 0,
+  "oneRow": true,
+  "inside": true,
+  "wide": [],
+  "lowContrast": [
+   "span.: \"Pay\" 2.28",
+   "div.sec: \"FAMILY\" 2.54",
+   "small.: \"Member ✓\" 2.54"
+  ],
+  "smallTargets": [
+   {
+    "t": "summary:U",
+    "h": 38,
+    "w": 38
+   }
+  ]
+ }
+]

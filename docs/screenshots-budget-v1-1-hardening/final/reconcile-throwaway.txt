@@ -1,0 +1,6 @@
+BEGIN
+ counted_without_ledger_line | paise_without_ledger_line | counted_with_several_lines | counted_with_wrong_amount 
+-----------------------------+---------------------------+----------------------------+---------------------------
+                           0 |                         0 |                          0 |                         0
+(1 row)
+

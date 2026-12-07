@@ -1,0 +1,50 @@
+# Local testing only. node_modules live inside the image and the database in a
+# Docker volume, so neither is stored in the OneDrive folder.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hms
+      POSTGRES_PASSWORD: hms
+      POSTGRES_DB: hms
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hms"]
+      interval: 2s
+      retries: 30
+  app:
+    build:
+      context: .
+      target: dev
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://hms:hms@db:5432/hms
+      APP_URL: http://localhost:3000
+      RECEIPTS_DIR: /data/receipts
+      HMS_MIGRATE_CONFIRMED: ${HMS_MIGRATE_CONFIRMED:-}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-hms_app}
+      MAX_EMAILS_PER_HOUR: ${MAX_EMAILS_PER_HOUR:-}
+      MAX_EMAILS_PER_DAY: ${MAX_EMAILS_PER_DAY:-}
+      MAX_FAMILIES_PER_USER: ${MAX_FAMILIES_PER_USER:-}
+      MAX_SIGNUPS_PER_IP_HOUR: ${MAX_SIGNUPS_PER_IP_HOUR:-}
+      LINK_MINUTES: ${LINK_MINUTES:-}
+      RESEND_SECONDS: ${RESEND_SECONDS:-}
+      ZOHO_CLIENT_ID: ${ZOHO_CLIENT_ID:-}
+      ZOHO_CLIENT_SECRET: ${ZOHO_CLIENT_SECRET:-}
+      ZOHO_REFRESH_TOKEN: ${ZOHO_REFRESH_TOKEN:-}
+      ZOHO_ACCOUNT_ID: ${ZOHO_ACCOUNT_ID:-}
+      ZOHO_FROM: ${ZOHO_FROM:-info@vteamtech.in}
+    volumes:
+      - ./src:/app/src
+      - ./migrations:/app/migrations
+      - ./test:/app/test
+      - receipts:/data/receipts
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
+  receipts:
