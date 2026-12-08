@@ -8,7 +8,7 @@ Baseline: `8be51dd` (the Phase 1 to 5 build). Branch: local `main` (fast-forward
 | Item | Result |
 |---|---|
 | Final code commit | see section 10 (SHA also given in the report message) |
-| Automated tests | **342 pass, 0 fail** on Node 24.23.0 (baseline 332, plus 10 new). Typecheck clean. Run twice on the final code, see section 5 |
+| Automated tests | **349 pass, 0 fail** on Node 24.23.0 (baseline 332; 10 hardening tests, then 7 follow-up tests). Typecheck clean. Run twice on the final code, see section 5 |
 | Corrections made | 6 (wallet statement, duplicate tiers, per-row category, budget wording, PDF cut-off amounts, focus hidden under the bottom bar) and 3 safety changes (one key derivation at a time, sandbox header on insurance documents, day-by-day facility page) |
 | Production readiness | **Ready with conditions** (section 11). Not ready for real family data until a verified backup exists and the owner checks listed in section 12 are done |
 | Needs owner decision | section 13 |
@@ -39,7 +39,7 @@ Status words: **Implemented**, **Partial**, **Tested** (named automated test, re
 | | Rate history, custom cycle, backdate and void recompute, confirmed charges never rewritten | Implemented, Tested | P2-07, P2-12, H-4 |
 | | Actual confirmation, variance, no duplicate or concurrent confirm | Implemented, Tested | P2-09, P2-10 |
 | | Not both loan and account liability | Implemented, Tested | P2-14 |
-| | Reminders only after approval | **Deferred** (no reminder is created for a facility; spec says integrate only after approval) | owner decision, section 13 |
+| | Reminders only after approval | **Implemented after owner approval (follow-up 3)**: owner-only button "Remind me before the due date" on the facility page creates one private one-time reminder for the next interest due date (shows in Reminders about two weeks ahead); no ledger effect; one per facility and due date | H-14, screen `h-04` |
 | CR-06 | Admin only, members denied even with View | Implemented, Tested | P4-02 |
 | | **All account types** | **Fixed**: wallets now have the owner-only statement link on the wallet account page and the owner's Wallets card | test H-1, screens `p4-06`, `p4-08` |
 | | CSV, XLSX, PDF; five ranges; optional columns; voids excluded | Implemented, Tested, Verified | P4-01, P4-04; real files opened, section 7.5 |
@@ -60,7 +60,7 @@ Status words: **Implemented**, **Partial**, **Tested** (named automated test, re
 | | Malware protection | **Deferred (D6)**: option A applied, scanner only when real documents are stored | section 8 |
 | CR-10 | Template, mapped CSV/XLSX, remember mapping | Implemented, Tested | P4-06, P4-14 |
 | | Preview valid / invalid / possible duplicate rows, totals | Implemented, Tested | P4-07 |
-| | Preview opening/closing reconciliation | **Partial**: shows money in and out of the ticked rows, no opening/closing balance comparison (the file's balances are not mapped) | owner decision, section 13 |
+| | Preview opening/closing reconciliation | **Implemented (follow-up 2)**: before confirming, a "Balance check" shows the balance now, money in, money out and the balance after import for the ticked rows (live with JavaScript, the default ticks without). If the file has a running-balance column (detected, or chosen under "Columns in your file"), its opening and closing figures are compared with the books and any difference is said in words. A credit facility shows the amount used and is not compared. No writes in preview | H-11, H-12, H-13, screens `h-02`, `h-03` |
 | | **Never silently discard legitimate identical transactions** | **Fixed**: three tiers, "Import anyway", nothing dropped unlisted | test H-2, screen `p4-12` |
 | | **Map categories** | **Fixed**: a category select on every row that needs one (rows whose file category is unknown). Rows with a matching category keep it and cannot be changed in the preview | test H-3 (5,000 rows), `p4-12`. Limit reason in section 3 |
 | | Transfer matching, batch history, reversal | Implemented, Tested | P4-09..P4-12 |
@@ -122,6 +122,8 @@ Commits: section 10.
 | Final 1 | same | final code before the PDF width and H-10 | 341 pass, 0 fail |
 | Final 2 | same | final code | **342 pass, 0 fail**, typecheck clean |
 | Final 3 | same, repeat on identical code | final code | **342 pass, 0 fail**, typecheck clean |
+| Follow-ups, run 1 | same | code with follow-ups 1 to 3 | **349 pass, 0 fail**, typecheck clean |
+| Follow-ups, run 2 | same, repeat | identical code | **349 pass, 0 fail**, typecheck clean |
 
 New tests: H-1 wallet statement; H-2 three duplicate tiers; H-3 row categories and 5,000 rows; H-4 Cash Credit hand calculation; H-5 two-login migration through the screens; H-6 raw pool; H-7 package tampering; H-8 insurance documents; H-9 reconciliation; H-10 PDF amounts.
 The Mac itself runs Node 26.7; production is Node 24 (Dockerfile `node:24-alpine`), so only the Node 24 runs count.
@@ -148,14 +150,14 @@ Also: P5-01/P5-12 compare an id-free fingerprint (balances, loan, facility, insu
 Tooling: `docs/screenshots-master-hardening/` (`seed-and-serve.ts` synthetic data, `shots.mjs`, `checks.mjs`, `measure.mjs`). Chrome 156 on the Mac driven by Playwright; app in `node:24-alpine`. Screenshots are JPEG, device scale 1.
 
 ### 7.1 Screens and widths
-54 screens x 7 widths (320, 360, 390, 414, 768, 1024, 1280) = **378 screenshots**, named `<id>-<screen>-<width>.jpg`. Screens: Home loan overview (current month, previous month, member, empty family); loan detail with interest, given loan, long name with large INR; repayment form and its error; facilities list, empty, detail, confirm form open, day by day (two), over-limit long name, new, new with validation errors, edit; insurance list, empty, member list, six policy states (due, savings split, term with claim, long name and large INR, lapsed, member restricted), new, new with errors, edit; statement pages (bank, wallet, credit, error, member refused); account pages (wallet link, long-name bank); Wallets owner and member; import upload, upload error, preview with all three duplicate tiers and row categories, column matching, list, empty, batch detail, credit account; migration home, member refused, single family, export error, import wrong passphrase; budget total wording.
+54 screens x 7 widths (320, 360, 390, 414, 768, 1024, 1280) = **378 screenshots in the first pass; 399 after the follow-ups** (3 added screens x 7 widths: `h-02`, `h-03`, `h-04`; the rest re-shot on the final code), named `<id>-<screen>-<width>.jpg`. Screens: Home loan overview (current month, previous month, member, empty family); loan detail with interest, given loan, long name with large INR; repayment form and its error; facilities list, empty, detail, confirm form open, day by day (two), over-limit long name, new, new with validation errors, edit; insurance list, empty, member list, six policy states (due, savings split, term with claim, long name and large INR, lapsed, member restricted), new, new with errors, edit; statement pages (bank, wallet, credit, error, member refused); account pages (wallet link, long-name bank); Wallets owner and member; import upload, upload error, preview with all three duplicate tiers and row categories, column matching, list, empty, batch detail, credit account; migration home, member refused, single family, export error, import wrong passphrase; budget total wording.
 
-### 7.2 Measured results (all 378)
+### 7.2 Measured results (all 399, final code)
 
 | Check | Method | Result |
 |---|---|---|
-| Horizontal overflow | `scrollWidth > clientWidth` | **0** of 378 |
-| Touch targets under 44 px | boxes of buttons, links, inputs, selects, summaries, list rows | **0** of 378 |
+| Horizontal overflow | `scrollWidth > clientWidth` | **0** of 399 |
+| Touch targets under 44 px | boxes of buttons, links, inputs, selects, summaries, list rows | **0** of 399 |
 | Text contrast (4.5:1, 3:1 for large text) | computed colours against the real composited background, every text node | **0** failures; lowest ratio 3.5 (large text only) |
 | Graphic contrast 3:1 | progress bars, field borders | **0** failures; lowest 3.53 |
 | Content under the bottom bar at the page end | last element vs bar | **0** |
@@ -191,8 +193,8 @@ Statement files for four accounts (bank, credit facility, wallet, 100-crore long
 | Malware protection proposal | A (now): the controls above. B (when real policy documents are stored): ClamAV as a separate container reached over its socket with Node's `net` (no npm package), about 1 GB RAM, so a larger server or a second host. C, an outside scanning service: not recommended, it would send private documents to a third party | D6 |
 | Financial reconciliation | Pass | section 6 |
 | Budget V1.1 | Pass | all `budget_*` tests in both Node 24 runs; wording change only |
-| Production HTTP headers (observation, not changed) | The pages carry **no** `Strict-Transport-Security`, `X-Frame-Options`/frame-ancestors, `Content-Security-Policy`, `X-Content-Type-Options` or `Referrer-Policy`. Session cookies are `SameSite=Lax`, so a framed page is signed out, which limits clickjacking. Recommend adding these (a few lines of middleware); I did not, because it is outside the brief | curl |
-| `lastacc` cookie lacks `Secure` | low risk (an account id, HttpOnly, Lax); note only | `src/entries.ts:123` |
+| Production HTTP headers | **Fixed (follow-up 1)**: every response now carries `Content-Security-Policy` (default-src self; inline script and style allowed because the pages use them; fonts, images and connections own origin only; no objects; frame-ancestors none; form-action self), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, and `Strict-Transport-Security` (one year) only when `APP_URL` is https. The insurance document download still sends its stricter sandbox policy. **Known limit:** `unsafe-inline` for scripts remains until the inline scripts and handlers move to nonces | `test/security_headers.test.ts`; 399 pages, 0 console or CSP errors |
+| `lastacc` cookie `Secure` | **Fixed**: Secure when `APP_URL` is https | `test/security_headers.test.ts` |
 
 ## 9. Approved deviations
 
@@ -212,9 +214,10 @@ Statement files for four accounts (bank, credit facility, wallet, 100-crore long
 
 Commits on local `main` (not pushed), in order:
 1. `d3995f6` code and tests (H-1 to H-10)
-2. `ccd34ec` visual verification evidence (378 screenshots, measurements, checks)
+2. `ccd34ec` visual verification evidence (399 screenshots, measurements, checks)
 3. `b8b8b32` plan, corrected master handover, budget V1.1 handover
-4. this handover (final commit; its SHA is in the report message)
+4. follow-up commit: security headers, import balance check, facility reminder, tests H-11 to H-14, `test/security_headers.test.ts`, 399 screenshots
+5. this handover update (final commit; its SHA is in the report message)
 
 **Exact SHAs: see the report message** (a file cannot hold the SHA of the commit that contains it). `git log --oneline 8be51dd..main` lists them.
 
@@ -224,12 +227,12 @@ Remaining limitations:
 - Packages: tested at 5 MB with real content and at the 200 MB size gate with a sparse file; a real 200 MB package and a real second installation were not run.
 - Real bank statements of each bank not tested; synthetic CSV and XLSX only. XLSX import reads plain sheets only.
 - Import preview: no opening/closing reconciliation (Partial, section 13); rows whose file category matched cannot be re-categorised in the preview.
-- Facility reminders deferred. No malware scan. No global security headers.
+- No malware scan. CSP keeps `unsafe-inline` for scripts. Facility reminder is one-time per due date (press again after the next period closes).
 - Day-by-day page shows one period at a time and lists every day (a 45-day or quarterly period is up to 92 rows).
 
 ## 11. Production readiness assessment: READY WITH CONDITIONS
 
-**Why it is sound:** both Node 24 runs pass; money logic reconciles after every import scenario; all 68 original criteria have passing tests; 378 screenshots show no overflow, no small target, no contrast failure; forged requests are refused on production over HTTPS.
+**Why it is sound:** both Node 24 runs pass; money logic reconciles after every import scenario; all 68 original criteria have passing tests; 399 screenshots show no overflow, no small target, no contrast failure; forged requests are refused on production over HTTPS.
 **Why not "ready":** (1) no verified backup, restore or rollback rehearsal exists (section 12; the spec forbids migrations on existing data without one, and production is still test data only); (2) the owner checks that only a person can do (real phones, Safari, Excel/Numbers, screen reader) are open; (3) the deployed container's identity is unconfirmed from here.
 **Deployed version, evidence:** `ghcr.io/workvytpl/home-finance` tags `latest` and `8be51dd` have the **same digest** `sha256:20ae06c6c65c3172bd447dd273c00c80ca3e8ed57e4bdd8be153594609f03dc3`; its image label `org.opencontainers.image.revision` is `8be51dde2b70109c7cc7194902fcbc7d997d3fd4`, created 08/12/2026 09:56 UTC. Which tag Coolify runs is in `APP_TAG`, which I cannot read. **None of this pass's changes is deployed.** Deploying them needs a new image build from `main` after you accept, and your explicit approval.
 
@@ -258,12 +261,24 @@ Synthetic data only until you approve real data.
 |---|---|---|
 | 1 | Accept this pass and push `main` (fast-forward from `8be51dd`, no force) | After you read this |
 | 2 | Deploy: new image from `main`, then step 12 D8 | Separate approval, after a verified backup |
-| 3 | Import preview: opening/closing reconciliation (spec CR-10) | Build as a follow-up: needs a statement closing balance field on the preview |
+| 3 | Import preview opening/closing balance check (spec CR-10) | **Closed: built** (follow-up 2) |
 | 4 | Re-categorise rows whose file category matched | Not needed for now; the limit is the 12,000-field form size |
-| 5 | Facility reminders (spec: only after approval) | Approve a small "remind me before the due date" button, or leave deferred |
-| 6 | Global security headers (HSTS, frame, nosniff, referrer) and `Secure` on `lastacc` | Approve a small middleware change |
+| 5 | Facility reminders | **Closed: built** (follow-up 3) |
+| 6 | Global security headers and `Secure` on `lastacc` | **Closed: built** (follow-up 1) |
 | 7 | An environment secret for the CSRF key | Later, not a blocker |
 | 8 | Checklist for you: iPhone, Android, Safari, VoiceOver, Excel, Numbers, Adobe Reader; the signed-in CSRF check on production with the test family | Use `docs/screenshots-master-hardening/checks.json` flows as the script |
 
 ## 14. Documentation updates
 `docs/VEEDUPAY_MASTER_HANDOVER.md` (Phase 2 CR numbers). `docs/PRD.md`, `docs/DATA_MODEL.md` need no change: no schema change, and the behaviours above are in this file. The master handover's "wallets excluded" and "category per row" deviations are superseded by section 3.
+
+## 15. Follow-ups approved by the owner ("all as recommended")
+
+| # | Item | Result |
+|---|---|---|
+| 1 | Security headers and Secure `lastacc` | Built, see section 8. Tests: 3 in `test/security_headers.test.ts` (all headers on pages, 404 and health; HSTS only on https; cookie Secure on https and not on http; insurance sandbox policy kept) |
+| 2 | Import balance check | Built, section 2.1 CR-10. Tests H-11 (cells, newest-first files, rows without a balance, ticked and unticked rows, credit facility), H-12 (preview numbers, file difference in words, nothing written, already-imported row, no balance column), H-13 (credit facility) |
+| 3 | Facility reminder | Built, section 2.1 CR-05. Test H-14 (owner only, member refused, private, once, no duplicate after repeated presses, ledger and balances unchanged) |
+| 4 | Visual and live checks | 399 screenshots on 7 widths: 0 overflow, 0 targets under 44 px, 0 contrast failures, **0 console or CSP errors on any page**. JavaScript on and off give the same default numbers; unticking a row updates the totals live (checked in the browser). The facility reminder button works with JavaScript off |
+| 5 | Items 3 (leave matched rows as is) and 6 (malware scan deferred) and 7 (keep screenshots in the repo, now about 33 MB) | As recommended; no change |
+
+Not done: the signed-in HTTPS check that the new CSP does not block anything on production (needs the test login and a deploy); Safari, which enforces CSP slightly differently. Not changed: no migration, dependency or schema, no push.
