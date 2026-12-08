@@ -1,6 +1,6 @@
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
-import { LOAN_MINE, UserError } from './ledger.ts';
+import { INV_MINE, LOAN_MINE, UserError } from './ledger.ts';
 import { addMonths } from './ledger.ts';
 import { AREAS, budgetMonth, cancelScheduledBudget, budgetStatus, CARRY, coverage, disableBudget, lastChange, monthIncome, pctBp, planAsOf, savePlan } from './budgets.ts';
 import type { Area, Carry, Coverage, Line } from './budgets.ts';
@@ -50,7 +50,7 @@ ${none ? '' : html`<div class="t2">${left(t.remaining)}</div>`}${bar(bp)}</div>`
 
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-export type EntryQ = { type?: string; sub?: string; category?: string; loan?: string; date?: string };
+export type EntryQ = { type?: string; sub?: string; category?: string; loan?: string; inv?: string; date?: string };
 export type BudgetLine = { name: string; month: string; budgeted: boolean; effective: number; carry: number; used: number; remaining: number; pctBp: number | null };
 
 /**
@@ -69,7 +69,10 @@ export async function budgetLine(pool: Db, me: { isAdmin: boolean; memberId: str
     if (!l || l.direction !== 'taken') return null; // loans given are never counted
     if (!l.category_id) return { noCategory: true };
     cat = l.category_id;
-  } else if (q.type !== 'expense' && q.type !== 'investment') return null;
+  } else if (q.type === 'investment') {
+    // An investment with its own budget category counts under it, whatever category the entry carries.
+    if (UUID_RE.test(q.inv ?? '')) cat = (await pool.query(`select i.category_id from investments i where i.id = $1 and ${INV_MINE}`, [q.inv, me.isAdmin, me.memberId])).rows[0]?.category_id ?? cat;
+  } else if (q.type !== 'expense') return null;
   if (!UUID_RE.test(cat)) return null;
   const m = await budgetMonth(pool, month);
   if (m.state === 'off') return null;
@@ -94,7 +97,7 @@ export function registerBudgets(app: Express, { pool, page, flash, needLogin, ne
   // ---------- the live block on Add entry: a small HTML fragment, sums only, same visibility as the Budget page ----------
   app.get('/budgets/hint', needLogin, async (req, res) => {
     const q = req.query, me = res.locals.me;
-    const frag = await entryBudgetHtml(pool, me, { type: String(q.type ?? ''), sub: String(q.sub ?? ''), category: String(q.category ?? ''), loan: String(q.loan ?? ''), date: String(q.date ?? '') }).catch(() => null);
+    const frag = await entryBudgetHtml(pool, me, { type: String(q.type ?? ''), sub: String(q.sub ?? ''), category: String(q.category ?? ''), loan: String(q.loan ?? ''), inv: String(q.inv ?? ''), date: String(q.date ?? '') }).catch(() => null);
     res.set('Cache-Control', 'no-store').type('html').send(frag ? frag.s : '');
   });
 

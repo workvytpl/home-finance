@@ -152,14 +152,17 @@ test('loans: the category field on the new-loan form, shown on the loan, owner c
   const id = (ok.loc ?? '').split('/').pop()!;
   assert.equal((await one(`select category_id from loans where id = $1`, [id])).category_id, cat.EMI);
   assert.match(txt((await go('asha', ok.loc!)).text), /Budget category EMI/);
-  assert.doesNotMatch((await go('asha', ok.loc!)).text, /action="\/loans\/[^"]+\/category"/); // no change form for a member
-  await go('asha', `/loans/${id}/category`, { category: '' }); // a member's attempt does nothing
+  assert.doesNotMatch((await go('asha', ok.loc!)).text, /href="\/loans\/[^"]+\/edit"/); // no edit link for a member
+  const ver = async () => (await one(`select updated_at::text v from loans where id = $1`, [id])).v as string; // the form carries the loan's version
+  await go('asha', `/loans/${id}/category`, { category: '', v: await ver() }); // a member's attempt does nothing
   assert.equal((await one(`select category_id from loans where id = $1`, [id])).category_id, cat.EMI);
-  assert.match((await go('owner', ok.loc!)).text, /action="\/loans\/[^"]+\/category"/);
-  await go('owner', `/loans/${id}/category`, { category: '' });
+  assert.match((await go('owner', ok.loc!)).text, /href="\/loans\/[^"]+\/edit"/); // the owner changes the category from Edit loan
+  await go('owner', `/loans/${id}/category`, { category: '' }); // no version in the post: refused as stale
+  assert.equal((await one(`select category_id from loans where id = $1`, [id])).category_id, cat.EMI);
+  await go('owner', `/loans/${id}/category`, { category: '', v: await ver() });
   assert.equal((await one(`select category_id from loans where id = $1`, [id])).category_id, null);
   assert.match(txt((await go('owner', ok.loc!)).text), /Budget category None/);
-  await go('owner', `/loans/${id}/category`, { category: cat.EMI! });
+  await go('owner', `/loans/${id}/category`, { category: cat.EMI!, v: await ver() });
   // the repayment now counts in the loan area
   await addEntry(db, o(), { type: 'loan', loanId: id, subtype: 'disburse', amountPaise: 10000000, accountId: bank, date: T, clientId: randomUUID() });
   await addEntry(db, o(), { type: 'loan', loanId: id, subtype: 'repayment', amountPaise: 150000, accountId: bank, date: T, clientId: randomUUID() });

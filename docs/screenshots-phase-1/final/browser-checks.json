@@ -1,0 +1,8843 @@
+[
+ {
+  "name": "01-loans-all",
+  "w": 320,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "02-loans-you-owe",
+  "w": 320,
+  "url": "/loans?show=owe",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 32,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "03-loans-owed-to-you",
+  "w": 320,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 28,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Overdue",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "04-loans-filter-empty",
+  "w": 320,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 21,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "You still owe",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "05-loans-none-yet",
+  "w": 320,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 15,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p",
+    "sample": "Add a loan you took or gave to",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Home",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Entries",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "06-loan-detail-owner",
+  "w": 320,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Sanctioned by the branch manag",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "07-loan-no-end-date",
+  "w": 320,
+  "url": "/loans/9b926cb1-cfc2-4609-9a0d-0d3d30a00432",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 34,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Will return after harvest.",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "08-loan-overdue-long-name",
+  "w": 320,
+  "url": "/loans/326f7810-d0c5-4756-a68d-6be958479a4d",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "09-loan-detail-member-no-notes-no-edit",
+  "w": 320,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Paid so far (incl. ₹1,000.00 b",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "10-loan-edit",
+  "w": 320,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "11-loan-edit-error",
+  "w": 320,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "12-loan-category-confirm",
+  "w": 320,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 25,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "City Bank Home Loan: the budge",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "Home loan EMI",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "13-loan-new",
+  "w": 320,
+  "url": "/loans/new",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 31,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money received or given out, a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "14-investment-detail-owner",
+  "w": 320,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 51,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Renew in February.\nAsk the bra",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "15-investment-no-details-no-note",
+  "w": 320,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "16-investment-long-name-large-inr",
+  "w": 320,
+  "url": "/investments/ac066f10-6f0d-4758-924a-2503887387d6",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "17-investment-detail-member-no-notes",
+  "w": 320,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Invested",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "18-investment-edit",
+  "w": 320,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a/edit",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 43,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money put in and taken out, th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "19-investment-category-confirm",
+  "w": 320,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df/edit",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 23,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Index fund: the budget categor",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "each entry's own category",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "20-investment-new",
+  "w": 320,
+  "url": "/investments/new",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money you put in comes from Ad",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "01-loans-all",
+  "w": 360,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "02-loans-you-owe",
+  "w": 360,
+  "url": "/loans?show=owe",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 32,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "03-loans-owed-to-you",
+  "w": 360,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 28,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Overdue",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "04-loans-filter-empty",
+  "w": 360,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 21,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "You still owe",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "05-loans-none-yet",
+  "w": 360,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 15,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p",
+    "sample": "Add a loan you took or gave to",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Home",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Entries",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "06-loan-detail-owner",
+  "w": 360,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Sanctioned by the branch manag",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "07-loan-no-end-date",
+  "w": 360,
+  "url": "/loans/9b926cb1-cfc2-4609-9a0d-0d3d30a00432",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 34,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Will return after harvest.",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "08-loan-overdue-long-name",
+  "w": 360,
+  "url": "/loans/326f7810-d0c5-4756-a68d-6be958479a4d",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "09-loan-detail-member-no-notes-no-edit",
+  "w": 360,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Paid so far (incl. ₹1,000.00 b",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "10-loan-edit",
+  "w": 360,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "11-loan-edit-error",
+  "w": 360,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "12-loan-category-confirm",
+  "w": 360,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 25,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "City Bank Home Loan: the budge",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "Home loan EMI",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "13-loan-new",
+  "w": 360,
+  "url": "/loans/new",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 31,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money received or given out, a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "14-investment-detail-owner",
+  "w": 360,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 51,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Renew in February.\nAsk the bra",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "15-investment-no-details-no-note",
+  "w": 360,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "16-investment-long-name-large-inr",
+  "w": 360,
+  "url": "/investments/ac066f10-6f0d-4758-924a-2503887387d6",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "17-investment-detail-member-no-notes",
+  "w": 360,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Invested",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "18-investment-edit",
+  "w": 360,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a/edit",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 43,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money put in and taken out, th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "19-investment-category-confirm",
+  "w": 360,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df/edit",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 23,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Index fund: the budget categor",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "each entry's own category",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "20-investment-new",
+  "w": 360,
+  "url": "/investments/new",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money you put in comes from Ad",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "01-loans-all",
+  "w": 390,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "02-loans-you-owe",
+  "w": 390,
+  "url": "/loans?show=owe",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 32,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "03-loans-owed-to-you",
+  "w": 390,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 28,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Overdue",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "04-loans-filter-empty",
+  "w": 390,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 21,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "You still owe",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "05-loans-none-yet",
+  "w": 390,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 15,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p",
+    "sample": "Add a loan you took or gave to",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Home",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Entries",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "06-loan-detail-owner",
+  "w": 390,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Sanctioned by the branch manag",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "07-loan-no-end-date",
+  "w": 390,
+  "url": "/loans/9b926cb1-cfc2-4609-9a0d-0d3d30a00432",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 34,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Will return after harvest.",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "08-loan-overdue-long-name",
+  "w": 390,
+  "url": "/loans/326f7810-d0c5-4756-a68d-6be958479a4d",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "09-loan-detail-member-no-notes-no-edit",
+  "w": 390,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Paid so far (incl. ₹1,000.00 b",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "10-loan-edit",
+  "w": 390,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "11-loan-edit-error",
+  "w": 390,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "12-loan-category-confirm",
+  "w": 390,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 25,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "City Bank Home Loan: the budge",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "Home loan EMI",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "13-loan-new",
+  "w": 390,
+  "url": "/loans/new",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 31,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money received or given out, a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "14-investment-detail-owner",
+  "w": 390,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 51,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Renew in February.\nAsk the bra",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "15-investment-no-details-no-note",
+  "w": 390,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "16-investment-long-name-large-inr",
+  "w": 390,
+  "url": "/investments/ac066f10-6f0d-4758-924a-2503887387d6",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "17-investment-detail-member-no-notes",
+  "w": 390,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Invested",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "18-investment-edit",
+  "w": 390,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a/edit",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 43,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money put in and taken out, th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "19-investment-category-confirm",
+  "w": 390,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df/edit",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 23,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Index fund: the budget categor",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "each entry's own category",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "20-investment-new",
+  "w": 390,
+  "url": "/investments/new",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money you put in comes from Ad",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "01-loans-all",
+  "w": 414,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "02-loans-you-owe",
+  "w": 414,
+  "url": "/loans?show=owe",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 32,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "03-loans-owed-to-you",
+  "w": 414,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 28,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Overdue",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "04-loans-filter-empty",
+  "w": 414,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 21,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "You still owe",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "05-loans-none-yet",
+  "w": 414,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 15,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p",
+    "sample": "Add a loan you took or gave to",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Home",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Entries",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "06-loan-detail-owner",
+  "w": 414,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Sanctioned by the branch manag",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "07-loan-no-end-date",
+  "w": 414,
+  "url": "/loans/9b926cb1-cfc2-4609-9a0d-0d3d30a00432",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 34,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Will return after harvest.",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "08-loan-overdue-long-name",
+  "w": 414,
+  "url": "/loans/326f7810-d0c5-4756-a68d-6be958479a4d",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "09-loan-detail-member-no-notes-no-edit",
+  "w": 414,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Paid so far (incl. ₹1,000.00 b",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "10-loan-edit",
+  "w": 414,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "11-loan-edit-error",
+  "w": 414,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "12-loan-category-confirm",
+  "w": 414,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 25,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "City Bank Home Loan: the budge",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "Home loan EMI",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "13-loan-new",
+  "w": 414,
+  "url": "/loans/new",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 31,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money received or given out, a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "14-investment-detail-owner",
+  "w": 414,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 51,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Renew in February.\nAsk the bra",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "15-investment-no-details-no-note",
+  "w": 414,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "16-investment-long-name-large-inr",
+  "w": 414,
+  "url": "/investments/ac066f10-6f0d-4758-924a-2503887387d6",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "17-investment-detail-member-no-notes",
+  "w": 414,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Invested",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "18-investment-edit",
+  "w": 414,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a/edit",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 43,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money put in and taken out, th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "19-investment-category-confirm",
+  "w": 414,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df/edit",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 23,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Index fund: the budget categor",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "each entry's own category",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "20-investment-new",
+  "w": 414,
+  "url": "/investments/new",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money you put in comes from Ad",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "01-loans-all",
+  "w": 768,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "02-loans-you-owe",
+  "w": 768,
+  "url": "/loans?show=owe",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 32,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "03-loans-owed-to-you",
+  "w": 768,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 28,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Overdue",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "04-loans-filter-empty",
+  "w": 768,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 21,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "You still owe",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "05-loans-none-yet",
+  "w": 768,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 15,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p",
+    "sample": "Add a loan you took or gave to",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Home",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Entries",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "06-loan-detail-owner",
+  "w": 768,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Sanctioned by the branch manag",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "07-loan-no-end-date",
+  "w": 768,
+  "url": "/loans/9b926cb1-cfc2-4609-9a0d-0d3d30a00432",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 34,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Will return after harvest.",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "08-loan-overdue-long-name",
+  "w": 768,
+  "url": "/loans/326f7810-d0c5-4756-a68d-6be958479a4d",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "09-loan-detail-member-no-notes-no-edit",
+  "w": 768,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Paid so far (incl. ₹1,000.00 b",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "10-loan-edit",
+  "w": 768,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "11-loan-edit-error",
+  "w": 768,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "12-loan-category-confirm",
+  "w": 768,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 25,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "City Bank Home Loan: the budge",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "Home loan EMI",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "13-loan-new",
+  "w": 768,
+  "url": "/loans/new",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 31,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money received or given out, a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "14-investment-detail-owner",
+  "w": 768,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 51,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Renew in February.\nAsk the bra",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "15-investment-no-details-no-note",
+  "w": 768,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "16-investment-long-name-large-inr",
+  "w": 768,
+  "url": "/investments/ac066f10-6f0d-4758-924a-2503887387d6",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "17-investment-detail-member-no-notes",
+  "w": 768,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Invested",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "18-investment-edit",
+  "w": 768,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a/edit",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 43,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money put in and taken out, th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "19-investment-category-confirm",
+  "w": 768,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df/edit",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 23,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Index fund: the budget categor",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "each entry's own category",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "20-investment-new",
+  "w": 768,
+  "url": "/investments/new",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money you put in comes from Ad",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "01-loans-all",
+  "w": 1024,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "02-loans-you-owe",
+  "w": 1024,
+  "url": "/loans?show=owe",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 32,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "03-loans-owed-to-you",
+  "w": 1024,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 28,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Overdue",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "04-loans-filter-empty",
+  "w": 1024,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 21,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "You still owe",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "05-loans-none-yet",
+  "w": 1024,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 15,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p",
+    "sample": "Add a loan you took or gave to",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Home",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Entries",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "06-loan-detail-owner",
+  "w": 1024,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Sanctioned by the branch manag",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "07-loan-no-end-date",
+  "w": 1024,
+  "url": "/loans/9b926cb1-cfc2-4609-9a0d-0d3d30a00432",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 34,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Will return after harvest.",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "08-loan-overdue-long-name",
+  "w": 1024,
+  "url": "/loans/326f7810-d0c5-4756-a68d-6be958479a4d",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "09-loan-detail-member-no-notes-no-edit",
+  "w": 1024,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Paid so far (incl. ₹1,000.00 b",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "10-loan-edit",
+  "w": 1024,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "11-loan-edit-error",
+  "w": 1024,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "12-loan-category-confirm",
+  "w": 1024,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 25,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "City Bank Home Loan: the budge",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "Home loan EMI",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "13-loan-new",
+  "w": 1024,
+  "url": "/loans/new",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 31,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money received or given out, a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "14-investment-detail-owner",
+  "w": 1024,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 51,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Renew in February.\nAsk the bra",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "15-investment-no-details-no-note",
+  "w": 1024,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "16-investment-long-name-large-inr",
+  "w": 1024,
+  "url": "/investments/ac066f10-6f0d-4758-924a-2503887387d6",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "17-investment-detail-member-no-notes",
+  "w": 1024,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Invested",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "18-investment-edit",
+  "w": 1024,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a/edit",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 43,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money put in and taken out, th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "19-investment-category-confirm",
+  "w": 1024,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df/edit",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 23,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Index fund: the budget categor",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "each entry's own category",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "20-investment-new",
+  "w": 1024,
+  "url": "/investments/new",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money you put in comes from Ad",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "01-loans-all",
+  "w": 1280,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "02-loans-you-owe",
+  "w": 1280,
+  "url": "/loans?show=owe",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 32,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "Owed to you",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.g",
+    "sample": "Closed",
+    "ratio": 5.23,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "03-loans-owed-to-you",
+  "w": 1280,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 28,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Overdue",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "04-loans-filter-empty",
+  "w": 1280,
+  "url": "/loans?show=owed",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 21,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "All",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "a",
+    "sample": "You owe",
+    "ratio": 5.04,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "You still owe",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "05-loans-none-yet",
+  "w": 1280,
+  "url": "/loans",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 15,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p",
+    "sample": "Add a loan you took or gave to",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Home",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Entries",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "06-loan-detail-owner",
+  "w": 1280,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Sanctioned by the branch manag",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "07-loan-no-end-date",
+  "w": 1280,
+  "url": "/loans/9b926cb1-cfc2-4609-9a0d-0d3d30a00432",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 34,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Will return after harvest.",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "08-loan-overdue-long-name",
+  "w": 1280,
+  "url": "/loans/326f7810-d0c5-4756-a68d-6be958479a4d",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "09-loan-detail-member-no-notes-no-edit",
+  "w": 1280,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Remaining",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Total",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Paid so far (incl. ₹1,000.00 b",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "10-loan-edit",
+  "w": 1280,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 36,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "11-loan-edit-error",
+  "w": 1280,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money already recorded stays a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.help",
+    "sample": "It cannot be after the first e",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "12-loan-category-confirm",
+  "w": 1280,
+  "url": "/loans/1fd62cb1-52fc-4ae2-9201-0ea3c3513aba/edit",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 25,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "City Bank Home Loan: the budge",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "Home loan EMI",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "13-loan-new",
+  "w": 1280,
+  "url": "/loans/new",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 31,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money received or given out, a",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "14-investment-detail-owner",
+  "w": 1280,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 51,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.note",
+    "sample": "Renew in February.\nAsk the bra",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "15-investment-no-details-no-note",
+  "w": 1280,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 42,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "16-investment-long-name-large-inr",
+  "w": 1280,
+  "url": "/investments/ac066f10-6f0d-4758-924a-2503887387d6",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No notes added.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.muted.plain",
+    "sample": "No value entered yet.",
+    "ratio": 4.51,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.warn",
+    "sample": "Value not updated",
+    "ratio": 5.52,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "17-investment-detail-member-no-notes",
+  "w": 1280,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 41,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b.pos",
+    "sample": "+₹900.00 (+9.00%)",
+    "ratio": 5.38,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "small",
+    "sample": "Current value (as of 08/12/202",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Invested",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "18-investment-edit",
+  "w": 1280,
+  "url": "/investments/767757e9-9a07-4657-868a-f2112a87d06a/edit",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 43,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money put in and taken out, th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "19-investment-category-confirm",
+  "w": 1280,
+  "url": "/investments/cda54d1a-e421-4ce0-baee-44c90bc363df/edit",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 23,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Index fund: the budget categor",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "b",
+    "sample": "each entry's own category",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "to",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [],
+  "minGfxRatio": null
+ },
+ {
+  "name": "20-investment-new",
+  "w": 1280,
+  "url": "/investments/new",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Money you put in comes from Ad",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.omk",
+    "sample": "(optional)",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ }
+]

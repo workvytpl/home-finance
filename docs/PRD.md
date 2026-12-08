@@ -372,3 +372,15 @@ An analysis filter on the existing Budget page. The family budget, utilization, 
 | Summary | Collapsed "Account-wise utilization": per selected account Expenses, Investments, Loan repayments (all three areas) |
 | Drill-down | Each account amount opens Entries filtered by month, account, area and category; Back returns to the same month and area |
 | Not built | Per-account budgets, carry or remaining; new account types; Home changes |
+
+## Phase 1 additions (loans and investments), built locally, not yet released
+
+| Item | Behaviour |
+|---|---|
+| Edit loan (owner only) | Who with, start date, optional end date, notes, budget category. Total, direction and entries cannot be changed. Date and category checks show what to fix |
+| Optional loan end date | Blank is allowed on create and edit and shows "Not specified". No due date, never overdue, no reminder |
+| Loans list | Filter All / You owe / Owed to you. The two totals (still owe, still owed to you) always show, are separate and are never netted. Closed and fully repaid loans stay listed with a label |
+| Edit investment (owner only) | Name, type, institution, start and maturity dates, expected return, maturity amount, reference, notes, budget category. Invested amount, entries and values cannot be changed |
+| Category change | Shows the months and amounts that move, needs Confirm, and is recorded in the edit history. Budget and carry are recomputed, nothing is rewritten |
+| Notes | Shown on the loan and investment page, escaped, line breaks kept, "No notes added." when empty. Hidden from people who cannot manage the record |
+| Edit history and stale edits | The owner sees who changed what and when. Saving from a page that is out of date is refused |

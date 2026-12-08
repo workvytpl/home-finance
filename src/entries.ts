@@ -39,9 +39,9 @@ function sniff(b: Buffer): keyof typeof MIME | null {
 }
 /** Refreshes the budget block when the category, loan, kind of entry or date changes. Without scripts the "Update budget" button does the same with a page reload. */
 const BIND_JS = `<script>(function(){var f=document.querySelector('form[action="/add"]'),b=document.getElementById('bind');if(!f||!b||!window.fetch)return;var q=0;
-function u(){var e=f.elements,p=new URLSearchParams({type:e.type.value,category:e.category?e.category.value:'',loan:e.loan?e.loan.value:'',sub:e.subtype?e.subtype.value:'',date:e.date.value}),n=++q;
+function u(){var e=f.elements,p=new URLSearchParams({type:e.type.value,category:e.category?e.category.value:'',loan:e.loan?e.loan.value:'',inv:e.investment?e.investment.value:'',sub:e.subtype?e.subtype.value:'',date:e.date.value}),n=++q;
 fetch('/budgets/hint?'+p).then(function(r){return r.ok?r.text():''}).then(function(t){if(n===q)b.innerHTML=t}).catch(function(){})}
-['category','loan','subtype','date'].forEach(function(n){var x=f.elements[n];if(x)x.addEventListener('change',u)})})()</script>`;
+['category','loan','investment','subtype','date'].forEach(function(n){var x=f.elements[n];if(x)x.addEventListener('change',u)})})()</script>`;
 const MAX_RECEIPT = 2 * 1024 * 1024;
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_RECEIPT, files: 1 } }).single('receipt');
 
@@ -60,8 +60,8 @@ export function registerEntries(app: Express, { pool, page, flash, bad, needLogi
     const wantInv = String(req.query.inv ?? req.query.investment ?? '');
     const wantCat = String(req.query.category ?? ''), wantSub = String(req.query.subtype ?? req.query.sub ?? ''), wantDate = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.date)) ? String(req.query.date) : today();
     const wantAcc = String(req.query.account ?? '');
-    const first = { category: wantCat || cats[0]?.id || '', loan: wantLoan || loans[0]?.id || '' };
-    const budget = await entryBudgetHtml(pool, me, { type, sub: wantSub, category: first.category, loan: first.loan, date: wantDate }); // what the page shows without scripts; the script refreshes it on change
+    const first = { category: wantCat || cats[0]?.id || '', loan: wantLoan || loans[0]?.id || '', inv: wantInv || invs[0]?.id || '' };
+    const budget = await entryBudgetHtml(pool, me, { type, sub: wantSub, category: first.category, loan: first.loan, inv: first.inv, date: wantDate }); // what the page shows without scripts; the script refreshes it on change
     const bindDiv = html`<div id="bind" aria-live="polite">${budget}</div>`;
     const members = me.isAdmin && type === 'expense' ? (await pool.query('select id, name from members where active order by name')).rows : [];
     const want = String(req.query.to ?? '');
@@ -119,7 +119,7 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
       res.cookie('lastacc', entry.accountId, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 86400_000 });
       let note = ''; // the budget line for this entry's month; the entry is already saved, so a failure here changes nothing
       if (!r.duplicate) {
-        const l = await budgetLine(pool, res.locals.me, { type: entry.type, sub: entry.subtype, category: entry.categoryId, loan: entry.loanId, date: entry.date }).catch(() => null);
+        const l = await budgetLine(pool, res.locals.me, { type: entry.type, sub: entry.subtype, category: entry.categoryId, loan: entry.loanId, inv: entry.investmentId, date: entry.date }).catch(() => null);
         if (l && !('noCategory' in l) && l.budgeted) note = `${l.name}: ${l.remaining >= 0 ? `${formatPaise(l.remaining)} left of ${formatPaise(l.effective)}` : `over budget by ${formatPaise(-l.remaining)}`} for ${l.month.split('-').reverse().join('/')}.`;
       }
       flash(res, 'ok', r.duplicate ? 'Already saved.' : ['Saved.', ...r.warnings, note].filter(Boolean).join(' '));
@@ -158,7 +158,7 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
       `select t.id, t.type, t.txn_date d, t.amount_paise amt, t.note, t.voided_at, t.created_by, c.name cat, c.icon cat_icon, m.name who, (select name from investments where id = t.investment_id) inv, (select counterparty from loans where id = t.loan_id) loan, t.subtype, t.receipt_path is not null has_receipt,
               (select json_agg(json_build_object('id', e.account_id, 'name', a.name, 'amt', e.amount_paise) order by e.amount_paise)
                  from ledger_entries e join accounts a on a.id = e.account_id where e.transaction_id = t.id) lines
-         from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id left join loans l on l.id = t.loan_id
+         from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id
         where to_char(t.txn_date, 'YYYY-MM') = $1 and ($2 or t.voided_at is null)
           and ($5::text is null or (${COUNTED} and ($5 = 'all' or t.type = $5)))
           and ($6::text is null or ($6 = 'none' and (${CAT_EXPR}) is null) or (${CAT_EXPR})::text = $6)

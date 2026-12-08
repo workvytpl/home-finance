@@ -410,3 +410,21 @@ How it behaves
 | Change | Detail |
 |---|---|
 | `members.budget_view jsonb` (nullable) | `{"mode":"all"\|"mine"\|"custom","accounts":[account ids]}`. A preference only, never money. A members row is one person in one family, so the choice is per person per family and is covered by the existing members row-level security. Every saved id is re-checked against current permissions on every page load. Rollback: `alter table members drop column budget_view;` |
+
+## 11. Phase 1: loan and investment editing (migration 018, BUILT locally, not applied to production)
+
+Plan and approvals: `docs/PHASE_1_PLAN.md`. Rollback: `docs/PHASE_1_ROLLBACK.sql`. The migration starts with `-- requires-backup`, so it is refused on a database that holds data unless `HMS_MIGRATE_CONFIRMED=yes`.
+
+| Change | Detail |
+|---|---|
+| `loans.end_date` nullable | No end date = shown "Not specified", never overdue, listed after dated loans. The check `end_date >= start_date` still holds for null. Existing dates are untouched |
+| `loans.updated_at`, `investments.updated_at` | Stale-edit token. The edit form carries it as text; a save made from an older page is refused. Set with `clock_timestamp()` on every edit |
+| `investments` new nullable columns | `institution`, `start_date`, `maturity_date` (not before start), `expected_return_bp` (7.25% = 725), `maturity_paise`, `reference`, `category_id` (+ generated `category_type = 'investment'`, composite key to `categories (family_id, id, type)`) |
+| `record_audit` (new, insert-only) | `family_id`, `actor_id`, `kind` (`loan` or `investment`), `record_id`, `old_value`, `new_value` (only the changed fields), `at`. Row-level security per family. The app role cannot update or delete |
+
+Rules built on it:
+- Only the owner edits a loan or an investment. Loan total, direction and "repaid before the app", and an investment's invested amount, entries, accounts and value history, are never changed by an edit. Entries are corrected by voiding.
+- A loan's start date cannot be after its first non-voided entry. A voided entry does not hold it back.
+- Budget category of an investment: when `investments.category_id` is set, every put-in counts under it (`CAT_EXPR` in `src/budgets.ts`); when empty, each entry's own category counts, as before. Loans already worked this way. A category change that moves existing entries shows what moves, month by month, and needs Confirm; it is written to `record_audit` (loans also to `budget_audit`). Nothing is stored: budget figures and carry are recomputed.
+- Notes (up to 1,000 characters, line breaks kept) are shown only to the owner and the member who created or recorded on that loan or investment. Members who can only see it through View access on a paying account do not see notes.
+- Maturity date and amount only for fixed deposit, PPF / NPS, insurance and other. A closed investment keeps its type.

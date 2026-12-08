@@ -62,8 +62,8 @@ export type BudgetMonth =
  * repayments of loans taken. Budget V1, the per-account analysis and the Entries drill-down all use this same text.
  */
 export const COUNTED = `t.voided_at is null and (t.type = 'expense' or (t.type = 'investment' and t.subtype = 'put_in') or (t.type = 'loan' and t.subtype = 'repayment' and l.direction = 'taken'))`;
-/** The budget category an entry counts under: its own, or for a loan repayment the loan's category. */
-export const CAT_EXPR = `case t.type when 'loan' then l.category_id else t.category_id end`;
+/** The budget category an entry counts under: its own; for a loan repayment the loan's category; for an investment put-in the investment's category when one is set (aliases: l = loans, iv = investments). */
+export const CAT_EXPR = `case t.type when 'loan' then l.category_id when 'investment' then coalesce(iv.category_id, t.category_id) else t.category_id end`;
 
 const ym = (d: string) => d.slice(0, 7);
 const sum = (xs: number[]) => xs.reduce((s, x) => safe(s + x), 0);
@@ -95,7 +95,7 @@ export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth>
   const actual = new Map<string, number>(); // "month|area|category" -> paise
   for (const r of (await pool.query(
     `select to_char(t.txn_date, 'YYYY-MM') m, t.type area, ${CAT_EXPR} cat, sum(t.amount_paise)::text s
-       from transactions t left join loans l on l.id = t.loan_id
+       from transactions t left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id
       where ${COUNTED} and t.txn_date >= $1 and t.txn_date < $2
       group by 1, 2, 3`, [`${first}-01`, `${addMonths(month, 1)}-01`])).rows)
     actual.set(`${r.m}|${r.area}|${r.cat ?? ''}`, safe(Number(r.s)));
@@ -152,8 +152,8 @@ export async function lastChange(pool: Db): Promise<string | null> {
 }
 
 /** Runs fn in one transaction holding this family's budget lock, so two saves never interleave. `basedOn` = value of lastChange the form was built from. */
-type Q = (sql: string, p?: unknown[]) => Promise<any>;
-async function change<T>(pool: Db, basedOn: string | null | undefined, fn: (q: Q) => Promise<T>): Promise<T> {
+export type Q = (sql: string, p?: unknown[]) => Promise<any>;
+export async function change<T>(pool: Db, basedOn: string | null | undefined, fn: (q: Q) => Promise<T>): Promise<T> {
   const c = await pool.connect();
   try {
     await c.query('begin');
@@ -170,7 +170,7 @@ async function change<T>(pool: Db, basedOn: string | null | undefined, fn: (q: Q
     c.release();
   }
 }
-const audit = (q: Q, actor: Actor, action: string, categoryId: string | null, effective: string | null, oldV: unknown, newV: unknown) =>
+export const audit = (q: Q, actor: Actor, action: string, categoryId: string | null, effective: string | null, oldV: unknown, newV: unknown) =>
   q(`insert into budget_audit (actor_id, action, category_id, effective_month, old_value, new_value) values ($1, $2, $3, $4, $5, $6)`,
     [actor.memberId, action, categoryId, effective, oldV === null ? null : JSON.stringify(oldV), newV === null ? null : JSON.stringify(newV)]);
 

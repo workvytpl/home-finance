@@ -215,7 +215,7 @@ test('the menu marks exactly one budget link as current', async () => {
   const cur = (h: string) => [...h.matchAll(/<a href="([^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]);
   assert.deepEqual(cur((await go('owner', '/budgets')).text).filter((x) => x!.startsWith('/budgets')), ['/budgets']);
   assert.deepEqual(cur((await go('owner', '/budgets/settings')).text).filter((x) => x!.startsWith('/budgets')), ['/budgets/settings']);
-  assert.deepEqual(cur((await go('owner', '/loans')).text), ['/loans']); // other links unchanged
+  assert.deepEqual(cur((await go('owner', '/loans')).text).filter((x) => !x!.includes('show=')), ['/loans']); // other links unchanged (the loan filter tabs are not menu links)
 });
 
 test('Budget settings: Expenses, Investments and Loan repayments are collapsible groups; every field is still in the form', async () => {

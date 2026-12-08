@@ -1,0 +1,300 @@
+{
+ "keyboard": {
+  "loan-edit 320x800": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "loan-edit 320x480": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "loan-edit 390x800": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "loan-edit 1280x800": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "investment-edit 320x800": {
+   "stops": 27,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "investment-edit 320x480": {
+   "stops": 27,
+   "focusUnderBottomNav": 1,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "investment-edit 390x800": {
+   "stops": 27,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "investment-edit 1280x800": {
+   "stops": 27,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "loan-new 320x800": {
+   "stops": 19,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "loan-new 320x480": {
+   "stops": 19,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "loan-new 390x800": {
+   "stops": 19,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "loan-new 1280x800": {
+   "stops": 19,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  }
+ },
+ "noJs": {
+  "editSaved": true,
+  "flashSaved": true,
+  "previewShown": true,
+  "unchangedBeforeConfirm": true,
+  "categoryAfterConfirm": true,
+  "staleRefused": true,
+  "staleNotApplied": true
+ },
+ "zoom": [
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "loans",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "loan-detail",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "loan-edit",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "investment-detail",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "investment-edit",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "loans",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "loan-detail",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "loan-edit",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "investment-detail",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "investment-edit",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "loans",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "loan-detail",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "loan-edit",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "investment-detail",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "investment-edit",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "loans",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "loan-detail",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "loan-edit",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "investment-detail",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "investment-edit",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "loans",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "loan-detail",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "loan-edit",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "investment-detail",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "investment-edit",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  }
+ ]
+}

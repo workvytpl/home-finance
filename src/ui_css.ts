@@ -6,7 +6,7 @@ export const ui2css = `
 --pos:#217A35;--pos-bg:#E8F5EA;--danger:#B91C1C;--danger-bg:#FEF2F2;--warn:#925400;--warn-bg:#FFF4E0;--navy-bg:#E6ECF5;--grey-bg:#EEF0F3;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r-card:14px;--r-ctl:12px}
 .ui2{background:var(--canvas);color:var(--text);line-height:1.45}
-.ui2 a:focus-visible,.ui2 button:focus-visible,.ui2 input:focus-visible,.ui2 select:focus-visible,.ui2 summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.ui2 a:focus-visible,.ui2 button:focus-visible,.ui2 input:focus-visible,.ui2 textarea:focus-visible,.ui2 select:focus-visible,.ui2 summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .ui2 .skip{position:absolute;left:8px;top:-60px;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}.ui2 .skip:focus{top:8px}
 .ui2 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ui2 header{border-bottom:2px solid var(--green);padding-top:env(safe-area-inset-top)}
@@ -69,12 +69,12 @@ export const ui2css = `
 .ui2 .sect{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;margin:0 0 16px}
 .ui2 .sect>h2{margin:0 0 12px}
 .ui2 .f{margin:0 0 16px}.ui2 .sect>.f:last-child,.ui2 .sect>*:last-child{margin-bottom:0}
-.ui2 .f>label,.ui2 fieldset legend{display:flex;gap:6px;align-items:baseline;margin:0 0 6px;padding:0;font-weight:600;font-size:.9375rem}
+.ui2 .f>label,.ui2 fieldset legend{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;margin:0 0 6px;padding:0;font-weight:600;font-size:.9375rem}
 .ui2 .omk{color:var(--text2);font-weight:400;font-size:.8125rem}
 .ui2 .help{margin:6px 0 0;color:var(--text2);font-size:.8125rem}
 .ui2 .ferr{margin:6px 0 0;color:var(--danger);font-size:.875rem}
 .ui2 fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
-.ui2 input:not([type=checkbox]):not([type=radio]),.ui2 select{min-height:44px;padding:10px 12px;border:1px solid var(--ctl);border-radius:10px;font-size:1rem;color:var(--text)}
+.ui2 input[type=date]:focus-within{outline:2px solid var(--navy);outline-offset:2px}.ui2 textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid var(--ctl);border-radius:10px;font:inherit;font-size:1rem;color:var(--text);resize:vertical}.ui2 .note{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}.ui2 input:not([type=checkbox]):not([type=radio]),.ui2 select{min-height:44px;padding:10px 12px;border:1px solid var(--ctl);border-radius:10px;font-size:1rem;color:var(--text)}
 .ui2 input[type=checkbox],.ui2 input[type=radio]{accent-color:var(--navy)}
 .ui2 label.opt{border-radius:10px}.ui2 .mrow{gap:8px;border-top:1px solid var(--border)}.ui2 .mrow:first-child{border-top:0}.ui2 .mrow select{max-width:48%}
 .ui2 .filters{gap:8px}
