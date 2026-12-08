@@ -1,0 +1,692 @@
+{
+ "keyboard": {
+  "facility-new 320x800": {
+   "stops": 29,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "facility-new 320x480": {
+   "stops": 29,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "facility-new 390x800": {
+   "stops": 29,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "facility-new 1280x800": {
+   "stops": 29,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "facility-confirm 320x800": {
+   "stops": 28,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "facility-confirm 320x480": {
+   "stops": 28,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "facility-confirm 390x800": {
+   "stops": 28,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "facility-confirm 1280x800": {
+   "stops": 28,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-new 320x800": {
+   "stops": 38,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-new 320x480": {
+   "stops": 38,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-new 390x800": {
+   "stops": 38,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-new 1280x800": {
+   "stops": 38,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-detail 320x800": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-detail 320x480": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-detail 390x800": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "policy-detail 1280x800": {
+   "stops": 22,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "statement 320x800": {
+   "stops": 23,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "statement 320x480": {
+   "stops": 23,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "statement 390x800": {
+   "stops": 23,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "statement 1280x800": {
+   "stops": 23,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "import-upload 320x800": {
+   "stops": 13,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "import-upload 320x480": {
+   "stops": 13,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "import-upload 390x800": {
+   "stops": 13,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "import-upload 1280x800": {
+   "stops": 13,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "migration 320x800": {
+   "stops": 16,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "migration 320x480": {
+   "stops": 16,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "migration 390x800": {
+   "stops": 16,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "migration 1280x800": {
+   "stops": 16,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "repayment 320x800": {
+   "stops": 17,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "repayment 320x480": {
+   "stops": 17,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "repayment 390x800": {
+   "stops": 17,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  },
+  "repayment 1280x800": {
+   "stops": 17,
+   "focusUnderBottomNav": 0,
+   "stopsWithoutVisibleFocus": 0
+  }
+ },
+ "noJs": {
+  "statementDownload": "hdfc-savings-all-history-2026-12-08.csv",
+  "walletStatementDownload": "asha-wallet-this-month-2026-12-08.xlsx",
+  "importPreview": {
+   "already": true,
+   "likely": true,
+   "check": true,
+   "rowCategory": 3
+  },
+  "importDone": true,
+  "importUrl": "/imports/a6d4cd80-8cad-455d-985f-1684e2ebe90c",
+  "facilityConfirmed": true,
+  "premiumPage": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "premiumRecorded": true,
+  "migrationExport": "veedupay-migration-2026-12-08.vpmig",
+  "migrationPreview": true
+ },
+ "zoom": [
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "home",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "loan",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "facility",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "policy",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "statement",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "import-upload",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 320,
+   "cssWidth": 160,
+   "page": "migration",
+   "overflowX": false,
+   "sw": 160,
+   "cw": 160
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "home",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "loan",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "facility",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "policy",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "statement",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "import-upload",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 390,
+   "cssWidth": 195,
+   "page": "migration",
+   "overflowX": false,
+   "sw": 195,
+   "cw": 195
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "home",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "loan",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "facility",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "policy",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "statement",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "import-upload",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 768,
+   "cssWidth": 384,
+   "page": "migration",
+   "overflowX": false,
+   "sw": 384,
+   "cw": 384
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "home",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "loan",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "facility",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "policy",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "statement",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "import-upload",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "200%",
+   "screenWidth": 1280,
+   "cssWidth": 640,
+   "page": "migration",
+   "overflowX": false,
+   "sw": 640,
+   "cw": 640
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "home",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "loan",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "facility",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "policy",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "statement",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "import-upload",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  },
+  {
+   "zoom": "400%",
+   "screenWidth": 1280,
+   "cssWidth": 320,
+   "page": "migration",
+   "overflowX": false,
+   "sw": 320,
+   "cw": 320
+  }
+ ],
+ "short": [
+  {
+   "viewport": "320x480",
+   "page": "facility-new",
+   "clear": true,
+   "nav": 57,
+   "bottom": 316,
+   "navTop": 423
+  },
+  {
+   "viewport": "320x480",
+   "page": "facility-confirm",
+   "clear": true,
+   "nav": 57,
+   "bottom": 190,
+   "navTop": 423
+  },
+  {
+   "viewport": "320x480",
+   "page": "policy-new",
+   "clear": true,
+   "nav": 57,
+   "bottom": 275,
+   "navTop": 423
+  },
+  {
+   "viewport": "320x480",
+   "page": "policy-detail",
+   "clear": true,
+   "nav": 57,
+   "bottom": 243,
+   "navTop": 423
+  },
+  {
+   "viewport": "320x480",
+   "page": "statement",
+   "clear": true,
+   "nav": 57,
+   "bottom": 295,
+   "navTop": 423
+  },
+  {
+   "viewport": "320x480",
+   "page": "import-upload",
+   "clear": true,
+   "nav": 57,
+   "bottom": 336,
+   "navTop": 423
+  },
+  {
+   "viewport": "320x480",
+   "page": "migration",
+   "clear": true,
+   "nav": 57,
+   "bottom": 191,
+   "navTop": 423
+  },
+  {
+   "viewport": "320x480",
+   "page": "repayment",
+   "clear": true,
+   "nav": 57,
+   "bottom": 297,
+   "navTop": 423
+  },
+  {
+   "viewport": "568x320",
+   "page": "facility-new",
+   "clear": true,
+   "nav": 57,
+   "bottom": 176,
+   "navTop": 263
+  },
+  {
+   "viewport": "568x320",
+   "page": "facility-confirm",
+   "clear": true,
+   "nav": 57,
+   "bottom": 110,
+   "navTop": 263
+  },
+  {
+   "viewport": "568x320",
+   "page": "policy-new",
+   "clear": true,
+   "nav": 57,
+   "bottom": 135,
+   "navTop": 263
+  },
+  {
+   "viewport": "568x320",
+   "page": "policy-detail",
+   "clear": true,
+   "nav": 57,
+   "bottom": 110,
+   "navTop": 263
+  },
+  {
+   "viewport": "568x320",
+   "page": "statement",
+   "clear": true,
+   "nav": 57,
+   "bottom": 135,
+   "navTop": 263
+  },
+  {
+   "viewport": "568x320",
+   "page": "import-upload",
+   "clear": true,
+   "nav": 57,
+   "bottom": 115,
+   "navTop": 263
+  },
+  {
+   "viewport": "568x320",
+   "page": "migration",
+   "clear": true,
+   "nav": 57,
+   "bottom": 111,
+   "navTop": 263
+  },
+  {
+   "viewport": "568x320",
+   "page": "repayment",
+   "clear": true,
+   "nav": 57,
+   "bottom": 137,
+   "navTop": 263
+  },
+  {
+   "viewport": "320x260",
+   "page": "facility-new",
+   "clear": true,
+   "nav": 57,
+   "bottom": 116,
+   "navTop": 203
+  },
+  {
+   "viewport": "320x260",
+   "page": "facility-confirm",
+   "clear": true,
+   "nav": 57,
+   "bottom": 80,
+   "navTop": 203
+  },
+  {
+   "viewport": "320x260",
+   "page": "policy-new",
+   "clear": true,
+   "nav": 57,
+   "bottom": 69,
+   "navTop": 203
+  },
+  {
+   "viewport": "320x260",
+   "page": "policy-detail",
+   "clear": true,
+   "nav": 57,
+   "bottom": 80,
+   "navTop": 203
+  },
+  {
+   "viewport": "320x260",
+   "page": "statement",
+   "clear": true,
+   "nav": 57,
+   "bottom": 75,
+   "navTop": 203
+  },
+  {
+   "viewport": "320x260",
+   "page": "import-upload",
+   "clear": true,
+   "nav": 57,
+   "bottom": 85,
+   "navTop": 203
+  },
+  {
+   "viewport": "320x260",
+   "page": "migration",
+   "clear": true,
+   "nav": 57,
+   "bottom": 81,
+   "navTop": 203
+  },
+  {
+   "viewport": "320x260",
+   "page": "repayment",
+   "clear": true,
+   "nav": 57,
+   "bottom": 85,
+   "navTop": 203
+  }
+ ]
+}
