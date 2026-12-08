@@ -384,3 +384,14 @@ An analysis filter on the existing Budget page. The family budget, utilization, 
 | Category change | Shows the months and amounts that move, needs Confirm, and is recorded in the edit history. Budget and carry are recomputed, nothing is rewritten |
 | Notes | Shown on the loan and investment page, escaped, line breaks kept, "No notes added." when empty. Hidden from people who cannot manage the record |
 | Edit history and stale edits | The owner sees who changed what and when. Saving from a page that is out of date is refused |
+
+## Phases 2 to 5 (built locally, not yet released)
+
+| Area | Behaviour |
+|---|---|
+| Loan interest | A repayment can be principal, interest, or both. Only principal reduces the loan. Interest paid is an expense ("Loan interest"); interest received on a loan given is income |
+| Credit card / overdraft | A facility with limit, rate history, day-count basis and settlement period. Utilization is a liability. Draws and settlements are transfers. A purchase and any charged interest are expenses. A settlement of principal counts as a loan commitment in the budget (owner decision 17). Estimated interest posts nothing until the owner confirms the actual |
+| Insurance | Owner-managed policies, premiums posted as one expense (or protection expense plus savings investment), claims and maturity as explicit choices, optional private reminder, documents up to 5 MB |
+| Statement export | CSV, XLSX and PDF per account and range, owner only, formulas neutralised |
+| Statement import | Template or mapped CSV/XLSX, preview with no writes, duplicates unticked, transfer pairing, one atomic confirm, full reversal |
+| Family migration | Encrypted `.vpmig` package of families the user owns; import creates new families, never merges; other members are invited again; password asked at export and at import confirm |

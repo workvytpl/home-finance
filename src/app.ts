@@ -25,6 +25,7 @@ import { facilityUsed, registerFacilities } from './facilities.ts';
 import { registerInsurance } from './insurance.ts';
 import { registerStatement } from './statement.ts';
 import { registerImport } from './importer.ts';
+import { registerMigration } from './migration_screens.ts';
 import { catIcon, chip, empty, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import { csrfGuard } from './csrf.ts';
 import type { Ui2 } from './views.ts';
@@ -436,6 +437,7 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerInsurance(app, { pool, page, flash, needLogin, needAdmin, receiptsDir: deps.receiptsDir });
   registerStatement(app, { pool, page, flash, needAdmin });
   registerImport(app, { pool, page, flash, needAdmin, receiptsDir: deps.receiptsDir });
+  registerMigration(app, { raw, page, flash, needLogin, receiptsDir: deps.receiptsDir });
   registerReminders(app, { pool, page, flash, needLogin });
   registerSummary(app, { pool, page, needLogin });
   registerBudgets(app, { pool, page, flash, needLogin, needAdmin });

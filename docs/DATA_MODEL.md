@@ -428,3 +428,17 @@ Rules built on it:
 - Budget category of an investment: when `investments.category_id` is set, every put-in counts under it (`CAT_EXPR` in `src/budgets.ts`); when empty, each entry's own category counts, as before. Loans already worked this way. A category change that moves existing entries shows what moves, month by month, and needs Confirm; it is written to `record_audit` (loans also to `budget_audit`). Nothing is stored: budget figures and carry are recomputed.
 - Notes (up to 1,000 characters, line breaks kept) are shown only to the owner and the member who created or recorded on that loan or investment. Members who can only see it through View access on a paying account do not see notes.
 - Maturity date and amount only for fixed deposit, PPF / NPS, insurance and other. A closed investment keeps its type.
+
+## 12. Phases 2 to 5 (migrations 019 to 023, BUILT locally, not applied to production)
+
+Plan: `docs/PHASES_2_TO_5_PLAN.md`. Handovers: `docs/PHASE_2_HANDOVER.md` to `docs/PHASE_5_HANDOVER.md`. Rollbacks: `docs/PHASE_2_ROLLBACK.sql` (019 and 020), `PHASE_3_ROLLBACK.sql`, `PHASE_4_ROLLBACK.sql`, `PHASE_5_ROLLBACK.sql`.
+
+| Migration | Adds |
+|---|---|
+| 019 | `transactions.interest_paise` (integer paise, only on a loan repayment, never more than the amount); the ledger entry stays one line for the total |
+| 020 | account kind `credit`; `credit_facilities`, `credit_facility_rates` (effective-dated), `credit_facility_charges` (one confirmed charge per period); audit kind `facility` |
+| 021 | `insurance_policies`, `insurance_policy_members`, `insurance_payments`, `insurance_receipts`, `insurance_documents`; audit kind `insurance` |
+| 022 | `export_audit`, `import_batches`, `import_rows`, `import_mappings`; `transactions.import_batch_id`, `source_ref` |
+| 023 | `families.source_package_id`, `families.source_family_id`; `migration_exports`, `migration_imports` (installation-level, no `family_id`, insert-only); `migration_create_family()`, `in_migration()`; the two budget guard triggers skip only inside the transaction that created a migrated family |
+
+Rules: balances stay derived from the ledger. A credit facility's utilization is the negative of its account balance. A premium or split repayment is still one transaction with ledger lines that add up. A migrated family is an ordinary family with new ids. Every table with `family_id` must be declared in the migration section registry (`src/migration.ts`), and a test fails if one is not.
