@@ -67,7 +67,7 @@ const TABLES = ['members', 'invites', 'accounts', 'account_access', 'categories'
   'allowance_confirmations', 'cash_counts', 'investments', 'investment_values', 'loans',
   'reminders', 'reminder_members', 'reminder_occurrences', 'reminder_notifications', 'reminder_actions',
   'budget_periods', 'budget_allocations', 'budget_audit'];
-const NOT_FAMILY_DATA = ['users', 'sessions', 'password_resets', 'schema_migrations', 'email_verifications', 'email_log', 'starter_categories']; // the short approved list
+const NOT_FAMILY_DATA = ['users', 'sessions', 'password_resets', 'schema_migrations', 'email_verifications', 'email_log', 'starter_categories', 'migration_exports', 'migration_imports']; // the short approved list; the last two are the installation-level migration audit (Phase 5)
 
 /** Logs a person in for one family directly (a session row), then fetches pages as them. */
 async function visit(userId: string, familyId: string) {
@@ -105,7 +105,8 @@ test('code check: only the database file and the server start-up file touch the 
   assert.deepEqual(offenders, []);
   // screens get the family-scoped handle: app.ts hands only `pool` (scoped) to the modules, never `raw`
   const app = readFileSync(new URL('app.ts', dir), 'utf8');
-  assert.equal(/register\w+\(app, \{[^}]*\braw\b/.test(app), false);
+  // the one approved exception is registerMigration (Phase 5): it works across families, sets the family itself for each read, and re-checks ownership of every id
+  assert.equal(/register(?!Migration\b)\w+\(app, \{[^}]*\braw\b/.test(app), false);
 });
 
 test('with no family set the app role sees nothing and cannot write', async () => {

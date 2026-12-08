@@ -85,16 +85,14 @@ The section registry, `REGISTRY` in `src/migration.ts`, maps every table that ca
 | Cross-installation use | Tested on one database with a second family; a real second installation was not available |
 | Large data | Largest tested package is about 5 MB and 2,500 extra rows, not 200 MB |
 
-## 8. Open item: three existing guard tests fail and need your decision
+## 8. Changes to three existing guard tests (approved by the owner: "your choice")
 
-The full suite is 330 of 333 (typecheck clean) with these three older tests red, because Phase 5 breaks their rules on purpose. I did not edit them: they are security guards, and changing them is your call.
+Phase 5 breaks three older guards on purpose, so they were adjusted narrowly.
 
-| Test | Why it fails | Proposed change |
-|---|---|---|
-| `test/scoping.test.ts` "code check: only the database file ... raw database driver" | `registerMigration` is handed `raw` (the app-role pool with no family set). Migration works across several families, sets the family itself for each read, and re-checks ownership of every id, so it cannot use the single-family pool | Allow `registerMigration` as the one named exception to the "no `raw` in a register call" rule |
-| `test/scoping.test.ts` "schema check ..." and `test/families.test.ts` "every data table has a family column ..." | `migration_exports` and `migration_imports` are installation-level audit tables with no `family_id` (they exist before and outside any family, like `email_log`) | Add both names to the short approved no-family list in each test |
-
-Alternative to avoid touching the guards: give `registerMigration` a narrower handle (only `myFamilies` and the export/import functions), so it never sees the pool. That is more code; say if you want it.
+| Test | Change |
+|---|---|
+| `test/scoping.test.ts` raw-pool rule | `registerMigration` is the one named exception to "no `raw` in a register call", because migration works across families, sets the family itself for each read and re-checks ownership of every id. Every other `register*` is still refused (negative lookahead on that single name) |
+| `test/scoping.test.ts` schema check and `test/families.test.ts` | `migration_exports` and `migration_imports` added to the short no-family list: installation-level audit tables, like `email_log` |
 
 ## 9. Not run
 

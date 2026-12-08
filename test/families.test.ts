@@ -117,7 +117,7 @@ test('every data table has a family column, and the database refuses links acros
   const db = await testPool();
   const pool = db.owner;
   try {
-    const noFamily = new Set(['users', 'password_resets', 'schema_migrations', 'families', 'email_verifications', 'email_log', 'starter_categories']);
+    const noFamily = new Set(['users', 'password_resets', 'schema_migrations', 'families', 'email_verifications', 'email_log', 'starter_categories', 'migration_exports', 'migration_imports']);
     const rows = await q(pool, `select t.table_name t, exists (select 1 from information_schema.columns c
       where c.table_name = t.table_name and c.table_schema = 'public' and c.column_name = 'family_id') has
       from information_schema.tables t where t.table_schema = 'public' and t.table_type = 'BASE TABLE'`);
