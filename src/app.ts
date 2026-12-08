@@ -23,6 +23,8 @@ import { listInvestments, registerInvestments, totalReturns } from './investment
 import { listLoans, loanOverview, outstanding, registerLoans } from './loans.ts';
 import { facilityUsed, registerFacilities } from './facilities.ts';
 import { registerInsurance } from './insurance.ts';
+import { registerStatement } from './statement.ts';
+import { registerImport } from './importer.ts';
 import { catIcon, chip, empty, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import { csrfGuard } from './csrf.ts';
 import type { Ui2 } from './views.ts';
@@ -48,7 +50,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   app.disable('x-powered-by');
   // Inter font files come from the @fontsource/inter package, served by the app itself (no outside requests). File names never change, so cache for a year.
   app.use('/fonts', express.static(fileURLToPath(new URL('../node_modules/@fontsource/inter/files', import.meta.url)), { maxAge: '365d', immutable: true, index: false }));
-  app.use(express.urlencoded({ extended: false }));
+  app.use(express.urlencoded({ extended: false, limit: '512kb', parameterLimit: 12000 })); // the import preview posts one field per ticked row (5,000 rows at most)
   app.use(csrfGuard(appUrl));
   app.get('/healthz', async (_req, res) => { // for the Docker/Coolify health check: app up and database reachable
     try { await raw.query('select 1'); res.type('text').send('ok'); } catch { res.status(503).type('text').send('database down'); }
@@ -328,6 +330,7 @@ ${actions('/accounts')}</form>`, { back: { href: '/accounts', label: 'Accounts' 
 ${acc.kind === 'wallet' ? html`<p class="hint2">This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>` : html`
 <form method="post" action="/accounts/${acc.id}/edit"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="${acc.name}" maxlength="80" required>`)}
 ${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required autocomplete="off">`)}<button class="btn">Save</button></section></form>
+<div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a>${acc.kind === 'wallet' ? '' : html`<a class="btn sec" href="/accounts/${acc.id}/import">Import entries</a>`}</div>
 <h2>Who can use this account</h2><form method="post" action="/accounts/${acc.id}/access"><section class="sect">
 ${members.length ? members.map((m) => field({ id: `role_${m.id}`, label: m.name }, html`<select id="role_${m.id}" name="role_${m.id}"><option value="">No access</option>${
   Object.entries(ROLES).map(([k, v]) => html`<option value="${k}" ${m.role === k ? new Raw('selected') : ''}>${v}</option>`)}</select>`))
@@ -431,6 +434,8 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerLoans(app, { pool, page, flash, needLogin });
   registerFacilities(app, { pool, page, flash, needAdmin });
   registerInsurance(app, { pool, page, flash, needLogin, needAdmin, receiptsDir: deps.receiptsDir });
+  registerStatement(app, { pool, page, flash, needAdmin });
+  registerImport(app, { pool, page, flash, needAdmin, receiptsDir: deps.receiptsDir });
   registerReminders(app, { pool, page, flash, needLogin });
   registerSummary(app, { pool, page, needLogin });
   registerBudgets(app, { pool, page, flash, needLogin, needAdmin });
