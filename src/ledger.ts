@@ -35,6 +35,16 @@ export async function balances(pool: Db, ids?: string[]): Promise<Map<string, nu
   return new Map(rows.map((r) => [r.id, Number(r.bal)]));
 }
 
+/**
+ * Income and expense flows in one place: real income and expense entries, plus the interest part of loan repayments
+ * (interest paid on a loan taken is an expense, interest received on a loan given is income). Used as `${FLOWS} select ... from flows t`.
+ */
+export const FLOWS = `with flows as (
+  select id, type, txn_date, amount_paise, category_id, member_id, created_by, voided_at from transactions where type in ('income', 'expense')
+  union all
+  select t.id, case when l.direction = 'taken' then 'expense' else 'income' end, t.txn_date, t.interest_paise, t.category_id, t.member_id, t.created_by, t.voided_at
+    from transactions t join loans l on l.id = t.loan_id where t.type = 'loan' and t.interest_paise > 0)`;
+
 // Investments: $2 = actor is owner, $3 = actor's member id. Owner sees all; a member sees ones they made or put money in, or paid from an account they have View on.
 export const INV_MINE = `($2 or i.created_by = $3 or exists (select 1 from transactions x where x.investment_id = i.id and x.created_by = $3 and x.voided_at is null))`;
 export const INV_SEE = `(${INV_MINE} or exists (select 1 from transactions x join ledger_entries e on e.transaction_id = x.id
@@ -59,6 +69,9 @@ export type NewEntry = {
   note?: string;
   receiptPath?: string; // file name only, already saved by the caller
   clientId: string;
+  interestPaise?: number; // loan repayment only: the part of the amount that is interest; the rest reduces the loan
+  importBatchId?: string; // set by the importer only
+  sourceRef?: string;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -79,6 +92,9 @@ export async function addEntry(pool: Db, actor: Actor, e: NewEntry): Promise<{ i
   let memberId = actor.memberId;
   let categoryId: string | null = null;
   let plus = e.type === 'income' || e.subtype === 'take_out';
+  const interest = e.interestPaise ?? 0;
+  if (!Number.isInteger(interest) || interest < 0 || interest > e.amountPaise) throw new UserError('Interest cannot be more than the amount paid.');
+  if (interest > 0 && !(e.type === 'loan' && e.subtype === 'repayment')) throw new UserError('Interest can only be part of a loan repayment.');
   const lines: [string, number][] = [];
 
   if (e.type === 'transfer') {
@@ -87,25 +103,33 @@ export async function addEntry(pool: Db, actor: Actor, e: NewEntry): Promise<{ i
     lines.push([from.id, -e.amountPaise], [to.id, e.amountPaise]);
   } else {
     if (e.type === 'income' && from.kind === 'wallet') throw new UserError('Income cannot go into a wallet. Transfer it there instead.');
+    if (e.type === 'income' && from.kind === 'credit') throw new UserError('Income cannot go into a credit facility. Transfer money in to repay it.');
     if (e.type === 'investment') {
-      if (from.kind === 'wallet') throw new UserError('Investments are paid from a bank or cash account.');
+      if (from.kind === 'wallet' || from.kind === 'credit') throw new UserError('Investments are paid from a bank or cash account.');
       if (e.subtype !== 'put_in' && e.subtype !== 'take_out') throw new UserError('Choose put in or take out.');
       const inv = (await pool.query(`select i.status from investments i where i.id = $1 and ${INV_MINE}`, [e.investmentId ?? null, actor.isAdmin, actor.memberId]).catch(() => null))?.rows[0];
       if (!inv) throw new UserError('Choose an investment.');
       if (inv.status !== 'active' && e.subtype === 'put_in') throw new UserError('That investment is closed.');
     }
     if (e.type === 'loan') {
-      if (from.kind === 'wallet') throw new UserError('Loan money goes through a bank or cash account.');
+      if (from.kind === 'wallet' || from.kind === 'credit') throw new UserError('Loan money goes through a bank or cash account.');
       if (e.subtype !== 'disburse' && e.subtype !== 'repayment') throw new UserError('Choose loan money or repayment.');
       const l = (await pool.query(
         `select l.direction, l.status, l.total_paise - l.paid_before_paise as open,
-                coalesce(sum(t.amount_paise) filter (where t.subtype = 'repayment'), 0) repaid, coalesce(sum(t.amount_paise) filter (where t.subtype = 'disburse'), 0) moved
+                coalesce(sum(t.amount_paise - t.interest_paise) filter (where t.subtype = 'repayment'), 0) repaid, coalesce(sum(t.amount_paise) filter (where t.subtype = 'disburse'), 0) moved
            from loans l left join transactions t on t.loan_id = l.id and t.voided_at is null where l.id = $1 and ${LOAN_MINE} group by l.id`,
         [e.loanId ?? null, actor.isAdmin, actor.memberId]).catch(() => null))?.rows[0];
       if (!l) throw new UserError('Choose a loan.');
       if (l.status !== 'active') throw new UserError('That loan is closed.');
-      if (e.subtype === 'repayment' && Number(l.repaid) + e.amountPaise > Number(l.open)) throw new UserError(`That is more than is left to repay (${formatPaise(Number(l.open) - Number(l.repaid))}).`);
+      if (e.subtype === 'repayment' && Number(l.repaid) + e.amountPaise - interest > Number(l.open)) throw new UserError(`The loan part is more than is left to repay (${formatPaise(Number(l.open) - Number(l.repaid))}).`);
       plus = (l.direction === 'taken') === (e.subtype === 'disburse');
+      if (interest > 0) { // the interest part carries a category: expense for a loan taken, income for a loan given
+        const want = l.direction === 'taken' ? 'expense' : 'income';
+        const named = l.direction === 'taken' ? 'Loan interest' : 'Interest';
+        const cat = (await pool.query('select id from categories where active and type = $1 and ($2::uuid is null and name = $3 or id = $2) order by name limit 1', [want, UUID.test(e.categoryId ?? '') ? e.categoryId : null, named]))?.rows[0];
+        if (!cat) throw new UserError(`Add an ${want} category called ${named} first.`);
+        categoryId = cat.id;
+      }
     } else {
       const cat = (await pool.query('select type, active from categories where id = $1', [e.categoryId ?? null]).catch(() => null))?.rows[0];
       if (!cat || cat.type !== e.type || !cat.active) throw new UserError('Choose a category.');
@@ -126,10 +150,10 @@ export async function addEntry(pool: Db, actor: Actor, e: NewEntry): Promise<{ i
   try {
     await c.query('begin');
     const r = await c.query(
-      `insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, receipt_path, subtype, investment_id, loan_id)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) on conflict (family_id, client_id) do nothing returning id`,
+      `insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, receipt_path, subtype, investment_id, loan_id, interest_paise)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) on conflict (family_id, client_id) do nothing returning id`,
       [e.type, e.date, e.amountPaise, categoryId, memberId, e.note?.trim().slice(0, 200) || null, e.clientId, actor.memberId, e.receiptPath ?? null,
-        e.type === 'investment' || e.type === 'loan' ? e.subtype : null, e.type === 'investment' ? e.investmentId : null, e.type === 'loan' ? e.loanId : null],
+        e.type === 'investment' || e.type === 'loan' ? e.subtype : null, e.type === 'investment' ? e.investmentId : null, e.type === 'loan' ? e.loanId : null, interest],
     );
     if (!r.rowCount) { // same client_id again: a double tap or retry. Nothing new is written.
       await c.query('rollback');
@@ -147,7 +171,7 @@ export async function addEntry(pool: Db, actor: Actor, e: NewEntry): Promise<{ i
 
   const out = lines.filter(([, amt]) => amt < 0).map(([acc]) => acc);
   const bal = await balances(pool, out);
-  const warnings = out.filter((a) => (bal.get(a) ?? 0) < 0).map((a) => `${accs.get(a)!.name} balance is now ${formatPaise(bal.get(a)!)}.`);
+  const warnings = out.filter((a) => accs.get(a)!.kind !== 'credit' && (bal.get(a) ?? 0) < 0).map((a) => `${accs.get(a)!.name} balance is now ${formatPaise(bal.get(a)!)}.`);
   return { id, duplicate: false, warnings };
 }
 
@@ -161,7 +185,15 @@ export async function voidEntry(pool: Db, actor: Actor, id: string, reason?: str
     const mine = new Map((await myAccounts(pool, actor)).map((a) => [a.id, a.role]));
     if (t.created_by !== actor.memberId || !accIds.every((a) => canVoidOwn(mine.get(a) ?? null))) throw new UserError('You cannot void this entry.');
   }
-  await pool.query('update transactions set voided_at = now(), voided_by = $2, void_reason = $3 where id = $1', [id, actor.memberId, reason?.slice(0, 200) || null]);
+  // One statement: the entry is voided together with the other half of an insurance premium (expense + investment put-in) and the payment is released,
+  // and a confirmed credit-facility charge is released so its period can be confirmed again.
+  await pool.query(
+    `with p as (select id, expense_txn_id e, investment_txn_id i from insurance_payments where voided_at is null and $1 in (expense_txn_id, investment_txn_id)),
+          v as (update transactions set voided_at = now(), voided_by = $2, void_reason = $3
+                 where voided_at is null and (id = $1 or id in (select e from p) or id in (select i from p)) returning id),
+          ip as (update insurance_payments set voided_at = now() where id in (select id from p) returning id),
+          cc as (update credit_facility_charges set voided_at = now() where transaction_id in (select id from v) and voided_at is null returning id)
+     select 1`, [id, actor.memberId, reason?.slice(0, 200) || null]);
 }
 
 /** Who may see an entry (and its receipt): owner, its creator, or someone with view access to / own wallet among its accounts. */
@@ -200,14 +232,14 @@ export async function dashboard(pool: Db, a: Actor, month: string): Promise<Dash
   const months = Array.from({ length: 6 }, (_, i) => addMonths(month, i - 5));
   const args = [`${months[0]}-01`, `${addMonths(month, 1)}-01`, a.isAdmin, a.memberId];
   const rows = (await pool.query(
-    `select to_char(t.txn_date, 'YYYY-MM') m, t.type, sum(t.amount_paise) total from transactions t
-      where t.type in ('income', 'expense') and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE} group by 1, 2`, args)).rows;
+    `${FLOWS} select to_char(t.txn_date, 'YYYY-MM') m, t.type, sum(t.amount_paise) total from flows t
+      where t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE} group by 1, 2`, args)).rows;
   const sum = (m: string, type: string) => Number(rows.find((r) => r.m === m && r.type === type)?.total ?? 0);
   const inv = Number((await pool.query(
     `select coalesce(sum(case t.subtype when 'put_in' then t.amount_paise else -t.amount_paise end), 0) n from transactions t
       where t.type = 'investment' and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE}`, [`${month}-01`, args[1], a.isAdmin, a.memberId])).rows[0].n);
   const cats = (await pool.query(
-    `select c.name, c.icon, sum(t.amount_paise) total from transactions t join categories c on c.id = t.category_id
+    `${FLOWS} select c.name, c.icon, sum(t.amount_paise) total from flows t join categories c on c.id = t.category_id
       where t.type = 'expense' and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE} group by c.id, c.name, c.icon order by total desc, c.name`,
     [`${month}-01`, args[1], a.isAdmin, a.memberId])).rows;
   return {

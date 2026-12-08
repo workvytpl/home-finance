@@ -1,7 +1,7 @@
 import type { Db } from './db.ts';
 import { addMonths, canSee, myAccounts, UserError } from './ledger.ts';
 import type { Actor, Role } from './ledger.ts';
-import { CAT_EXPR, COUNTED, safe } from './budgets.ts';
+import { COUNTED, LINES, safe } from './budgets.ts';
 import type { Area } from './budgets.ts';
 
 // Budget V1.1: account-wise analysis. A filter on top of the V1 rules: it reads the same counted entries (COUNTED) and never changes a family figure.
@@ -19,9 +19,9 @@ export async function budgetByAccount(pool: Db, month: string, accountIds: strin
   if (!MONTH.test(month)) throw new UserError('Enter a valid month.');
   if (!accountIds.length) return [];
   return (await pool.query(
-    `select e.account_id acc, t.type area, ${CAT_EXPR} cat, sum(t.amount_paise)::text s
-       from transactions t left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id join ledger_entries e on e.transaction_id = t.id
-      where ${COUNTED} and t.txn_date >= $1 and t.txn_date < $2 and e.account_id = any($3::uuid[])
+    `select e.account_id acc, x.area, x.cat, sum(x.amt)::text s
+       from transactions t left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id join ledger_entries e on e.transaction_id = t.id cross join lateral ${LINES} x
+      where ${COUNTED} and x.amt > 0 and e.amount_paise < 0 and t.txn_date >= $1 and t.txn_date < $2 and e.account_id = any($3::uuid[])
       group by 1, 2, 3`, [`${month}-01`, `${addMonths(month, 1)}-01`, accountIds])).rows
     .map((r) => ({ accountId: r.acc, area: r.area as Area, categoryId: (r.cat as string | null) ?? null, paise: safe(Number(r.s)) }));
 }
@@ -43,7 +43,7 @@ export async function analyzable(pool: Db, actor: Actor, month?: string): Promis
   if (closed.length)
     for (const r of (await pool.query(
       `select distinct e.account_id id from transactions t left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id join ledger_entries e on e.transaction_id = t.id
-        where ${COUNTED} and e.account_id = any($1::uuid[]) and ($2::date is null or (t.txn_date >= $2::date and t.txn_date < $3::date))`,
+        where ${COUNTED} and e.amount_paise < 0 and e.account_id = any($1::uuid[]) and ($2::date is null or (t.txn_date >= $2::date and t.txn_date < $3::date))`,
       [closed, month ? `${month}-01` : null, month ? `${addMonths(month, 1)}-01` : null])).rows) used.add(r.id);
   return seen.filter((a) => a.status === 'active' || used.has(a.id)).map((a) => ({ id: a.id, name: a.name, kind: a.kind, closed: a.status !== 'active' }));
 }
@@ -56,7 +56,7 @@ export async function myOwn(pool: Db, actor: Actor, allowed: Choice[]): Promise<
   if (allowed.length)
     for (const r of (await pool.query(
       `select distinct e.account_id id from transactions t left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id join ledger_entries e on e.transaction_id = t.id
-        where ${COUNTED} and t.created_by = $1 and e.account_id = any($2::uuid[])`, [actor.memberId, allowed.map((a) => a.id)])).rows) out.add(r.id);
+        where ${COUNTED} and e.amount_paise < 0 and t.created_by = $1 and e.account_id = any($2::uuid[])`, [actor.memberId, allowed.map((a) => a.id)])).rows) out.add(r.id);
   return out;
 }
 

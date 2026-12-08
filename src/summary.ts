@@ -1,6 +1,6 @@
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
-import { addMonths, dashboard, VISIBLE } from './ledger.ts';
+import { addMonths, dashboard, FLOWS, VISIBLE } from './ledger.ts';
 import type { Actor, Dashboard } from './ledger.ts';
 import { listLoans, outstanding } from './loans.ts';
 import { formatPaise } from './money.ts';
@@ -19,11 +19,11 @@ export type Summary = Dashboard & {
 export async function summary(pool: Db, a: Actor, month: string): Promise<Summary> {
   const d = await dashboard(pool, a, month);
   const args = [`${month}-01`, `${addMonths(month, 1)}-01`, a.isAdmin, a.memberId];
-  const split = async (sql: string): Promise<Split> => (await pool.query(sql, args)).rows.map((r) => ({ name: r.name, total: Number(r.total) }));
-  const base = `from transactions t join members m on m.id = t.member_id join ledger_entries e on e.transaction_id = t.id join accounts ac on ac.id = e.account_id
+  const split = async (sql: string): Promise<Split> => (await pool.query(`${FLOWS} ${sql}`, args)).rows.map((r) => ({ name: r.name, total: Number(r.total) }));
+  const base = `from flows t join members m on m.id = t.member_id join ledger_entries e on e.transaction_id = t.id join accounts ac on ac.id = e.account_id
       where t.type = 'expense' and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE}`;
   const loan = (await pool.query(
-    `select coalesce(sum(e.amount_paise) filter (where e.amount_paise > 0), 0) i, coalesce(-sum(e.amount_paise) filter (where e.amount_paise < 0), 0) o
+    `select coalesce(sum(e.amount_paise - t.interest_paise) filter (where e.amount_paise > 0), 0) i, coalesce(sum(-e.amount_paise - t.interest_paise) filter (where e.amount_paise < 0), 0) o
        from transactions t join ledger_entries e on e.transaction_id = t.id
       where t.type = 'loan' and t.txn_date >= $1 and t.txn_date < $2 and ${VISIBLE}`, args)).rows[0];
   const open = outstanding(await listLoans(pool, a));
@@ -47,7 +47,7 @@ export function registerSummary(app: Express, { pool, page, needLogin }: Ctx) {
     const line = (label: string, v: number, cls = '') => html`<div class="kv"><span>${label}</span><b class="num ${cls}">${formatPaise(v)}</b></div>`;
     page(res, 'Monthly summary', html`<form method="get" action="/summary" class="month"><label class="sr" for="month">Month</label><input id="month" type="month" name="month" value="${month}" onchange="this.form.submit()"><noscript><button class="btn sec">Show</button></noscript></form>
 ${group([line('Income', s.income, 'pos'), line('Expenses', s.expense, 'neg'), line('Savings (income minus expenses)', s.savings, s.savings < 0 ? 'neg' : '')])}
-<h2>Not expenses</h2>${group([line('Investment (put in minus taken out)', s.investment), line('Loan money in', s.loanIn), line('Loan money out (lent or repaid)', s.loanOut)])}
+<h2>Not expenses</h2>${group([line('Investment (put in minus taken out)', s.investment), line('Loan money in (excluding interest)', s.loanIn), line('Loan money out (lent or repaid, excluding interest)', s.loanOut)])}
 <p class="hint2">Shown on their own lines and never added to expenses. Still open today: you owe ${formatPaise(s.owe)}, owed to you ${formatPaise(s.owed)}.</p>
 <h2>By category</h2><div class="sect">${bars(s.categories)}</div>
 <h2>By member</h2><div class="sect">${bars(s.byMember)}</div>

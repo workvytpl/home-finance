@@ -1,6 +1,6 @@
 import type { Express, Request, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
-import { canAdd, LOAN_MINE, LOAN_SEE, myAccounts, UserError } from './ledger.ts';
+import { addMonths, canAdd, LOAN_MINE, LOAN_SEE, myAccounts, UserError } from './ledger.ts';
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
@@ -11,10 +11,10 @@ import type { Ui2 } from './views.ts';
 
 export type Loan = {
   id: string; direction: 'taken' | 'given'; counterparty: string; total: number; paidBefore: number; repaid: number;
-  paid: number; remaining: number; startDate: string; endDate: string | null; status: string; note: string | null; overdue: boolean; mine: boolean; ver: string;
+  interestPaid: number; paid: number; remaining: number; startDate: string; endDate: string | null; status: string; note: string | null; overdue: boolean; mine: boolean; ver: string;
 };
 
-/** Paid = repaid before the app + non-voided repayments. Remaining = total − paid. Overdue = open loan past its end date with money left (no end date = never overdue). */
+/** Paid = repaid before the app + the principal part of non-voided repayments (interest never reduces the loan). Remaining = total − paid. Overdue = open loan past its end date with money left (no end date = never overdue). */
 export function position(total: number, paidBefore: number, repaid: number, endDate: string | null, status: string, now: string) {
   const paid = paidBefore + repaid, remaining = total - paid;
   return { paid, remaining, overdue: status === 'active' && remaining > 0 && endDate !== null && endDate < now };
@@ -23,13 +23,13 @@ export function position(total: number, paidBefore: number, repaid: number, endD
 /** Loans this person may see (owner all), with paid and remaining added up from entries. */
 export async function listLoans(pool: Db, a: Actor, id: string | null = null): Promise<Loan[]> {
   const rows = (await pool.query(
-    `select l.*, l.updated_at::text ver, ${LOAN_MINE} mine, coalesce(sum(t.amount_paise) filter (where t.subtype = 'repayment'), 0) repaid
+    `select l.*, l.updated_at::text ver, ${LOAN_MINE} mine, coalesce(sum(t.amount_paise - t.interest_paise) filter (where t.subtype = 'repayment'), 0) repaid, coalesce(sum(t.interest_paise), 0) interest
        from loans l left join transactions t on t.loan_id = l.id and t.voided_at is null
       where ${LOAN_SEE} and ($1::uuid is null or l.id = $1) group by l.id order by l.status, l.end_date nulls last, l.counterparty`,
     [id, a.isAdmin, a.memberId],
   )).rows;
   return rows.map((r) => ({
-    id: r.id, direction: r.direction, counterparty: r.counterparty, total: Number(r.total_paise), paidBefore: Number(r.paid_before_paise), repaid: Number(r.repaid),
+    id: r.id, direction: r.direction, counterparty: r.counterparty, total: Number(r.total_paise), paidBefore: Number(r.paid_before_paise), repaid: Number(r.repaid), interestPaid: Number(r.interest),
     startDate: r.start_date, endDate: r.end_date, status: r.status, note: r.note, mine: r.mine, ver: r.ver,
     ...position(Number(r.total_paise), Number(r.paid_before_paise), Number(r.repaid), r.end_date, r.status, today()),
   }));
@@ -70,7 +70,7 @@ const LOAN_LABELS = { who: 'who with', start: 'start date', end: 'end date', not
 export async function loanCategoryImpact(pool: Db, id: string): Promise<{ month: string; n: number; paise: number }[]> {
   if (!UUID_RE.test(id)) return [];
   return (await pool.query(
-    `select to_char(t.txn_date, 'YYYY-MM') as month, count(*)::int as n, sum(t.amount_paise) as paise from transactions t join loans l on l.id = t.loan_id
+    `select to_char(t.txn_date, 'YYYY-MM') as month, count(*)::int as n, sum(t.amount_paise - t.interest_paise) as paise from transactions t join loans l on l.id = t.loan_id
       where t.loan_id = $1 and t.subtype = 'repayment' and t.voided_at is null and l.direction = 'taken' group by 1 order by 1`, [id])).rows
     .map((r) => ({ month: r.month, n: r.n, paise: Number(r.paise) }));
 }
@@ -153,7 +153,7 @@ ${field({ id: 'before', label: 'Already repaid before using this app (₹)', opt
 ${field({ id: 'start', label: 'Start date' }, html`<input id="start" name="start" type="date" value="${today()}" required>`)}
 ${field({ id: 'end', label: 'End date', optional: true, help: 'Leave blank if there is no fixed end date. It is then shown as Not specified and the loan is never overdue.' }, html`<input id="end" name="end" type="date">`)}
 ${noteField()}${catField(await loanCats())}</section>
-<p class="hint2">Money received or given out, and each repayment, are recorded from Add entry (Loan). No interest or EMI is tracked.</p>
+<p class="hint2">Money received or given out, and each repayment, are recorded from Add entry (Loan). Interest is recorded as the interest part of a repayment. EMI schedules are not tracked.</p>
 <div class="actions"><a class="btn sec" href="/loans">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/loans', label: 'Loans' }, form: true }));
 
   app.post('/loans', needLogin, async (req, res) => {
@@ -175,7 +175,7 @@ ${noteField()}${catField(await loanCats())}</section>
     const l = (await listLoans(pool, res.locals.me, UUID_RE.test(id) ? id : null))[0];
     if (!l) { res.status(404); return void page(res, 'Not found', empty('We could not find this loan.', undefined, { href: '/loans', label: 'All loans' }), {}); }
     const txns = (await pool.query(
-      `select t.txn_date d, t.subtype, t.amount_paise amt, m.name who, t.note from transactions t join members m on m.id = t.created_by
+      `select t.txn_date d, t.subtype, t.amount_paise amt, t.interest_paise intr, m.name who, t.note from transactions t join members m on m.id = t.created_by
         where t.loan_id = $1 and t.voided_at is null order by t.txn_date desc, t.created_at desc limit 100`, [id])).rows;
     const loanCat = (await pool.query(`select c.id, c.name from loans x join categories c on c.id = x.category_id where x.id = $1`, [id])).rows[0];
     const admin = res.locals.me.isAdmin;
@@ -184,13 +184,14 @@ ${noteField()}${catField(await loanCats())}</section>
 <section class="sect hero"><small>Remaining</small><b class="big num ${l.overdue ? 'neg' : ''}">${formatPaise(l.remaining)}</b></section>
 <div class="group"><div class="kv"><span>Total</span><b class="num">${formatPaise(l.total)}</b></div>
 <div class="kv"><span>Paid so far${l.paidBefore ? ` (incl. ${formatPaise(l.paidBefore)} before the app)` : ''}</span><b class="num">${formatPaise(l.paid)}</b></div>
+${l.interestPaid ? html`<div class="kv"><span>Interest ${l.direction === 'taken' ? 'paid' : 'received'} so far</span><b class="num">${formatPaise(l.interestPaid)}</b></div>` : ''}
 <div class="kv"><span>Start date</span><b>${formatDate(l.startDate)}</b></div><div class="kv"><span>End date</span><b>${endTxt(l)}</b></div></div>
 ${l.overdue ? banner('bad', 'The end date has passed and money is still left.') : ''}
 ${l.direction === 'taken' ? html`<div class="group"><div class="kv"><span>Budget category</span><b>${loanCat?.name ?? 'None'}</b></div></div>` : ''}
 ${admin ? html`<div class="acts2"><a class="btn sec" href="/loans/${l.id}/edit">Edit loan</a></div>` : ''}
 ${l.mine && l.status === 'active' ? html`<div class="acts2"><a class="btn sec" href="/add?type=loan&loan=${l.id}&sub=disburse">${l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</a><a class="btn sec" href="/add?type=loan&loan=${l.id}&sub=repayment">Repayment</a></div>` : ''}
 ${noteBlock(l.note, l.mine)}
-<h2>Money in and out</h2>${txns.length ? group(txns.map((x) => html`<div class="lrow"><div class="top"><span class="t1">${x.subtype === 'repayment' ? 'Repayment' : l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</span><span class="num">${formatPaise(x.amt)}</span></div><div class="t2">${formatDate(x.d)} · ${x.who}${x.note ? ` · ${x.note}` : ''}</div></div>`)) : html`<p class="muted plain">Nothing recorded yet.</p>`}
+<h2>Money in and out</h2>${txns.length ? group(txns.map((x) => html`<div class="lrow"><div class="top"><span class="t1">${x.subtype === 'repayment' ? 'Repayment' : l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</span><span class="num">${formatPaise(x.amt)}</span></div><div class="t2">${x.subtype === 'repayment' ? `${x.intr > 0 ? `Principal ${formatPaise(x.amt - x.intr)}, interest ${formatPaise(x.intr)} · ` : ''}` : ''}${formatDate(x.d)} · ${x.who}${x.note ? ` · ${x.note}` : ''}</div></div>`)) : html`<p class="muted plain">Nothing recorded yet.</p>`}
 ${historyBlock(hist, LOAN_LABELS)}
 ${l.mine ? html`<div class="zone"><form method="post" action="/loans/${l.id}/status"><input type="hidden" name="status" value="${l.status === 'active' ? 'closed' : 'active'}"><button class="btn ${l.status === 'active' ? 'danger' : 'sec'}">${l.status === 'active' ? 'Mark as closed' : 'Reopen'}</button></form></div>` : ''}`, { back: { href: '/loans', label: 'Loans' } });
   });
@@ -258,4 +259,30 @@ ${group(impact.map((x) => html`<div class="kv"><span>${x.month.split('-').revers
     }
     res.redirect(`/loans/${id}`);
   });
+}
+
+export type Overview = { owe: number; owed: number; paidPrincipal: number; paidInterest: number; receivedPrincipal: number; receivedInterest: number };
+
+/**
+ * Home loan overview for a month (YYYY-MM). Outstanding is as of that month's end: loans started by then, minus the principal repaid by then
+ * (voids excluded). For the current or a later month only open loans count, as on the Loans page. Flows are the principal and interest of repayments
+ * dated inside the month, "paid" for loans you took and "received" for loans you gave. Only loans this person may see are included.
+ */
+export async function loanOverview(pool: Db, a: Actor, month: string): Promise<Overview> {
+  const first = `${month}-01`, next = `${addMonths(month, 1)}-01`;
+  const current = month >= today().slice(0, 7);
+  const rows = (await pool.query(
+    `select l.direction, l.total_paise - l.paid_before_paise open, l.start_date::text sd, l.status,
+            coalesce(sum(t.amount_paise - t.interest_paise) filter (where t.subtype = 'repayment' and t.txn_date < $4::date), 0) pr_to,
+            coalesce(sum(t.amount_paise - t.interest_paise) filter (where t.subtype = 'repayment' and t.txn_date >= $5::date and t.txn_date < $4::date), 0) pr_m,
+            coalesce(sum(t.interest_paise) filter (where t.subtype = 'repayment' and t.txn_date >= $5::date and t.txn_date < $4::date), 0) in_m
+       from loans l left join transactions t on t.loan_id = l.id and t.voided_at is null
+      where $1::text is null and ${LOAN_SEE} group by l.id`, [null, a.isAdmin, a.memberId, next, first])).rows;
+  const o: Overview = { owe: 0, owed: 0, paidPrincipal: 0, paidInterest: 0, receivedPrincipal: 0, receivedInterest: 0 };
+  for (const r of rows) {
+    const taken = r.direction === 'taken';
+    if (r.sd < next && (!current || r.status === 'active')) o[taken ? 'owe' : 'owed'] += Number(r.open) - Number(r.pr_to);
+    if (taken) { o.paidPrincipal += Number(r.pr_m); o.paidInterest += Number(r.in_m); } else { o.receivedPrincipal += Number(r.pr_m); o.receivedInterest += Number(r.in_m); }
+  }
+  return o;
 }

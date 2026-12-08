@@ -20,7 +20,9 @@ import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
 import { homeBudget, registerBudgets } from './budget_screens.ts';
 import { listInvestments, registerInvestments, totalReturns } from './investments.ts';
-import { listLoans, outstanding, registerLoans } from './loans.ts';
+import { listLoans, loanOverview, outstanding, registerLoans } from './loans.ts';
+import { facilityUsed, registerFacilities } from './facilities.ts';
+import { registerInsurance } from './insurance.ts';
 import { catIcon, chip, empty, field, group, html, icon, iconPicker, layout, PICKABLE, Raw } from './views.ts';
 import { csrfGuard } from './csrf.ts';
 import type { Ui2 } from './views.ts';
@@ -187,6 +189,15 @@ ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2
     const metric = (label: string, ic: 'income' | 'expense' | 'investment' | 'loan', v: number, soon = '') =>
       html`<div class="m"><span class="k">${icon(ic)}${label}</span><b>${formatPaise(v)}</b>${soon ? html`<small>${soon}</small>` : ''}</div>`;
     const topCat = d.categories[0]?.total ?? 1;
+    const loanSection = async (who: Me, m: string) => {
+      const o = await loanOverview(pool, who, m);
+      const fac = await facilityUsed(pool, who);
+      if (!(o.owe || o.owed || o.paidPrincipal || o.paidInterest || o.receivedPrincipal || o.receivedInterest || fac)) return '';
+      const split = (p: number, i: number) => `${formatPaise(p + i)} (principal ${formatPaise(p)}, interest ${formatPaise(i)})`;
+      const kv = (k: string, v: string) => html`<div class="kv"><span>${k}</span><b class="num">${v}</b></div>`;
+      return html`<section><h2>Loans this month</h2>${group([kv('You owe at month end', formatPaise(o.owe)), kv('Owed to you at month end', formatPaise(o.owed)), kv('Paid this month', split(o.paidPrincipal, o.paidInterest)), kv('Received this month', split(o.receivedPrincipal, o.receivedInterest))].concat(fac ? [kv('Credit facilities used (CC / OD)', formatPaise(fac)), kv('Total you owe, loans and facilities', formatPaise(o.owe + fac))] : []))}
+<p class="hint2">Loan figures are loans only; credit facilities are shown on their own line and added only in the total. Outstanding is the principal still to repay at the end of the month. Interest never reduces it.</p></section>`;
+    };
     const rem = me.reminders;
     const noEntries = d.income + d.expense + Math.max(0, d.investment) === 0;
     page(res, `Hello, ${me.name}`, html`<div class="dash">
@@ -197,7 +208,8 @@ ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2
 ${await homeBudget(pool, month)}
 <div class="metrics${[d.income, d.expense, d.investment, loans.taken].some((v) => formatPaise(v).length > 12) ? ' stack' : ''}">${metric('Income', 'income', d.income)}${metric('Expense', 'expense', d.expense)}
 ${metric('Investment', 'investment', d.investment, `Value now ${formatPaise(invTotal.current)}`)}${metric('Loan', 'loan', loans.taken, `You owe. Owed to you ${formatPaise(loans.given)}`)}</div>
-<p class="hint2">Totals come from entries you can see. Transfers are not counted as income or expense.</p></div>
+<p class="hint2">Totals come from entries you can see. Transfers are not counted as income or expense. Interest on loans counts as expense (paid) or income (received).</p></div>
+${await loanSection(me, month)}
 <section><h2>Where the month went</h2><div class="sect">${noEntries ? html`<p class="muted plain">No entries in this month.</p>` : donut([
       { label: 'Income', value: d.income, color: COLORS.income }, { label: 'Expense', value: d.expense, color: COLORS.expense },
       { label: 'Investment', value: Math.max(0, d.investment), color: COLORS.investment }])}</div></section>
@@ -207,7 +219,7 @@ ${metric('Investment', 'investment', d.investment, `Value now ${formatPaise(invT
 <section><h2>Accounts</h2>${group(accs.map((a) => {
       const b = bal.get(a.id) ?? 0;
       return html`<div class="lrow acc"><div class="lead">${icon(a.kind as 'bank')}<div class="who2"><span class="t1">${a.name}</span>
-<div class="t2">${a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
+<div class="t2">${a.kind === 'credit' ? 'CC / OD' : a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
 <span class="num ${canSee(a.role) && b < 0 ? 'neg' : ''}">${canSee(a.role) ? formatPaise(b) : '—'}</span></div>`;
     }))}</section></div>`, { action: { href: '/add', label: 'Add entry' }, wide: true });
   });
@@ -279,14 +291,15 @@ ${accs.length ? html`<h3 class="sub">Accounts they can use</h3>${accs.map((a) =>
 
   // ---------- accounts (owner) ----------
   const actions = (cancel: string) => html`<div class="actions"><a class="btn sec" href="${cancel}">Cancel</a><button class="btn">Save</button></div>`;
-  const KIND_H: Record<string, string> = { bank: 'Bank accounts', cash: 'Cash', wallet: 'Member wallets' };
+  const KIND_H: Record<string, string> = { bank: 'Bank accounts', cash: 'Cash', wallet: 'Member wallets', credit: 'CC / OD facilities' };
   app.get('/accounts', needAdmin, async (_req, res) => {
     const rows = (await pool.query('select id, name, kind, status from accounts order by kind, name')).rows;
     const bal = await balances(pool);
     for (const r of rows) r.p = bal.get(r.id) ?? 0;
+    const facIds = new Map<string, string>((await pool.query('select account_id, id from credit_facilities')).rows.map((r) => [r.account_id, r.id]));
     const kinds = [...new Set(rows.map((r) => r.kind as string))];
-    page(res, 'Accounts', html`${kinds.map((k) => html`<h2>${KIND_H[k] ?? k}</h2>${group(rows.filter((a) => a.kind === k).map((a) => html`<a class="lrow acc" href="/accounts/${a.id}"><div class="lead">${icon(a.kind)}<div class="who2"><span class="t1">${a.name}</span>
-<div class="t2">${a.kind === 'wallet' ? 'Wallet' : a.kind === 'cash' ? 'Cash' : 'Bank'}${a.status === 'closed' ? html` ${chip('Closed')}` : ''}</div></div></div><span class="num ${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span></a>`))}`)}`, { action: { href: '/accounts/new', label: 'New account' } });
+    page(res, 'Accounts', html`${kinds.map((k) => html`<h2>${KIND_H[k] ?? k}</h2>${group(rows.filter((a) => a.kind === k).map((a) => html`<a class="lrow acc" href="${a.kind === 'credit' ? '/facilities/' + facIds.get(a.id) : '/accounts/' + a.id}"><div class="lead">${icon(a.kind === 'credit' ? 'bank' : a.kind)}<div class="who2"><span class="t1">${a.name}</span>
+<div class="t2">${a.kind === 'wallet' ? 'Wallet' : a.kind === 'cash' ? 'Cash' : a.kind === 'credit' ? 'CC / OD (negative = used)' : 'Bank'}${a.status === 'closed' ? html` ${chip('Closed')}` : ''}</div></div></div><span class="num ${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span></a>`))}`)}`, { action: { href: '/accounts/new', label: 'New account' } });
   });
 
   app.get('/accounts/new', needAdmin, (_req, res) =>
@@ -416,6 +429,8 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerSignup(app, { pool, send, appUrl, page, bad, flash, needUser, startSession });
   registerProfile(app, { pool, send, appUrl, page, flash, bad, needLogin });
   registerLoans(app, { pool, page, flash, needLogin });
+  registerFacilities(app, { pool, page, flash, needAdmin });
+  registerInsurance(app, { pool, page, flash, needLogin, needAdmin, receiptsDir: deps.receiptsDir });
   registerReminders(app, { pool, page, flash, needLogin });
   registerSummary(app, { pool, page, needLogin });
   registerBudgets(app, { pool, page, flash, needLogin, needAdmin });

@@ -13,7 +13,7 @@ import { formatDate, formatPaise, parseRupees } from './money.ts';
 import { today } from './people.ts';
 import { INV_MINE, LOAN_MINE } from './ledger.ts';
 import { budgetLine, entryBudgetHtml } from './budget_screens.ts';
-import { CAT_EXPR, COUNTED } from './budgets.ts';
+import { COUNTED, LINES } from './budgets.ts';
 import { banner, catIcon, empty, field, group, html, icon, Raw, seg } from './views.ts';
 import type { Ui2 } from './views.ts';
 
@@ -77,7 +77,8 @@ ${type === 'transfer'
 ${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="put_in">Put in (money leaves the account)</option><option value="take_out" ${sel(wantSub === 'take_out')}>Take out (maturity, interest, dividend)</option></select>`)}`
       : banner('warn', html`No investment yet. <a href="/investments/new">Add one first</a>.`)) : ''}${type === 'loan' ? (loans.length
       ? html`${sl('loan', 'Loan', html`<select id="loan" name="loan">${loans.map((l) => html`<option value="${l.id}" ${sel(l.id === wantLoan)}>${l.counterparty} (${l.direction === 'taken' ? 'you owe' : 'owes you'})</option>`)}</select>`)}
-${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(wantSub === 'repayment')}>Repayment</option></select>`)}${bindDiv}`
+${sl('subtype', 'What happened', html`<select id="subtype" name="subtype"><option value="disburse">Loan money (received or given out)</option><option value="repayment" ${sel(wantSub === 'repayment')}>Repayment</option></select>`)}
+${sl('interest', 'Interest part (₹)', html`<input id="interest" name="interest" inputmode="decimal" autocomplete="off" value="${String(req.query.interest ?? '').slice(0, 20)}">`, { optional: true, help: 'Repayments only. The part of the amount above that is interest. The rest reduces the loan. Leave blank for principal only.' })}${bindDiv}`
       : banner('warn', html`No loan yet. <a href="/loans/new">Add one first</a>.`)) : ''}${sl('account', type === 'income' ? 'Into account' : type === 'investment' || type === 'loan' ? 'Account' : 'Paid from', html`<select id="account" name="account">${opts()}</select>`)}
 ${type === 'loan' ? '' : sl('category', 'Category', html`<select id="category" name="category">${cats.map((c) => html`<option value="${c.id}" ${sel(c.id === wantCat)}>${c.name}</option>`)}</select>`)}${type === 'income' || type === 'loan' ? '' : bindDiv}`}
 ${members.length ? sl('member', 'Spent by', html`<select id="member" name="member">${members.map((m) => html`<option value="${m.id}" ${sel(m.id === me.memberId)}>${m.name}</option>`)}</select>`, { help: "Wallet spends are always recorded for the wallet's owner." }) : ''}
@@ -98,7 +99,10 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
     if (!(TYPES as readonly string[]).includes(type)) return bad(res, '/add', 'Unknown entry type.');
     const amount = parseRupees(String(b.amount ?? ''));
     if (amount === null || amount <= 0) return bad(res, back, 'Enter an amount like 450 or 1,250.50.');
+    const interest = type === 'loan' && b.subtype === 'repayment' && String(b.interest ?? '').trim() ? parseRupees(String(b.interest)) : 0;
+    if (interest === null || interest < 0) return bad(res, back, 'Enter the interest like 450 or 1,250.50, or leave it blank.');
     const entry: NewEntry = {
+      interestPaise: interest,
       type: type as NewEntry['type'], date: String(b.date ?? ''), amountPaise: amount, accountId: String(b.account ?? ''),
       toAccountId: String(b.to ?? ''), investmentId: String(b.investment ?? ''), loanId: String(b.loan ?? ''),
       subtype: type === 'loan' ? (b.subtype === 'repayment' ? 'repayment' : 'disburse') : b.subtype === 'take_out' ? 'take_out' : 'put_in', categoryId: String(b.category ?? ''), memberId: b.member ? String(b.member) : undefined,
@@ -160,8 +164,8 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
                  from ledger_entries e join accounts a on a.id = e.account_id where e.transaction_id = t.id) lines
          from transactions t join members m on m.id = t.member_id left join categories c on c.id = t.category_id left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id
         where to_char(t.txn_date, 'YYYY-MM') = $1 and ($2 or t.voided_at is null)
-          and ($5::text is null or (${COUNTED} and ($5 = 'all' or t.type = $5)))
-          and ($6::text is null or ($6 = 'none' and (${CAT_EXPR}) is null) or (${CAT_EXPR})::text = $6)
+          and ($5::text is null or (${COUNTED} and exists (select 1 from ${LINES} x where x.amt > 0 and ($5 = 'all' or x.area = $5)
+               and ($6::text is null or ($6 = 'none' and x.cat is null) or x.cat::text = $6))))
           and ($2 or t.created_by = $3 or exists (select 1 from ledger_entries e join accounts a on a.id = e.account_id
                  left join account_access ac on ac.account_id = a.id and ac.member_id = $3
                 where e.transaction_id = t.id and (a.member_id = $3 or ac.role = 'view')))

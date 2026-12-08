@@ -194,7 +194,7 @@ test('create a family: owner, own wallet, starter categories, cap of 3, and only
   const m = await one(`select id, name, is_admin from members where family_id = $1`, [f.id]);
   assert.deepEqual([m.name, m.is_admin], ['Maya', true]);
   assert.equal((await one(`select count(*)::int n from accounts where family_id = $1 and kind = 'wallet' and member_id = $2`, [f.id, m.id])).n, 1);
-  assert.equal((await one(`select count(*)::int n from categories where family_id = $1`, [f.id])).n, 17);
+  assert.equal((await one(`select count(*)::int n from categories where family_id = $1`, [f.id])).n, 20);
   // the session now opens that family, as its owner, and sees nothing of the test family
   const home = await get('/', cookie);
   assert.equal(home.status, 200);

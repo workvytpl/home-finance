@@ -17,7 +17,7 @@ export const onlyOwner = (a: Actor, what: string) => { if (!a.isAdmin) throw new
 export const STALE = 'This was changed by someone else while you were editing. Reload the page and try again.';
 
 /** Writes the edit history row with only the fields that changed. Returns false (and writes nothing) when nothing changed. */
-export async function recordEdit(q: Q, a: Actor, kind: 'loan' | 'investment', id: string, before: Record<string, unknown>, after: Record<string, unknown>): Promise<boolean> {
+export async function recordEdit(q: Q, a: Actor, kind: 'loan' | 'investment' | 'facility' | 'insurance', id: string, before: Record<string, unknown>, after: Record<string, unknown>): Promise<boolean> {
   const keys = Object.keys(after).filter((k) => (before[k] ?? null) !== (after[k] ?? null));
   if (!keys.length) return false;
   const pick = (o: Record<string, unknown>) => JSON.stringify(Object.fromEntries(keys.map((k) => [k, o[k] ?? null])));

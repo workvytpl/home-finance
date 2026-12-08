@@ -89,7 +89,7 @@ test('migration 009 keeps every balance and row, and puts it all in My Family', 
     await migrate(pool);
     delete process.env.HMS_MIGRATE_CONFIRMED;
     assert.deepEqual(await balances(pool), before);
-    assert.deepEqual(await counts(), countsBefore);
+    assert.deepEqual(await counts(), { ...countsBefore, c: countsBefore.c + 3 }); // later migrations add three starter categories (Loan interest, Insurance premium, Insurance claim) to the family; every other count is unchanged
     const fam = await q(pool, 'select * from families');
     assert.equal(fam.length, 1);
     assert.equal(fam[0].name, 'My Family');
@@ -109,7 +109,7 @@ test('a new empty database has no family (sign-up makes the first) and keeps the
   try {
     assert.equal((await q(pool, 'select count(*)::int n from families'))[0].n, 0);
     assert.equal((await q(pool, 'select count(*)::int n from categories'))[0].n, 0);
-    assert.equal((await q(pool, 'select count(*)::int n from starter_categories'))[0].n, 17);
+    assert.equal((await q(pool, 'select count(*)::int n from starter_categories'))[0].n, 20);
   } finally { await pool.end(); }
 });
 

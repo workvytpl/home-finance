@@ -1,5 +1,5 @@
 import type { Db } from './db.ts';
-import { addMonths, canSee, myAccounts, UserError } from './ledger.ts';
+import { addMonths, canSee, FLOWS, myAccounts, UserError } from './ledger.ts';
 import type { Actor, Role } from './ledger.ts';
 import { MAX_PAISE } from './money.ts';
 import { today } from './people.ts';
@@ -61,9 +61,18 @@ export type BudgetMonth =
  * The one rule for what the budget counts (aliases: t = transactions, l = loans joined on t.loan_id): non-voided expenses, investment put-ins and
  * repayments of loans taken. Budget V1, the per-account analysis and the Entries drill-down all use this same text.
  */
-export const COUNTED = `t.voided_at is null and (t.type = 'expense' or (t.type = 'investment' and t.subtype = 'put_in') or (t.type = 'loan' and t.subtype = 'repayment' and l.direction = 'taken'))`;
-/** The budget category an entry counts under: its own; for a loan repayment the loan's category; for an investment put-in the investment's category when one is set (aliases: l = loans, iv = investments). */
-export const CAT_EXPR = `case t.type when 'loan' then l.category_id when 'investment' then coalesce(iv.category_id, t.category_id) else t.category_id end`;
+/** A transfer that pays money into a credit (CC/OD) account: a principal repayment of the facility (decision 17: counted as a loan commitment, never as an expense). */
+export const CC_REPAY = `(t.type = 'transfer' and exists (select 1 from ledger_entries ce join accounts ca on ca.id = ce.account_id where ce.transaction_id = t.id and ca.kind = 'credit' and ce.amount_paise > 0))`;
+export const COUNTED = `t.voided_at is null and (t.type = 'expense' or (t.type = 'investment' and t.subtype = 'put_in') or (t.type = 'loan' and t.subtype = 'repayment' and l.direction = 'taken') or ${CC_REPAY})`;
+/** The budget category an entry counts under: its own; for a loan repayment the loan's category; for a credit-account repayment the facility's category; for an investment put-in the investment's category when one is set (aliases: l = loans, iv = investments). */
+export const CAT_EXPR = `case t.type when 'loan' then l.category_id when 'transfer' then (select f.category_id from credit_facilities f join ledger_entries ce on ce.account_id = f.account_id where ce.transaction_id = t.id and ce.amount_paise > 0 limit 1) when 'investment' then coalesce(iv.category_id, t.category_id) else t.category_id end`;
+/**
+ * What a counted entry contributes, as (area, category, paise) lines: one line, except a loan repayment with interest, whose principal counts in
+ * the loan area and whose interest counts as an expense (never both for the same paise). Correlated to t, l, iv. Use as `cross join lateral ${LINES} x`
+ * and add `x.amt > 0`; or as `exists (select 1 from ${LINES} x where ...)`.
+ */
+export const LINES = `(select case when t.type = 'transfer' then 'loan' else t.type end area, ${CAT_EXPR} cat, case when t.type = 'loan' then t.amount_paise - t.interest_paise else t.amount_paise end amt
+  union all select 'expense', t.category_id, t.interest_paise where t.type = 'loan' and l.direction = 'taken' and t.interest_paise > 0)`;
 
 const ym = (d: string) => d.slice(0, 7);
 const sum = (xs: number[]) => xs.reduce((s, x) => safe(s + x), 0);
@@ -94,9 +103,9 @@ export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth>
   const cats = new Map((await pool.query(`select id, name, icon, type from categories where type in ('expense', 'investment', 'loan')`)).rows.map((c) => [c.id, c]));
   const actual = new Map<string, number>(); // "month|area|category" -> paise
   for (const r of (await pool.query(
-    `select to_char(t.txn_date, 'YYYY-MM') m, t.type area, ${CAT_EXPR} cat, sum(t.amount_paise)::text s
-       from transactions t left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id
-      where ${COUNTED} and t.txn_date >= $1 and t.txn_date < $2
+    `select to_char(t.txn_date, 'YYYY-MM') m, x.area, x.cat, sum(x.amt)::text s
+       from transactions t left join loans l on l.id = t.loan_id left join investments iv on iv.id = t.investment_id cross join lateral ${LINES} x
+      where ${COUNTED} and x.amt > 0 and t.txn_date >= $1 and t.txn_date < $2
       group by 1, 2, 3`, [`${first}-01`, `${addMonths(month, 1)}-01`])).rows)
     actual.set(`${r.m}|${r.area}|${r.cat ?? ''}`, safe(Number(r.s)));
 
@@ -136,7 +145,8 @@ export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth>
 /** Actual income of the month (non-voided income only): the only input coverage needs besides the target. */
 export async function monthIncome(pool: Db, month: string): Promise<number> {
   return safe(Number((await pool.query(
-    `select coalesce(sum(amount_paise), 0)::text s from transactions where type = 'income' and voided_at is null and txn_date >= $1 and txn_date < $2`,
+    `${FLOWS} select coalesce(sum(amount_paise), 0)::text s from flows where type = 'income' and voided_at is null and txn_date >= $1 and txn_date < $2
+       and not exists (select 1 from insurance_receipts r where r.transaction_id = flows.id and r.kind = 'claim')`,
     [`${month}-01`, `${addMonths(month, 1)}-01`])).rows[0].s));
 }
 
