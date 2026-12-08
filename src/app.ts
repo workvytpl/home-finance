@@ -49,6 +49,16 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   const secure = appUrl.startsWith('https');
   const app = express();
   app.disable('x-powered-by');
+  app.locals.secure = secure;
+  // Browser protections on every response. Pages use inline styles and a few inline scripts, so those two are allowed; nothing is loaded from another site.
+  app.use((_req, res, next) => {
+    res.set({
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+      'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin',
+      ...(secure ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}), // https only: on plain http a browser would ignore it, and a wrong one is hard to undo
+    });
+    next();
+  });
   // Inter font files come from the @fontsource/inter package, served by the app itself (no outside requests). File names never change, so cache for a year.
   app.use('/fonts', express.static(fileURLToPath(new URL('../node_modules/@fontsource/inter/files', import.meta.url)), { maxAge: '365d', immutable: true, index: false }));
   app.use(express.urlencoded({ extended: false, limit: '512kb', parameterLimit: 12000 })); // the import preview posts one field per ticked row (5,000 rows at most)

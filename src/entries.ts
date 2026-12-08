@@ -120,7 +120,7 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
     try {
       const r = await addEntry(pool, res.locals.me, entry);
       if (saved && r.duplicate) await unlink(path.join(receiptsDir, saved)).catch(() => {}); // double tap: keep the first photo only
-      res.cookie('lastacc', entry.accountId, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 86400_000 });
+      res.cookie('lastacc', entry.accountId, { httpOnly: true, sameSite: 'lax', secure: !!req.app.locals.secure, maxAge: 365 * 86400_000 });
       let note = ''; // the budget line for this entry's month; the entry is already saved, so a failure here changes nothing
       if (!r.duplicate) {
         const l = await budgetLine(pool, res.locals.me, { type: entry.type, sub: entry.subtype, category: entry.categoryId, loan: entry.loanId, inv: entry.investmentId, date: entry.date }).catch(() => null);

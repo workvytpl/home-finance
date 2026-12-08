@@ -164,6 +164,43 @@ export async function buildPlan(pool: Db, acc: Account, rows: Row[], cats: { exp
   });
 }
 
+// ---------- opening and closing check (preview only, writes nothing) ----------
+const BAL_NAME = /^(closing |running |available )?balance( amt\.?| \(inr\))?$/;
+export const detectBalance = (header: string[]): number => header.findIndex((h) => BAL_NAME.test(h.trim().toLowerCase()));
+/** A running balance cell: "1,25,000.50", "₹ 900", "250.00 Cr" (credit, positive) or "250.00 Dr" (debit, negative). null = empty or not a number. */
+export function parseBalance(s: string): number | null {
+  const m = /^(.*?)\s*(cr|dr)\.?$/i.exec(s.trim()), neg = m?.[2]?.toLowerCase() === 'dr';
+  try { const p = parseMoney(m ? m[1]! : s); return p === null ? null : neg ? -Math.abs(p) : p; } catch { return null; }
+}
+export type FileBal = { open: number; close: number; from: string; to: string };
+/** The file's own opening and closing figures from its running-balance column. null when any row lacks one (then nothing is compared). A newest-first file is read from the bottom. */
+export function fileBalances(table: string[][], rows: Row[], col: number): FileBal | null {
+  const ok = rows.filter((r) => !r.error);
+  if (col < 0 || !ok.length) return null;
+  const bal = ok.map((r) => parseBalance(table[r.no - 1]?.[col] ?? ''));
+  if (bal.some((b) => b === null)) return null;
+  const desc = ok[0]!.date! > ok[ok.length - 1]!.date!, a = desc ? ok.length - 1 : 0, z = desc ? 0 : ok.length - 1;
+  const dates = ok.map((r) => r.date!).sort();
+  return { open: bal[a]! - ok[a]!.paise!, close: bal[z]!, from: dates[0]!, to: dates[dates.length - 1]! };
+}
+export type Books = { current: number; before: number; atEnd: number }; // ledger balance now, before the file's first date, and up to its last date
+export async function loadBooks(pool: Db, accId: string, f: FileBal | null): Promise<Books> {
+  const r = (await pool.query(
+    `select a.opening_balance_paise::bigint + coalesce(sum(e.amount_paise) filter (where t.voided_at is null), 0) cur,
+            a.opening_balance_paise::bigint + coalesce(sum(e.amount_paise) filter (where t.voided_at is null and t.txn_date < $2::date), 0) bef,
+            a.opening_balance_paise::bigint + coalesce(sum(e.amount_paise) filter (where t.voided_at is null and t.txn_date <= $3::date), 0) fin
+       from accounts a left join ledger_entries e on e.account_id = a.id left join transactions t on t.id = e.transaction_id where a.id = $1 group by a.id`, [accId, f?.from ?? '0001-01-01', f?.to ?? '9999-12-31'])).rows[0];
+  return { current: Number(r.cur), before: Number(r.bef), atEnd: Number(r.fin) };
+}
+/** What the ticked rows do to the account. A credit facility is shown as the amount used (the ledger balance with the sign turned), and its file figures are not compared: banks print that amount with either sign. */
+export function reconcile(books: Books, ticked: number[], file: FileBal | null, credit: boolean) {
+  const inn = ticked.filter((n) => n > 0).reduce((s, n) => s + n, 0), out = ticked.filter((n) => n < 0).reduce((s, n) => s - n, 0), sg = credit ? -1 : 1;
+  return { inn, out, current: sg * books.current, closing: sg * (books.current + inn - out),
+    openDiff: file && !credit ? file.open - books.before : null, closeDiff: file && !credit ? file.close - (books.atEnd + inn - out) : null };
+}
+const gap = (d: number, what: string) => d === 0 ? `${what}: matches your books.` : `${what}: the file is ${formatPaise(Math.abs(d))} ${d > 0 ? 'higher' : 'lower'} than your books.`;
+export const diffWords = { open: (d: number) => gap(d, "The file's opening balance"), close: (d: number) => gap(d, "The file's closing balance") };
+
 export type Cats = { expense: Map<string, string>; income: Map<string, string>; list: { id: string; name: string; type: string }[] };
 export async function loadCats(pool: Db): Promise<Cats> {
   const list = (await pool.query(`select id, name, type from categories where active and type in ('expense', 'income') order by name`)).rows;
@@ -269,6 +306,16 @@ type Ctx = { pool: Db; page: (res: Response, title: string, body: Raw, ui2?: Ui2
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_BYTES, files: 1 } }).single('file');
 const HOUR = 3600_000;
 
+// With JavaScript the balance check follows the ticks as they change; without it the page shows the default ticks (the server computes the same numbers).
+const RECON_JS = new Raw(String.raw`<script>(function(){var r=document.getElementById('recon');if(!r)return;var boxes=document.querySelectorAll('input[name=row]');
+function fmt(p){var a=Math.abs(p),w=String(Math.floor(a/100)),h=w.slice(0,-3).replace(/\B(?=(\d{2})+$)/g,','),g=h?h+','+w.slice(-3):w;return(p<0?'-':'')+'₹'+g+'.'+String(a%100).padStart(2,'0')}
+function gap(d,w){return d===0?w+': matches your books.':w+': the file is '+fmt(Math.abs(d))+(d>0?' higher':' lower')+' than your books.'}
+function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
+function upd(){var i=0,o=0;boxes.forEach(function(b){if(b.checked&&!b.disabled){var p=+b.getAttribute('data-p');if(p>0)i+=p;else o-=p}});
+var cr=r.getAttribute('data-credit')==='1',cur=+r.getAttribute('data-cur'),end=+r.getAttribute('data-end'),fc=r.getAttribute('data-fclose');
+set('r-in',fmt(i));set('r-out',fmt(o));set('r-close',fmt(cr?-(cur+i-o):cur+i-o));
+if(fc!==''&&!cr)set('r-fclose',gap(+fc-(end+i-o),"The file's closing balance"))}
+boxes.forEach(function(b){b.addEventListener('change',upd)});upd()})()</script>`);
 export function registerImport(app: Express, { pool, page, flash, needAdmin, receiptsDir }: Ctx) {
   const tmp = path.join(receiptsDir, 'import-tmp');
   const miss = (res: Response, what = 'account') => { res.status(404); return void page(res, 'Not found', empty(`We could not find this ${what}.`, undefined, { href: '/accounts', label: 'All accounts' })); };
@@ -333,33 +380,42 @@ ${field({ id: 'file', label: 'Statement file' }, html`<input id="file" name="fil
     const f = await load(res.locals.me.familyId, accId, token);
     if (!f) { flash(res, 'err', 'That upload has expired. Please upload the file again.'); return void res.redirect(`/accounts/${accId}/import`); }
     const table = readTable(f.buf), m = await mappingFrom(table, req.query), bad = mappingError(m), cats = await loadCats(pool);
-    const sel = (fk: FieldKey, label: string) => field({ id: `m_${fk}`, label }, html`<select id="m_${fk}" name="m_${fk}"><option value="">Not in my file</option>${table[0]!.map((h, i) => html`<option value="${i}" ${m[fk] === i ? new Raw('selected') : ''}>${h || `Column ${i + 1}`}</option>`)}</select>`);
+    const qb = Number(req.query.m_balance), bcol = typeof req.query.m_balance === 'string' ? (Number.isInteger(qb) && qb >= 0 && qb < table[0]!.length && req.query.m_balance !== '' ? qb : -1) : detectBalance(table[0]!);
+    const sel = (fk: FieldKey | 'balance', label: string) => field({ id: `m_${fk}`, label }, html`<select id="m_${fk}" name="m_${fk}"><option value="">Not in my file</option>${table[0]!.map((h, i) => html`<option value="${i}" ${(fk === 'balance' ? bcol : m[fk]) === i ? new Raw('selected') : ''}>${h || `Column ${i + 1}`}</option>`)}</select>`);
     const mapForm = html`<details class="acc" ${bad ? new Raw('open') : ''}><summary>Columns in your file</summary><form method="get" action="/accounts/${accId}/import/${token}"><section class="sect">
-${sel('date', 'Date')}${sel('description', 'Description')}${sel('debit', 'Debit (money out)')}${sel('credit', 'Credit (money in)')}${sel('amount', 'Single amount column (negative = money out)')}${sel('reference', 'Reference')}${sel('category', 'Category')}
+${sel('date', 'Date')}${sel('description', 'Description')}${sel('debit', 'Debit (money out)')}${sel('credit', 'Credit (money in)')}${sel('amount', 'Single amount column (negative = money out)')}${sel('reference', 'Reference')}${sel('category', 'Category')}${sel('balance', 'Running balance (to check against your books)')}
 <button class="btn sec">Update preview</button></section></form></details>`;
     const back = { back: { href: `/accounts/${accId}/import`, label: 'Upload another file' } };
     if (bad) return void page(res, 'Match your columns', html`${banner('warn', bad)}${mapForm}`, back);
     const plan = await buildPlan(pool, acc, parseRows(table, m), cats);
     const ok = plan.filter((p) => !p.error), pre = ok.filter((p) => !flagged(p)), nDup = (d: Dup) => plan.filter((p) => p.dup === d).length;
     const inn = pre.filter((p) => p.paise! > 0).reduce((s, p) => s + p.paise!, 0), out = pre.filter((p) => p.paise! < 0).reduce((s, p) => s - p.paise!, 0);
+    const rows = parseRows(table, m), fb = fileBalances(table, rows, bcol), books = await loadBooks(pool, accId, fb), credit = acc.kind === 'credit';
+    const rc = reconcile(books, pre.map((p) => p.paise!), fb, credit), kv = (k: string, v: unknown, id = '') => html`<div class="kv"><span>${k}</span><b class="num" ${id ? new Raw(`id="${id}"`) : ''}>${v}</b></div>`;
+    const noBal = bcol >= 0 && !fb ? 'Some rows have no running balance, so the file was not compared with your books.' : '';
+    const recon = html`<h2>Balance check</h2><div id="recon" data-credit="${credit ? 1 : 0}" data-cur="${books.current}" data-end="${books.atEnd}" data-open="${fb ? rc.openDiff ?? '' : ''}" data-fclose="${fb ? fb.close : ''}">${group([
+  kv(credit ? 'Used now' : 'Balance in your books now', formatPaise(rc.current)), kv(credit ? 'Added by the ticked rows' : 'Money in, ticked rows', credit ? formatPaise(rc.out) : formatPaise(rc.inn), credit ? 'r-out' : 'r-in'), ...(credit ? [] : [kv('Money out, ticked rows', formatPaise(rc.out), 'r-out')]),
+  kv(credit ? 'Used after import' : 'Balance after import', formatPaise(rc.closing), 'r-close')])}
+<p class="hint2" id="r-note">Totals follow the rows ticked below. Nothing is saved until you press Import.${credit ? ' The file’s own balances are not compared for a credit facility.' : ''} ${noBal}</p>
+${rc.openDiff !== null ? html`<p class="hint2" id="r-open">${diffWords.open(rc.openDiff)}</p><p class="hint2" id="r-fclose">${diffWords.close(rc.closeDiff!)}</p>` : ''}</div>`;
     const catSel = (id: string, type: string, label: string) => field({ id, label, help: 'Used for rows whose own Category column does not match one of your categories.' },
       html`<select id="${id}" name="${id}"><option value="">Choose a category</option>${cats.list.filter((c) => c.type === type).map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`);
     const hidden = FIELDS.map((k) => html`<input type="hidden" name="m_${k}" value="${m[k] >= 0 ? m[k] : ''}">`);
     const reuse = (await pool.query('select 1 from import_batches where file_hash = $1 and status = \'done\' limit 1', [f.hash])).rowCount;
     page(res, 'Check before importing', html`${reuse ? banner('warn', 'A file with exactly this content was imported before. Rows that match entries already in your books are flagged below; the likely repeats are not ticked.') : ''}
 ${banner('good', `${f.fileName}: ${plan.length} rows. ${pre.length} ready to import (${formatPaise(inn)} in, ${formatPaise(out)} out), ${nDup('ref')} already imported, ${nDup('likely')} likely duplicates, ${nDup('amount')} with the same date and amount as an entry you already have, ${plan.filter((p) => p.error).length} with problems.`)}
-${mapForm}
+${mapForm}${recon}
 <form method="post" action="/accounts/${accId}/import/${token}"><input type="hidden" name="batch" value="${token}">${hidden}<section class="sect">
 ${catSel('cat_expense', 'expense', 'Category for money out')}${catSel('cat_income', 'income', 'Category for money in')}
 ${field({ id: 'save_as', label: 'Remember this column layout as', optional: true, help: 'For example "HDFC statement". Next time the same columns are matched for you.' }, html`<input id="save_as" name="save_as" maxlength="40" autocomplete="off">`)}</section>
 <h2>Rows</h2><p class="hint2">Untick a row to leave it out. Rows that are already imported or very likely repeats start unticked: tick one to import it anyway. Rows that only share a date and amount with an existing entry start ticked, because two real purchases can look alike: check them. Nothing is saved until you press Import.</p>
-${group(plan.map((p) => html`<div class="lrow"><label class="opt"><input type="checkbox" name="row" value="${p.no}" ${p.error ? new Raw('disabled') : flagged(p) ? '' : new Raw('checked')}>
+${group(plan.map((p) => html`<div class="lrow"><label class="opt"><input type="checkbox" name="row" value="${p.no}" data-p="${p.paise ?? 0}" ${p.error ? new Raw('disabled') : flagged(p) ? '' : new Raw('checked')}>
 <span class="nm">Row ${p.no}${p.error ? '' : html`: ${formatDate(p.date!)} · ${p.desc || '(no description)'} · ${formatPaise(Math.abs(p.paise!))} ${p.paise! < 0 ? 'out' : 'in'}`}${p.dup && flagged(p) ? ' · tick to import anyway' : ''}</span></label>
 <div class="t2">${p.error ? html`${chip('Problem', 'red')} ${p.error}` : html`${p.dup === 'ref' ? chip('Already imported', 'warn') : p.dup === 'likely' ? chip('Likely duplicate', 'warn') : p.dup === 'amount' ? chip('Check: same date and amount', 'warn') : ''}${p.repeated ? chip('Repeated in this file', 'navy') : ''}${p.cat ? html` Category: ${p.cat}${p.catId ? '' : ' (not found: pick one below, or the choice above is used)'}` : ''}`}</div>
 ${p.existing ? html`<div class="t2">Entry already in your books: ${formatDate(p.existing.date)} · ${p.existing.note || '(no note)'}${p.existing.cat ? ` · ${p.existing.cat}` : ''}${p.existing.ref ? ` · ref ${p.existing.ref}` : ''} · ${formatPaise(Math.abs(p.existing.paise))} ${p.existing.paise < 0 ? 'out' : 'in'}</div>` : ''}
 ${!p.error && !p.catId && !p.cand ? field({ id: `cat_row_${p.no}`, label: `Category for row ${p.no}`, optional: true }, html`<select id="cat_row_${p.no}" name="cat_row_${p.no}"><option value="">Use the choice above</option>${cats.list.filter((c) => c.type === (p.paise! < 0 ? 'expense' : 'income')).map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`) : ''}
 ${p.cand ? html`<label class="opt"><input type="checkbox" name="xfer" value="${p.no}"> Record as one transfer with the ${p.paise! < 0 ? 'income' : 'expense'} on ${p.cand.accountName} dated ${formatDate(p.cand.date)}${p.cand.note ? ` (${p.cand.note})` : ''}. That entry is replaced by the transfer.</label>` : ''}</div>`))}
-<div class="actions"><a class="btn sec" href="/accounts/${accId}">Cancel</a><button class="btn">Import ticked rows</button></div></form>`, { ...back, form: true });
+<div class="actions"><a class="btn sec" href="/accounts/${accId}">Cancel</a><button class="btn">Import ticked rows</button></div></form>${RECON_JS}`, { ...back, form: true });
   });
 
   app.post('/accounts/:id/import/:token', needAdmin, async (req, res) => {

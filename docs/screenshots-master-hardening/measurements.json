@@ -2,6 +2,7 @@
  {
   "name": "p2-01-home-loan-overview",
   "w": 320,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -92,6 +93,7 @@
  {
   "name": "p2-02-home-previous-month",
   "w": 320,
+  "consoleErrors": [],
   "url": "/?month=2026-11",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -152,6 +154,7 @@
  {
   "name": "p2-03-home-member",
   "w": 320,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Asha · VeeduPay",
   "overflowX": false,
@@ -242,6 +245,7 @@
  {
   "name": "p2-04-home-empty-family",
   "w": 320,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Lata · VeeduPay",
   "overflowX": false,
@@ -302,7 +306,8 @@
  {
   "name": "p2-05-loan-detail-interest",
   "w": 320,
-  "url": "/loans/5d6034d1-4f7a-4fda-9b83-0a735ff11317",
+  "consoleErrors": [],
+  "url": "/loans/8adc7852-0eda-4308-b421-894b45f15a00",
   "status": "City Bank Home Loan · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -356,7 +361,8 @@
  {
   "name": "p2-06-loan-given-interest-received",
   "w": 320,
-  "url": "/loans/5b9af525-25a3-4ccf-adf0-94fad67476af",
+  "consoleErrors": [],
+  "url": "/loans/88c75632-d9e5-44b7-b53b-885d95f6686a",
   "status": "Friend Suresh · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -410,7 +416,8 @@
  {
   "name": "p2-07-loan-long-name-large-inr",
   "w": 320,
-  "url": "/loans/7371f0cc-7d03-4858-9244-1b1457426279",
+  "consoleErrors": [],
+  "url": "/loans/2e00e80b-fa56-4dd7-8225-5c13dce9b3fa",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited (Agricultural B · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -464,7 +471,8 @@
  {
   "name": "p2-08-repayment-form",
   "w": 320,
-  "url": "/add?type=loan&loan=5d6034d1-4f7a-4fda-9b83-0a735ff11317&sub=repayment",
+  "consoleErrors": [],
+  "url": "/add?type=loan&loan=8adc7852-0eda-4308-b421-894b45f15a00&sub=repayment",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -569,6 +577,7 @@
  {
   "name": "p2-09-repayment-form-error",
   "w": 320,
+  "consoleErrors": [],
   "url": "/add?type=loan",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
@@ -664,6 +673,7 @@
  {
   "name": "p2-10-facilities-list",
   "w": 320,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -718,6 +728,7 @@
  {
   "name": "p2-11-facilities-empty",
   "w": 320,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -772,7 +783,8 @@
  {
   "name": "p2-12-facility-detail",
   "w": 320,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -782,7 +794,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 77,
+  "textChecked": 80,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -897,7 +909,8 @@
  {
   "name": "p2-13-facility-confirm-open",
   "w": 320,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -907,7 +920,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 85,
+  "textChecked": 88,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -1022,7 +1035,8 @@
  {
   "name": "p2-14-facility-day-by-day",
   "w": 320,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/days?period=2026-10-01",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/days?period=2026-10-01",
   "status": "Day by day: 01/10/2026 to 31/10/2026 · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -1076,7 +1090,8 @@
  {
   "name": "p2-15-facility-over-limit-long-name",
   "w": 320,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
   "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -1086,7 +1101,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 73,
+  "textChecked": 76,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -1201,7 +1216,8 @@
  {
   "name": "p2-16-facility-day-by-day-custom",
   "w": 320,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490/days?period=2026-07-01",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8/days?period=2026-07-01",
   "status": "Day by day: 01/07/2026 to 14/08/2026 · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -1255,6 +1271,7 @@
  {
   "name": "p2-17-facility-new",
   "w": 320,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -1375,6 +1392,7 @@
  {
   "name": "p2-18-facility-new-error",
   "w": 320,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -1495,7 +1513,8 @@
  {
   "name": "p2-19-facility-edit",
   "w": 320,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/edit",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/edit",
   "status": "Edit facility · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -1595,6 +1614,7 @@
  {
   "name": "p3-01-insurance-list",
   "w": 320,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -1649,6 +1669,7 @@
  {
   "name": "p3-02-insurance-empty",
   "w": 320,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -1703,6 +1724,7 @@
  {
   "name": "p3-03-insurance-member",
   "w": 320,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -1757,7 +1779,8 @@
  {
   "name": "p3-04-policy-health-due",
   "w": 320,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -1852,7 +1875,8 @@
  {
   "name": "p3-05-policy-savings-split",
   "w": 320,
-  "url": "/insurance/b84b92db-6515-4575-b1f1-8ba55ac919a4",
+  "consoleErrors": [],
+  "url": "/insurance/e607f527-51ff-4e7f-8f45-6c4e4311ccd2",
   "status": "LIC Jeevan Anand · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -1947,7 +1971,8 @@
  {
   "name": "p3-06-policy-term-claim",
   "w": 320,
-  "url": "/insurance/b83f4d51-35be-420f-8391-adcf805f5f92",
+  "consoleErrors": [],
+  "url": "/insurance/0c724944-e7c8-4c90-b2d0-1c550a8525aa",
   "status": "HDFC Click 2 Protect · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2042,7 +2067,8 @@
  {
   "name": "p3-07-policy-long-name-large-inr",
   "w": 320,
-  "url": "/insurance/7b26298c-c8cc-47d6-8471-208f8fa8307f",
+  "consoleErrors": [],
+  "url": "/insurance/4aa102c2-c9e7-4d6b-a406-b7624a559195",
   "status": "Kumaraswamy-Venkatachalapathy Family Comprehensive Wealth Protection Plan with A · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2137,7 +2163,8 @@
  {
   "name": "p3-08-policy-lapsed",
   "w": 320,
-  "url": "/insurance/1dfa9533-ce44-4586-8c02-0b93e555497c",
+  "consoleErrors": [],
+  "url": "/insurance/5ce848d9-fa83-43ba-b5f4-feedc104233c",
   "status": "Old vehicle policy · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2222,7 +2249,8 @@
  {
   "name": "p3-09-policy-member-restricted",
   "w": 320,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2276,6 +2304,7 @@
  {
   "name": "p3-10-policy-new",
   "w": 320,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -2411,6 +2440,7 @@
  {
   "name": "p3-11-policy-new-error",
   "w": 320,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -2546,7 +2576,8 @@
  {
   "name": "p3-12-policy-edit",
   "w": 320,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a/edit",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1/edit",
   "status": "Edit policy · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2661,7 +2692,8 @@
  {
   "name": "p4-01-statement-bank",
   "w": 320,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2736,7 +2768,8 @@
  {
   "name": "p4-02-statement-wallet",
   "w": 320,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e/statement",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2811,7 +2844,8 @@
  {
   "name": "p4-03-statement-credit",
   "w": 320,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/statement",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2886,7 +2920,8 @@
  {
   "name": "p4-04-statement-error",
   "w": 320,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -2961,7 +2996,8 @@
  {
   "name": "p4-05-statement-member-refused",
   "w": 320,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3015,7 +3051,8 @@
  {
   "name": "p4-06-account-wallet-link",
   "w": 320,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0",
   "status": "Asha wallet · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3069,7 +3106,8 @@
  {
   "name": "p4-07-account-bank-actions-long-name",
   "w": 320,
-  "url": "/accounts/4e2a3bfc-76e8-400b-9095-a9ab53f698b4",
+  "consoleErrors": [],
+  "url": "/accounts/045bf02a-2944-4980-af53-0194417aa851",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited Savings Account (Joint with spouse) · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3139,6 +3177,7 @@
  {
   "name": "p4-08-wallets-owner-statement-link",
   "w": 320,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -3199,6 +3238,7 @@
  {
   "name": "p4-09-wallets-member",
   "w": 320,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -3259,7 +3299,8 @@
  {
   "name": "p4-10-import-upload",
   "w": 320,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3319,7 +3360,8 @@
  {
   "name": "p4-11-import-upload-error",
   "w": 320,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3379,7 +3421,8 @@
  {
   "name": "p4-12-import-preview-tiers-and-categories",
   "w": 320,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/47ec9281-5c9a-41e0-b991-cc4b9be5d58e",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/d39bbb27-8121-43b3-a00f-e6181b8398f4",
   "status": "Check before importing · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3389,7 +3432,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 51,
+  "textChecked": 61,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -3492,6 +3535,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -3499,7 +3547,8 @@
  {
   "name": "p4-13-import-match-columns",
   "w": 320,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/dd540b9b-a09d-40cb-a52b-da18ce638a26",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/43c00335-e115-4b9b-95dd-8b4e598a8ad6",
   "status": "Match your columns · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3509,7 +3558,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 23,
+  "textChecked": 24,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -3582,6 +3631,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -3589,6 +3643,7 @@
  {
   "name": "p4-14-imports-list",
   "w": 320,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -3643,6 +3698,7 @@
  {
   "name": "p4-15-imports-empty",
   "w": 320,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -3697,7 +3753,8 @@
  {
   "name": "p4-16-import-batch-detail",
   "w": 320,
-  "url": "/imports/cf992ad0-5d9d-448e-a44c-7342334009eb",
+  "consoleErrors": [],
+  "url": "/imports/045d36fa-8997-4608-b06f-004ba9e97b18",
   "status": "april-statement.csv · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3757,7 +3814,8 @@
  {
   "name": "p4-17-import-credit-account",
   "w": 320,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/import",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 320,
@@ -3817,6 +3875,7 @@
  {
   "name": "p5-01-migration-home",
   "w": 320,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -3897,6 +3956,7 @@
  {
   "name": "p5-02-migration-member-refused",
   "w": 320,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
@@ -3951,6 +4011,7 @@
  {
   "name": "p5-03-migration-single-family",
   "w": 320,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -4031,6 +4092,7 @@
  {
   "name": "p5-04-migration-export-error",
   "w": 320,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -4111,6 +4173,7 @@
  {
   "name": "p5-05-migration-import-wrong-passphrase",
   "w": 320,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -4191,6 +4254,7 @@
  {
   "name": "h-01-budget-total-commitments",
   "w": 320,
+  "consoleErrors": [],
   "url": "/budgets",
   "status": "Budget · VeeduPay",
   "overflowX": false,
@@ -4287,10 +4351,379 @@
    }
   ],
   "minGfxRatio": 3.53
+ },
+ {
+  "name": "h-02-import-preview-balance-check",
+  "w": 320,
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/78e562f7-1444-4727-8657-d5a986fcce50",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's opening balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's closing balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-03-import-preview-balance-credit",
+  "w": 320,
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import/e8185bb7-5963-4147-8f4a-f290c2715491",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Untick a row to leave it out. ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Used now",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-04-facility-reminder",
+  "w": 320,
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
+  "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
+  "overflowX": false,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 78,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Over limit",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Estimates are worked out from ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Draw: a transfer from this fac",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
  },
  {
   "name": "p2-01-home-loan-overview",
   "w": 360,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -4381,6 +4814,7 @@
  {
   "name": "p2-02-home-previous-month",
   "w": 360,
+  "consoleErrors": [],
   "url": "/?month=2026-11",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -4441,6 +4875,7 @@
  {
   "name": "p2-03-home-member",
   "w": 360,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Asha · VeeduPay",
   "overflowX": false,
@@ -4531,6 +4966,7 @@
  {
   "name": "p2-04-home-empty-family",
   "w": 360,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Lata · VeeduPay",
   "overflowX": false,
@@ -4591,7 +5027,8 @@
  {
   "name": "p2-05-loan-detail-interest",
   "w": 360,
-  "url": "/loans/5d6034d1-4f7a-4fda-9b83-0a735ff11317",
+  "consoleErrors": [],
+  "url": "/loans/8adc7852-0eda-4308-b421-894b45f15a00",
   "status": "City Bank Home Loan · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -4645,7 +5082,8 @@
  {
   "name": "p2-06-loan-given-interest-received",
   "w": 360,
-  "url": "/loans/5b9af525-25a3-4ccf-adf0-94fad67476af",
+  "consoleErrors": [],
+  "url": "/loans/88c75632-d9e5-44b7-b53b-885d95f6686a",
   "status": "Friend Suresh · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -4699,7 +5137,8 @@
  {
   "name": "p2-07-loan-long-name-large-inr",
   "w": 360,
-  "url": "/loans/7371f0cc-7d03-4858-9244-1b1457426279",
+  "consoleErrors": [],
+  "url": "/loans/2e00e80b-fa56-4dd7-8225-5c13dce9b3fa",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited (Agricultural B · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -4753,7 +5192,8 @@
  {
   "name": "p2-08-repayment-form",
   "w": 360,
-  "url": "/add?type=loan&loan=5d6034d1-4f7a-4fda-9b83-0a735ff11317&sub=repayment",
+  "consoleErrors": [],
+  "url": "/add?type=loan&loan=8adc7852-0eda-4308-b421-894b45f15a00&sub=repayment",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -4858,6 +5298,7 @@
  {
   "name": "p2-09-repayment-form-error",
   "w": 360,
+  "consoleErrors": [],
   "url": "/add?type=loan",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
@@ -4953,6 +5394,7 @@
  {
   "name": "p2-10-facilities-list",
   "w": 360,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -5007,6 +5449,7 @@
  {
   "name": "p2-11-facilities-empty",
   "w": 360,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -5061,7 +5504,8 @@
  {
   "name": "p2-12-facility-detail",
   "w": 360,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -5071,7 +5515,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 77,
+  "textChecked": 80,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -5186,7 +5630,8 @@
  {
   "name": "p2-13-facility-confirm-open",
   "w": 360,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -5196,7 +5641,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 85,
+  "textChecked": 88,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -5311,7 +5756,8 @@
  {
   "name": "p2-14-facility-day-by-day",
   "w": 360,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/days?period=2026-10-01",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/days?period=2026-10-01",
   "status": "Day by day: 01/10/2026 to 31/10/2026 · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -5365,7 +5811,8 @@
  {
   "name": "p2-15-facility-over-limit-long-name",
   "w": 360,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
   "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -5375,7 +5822,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 73,
+  "textChecked": 77,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -5490,7 +5937,8 @@
  {
   "name": "p2-16-facility-day-by-day-custom",
   "w": 360,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490/days?period=2026-07-01",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8/days?period=2026-07-01",
   "status": "Day by day: 01/07/2026 to 14/08/2026 · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -5544,6 +5992,7 @@
  {
   "name": "p2-17-facility-new",
   "w": 360,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -5664,6 +6113,7 @@
  {
   "name": "p2-18-facility-new-error",
   "w": 360,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -5784,7 +6234,8 @@
  {
   "name": "p2-19-facility-edit",
   "w": 360,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/edit",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/edit",
   "status": "Edit facility · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -5884,6 +6335,7 @@
  {
   "name": "p3-01-insurance-list",
   "w": 360,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -5938,6 +6390,7 @@
  {
   "name": "p3-02-insurance-empty",
   "w": 360,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -5992,6 +6445,7 @@
  {
   "name": "p3-03-insurance-member",
   "w": 360,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -6046,7 +6500,8 @@
  {
   "name": "p3-04-policy-health-due",
   "w": 360,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -6141,7 +6596,8 @@
  {
   "name": "p3-05-policy-savings-split",
   "w": 360,
-  "url": "/insurance/b84b92db-6515-4575-b1f1-8ba55ac919a4",
+  "consoleErrors": [],
+  "url": "/insurance/e607f527-51ff-4e7f-8f45-6c4e4311ccd2",
   "status": "LIC Jeevan Anand · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -6236,7 +6692,8 @@
  {
   "name": "p3-06-policy-term-claim",
   "w": 360,
-  "url": "/insurance/b83f4d51-35be-420f-8391-adcf805f5f92",
+  "consoleErrors": [],
+  "url": "/insurance/0c724944-e7c8-4c90-b2d0-1c550a8525aa",
   "status": "HDFC Click 2 Protect · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -6331,7 +6788,8 @@
  {
   "name": "p3-07-policy-long-name-large-inr",
   "w": 360,
-  "url": "/insurance/7b26298c-c8cc-47d6-8471-208f8fa8307f",
+  "consoleErrors": [],
+  "url": "/insurance/4aa102c2-c9e7-4d6b-a406-b7624a559195",
   "status": "Kumaraswamy-Venkatachalapathy Family Comprehensive Wealth Protection Plan with A · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -6426,7 +6884,8 @@
  {
   "name": "p3-08-policy-lapsed",
   "w": 360,
-  "url": "/insurance/1dfa9533-ce44-4586-8c02-0b93e555497c",
+  "consoleErrors": [],
+  "url": "/insurance/5ce848d9-fa83-43ba-b5f4-feedc104233c",
   "status": "Old vehicle policy · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -6511,7 +6970,8 @@
  {
   "name": "p3-09-policy-member-restricted",
   "w": 360,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -6565,6 +7025,7 @@
  {
   "name": "p3-10-policy-new",
   "w": 360,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -6700,6 +7161,7 @@
  {
   "name": "p3-11-policy-new-error",
   "w": 360,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -6835,7 +7297,8 @@
  {
   "name": "p3-12-policy-edit",
   "w": 360,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a/edit",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1/edit",
   "status": "Edit policy · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -6950,7 +7413,8 @@
  {
   "name": "p4-01-statement-bank",
   "w": 360,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7025,7 +7489,8 @@
  {
   "name": "p4-02-statement-wallet",
   "w": 360,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e/statement",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7100,7 +7565,8 @@
  {
   "name": "p4-03-statement-credit",
   "w": 360,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/statement",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7175,7 +7641,8 @@
  {
   "name": "p4-04-statement-error",
   "w": 360,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7250,7 +7717,8 @@
  {
   "name": "p4-05-statement-member-refused",
   "w": 360,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7304,7 +7772,8 @@
  {
   "name": "p4-06-account-wallet-link",
   "w": 360,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0",
   "status": "Asha wallet · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7358,7 +7827,8 @@
  {
   "name": "p4-07-account-bank-actions-long-name",
   "w": 360,
-  "url": "/accounts/4e2a3bfc-76e8-400b-9095-a9ab53f698b4",
+  "consoleErrors": [],
+  "url": "/accounts/045bf02a-2944-4980-af53-0194417aa851",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited Savings Account (Joint with spouse) · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7428,6 +7898,7 @@
  {
   "name": "p4-08-wallets-owner-statement-link",
   "w": 360,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -7488,6 +7959,7 @@
  {
   "name": "p4-09-wallets-member",
   "w": 360,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -7548,7 +8020,8 @@
  {
   "name": "p4-10-import-upload",
   "w": 360,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7608,7 +8081,8 @@
  {
   "name": "p4-11-import-upload-error",
   "w": 360,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7668,7 +8142,8 @@
  {
   "name": "p4-12-import-preview-tiers-and-categories",
   "w": 360,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/c1c6d124-a584-425c-b536-fd9256b867d6",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/7037419a-0d9a-4d87-afb1-cd9330cbea06",
   "status": "Check before importing · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7678,7 +8153,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 51,
+  "textChecked": 61,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -7781,6 +8256,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -7788,7 +8268,8 @@
  {
   "name": "p4-13-import-match-columns",
   "w": 360,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/7eb0da20-dda6-42e8-857b-f3e07d89b953",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/fedb3bee-7811-4f0c-a0ee-ab06f728993c",
   "status": "Match your columns · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -7798,7 +8279,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 23,
+  "textChecked": 24,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -7871,6 +8352,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -7878,6 +8364,7 @@
  {
   "name": "p4-14-imports-list",
   "w": 360,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -7932,6 +8419,7 @@
  {
   "name": "p4-15-imports-empty",
   "w": 360,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -7986,7 +8474,8 @@
  {
   "name": "p4-16-import-batch-detail",
   "w": 360,
-  "url": "/imports/cf992ad0-5d9d-448e-a44c-7342334009eb",
+  "consoleErrors": [],
+  "url": "/imports/045d36fa-8997-4608-b06f-004ba9e97b18",
   "status": "april-statement.csv · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -8046,7 +8535,8 @@
  {
   "name": "p4-17-import-credit-account",
   "w": 360,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/import",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 360,
@@ -8106,6 +8596,7 @@
  {
   "name": "p5-01-migration-home",
   "w": 360,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -8186,6 +8677,7 @@
  {
   "name": "p5-02-migration-member-refused",
   "w": 360,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
@@ -8240,6 +8732,7 @@
  {
   "name": "p5-03-migration-single-family",
   "w": 360,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -8320,6 +8813,7 @@
  {
   "name": "p5-04-migration-export-error",
   "w": 360,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -8400,6 +8894,7 @@
  {
   "name": "p5-05-migration-import-wrong-passphrase",
   "w": 360,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -8480,6 +8975,7 @@
  {
   "name": "h-01-budget-total-commitments",
   "w": 360,
+  "consoleErrors": [],
   "url": "/budgets",
   "status": "Budget · VeeduPay",
   "overflowX": false,
@@ -8576,10 +9072,379 @@
    }
   ],
   "minGfxRatio": 3.53
+ },
+ {
+  "name": "h-02-import-preview-balance-check",
+  "w": 360,
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/a7d7063b-18bb-4722-82e8-809b7fc4c67f",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's opening balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's closing balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-03-import-preview-balance-credit",
+  "w": 360,
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import/89944733-5152-4795-8c64-36406b106412",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Untick a row to leave it out. ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Used now",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-04-facility-reminder",
+  "w": 360,
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
+  "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
+  "overflowX": false,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 77,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Over limit",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Estimates are worked out from ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Draw: a transfer from this fac",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
  },
  {
   "name": "p2-01-home-loan-overview",
   "w": 390,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -8670,6 +9535,7 @@
  {
   "name": "p2-02-home-previous-month",
   "w": 390,
+  "consoleErrors": [],
   "url": "/?month=2026-11",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -8730,6 +9596,7 @@
  {
   "name": "p2-03-home-member",
   "w": 390,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Asha · VeeduPay",
   "overflowX": false,
@@ -8820,6 +9687,7 @@
  {
   "name": "p2-04-home-empty-family",
   "w": 390,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Lata · VeeduPay",
   "overflowX": false,
@@ -8880,7 +9748,8 @@
  {
   "name": "p2-05-loan-detail-interest",
   "w": 390,
-  "url": "/loans/5d6034d1-4f7a-4fda-9b83-0a735ff11317",
+  "consoleErrors": [],
+  "url": "/loans/8adc7852-0eda-4308-b421-894b45f15a00",
   "status": "City Bank Home Loan · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -8934,7 +9803,8 @@
  {
   "name": "p2-06-loan-given-interest-received",
   "w": 390,
-  "url": "/loans/5b9af525-25a3-4ccf-adf0-94fad67476af",
+  "consoleErrors": [],
+  "url": "/loans/88c75632-d9e5-44b7-b53b-885d95f6686a",
   "status": "Friend Suresh · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -8988,7 +9858,8 @@
  {
   "name": "p2-07-loan-long-name-large-inr",
   "w": 390,
-  "url": "/loans/7371f0cc-7d03-4858-9244-1b1457426279",
+  "consoleErrors": [],
+  "url": "/loans/2e00e80b-fa56-4dd7-8225-5c13dce9b3fa",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited (Agricultural B · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -9042,7 +9913,8 @@
  {
   "name": "p2-08-repayment-form",
   "w": 390,
-  "url": "/add?type=loan&loan=5d6034d1-4f7a-4fda-9b83-0a735ff11317&sub=repayment",
+  "consoleErrors": [],
+  "url": "/add?type=loan&loan=8adc7852-0eda-4308-b421-894b45f15a00&sub=repayment",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -9147,6 +10019,7 @@
  {
   "name": "p2-09-repayment-form-error",
   "w": 390,
+  "consoleErrors": [],
   "url": "/add?type=loan",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
@@ -9242,6 +10115,7 @@
  {
   "name": "p2-10-facilities-list",
   "w": 390,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -9296,6 +10170,7 @@
  {
   "name": "p2-11-facilities-empty",
   "w": 390,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -9350,7 +10225,8 @@
  {
   "name": "p2-12-facility-detail",
   "w": 390,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -9360,7 +10236,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 77,
+  "textChecked": 80,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -9475,7 +10351,8 @@
  {
   "name": "p2-13-facility-confirm-open",
   "w": 390,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -9485,7 +10362,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 85,
+  "textChecked": 88,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -9600,7 +10477,8 @@
  {
   "name": "p2-14-facility-day-by-day",
   "w": 390,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/days?period=2026-10-01",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/days?period=2026-10-01",
   "status": "Day by day: 01/10/2026 to 31/10/2026 · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -9654,7 +10532,8 @@
  {
   "name": "p2-15-facility-over-limit-long-name",
   "w": 390,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
   "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -9664,7 +10543,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 73,
+  "textChecked": 77,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -9779,7 +10658,8 @@
  {
   "name": "p2-16-facility-day-by-day-custom",
   "w": 390,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490/days?period=2026-07-01",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8/days?period=2026-07-01",
   "status": "Day by day: 01/07/2026 to 14/08/2026 · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -9833,6 +10713,7 @@
  {
   "name": "p2-17-facility-new",
   "w": 390,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -9953,6 +10834,7 @@
  {
   "name": "p2-18-facility-new-error",
   "w": 390,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -10073,7 +10955,8 @@
  {
   "name": "p2-19-facility-edit",
   "w": 390,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/edit",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/edit",
   "status": "Edit facility · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -10173,6 +11056,7 @@
  {
   "name": "p3-01-insurance-list",
   "w": 390,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -10227,6 +11111,7 @@
  {
   "name": "p3-02-insurance-empty",
   "w": 390,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -10281,6 +11166,7 @@
  {
   "name": "p3-03-insurance-member",
   "w": 390,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -10335,7 +11221,8 @@
  {
   "name": "p3-04-policy-health-due",
   "w": 390,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -10430,7 +11317,8 @@
  {
   "name": "p3-05-policy-savings-split",
   "w": 390,
-  "url": "/insurance/b84b92db-6515-4575-b1f1-8ba55ac919a4",
+  "consoleErrors": [],
+  "url": "/insurance/e607f527-51ff-4e7f-8f45-6c4e4311ccd2",
   "status": "LIC Jeevan Anand · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -10525,7 +11413,8 @@
  {
   "name": "p3-06-policy-term-claim",
   "w": 390,
-  "url": "/insurance/b83f4d51-35be-420f-8391-adcf805f5f92",
+  "consoleErrors": [],
+  "url": "/insurance/0c724944-e7c8-4c90-b2d0-1c550a8525aa",
   "status": "HDFC Click 2 Protect · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -10620,7 +11509,8 @@
  {
   "name": "p3-07-policy-long-name-large-inr",
   "w": 390,
-  "url": "/insurance/7b26298c-c8cc-47d6-8471-208f8fa8307f",
+  "consoleErrors": [],
+  "url": "/insurance/4aa102c2-c9e7-4d6b-a406-b7624a559195",
   "status": "Kumaraswamy-Venkatachalapathy Family Comprehensive Wealth Protection Plan with A · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -10715,7 +11605,8 @@
  {
   "name": "p3-08-policy-lapsed",
   "w": 390,
-  "url": "/insurance/1dfa9533-ce44-4586-8c02-0b93e555497c",
+  "consoleErrors": [],
+  "url": "/insurance/5ce848d9-fa83-43ba-b5f4-feedc104233c",
   "status": "Old vehicle policy · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -10800,7 +11691,8 @@
  {
   "name": "p3-09-policy-member-restricted",
   "w": 390,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -10854,6 +11746,7 @@
  {
   "name": "p3-10-policy-new",
   "w": 390,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -10989,6 +11882,7 @@
  {
   "name": "p3-11-policy-new-error",
   "w": 390,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -11124,7 +12018,8 @@
  {
   "name": "p3-12-policy-edit",
   "w": 390,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a/edit",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1/edit",
   "status": "Edit policy · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11239,7 +12134,8 @@
  {
   "name": "p4-01-statement-bank",
   "w": 390,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11314,7 +12210,8 @@
  {
   "name": "p4-02-statement-wallet",
   "w": 390,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e/statement",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11389,7 +12286,8 @@
  {
   "name": "p4-03-statement-credit",
   "w": 390,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/statement",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11464,7 +12362,8 @@
  {
   "name": "p4-04-statement-error",
   "w": 390,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11539,7 +12438,8 @@
  {
   "name": "p4-05-statement-member-refused",
   "w": 390,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11593,7 +12493,8 @@
  {
   "name": "p4-06-account-wallet-link",
   "w": 390,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0",
   "status": "Asha wallet · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11647,7 +12548,8 @@
  {
   "name": "p4-07-account-bank-actions-long-name",
   "w": 390,
-  "url": "/accounts/4e2a3bfc-76e8-400b-9095-a9ab53f698b4",
+  "consoleErrors": [],
+  "url": "/accounts/045bf02a-2944-4980-af53-0194417aa851",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited Savings Account (Joint with spouse) · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11717,6 +12619,7 @@
  {
   "name": "p4-08-wallets-owner-statement-link",
   "w": 390,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -11777,6 +12680,7 @@
  {
   "name": "p4-09-wallets-member",
   "w": 390,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -11837,7 +12741,8 @@
  {
   "name": "p4-10-import-upload",
   "w": 390,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11897,7 +12802,8 @@
  {
   "name": "p4-11-import-upload-error",
   "w": 390,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11957,7 +12863,8 @@
  {
   "name": "p4-12-import-preview-tiers-and-categories",
   "w": 390,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/d7efa762-90b4-4bda-b1a6-90eafbe325bf",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/cfdb7e04-f3b3-4b7f-aaf4-fe1f3c3e0ac8",
   "status": "Check before importing · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -11967,7 +12874,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 51,
+  "textChecked": 61,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -12070,6 +12977,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -12077,7 +12989,8 @@
  {
   "name": "p4-13-import-match-columns",
   "w": 390,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/09c5ff34-562d-447a-acdb-976e9788e7ea",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/865ec756-eb23-4959-855e-6f2f0b5fb157",
   "status": "Match your columns · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -12087,7 +13000,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 23,
+  "textChecked": 24,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -12160,6 +13073,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -12167,6 +13085,7 @@
  {
   "name": "p4-14-imports-list",
   "w": 390,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -12221,6 +13140,7 @@
  {
   "name": "p4-15-imports-empty",
   "w": 390,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -12275,7 +13195,8 @@
  {
   "name": "p4-16-import-batch-detail",
   "w": 390,
-  "url": "/imports/cf992ad0-5d9d-448e-a44c-7342334009eb",
+  "consoleErrors": [],
+  "url": "/imports/045d36fa-8997-4608-b06f-004ba9e97b18",
   "status": "april-statement.csv · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -12335,7 +13256,8 @@
  {
   "name": "p4-17-import-credit-account",
   "w": 390,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/import",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 390,
@@ -12395,6 +13317,7 @@
  {
   "name": "p5-01-migration-home",
   "w": 390,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -12475,6 +13398,7 @@
  {
   "name": "p5-02-migration-member-refused",
   "w": 390,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
@@ -12529,6 +13453,7 @@
  {
   "name": "p5-03-migration-single-family",
   "w": 390,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -12609,6 +13534,7 @@
  {
   "name": "p5-04-migration-export-error",
   "w": 390,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -12689,6 +13615,7 @@
  {
   "name": "p5-05-migration-import-wrong-passphrase",
   "w": 390,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -12769,6 +13696,7 @@
  {
   "name": "h-01-budget-total-commitments",
   "w": 390,
+  "consoleErrors": [],
   "url": "/budgets",
   "status": "Budget · VeeduPay",
   "overflowX": false,
@@ -12865,10 +13793,379 @@
    }
   ],
   "minGfxRatio": 3.53
+ },
+ {
+  "name": "h-02-import-preview-balance-check",
+  "w": 390,
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/4cc2a61c-be1f-441b-afaa-e5274ba9fece",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's opening balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's closing balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-03-import-preview-balance-credit",
+  "w": 390,
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import/915900c3-3c7b-4ee7-b69e-afd39ce04cce",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Untick a row to leave it out. ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Used now",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-04-facility-reminder",
+  "w": 390,
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
+  "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
+  "overflowX": false,
+  "sw": 390,
+  "cw": 390,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 77,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Over limit",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Estimates are worked out from ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Draw: a transfer from this fac",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
  },
  {
   "name": "p2-01-home-loan-overview",
   "w": 414,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -12959,6 +14256,7 @@
  {
   "name": "p2-02-home-previous-month",
   "w": 414,
+  "consoleErrors": [],
   "url": "/?month=2026-11",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -13019,6 +14317,7 @@
  {
   "name": "p2-03-home-member",
   "w": 414,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Asha · VeeduPay",
   "overflowX": false,
@@ -13109,6 +14408,7 @@
  {
   "name": "p2-04-home-empty-family",
   "w": 414,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Lata · VeeduPay",
   "overflowX": false,
@@ -13169,7 +14469,8 @@
  {
   "name": "p2-05-loan-detail-interest",
   "w": 414,
-  "url": "/loans/5d6034d1-4f7a-4fda-9b83-0a735ff11317",
+  "consoleErrors": [],
+  "url": "/loans/8adc7852-0eda-4308-b421-894b45f15a00",
   "status": "City Bank Home Loan · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13223,7 +14524,8 @@
  {
   "name": "p2-06-loan-given-interest-received",
   "w": 414,
-  "url": "/loans/5b9af525-25a3-4ccf-adf0-94fad67476af",
+  "consoleErrors": [],
+  "url": "/loans/88c75632-d9e5-44b7-b53b-885d95f6686a",
   "status": "Friend Suresh · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13277,7 +14579,8 @@
  {
   "name": "p2-07-loan-long-name-large-inr",
   "w": 414,
-  "url": "/loans/7371f0cc-7d03-4858-9244-1b1457426279",
+  "consoleErrors": [],
+  "url": "/loans/2e00e80b-fa56-4dd7-8225-5c13dce9b3fa",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited (Agricultural B · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13331,7 +14634,8 @@
  {
   "name": "p2-08-repayment-form",
   "w": 414,
-  "url": "/add?type=loan&loan=5d6034d1-4f7a-4fda-9b83-0a735ff11317&sub=repayment",
+  "consoleErrors": [],
+  "url": "/add?type=loan&loan=8adc7852-0eda-4308-b421-894b45f15a00&sub=repayment",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13436,6 +14740,7 @@
  {
   "name": "p2-09-repayment-form-error",
   "w": 414,
+  "consoleErrors": [],
   "url": "/add?type=loan",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
@@ -13531,6 +14836,7 @@
  {
   "name": "p2-10-facilities-list",
   "w": 414,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -13585,6 +14891,7 @@
  {
   "name": "p2-11-facilities-empty",
   "w": 414,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -13639,7 +14946,8 @@
  {
   "name": "p2-12-facility-detail",
   "w": 414,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13649,7 +14957,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 77,
+  "textChecked": 80,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -13764,7 +15072,8 @@
  {
   "name": "p2-13-facility-confirm-open",
   "w": 414,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13774,7 +15083,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 85,
+  "textChecked": 88,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -13889,7 +15198,8 @@
  {
   "name": "p2-14-facility-day-by-day",
   "w": 414,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/days?period=2026-10-01",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/days?period=2026-10-01",
   "status": "Day by day: 01/10/2026 to 31/10/2026 · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13943,7 +15253,8 @@
  {
   "name": "p2-15-facility-over-limit-long-name",
   "w": 414,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
   "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -13953,7 +15264,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 73,
+  "textChecked": 77,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -14068,7 +15379,8 @@
  {
   "name": "p2-16-facility-day-by-day-custom",
   "w": 414,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490/days?period=2026-07-01",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8/days?period=2026-07-01",
   "status": "Day by day: 01/07/2026 to 14/08/2026 · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -14122,6 +15434,7 @@
  {
   "name": "p2-17-facility-new",
   "w": 414,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -14242,6 +15555,7 @@
  {
   "name": "p2-18-facility-new-error",
   "w": 414,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -14362,7 +15676,8 @@
  {
   "name": "p2-19-facility-edit",
   "w": 414,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/edit",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/edit",
   "status": "Edit facility · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -14462,6 +15777,7 @@
  {
   "name": "p3-01-insurance-list",
   "w": 414,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -14516,6 +15832,7 @@
  {
   "name": "p3-02-insurance-empty",
   "w": 414,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -14570,6 +15887,7 @@
  {
   "name": "p3-03-insurance-member",
   "w": 414,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -14624,7 +15942,8 @@
  {
   "name": "p3-04-policy-health-due",
   "w": 414,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -14719,7 +16038,8 @@
  {
   "name": "p3-05-policy-savings-split",
   "w": 414,
-  "url": "/insurance/b84b92db-6515-4575-b1f1-8ba55ac919a4",
+  "consoleErrors": [],
+  "url": "/insurance/e607f527-51ff-4e7f-8f45-6c4e4311ccd2",
   "status": "LIC Jeevan Anand · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -14814,7 +16134,8 @@
  {
   "name": "p3-06-policy-term-claim",
   "w": 414,
-  "url": "/insurance/b83f4d51-35be-420f-8391-adcf805f5f92",
+  "consoleErrors": [],
+  "url": "/insurance/0c724944-e7c8-4c90-b2d0-1c550a8525aa",
   "status": "HDFC Click 2 Protect · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -14909,7 +16230,8 @@
  {
   "name": "p3-07-policy-long-name-large-inr",
   "w": 414,
-  "url": "/insurance/7b26298c-c8cc-47d6-8471-208f8fa8307f",
+  "consoleErrors": [],
+  "url": "/insurance/4aa102c2-c9e7-4d6b-a406-b7624a559195",
   "status": "Kumaraswamy-Venkatachalapathy Family Comprehensive Wealth Protection Plan with A · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15004,7 +16326,8 @@
  {
   "name": "p3-08-policy-lapsed",
   "w": 414,
-  "url": "/insurance/1dfa9533-ce44-4586-8c02-0b93e555497c",
+  "consoleErrors": [],
+  "url": "/insurance/5ce848d9-fa83-43ba-b5f4-feedc104233c",
   "status": "Old vehicle policy · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15089,7 +16412,8 @@
  {
   "name": "p3-09-policy-member-restricted",
   "w": 414,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15143,6 +16467,7 @@
  {
   "name": "p3-10-policy-new",
   "w": 414,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -15278,6 +16603,7 @@
  {
   "name": "p3-11-policy-new-error",
   "w": 414,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -15413,7 +16739,8 @@
  {
   "name": "p3-12-policy-edit",
   "w": 414,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a/edit",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1/edit",
   "status": "Edit policy · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15528,7 +16855,8 @@
  {
   "name": "p4-01-statement-bank",
   "w": 414,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15603,7 +16931,8 @@
  {
   "name": "p4-02-statement-wallet",
   "w": 414,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e/statement",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15678,7 +17007,8 @@
  {
   "name": "p4-03-statement-credit",
   "w": 414,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/statement",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15753,7 +17083,8 @@
  {
   "name": "p4-04-statement-error",
   "w": 414,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15828,7 +17159,8 @@
  {
   "name": "p4-05-statement-member-refused",
   "w": 414,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15882,7 +17214,8 @@
  {
   "name": "p4-06-account-wallet-link",
   "w": 414,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0",
   "status": "Asha wallet · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -15936,7 +17269,8 @@
  {
   "name": "p4-07-account-bank-actions-long-name",
   "w": 414,
-  "url": "/accounts/4e2a3bfc-76e8-400b-9095-a9ab53f698b4",
+  "consoleErrors": [],
+  "url": "/accounts/045bf02a-2944-4980-af53-0194417aa851",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited Savings Account (Joint with spouse) · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -16006,6 +17340,7 @@
  {
   "name": "p4-08-wallets-owner-statement-link",
   "w": 414,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -16066,6 +17401,7 @@
  {
   "name": "p4-09-wallets-member",
   "w": 414,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -16126,7 +17462,8 @@
  {
   "name": "p4-10-import-upload",
   "w": 414,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -16186,7 +17523,8 @@
  {
   "name": "p4-11-import-upload-error",
   "w": 414,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -16246,7 +17584,8 @@
  {
   "name": "p4-12-import-preview-tiers-and-categories",
   "w": 414,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/44ecd63b-9f0a-42ac-8b23-36baf7e1a909",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/b036950b-0ede-4071-918b-03df5a87a648",
   "status": "Check before importing · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -16256,7 +17595,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 51,
+  "textChecked": 61,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -16359,6 +17698,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -16366,7 +17710,8 @@
  {
   "name": "p4-13-import-match-columns",
   "w": 414,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/d68dd994-d920-4a0b-b8b0-3086997329c6",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/102adf92-878a-4977-a223-69f96cf50f5c",
   "status": "Match your columns · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -16376,7 +17721,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 23,
+  "textChecked": 24,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -16449,6 +17794,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -16456,6 +17806,7 @@
  {
   "name": "p4-14-imports-list",
   "w": 414,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -16510,6 +17861,7 @@
  {
   "name": "p4-15-imports-empty",
   "w": 414,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -16564,7 +17916,8 @@
  {
   "name": "p4-16-import-batch-detail",
   "w": 414,
-  "url": "/imports/cf992ad0-5d9d-448e-a44c-7342334009eb",
+  "consoleErrors": [],
+  "url": "/imports/045d36fa-8997-4608-b06f-004ba9e97b18",
   "status": "april-statement.csv · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -16624,7 +17977,8 @@
  {
   "name": "p4-17-import-credit-account",
   "w": 414,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/import",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 414,
@@ -16684,6 +18038,7 @@
  {
   "name": "p5-01-migration-home",
   "w": 414,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -16764,6 +18119,7 @@
  {
   "name": "p5-02-migration-member-refused",
   "w": 414,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
@@ -16818,6 +18174,7 @@
  {
   "name": "p5-03-migration-single-family",
   "w": 414,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -16898,6 +18255,7 @@
  {
   "name": "p5-04-migration-export-error",
   "w": 414,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -16978,6 +18336,7 @@
  {
   "name": "p5-05-migration-import-wrong-passphrase",
   "w": 414,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -17058,6 +18417,7 @@
  {
   "name": "h-01-budget-total-commitments",
   "w": 414,
+  "consoleErrors": [],
   "url": "/budgets",
   "status": "Budget · VeeduPay",
   "overflowX": false,
@@ -17154,10 +18514,379 @@
    }
   ],
   "minGfxRatio": 3.53
+ },
+ {
+  "name": "h-02-import-preview-balance-check",
+  "w": 414,
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/b07746e4-49e9-4013-af58-783128b58ade",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's opening balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's closing balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-03-import-preview-balance-credit",
+  "w": 414,
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import/ba08e2b7-5b92-4dbb-a6ad-903692a31cb6",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Untick a row to leave it out. ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Used now",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-04-facility-reminder",
+  "w": 414,
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
+  "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
+  "overflowX": false,
+  "sw": 414,
+  "cw": 414,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 77,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Over limit",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Estimates are worked out from ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Draw: a transfer from this fac",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
  },
  {
   "name": "p2-01-home-loan-overview",
   "w": 768,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -17248,6 +18977,7 @@
  {
   "name": "p2-02-home-previous-month",
   "w": 768,
+  "consoleErrors": [],
   "url": "/?month=2026-11",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -17308,6 +19038,7 @@
  {
   "name": "p2-03-home-member",
   "w": 768,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Asha · VeeduPay",
   "overflowX": false,
@@ -17398,6 +19129,7 @@
  {
   "name": "p2-04-home-empty-family",
   "w": 768,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Lata · VeeduPay",
   "overflowX": false,
@@ -17458,7 +19190,8 @@
  {
   "name": "p2-05-loan-detail-interest",
   "w": 768,
-  "url": "/loans/5d6034d1-4f7a-4fda-9b83-0a735ff11317",
+  "consoleErrors": [],
+  "url": "/loans/8adc7852-0eda-4308-b421-894b45f15a00",
   "status": "City Bank Home Loan · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -17512,7 +19245,8 @@
  {
   "name": "p2-06-loan-given-interest-received",
   "w": 768,
-  "url": "/loans/5b9af525-25a3-4ccf-adf0-94fad67476af",
+  "consoleErrors": [],
+  "url": "/loans/88c75632-d9e5-44b7-b53b-885d95f6686a",
   "status": "Friend Suresh · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -17566,7 +19300,8 @@
  {
   "name": "p2-07-loan-long-name-large-inr",
   "w": 768,
-  "url": "/loans/7371f0cc-7d03-4858-9244-1b1457426279",
+  "consoleErrors": [],
+  "url": "/loans/2e00e80b-fa56-4dd7-8225-5c13dce9b3fa",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited (Agricultural B · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -17620,7 +19355,8 @@
  {
   "name": "p2-08-repayment-form",
   "w": 768,
-  "url": "/add?type=loan&loan=5d6034d1-4f7a-4fda-9b83-0a735ff11317&sub=repayment",
+  "consoleErrors": [],
+  "url": "/add?type=loan&loan=8adc7852-0eda-4308-b421-894b45f15a00&sub=repayment",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -17725,6 +19461,7 @@
  {
   "name": "p2-09-repayment-form-error",
   "w": 768,
+  "consoleErrors": [],
   "url": "/add?type=loan",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
@@ -17820,6 +19557,7 @@
  {
   "name": "p2-10-facilities-list",
   "w": 768,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -17874,6 +19612,7 @@
  {
   "name": "p2-11-facilities-empty",
   "w": 768,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -17928,7 +19667,8 @@
  {
   "name": "p2-12-facility-detail",
   "w": 768,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -17938,7 +19678,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 77,
+  "textChecked": 80,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -18053,7 +19793,8 @@
  {
   "name": "p2-13-facility-confirm-open",
   "w": 768,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -18063,7 +19804,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 85,
+  "textChecked": 88,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -18178,7 +19919,8 @@
  {
   "name": "p2-14-facility-day-by-day",
   "w": 768,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/days?period=2026-10-01",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/days?period=2026-10-01",
   "status": "Day by day: 01/10/2026 to 31/10/2026 · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -18232,7 +19974,8 @@
  {
   "name": "p2-15-facility-over-limit-long-name",
   "w": 768,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
   "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -18242,7 +19985,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 73,
+  "textChecked": 77,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -18357,7 +20100,8 @@
  {
   "name": "p2-16-facility-day-by-day-custom",
   "w": 768,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490/days?period=2026-07-01",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8/days?period=2026-07-01",
   "status": "Day by day: 01/07/2026 to 14/08/2026 · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -18411,6 +20155,7 @@
  {
   "name": "p2-17-facility-new",
   "w": 768,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -18531,6 +20276,7 @@
  {
   "name": "p2-18-facility-new-error",
   "w": 768,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -18651,7 +20397,8 @@
  {
   "name": "p2-19-facility-edit",
   "w": 768,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/edit",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/edit",
   "status": "Edit facility · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -18751,6 +20498,7 @@
  {
   "name": "p3-01-insurance-list",
   "w": 768,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -18805,6 +20553,7 @@
  {
   "name": "p3-02-insurance-empty",
   "w": 768,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -18859,6 +20608,7 @@
  {
   "name": "p3-03-insurance-member",
   "w": 768,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -18913,7 +20663,8 @@
  {
   "name": "p3-04-policy-health-due",
   "w": 768,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19008,7 +20759,8 @@
  {
   "name": "p3-05-policy-savings-split",
   "w": 768,
-  "url": "/insurance/b84b92db-6515-4575-b1f1-8ba55ac919a4",
+  "consoleErrors": [],
+  "url": "/insurance/e607f527-51ff-4e7f-8f45-6c4e4311ccd2",
   "status": "LIC Jeevan Anand · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19103,7 +20855,8 @@
  {
   "name": "p3-06-policy-term-claim",
   "w": 768,
-  "url": "/insurance/b83f4d51-35be-420f-8391-adcf805f5f92",
+  "consoleErrors": [],
+  "url": "/insurance/0c724944-e7c8-4c90-b2d0-1c550a8525aa",
   "status": "HDFC Click 2 Protect · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19198,7 +20951,8 @@
  {
   "name": "p3-07-policy-long-name-large-inr",
   "w": 768,
-  "url": "/insurance/7b26298c-c8cc-47d6-8471-208f8fa8307f",
+  "consoleErrors": [],
+  "url": "/insurance/4aa102c2-c9e7-4d6b-a406-b7624a559195",
   "status": "Kumaraswamy-Venkatachalapathy Family Comprehensive Wealth Protection Plan with A · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19293,7 +21047,8 @@
  {
   "name": "p3-08-policy-lapsed",
   "w": 768,
-  "url": "/insurance/1dfa9533-ce44-4586-8c02-0b93e555497c",
+  "consoleErrors": [],
+  "url": "/insurance/5ce848d9-fa83-43ba-b5f4-feedc104233c",
   "status": "Old vehicle policy · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19378,7 +21133,8 @@
  {
   "name": "p3-09-policy-member-restricted",
   "w": 768,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19432,6 +21188,7 @@
  {
   "name": "p3-10-policy-new",
   "w": 768,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -19567,6 +21324,7 @@
  {
   "name": "p3-11-policy-new-error",
   "w": 768,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -19702,7 +21460,8 @@
  {
   "name": "p3-12-policy-edit",
   "w": 768,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a/edit",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1/edit",
   "status": "Edit policy · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19817,7 +21576,8 @@
  {
   "name": "p4-01-statement-bank",
   "w": 768,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19892,7 +21652,8 @@
  {
   "name": "p4-02-statement-wallet",
   "w": 768,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e/statement",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -19967,7 +21728,8 @@
  {
   "name": "p4-03-statement-credit",
   "w": 768,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/statement",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20042,7 +21804,8 @@
  {
   "name": "p4-04-statement-error",
   "w": 768,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20117,7 +21880,8 @@
  {
   "name": "p4-05-statement-member-refused",
   "w": 768,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20171,7 +21935,8 @@
  {
   "name": "p4-06-account-wallet-link",
   "w": 768,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0",
   "status": "Asha wallet · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20225,7 +21990,8 @@
  {
   "name": "p4-07-account-bank-actions-long-name",
   "w": 768,
-  "url": "/accounts/4e2a3bfc-76e8-400b-9095-a9ab53f698b4",
+  "consoleErrors": [],
+  "url": "/accounts/045bf02a-2944-4980-af53-0194417aa851",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited Savings Account (Joint with spouse) · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20295,6 +22061,7 @@
  {
   "name": "p4-08-wallets-owner-statement-link",
   "w": 768,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -20355,6 +22122,7 @@
  {
   "name": "p4-09-wallets-member",
   "w": 768,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -20415,7 +22183,8 @@
  {
   "name": "p4-10-import-upload",
   "w": 768,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20475,7 +22244,8 @@
  {
   "name": "p4-11-import-upload-error",
   "w": 768,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20535,7 +22305,8 @@
  {
   "name": "p4-12-import-preview-tiers-and-categories",
   "w": 768,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/47c22525-8468-4a2b-aa70-3ec1adcb03b9",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/d18940e8-4e84-4372-8251-040f0d2ce528",
   "status": "Check before importing · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20545,7 +22316,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 51,
+  "textChecked": 61,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -20648,6 +22419,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -20655,7 +22431,8 @@
  {
   "name": "p4-13-import-match-columns",
   "w": 768,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/8dbfd77a-ee35-45a1-9cb6-cc4e8d40baa2",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/fc456576-975b-47af-ac5d-7c459bc77849",
   "status": "Match your columns · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20665,7 +22442,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 23,
+  "textChecked": 24,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -20738,6 +22515,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -20745,6 +22527,7 @@
  {
   "name": "p4-14-imports-list",
   "w": 768,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -20799,6 +22582,7 @@
  {
   "name": "p4-15-imports-empty",
   "w": 768,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -20853,7 +22637,8 @@
  {
   "name": "p4-16-import-batch-detail",
   "w": 768,
-  "url": "/imports/cf992ad0-5d9d-448e-a44c-7342334009eb",
+  "consoleErrors": [],
+  "url": "/imports/045d36fa-8997-4608-b06f-004ba9e97b18",
   "status": "april-statement.csv · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20913,7 +22698,8 @@
  {
   "name": "p4-17-import-credit-account",
   "w": 768,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/import",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 768,
@@ -20973,6 +22759,7 @@
  {
   "name": "p5-01-migration-home",
   "w": 768,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -21053,6 +22840,7 @@
  {
   "name": "p5-02-migration-member-refused",
   "w": 768,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
@@ -21107,6 +22895,7 @@
  {
   "name": "p5-03-migration-single-family",
   "w": 768,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -21187,6 +22976,7 @@
  {
   "name": "p5-04-migration-export-error",
   "w": 768,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -21267,6 +23057,7 @@
  {
   "name": "p5-05-migration-import-wrong-passphrase",
   "w": 768,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -21347,6 +23138,7 @@
  {
   "name": "h-01-budget-total-commitments",
   "w": 768,
+  "consoleErrors": [],
   "url": "/budgets",
   "status": "Budget · VeeduPay",
   "overflowX": false,
@@ -21443,10 +23235,379 @@
    }
   ],
   "minGfxRatio": 3.53
+ },
+ {
+  "name": "h-02-import-preview-balance-check",
+  "w": 768,
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/f217c911-3962-47f2-9c10-c9a587c41f02",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's opening balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's closing balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-03-import-preview-balance-credit",
+  "w": 768,
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import/9395dd57-b00a-488b-9d3a-4bbb9e986617",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Untick a row to leave it out. ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Used now",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-04-facility-reminder",
+  "w": 768,
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
+  "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
+  "overflowX": false,
+  "sw": 768,
+  "cw": 768,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 77,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Over limit",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Estimates are worked out from ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Draw: a transfer from this fac",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
  },
  {
   "name": "p2-01-home-loan-overview",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -21537,6 +23698,7 @@
  {
   "name": "p2-02-home-previous-month",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/?month=2026-11",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -21597,6 +23759,7 @@
  {
   "name": "p2-03-home-member",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Asha · VeeduPay",
   "overflowX": false,
@@ -21687,6 +23850,7 @@
  {
   "name": "p2-04-home-empty-family",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Lata · VeeduPay",
   "overflowX": false,
@@ -21747,7 +23911,8 @@
  {
   "name": "p2-05-loan-detail-interest",
   "w": 1024,
-  "url": "/loans/5d6034d1-4f7a-4fda-9b83-0a735ff11317",
+  "consoleErrors": [],
+  "url": "/loans/8adc7852-0eda-4308-b421-894b45f15a00",
   "status": "City Bank Home Loan · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -21801,7 +23966,8 @@
  {
   "name": "p2-06-loan-given-interest-received",
   "w": 1024,
-  "url": "/loans/5b9af525-25a3-4ccf-adf0-94fad67476af",
+  "consoleErrors": [],
+  "url": "/loans/88c75632-d9e5-44b7-b53b-885d95f6686a",
   "status": "Friend Suresh · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -21855,7 +24021,8 @@
  {
   "name": "p2-07-loan-long-name-large-inr",
   "w": 1024,
-  "url": "/loans/7371f0cc-7d03-4858-9244-1b1457426279",
+  "consoleErrors": [],
+  "url": "/loans/2e00e80b-fa56-4dd7-8225-5c13dce9b3fa",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited (Agricultural B · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -21909,7 +24076,8 @@
  {
   "name": "p2-08-repayment-form",
   "w": 1024,
-  "url": "/add?type=loan&loan=5d6034d1-4f7a-4fda-9b83-0a735ff11317&sub=repayment",
+  "consoleErrors": [],
+  "url": "/add?type=loan&loan=8adc7852-0eda-4308-b421-894b45f15a00&sub=repayment",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -22014,6 +24182,7 @@
  {
   "name": "p2-09-repayment-form-error",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/add?type=loan",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
@@ -22109,6 +24278,7 @@
  {
   "name": "p2-10-facilities-list",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -22163,6 +24333,7 @@
  {
   "name": "p2-11-facilities-empty",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -22217,7 +24388,8 @@
  {
   "name": "p2-12-facility-detail",
   "w": 1024,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -22227,7 +24399,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 77,
+  "textChecked": 80,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -22342,7 +24514,8 @@
  {
   "name": "p2-13-facility-confirm-open",
   "w": 1024,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -22352,7 +24525,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 85,
+  "textChecked": 88,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -22467,7 +24640,8 @@
  {
   "name": "p2-14-facility-day-by-day",
   "w": 1024,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/days?period=2026-10-01",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/days?period=2026-10-01",
   "status": "Day by day: 01/10/2026 to 31/10/2026 · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -22521,7 +24695,8 @@
  {
   "name": "p2-15-facility-over-limit-long-name",
   "w": 1024,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
   "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -22531,7 +24706,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 73,
+  "textChecked": 77,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -22646,7 +24821,8 @@
  {
   "name": "p2-16-facility-day-by-day-custom",
   "w": 1024,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490/days?period=2026-07-01",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8/days?period=2026-07-01",
   "status": "Day by day: 01/07/2026 to 14/08/2026 · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -22700,6 +24876,7 @@
  {
   "name": "p2-17-facility-new",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -22820,6 +24997,7 @@
  {
   "name": "p2-18-facility-new-error",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -22940,7 +25118,8 @@
  {
   "name": "p2-19-facility-edit",
   "w": 1024,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/edit",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/edit",
   "status": "Edit facility · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -23040,6 +25219,7 @@
  {
   "name": "p3-01-insurance-list",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -23094,6 +25274,7 @@
  {
   "name": "p3-02-insurance-empty",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -23148,6 +25329,7 @@
  {
   "name": "p3-03-insurance-member",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -23202,7 +25384,8 @@
  {
   "name": "p3-04-policy-health-due",
   "w": 1024,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -23297,7 +25480,8 @@
  {
   "name": "p3-05-policy-savings-split",
   "w": 1024,
-  "url": "/insurance/b84b92db-6515-4575-b1f1-8ba55ac919a4",
+  "consoleErrors": [],
+  "url": "/insurance/e607f527-51ff-4e7f-8f45-6c4e4311ccd2",
   "status": "LIC Jeevan Anand · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -23392,7 +25576,8 @@
  {
   "name": "p3-06-policy-term-claim",
   "w": 1024,
-  "url": "/insurance/b83f4d51-35be-420f-8391-adcf805f5f92",
+  "consoleErrors": [],
+  "url": "/insurance/0c724944-e7c8-4c90-b2d0-1c550a8525aa",
   "status": "HDFC Click 2 Protect · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -23487,7 +25672,8 @@
  {
   "name": "p3-07-policy-long-name-large-inr",
   "w": 1024,
-  "url": "/insurance/7b26298c-c8cc-47d6-8471-208f8fa8307f",
+  "consoleErrors": [],
+  "url": "/insurance/4aa102c2-c9e7-4d6b-a406-b7624a559195",
   "status": "Kumaraswamy-Venkatachalapathy Family Comprehensive Wealth Protection Plan with A · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -23582,7 +25768,8 @@
  {
   "name": "p3-08-policy-lapsed",
   "w": 1024,
-  "url": "/insurance/1dfa9533-ce44-4586-8c02-0b93e555497c",
+  "consoleErrors": [],
+  "url": "/insurance/5ce848d9-fa83-43ba-b5f4-feedc104233c",
   "status": "Old vehicle policy · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -23667,7 +25854,8 @@
  {
   "name": "p3-09-policy-member-restricted",
   "w": 1024,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -23721,6 +25909,7 @@
  {
   "name": "p3-10-policy-new",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -23856,6 +26045,7 @@
  {
   "name": "p3-11-policy-new-error",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -23991,7 +26181,8 @@
  {
   "name": "p3-12-policy-edit",
   "w": 1024,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a/edit",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1/edit",
   "status": "Edit policy · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24106,7 +26297,8 @@
  {
   "name": "p4-01-statement-bank",
   "w": 1024,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24181,7 +26373,8 @@
  {
   "name": "p4-02-statement-wallet",
   "w": 1024,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e/statement",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24256,7 +26449,8 @@
  {
   "name": "p4-03-statement-credit",
   "w": 1024,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/statement",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24331,7 +26525,8 @@
  {
   "name": "p4-04-statement-error",
   "w": 1024,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24406,7 +26601,8 @@
  {
   "name": "p4-05-statement-member-refused",
   "w": 1024,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24460,7 +26656,8 @@
  {
   "name": "p4-06-account-wallet-link",
   "w": 1024,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0",
   "status": "Asha wallet · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24514,7 +26711,8 @@
  {
   "name": "p4-07-account-bank-actions-long-name",
   "w": 1024,
-  "url": "/accounts/4e2a3bfc-76e8-400b-9095-a9ab53f698b4",
+  "consoleErrors": [],
+  "url": "/accounts/045bf02a-2944-4980-af53-0194417aa851",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited Savings Account (Joint with spouse) · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24584,6 +26782,7 @@
  {
   "name": "p4-08-wallets-owner-statement-link",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -24644,6 +26843,7 @@
  {
   "name": "p4-09-wallets-member",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -24704,7 +26904,8 @@
  {
   "name": "p4-10-import-upload",
   "w": 1024,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24764,7 +26965,8 @@
  {
   "name": "p4-11-import-upload-error",
   "w": 1024,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24824,7 +27026,8 @@
  {
   "name": "p4-12-import-preview-tiers-and-categories",
   "w": 1024,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/283e6835-c385-4117-93e2-f5017d6ff2b2",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/12a5c2ce-7549-4954-b32c-7b52bf4dd66c",
   "status": "Check before importing · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24834,7 +27037,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 51,
+  "textChecked": 61,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -24937,6 +27140,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -24944,7 +27152,8 @@
  {
   "name": "p4-13-import-match-columns",
   "w": 1024,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/20db01d1-3d0f-439a-b704-20f87a7473d8",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/62d91e9c-252d-4a99-a7e0-67ffcf5902f0",
   "status": "Match your columns · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -24954,7 +27163,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 23,
+  "textChecked": 24,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -25027,6 +27236,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -25034,6 +27248,7 @@
  {
   "name": "p4-14-imports-list",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -25088,6 +27303,7 @@
  {
   "name": "p4-15-imports-empty",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -25142,7 +27358,8 @@
  {
   "name": "p4-16-import-batch-detail",
   "w": 1024,
-  "url": "/imports/cf992ad0-5d9d-448e-a44c-7342334009eb",
+  "consoleErrors": [],
+  "url": "/imports/045d36fa-8997-4608-b06f-004ba9e97b18",
   "status": "april-statement.csv · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -25202,7 +27419,8 @@
  {
   "name": "p4-17-import-credit-account",
   "w": 1024,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/import",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 1024,
@@ -25262,6 +27480,7 @@
  {
   "name": "p5-01-migration-home",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -25342,6 +27561,7 @@
  {
   "name": "p5-02-migration-member-refused",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
@@ -25396,6 +27616,7 @@
  {
   "name": "p5-03-migration-single-family",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -25476,6 +27697,7 @@
  {
   "name": "p5-04-migration-export-error",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -25556,6 +27778,7 @@
  {
   "name": "p5-05-migration-import-wrong-passphrase",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -25636,6 +27859,7 @@
  {
   "name": "h-01-budget-total-commitments",
   "w": 1024,
+  "consoleErrors": [],
   "url": "/budgets",
   "status": "Budget · VeeduPay",
   "overflowX": false,
@@ -25732,10 +27956,379 @@
    }
   ],
   "minGfxRatio": 3.53
+ },
+ {
+  "name": "h-02-import-preview-balance-check",
+  "w": 1024,
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/f7c8f843-3ffe-4c3f-a6a0-4396df1b5e70",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's opening balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's closing balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-03-import-preview-balance-credit",
+  "w": 1024,
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import/8d7101ac-ddc9-4328-bc37-39ba43761d6b",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Untick a row to leave it out. ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Used now",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-04-facility-reminder",
+  "w": 1024,
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
+  "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
+  "overflowX": false,
+  "sw": 1024,
+  "cw": 1024,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 77,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Over limit",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Estimates are worked out from ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Draw: a transfer from this fac",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
  },
  {
   "name": "p2-01-home-loan-overview",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -25826,6 +28419,7 @@
  {
   "name": "p2-02-home-previous-month",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/?month=2026-11",
   "status": "Hello, Ravi · VeeduPay",
   "overflowX": false,
@@ -25886,6 +28480,7 @@
  {
   "name": "p2-03-home-member",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Asha · VeeduPay",
   "overflowX": false,
@@ -25976,6 +28571,7 @@
  {
   "name": "p2-04-home-empty-family",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/",
   "status": "Hello, Lata · VeeduPay",
   "overflowX": false,
@@ -26036,7 +28632,8 @@
  {
   "name": "p2-05-loan-detail-interest",
   "w": 1280,
-  "url": "/loans/5d6034d1-4f7a-4fda-9b83-0a735ff11317",
+  "consoleErrors": [],
+  "url": "/loans/8adc7852-0eda-4308-b421-894b45f15a00",
   "status": "City Bank Home Loan · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26090,7 +28687,8 @@
  {
   "name": "p2-06-loan-given-interest-received",
   "w": 1280,
-  "url": "/loans/5b9af525-25a3-4ccf-adf0-94fad67476af",
+  "consoleErrors": [],
+  "url": "/loans/88c75632-d9e5-44b7-b53b-885d95f6686a",
   "status": "Friend Suresh · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26144,7 +28742,8 @@
  {
   "name": "p2-07-loan-long-name-large-inr",
   "w": 1280,
-  "url": "/loans/7371f0cc-7d03-4858-9244-1b1457426279",
+  "consoleErrors": [],
+  "url": "/loans/2e00e80b-fa56-4dd7-8225-5c13dce9b3fa",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited (Agricultural B · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26198,7 +28797,8 @@
  {
   "name": "p2-08-repayment-form",
   "w": 1280,
-  "url": "/add?type=loan&loan=5d6034d1-4f7a-4fda-9b83-0a735ff11317&sub=repayment",
+  "consoleErrors": [],
+  "url": "/add?type=loan&loan=8adc7852-0eda-4308-b421-894b45f15a00&sub=repayment",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26303,6 +28903,7 @@
  {
   "name": "p2-09-repayment-form-error",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/add?type=loan",
   "status": "Add entry · VeeduPay",
   "overflowX": false,
@@ -26398,6 +28999,7 @@
  {
   "name": "p2-10-facilities-list",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -26452,6 +29054,7 @@
  {
   "name": "p2-11-facilities-empty",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/facilities",
   "status": "CC / OD facilities · VeeduPay",
   "overflowX": false,
@@ -26506,7 +29109,8 @@
  {
   "name": "p2-12-facility-detail",
   "w": 1280,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26516,7 +29120,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 77,
+  "textChecked": 80,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -26631,7 +29235,8 @@
  {
   "name": "p2-13-facility-confirm-open",
   "w": 1280,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8",
   "status": "Axis Cash Credit · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26641,7 +29246,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 85,
+  "textChecked": 88,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -26756,7 +29361,8 @@
  {
   "name": "p2-14-facility-day-by-day",
   "w": 1280,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/days?period=2026-10-01",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/days?period=2026-10-01",
   "status": "Day by day: 01/10/2026 to 31/10/2026 · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26810,7 +29416,8 @@
  {
   "name": "p2-15-facility-over-limit-long-name",
   "w": 1280,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
   "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26820,7 +29427,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 73,
+  "textChecked": 77,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -26935,7 +29542,8 @@
  {
   "name": "p2-16-facility-day-by-day-custom",
   "w": 1280,
-  "url": "/facilities/8aab2fa2-5e68-4c77-af6f-c7823745e490/days?period=2026-07-01",
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8/days?period=2026-07-01",
   "status": "Day by day: 01/07/2026 to 14/08/2026 · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -26989,6 +29597,7 @@
  {
   "name": "p2-17-facility-new",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -27109,6 +29718,7 @@
  {
   "name": "p2-18-facility-new-error",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/facilities/new",
   "status": "New CC / OD facility · VeeduPay",
   "overflowX": false,
@@ -27229,7 +29839,8 @@
  {
   "name": "p2-19-facility-edit",
   "w": 1280,
-  "url": "/facilities/11e66b68-5478-46d7-aacf-73d45ec77720/edit",
+  "consoleErrors": [],
+  "url": "/facilities/98fa4e44-9716-4f9d-8f5d-a110041deeb8/edit",
   "status": "Edit facility · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -27329,6 +29940,7 @@
  {
   "name": "p3-01-insurance-list",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -27383,6 +29995,7 @@
  {
   "name": "p3-02-insurance-empty",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -27437,6 +30050,7 @@
  {
   "name": "p3-03-insurance-member",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/insurance",
   "status": "Insurance · VeeduPay",
   "overflowX": false,
@@ -27491,7 +30105,8 @@
  {
   "name": "p3-04-policy-health-due",
   "w": 1280,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -27586,7 +30201,8 @@
  {
   "name": "p3-05-policy-savings-split",
   "w": 1280,
-  "url": "/insurance/b84b92db-6515-4575-b1f1-8ba55ac919a4",
+  "consoleErrors": [],
+  "url": "/insurance/e607f527-51ff-4e7f-8f45-6c4e4311ccd2",
   "status": "LIC Jeevan Anand · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -27681,7 +30297,8 @@
  {
   "name": "p3-06-policy-term-claim",
   "w": 1280,
-  "url": "/insurance/b83f4d51-35be-420f-8391-adcf805f5f92",
+  "consoleErrors": [],
+  "url": "/insurance/0c724944-e7c8-4c90-b2d0-1c550a8525aa",
   "status": "HDFC Click 2 Protect · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -27776,7 +30393,8 @@
  {
   "name": "p3-07-policy-long-name-large-inr",
   "w": 1280,
-  "url": "/insurance/7b26298c-c8cc-47d6-8471-208f8fa8307f",
+  "consoleErrors": [],
+  "url": "/insurance/4aa102c2-c9e7-4d6b-a406-b7624a559195",
   "status": "Kumaraswamy-Venkatachalapathy Family Comprehensive Wealth Protection Plan with A · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -27871,7 +30489,8 @@
  {
   "name": "p3-08-policy-lapsed",
   "w": 1280,
-  "url": "/insurance/1dfa9533-ce44-4586-8c02-0b93e555497c",
+  "consoleErrors": [],
+  "url": "/insurance/5ce848d9-fa83-43ba-b5f4-feedc104233c",
   "status": "Old vehicle policy · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -27956,7 +30575,8 @@
  {
   "name": "p3-09-policy-member-restricted",
   "w": 1280,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1",
   "status": "Star Health · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28010,6 +30630,7 @@
  {
   "name": "p3-10-policy-new",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -28145,6 +30766,7 @@
  {
   "name": "p3-11-policy-new-error",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/insurance/new",
   "status": "New policy · VeeduPay",
   "overflowX": false,
@@ -28280,7 +30902,8 @@
  {
   "name": "p3-12-policy-edit",
   "w": 1280,
-  "url": "/insurance/5cb9b4bf-d044-4bd6-b213-b02820c8e98a/edit",
+  "consoleErrors": [],
+  "url": "/insurance/0d485f78-1774-4226-967a-445257d304b1/edit",
   "status": "Edit policy · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28395,7 +31018,8 @@
  {
   "name": "p4-01-statement-bank",
   "w": 1280,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28470,7 +31094,8 @@
  {
   "name": "p4-02-statement-wallet",
   "w": 1280,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e/statement",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28545,7 +31170,8 @@
  {
   "name": "p4-03-statement-credit",
   "w": 1280,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/statement",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28620,7 +31246,8 @@
  {
   "name": "p4-04-statement-error",
   "w": 1280,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Download statement · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28695,7 +31322,8 @@
  {
   "name": "p4-05-statement-member-refused",
   "w": 1280,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/statement",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/statement",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28749,7 +31377,8 @@
  {
   "name": "p4-06-account-wallet-link",
   "w": 1280,
-  "url": "/accounts/2fe198d7-2fd1-4610-a884-cbcb21b8597e",
+  "consoleErrors": [],
+  "url": "/accounts/acd4d5a9-3371-43b6-b343-5ecbb5099ff0",
   "status": "Asha wallet · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28803,7 +31432,8 @@
  {
   "name": "p4-07-account-bank-actions-long-name",
   "w": 1280,
-  "url": "/accounts/4e2a3bfc-76e8-400b-9095-a9ab53f698b4",
+  "consoleErrors": [],
+  "url": "/accounts/045bf02a-2944-4980-af53-0194417aa851",
   "status": "Kumaraswamy-Venkatachalapathy Cooperative Credit Society Limited Savings Account (Joint with spouse) · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -28873,6 +31503,7 @@
  {
   "name": "p4-08-wallets-owner-statement-link",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -28933,6 +31564,7 @@
  {
   "name": "p4-09-wallets-member",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/wallets",
   "status": "Wallets · VeeduPay",
   "overflowX": false,
@@ -28993,7 +31625,8 @@
  {
   "name": "p4-10-import-upload",
   "w": 1280,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -29053,7 +31686,8 @@
  {
   "name": "p4-11-import-upload-error",
   "w": 1280,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -29113,7 +31747,8 @@
  {
   "name": "p4-12-import-preview-tiers-and-categories",
   "w": 1280,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/06ddfcff-e6f0-4cba-95d9-ecb150520d78",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/268e62be-6c1d-4c25-868f-1218927585b2",
   "status": "Check before importing · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -29123,7 +31758,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 51,
+  "textChecked": 61,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -29226,6 +31861,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -29233,7 +31873,8 @@
  {
   "name": "p4-13-import-match-columns",
   "w": 1280,
-  "url": "/accounts/3fc9139f-92d3-42e8-bbd0-0b70c8378d2f/import/3f492ced-f72b-416a-99ab-4ea35b0bf875",
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/3b81e7be-4419-4aa4-8e0c-b0f5e362c517",
   "status": "Match your columns · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -29243,7 +31884,7 @@
   "navSticky": "sticky",
   "navHeight": 57,
   "contentEndsAboveNav": true,
-  "textChecked": 23,
+  "textChecked": 24,
   "minTextRatio": 3.5,
   "textFails": [],
   "textFailCount": 0,
@@ -29316,6 +31957,11 @@
     "kind": "field border vs page",
     "ratio": 3.78,
     "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
    }
   ],
   "minGfxRatio": 3.78
@@ -29323,6 +31969,7 @@
  {
   "name": "p4-14-imports-list",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -29377,6 +32024,7 @@
  {
   "name": "p4-15-imports-empty",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/imports",
   "status": "Imports · VeeduPay",
   "overflowX": false,
@@ -29431,7 +32079,8 @@
  {
   "name": "p4-16-import-batch-detail",
   "w": 1280,
-  "url": "/imports/cf992ad0-5d9d-448e-a44c-7342334009eb",
+  "consoleErrors": [],
+  "url": "/imports/045d36fa-8997-4608-b06f-004ba9e97b18",
   "status": "april-statement.csv · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -29491,7 +32140,8 @@
  {
   "name": "p4-17-import-credit-account",
   "w": 1280,
-  "url": "/accounts/8e885358-ac8d-49c8-9966-0f45aa1f59d7/import",
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import",
   "status": "Import entries · VeeduPay",
   "overflowX": false,
   "sw": 1280,
@@ -29551,6 +32201,7 @@
  {
   "name": "p5-01-migration-home",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -29631,6 +32282,7 @@
  {
   "name": "p5-02-migration-member-refused",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Not allowed · VeeduPay",
   "overflowX": false,
@@ -29685,6 +32337,7 @@
  {
   "name": "p5-03-migration-single-family",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -29765,6 +32418,7 @@
  {
   "name": "p5-04-migration-export-error",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -29845,6 +32499,7 @@
  {
   "name": "p5-05-migration-import-wrong-passphrase",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/migration",
   "status": "Data export and migration · VeeduPay",
   "overflowX": false,
@@ -29925,6 +32580,7 @@
  {
   "name": "h-01-budget-total-commitments",
   "w": 1280,
+  "consoleErrors": [],
   "url": "/budgets",
   "status": "Budget · VeeduPay",
   "overflowX": false,
@@ -30021,5 +32677,373 @@
    }
   ],
   "minGfxRatio": 3.53
+ },
+ {
+  "name": "h-02-import-preview-balance-check",
+  "w": 1280,
+  "consoleErrors": [],
+  "url": "/accounts/57eddaf8-2fdb-4a08-ba01-e3285d5cc692/import/6e44275a-37a1-4720-a4d2-7ba576c76f74",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 47,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's opening balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "The file's closing balance: th",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-03-import-preview-balance-credit",
+  "w": 1280,
+  "consoleErrors": [],
+  "url": "/accounts/e8fa050b-7a36-41bc-90c9-4a9d03b9cd76/import/4916713d-135e-410d-ade4-d89e4d1f0779",
+  "status": "Check before importing · VeeduPay",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 37,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Totals follow the rows ticked ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Untick a row to leave it out. ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span",
+    "sample": "Used now",
+    "ratio": 5.97,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
+ },
+ {
+  "name": "h-04-facility-reminder",
+  "w": 1280,
+  "consoleErrors": [],
+  "url": "/facilities/7cd7d62a-56a5-483e-94b7-faeb5492dee8",
+  "status": "Kumaraswamy-Venkatachalapathy Overdraft Facility against Fixed Deposit (Corporat · VeeduPay",
+  "overflowX": false,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "small": [],
+  "navSticky": "sticky",
+  "navHeight": 57,
+  "contentEndsAboveNav": true,
+  "textChecked": 77,
+  "minTextRatio": 3.5,
+  "textFails": [],
+  "textFailCount": 0,
+  "lowest": [
+   {
+    "el": "span.p",
+    "sample": "Pay",
+    "ratio": 3.5,
+    "need": 3,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "span.tag.sm.red",
+    "sample": "Over limit",
+    "ratio": 5.3,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Estimates are worked out from ",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   },
+   {
+    "el": "p.hint2",
+    "sample": "Draw: a transfer from this fac",
+    "ratio": 5.57,
+    "need": 4.5,
+    "fail": false,
+    "image": false
+   }
+  ],
+  "gfx": [
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   },
+   {
+    "kind": "field border vs page",
+    "ratio": 3.78,
+    "need": 3
+   }
+  ],
+  "minGfxRatio": 3.78
  }
 ]

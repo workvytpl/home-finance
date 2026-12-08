@@ -20,7 +20,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import type { Actor } from '../src/ledger.ts';
 import { csvParse, csvWrite, FileError, guard, xlsxRead, xlsxWrite, zip } from '../src/files.ts';
 import { buildStatement, render, resolveRange } from '../src/statement.ts';
-import { buildPlan, confirmImport, detectMapping, loadCats, parseDate, parseMoney, parseRows, readTable, reverseBatch, TEMPLATE } from '../src/importer.ts';
+import { buildPlan, confirmImport, detectBalance, fileBalances, parseBalance, reconcile, detectMapping, loadCats, parseDate, parseMoney, parseRows, readTable, reverseBatch, TEMPLATE } from '../src/importer.ts';
 import type { Confirm, Mapping } from '../src/importer.ts';
 import { createMember, today } from '../src/people.ts';
 
@@ -104,7 +104,7 @@ test('H-2 duplicate detection has three tiers and never drops a row without list
   const up = await upload('owner', bank, buf), pv = (await go('owner', up.loc)).text;
   assert.match(pv, /Already imported/); assert.match(pv, /Likely duplicate/); assert.match(pv, /Check: same date and amount/); assert.match(pv, /Entry already in your books: [^<]*Auto fare/);
   assert.match(pv, /1 already imported, 1 likely duplicates, 1 with the same date and amount/);
-  const ticked = [...pv.matchAll(/<input type="checkbox" name="row" value="(\d+)" (checked)?>/g)].map((m) => [m[1], !!m[2]]);
+  const ticked = [...pv.matchAll(/<input type="checkbox" name="row" value="(\d+)" data-p="-?\d+" (checked)?>/g)].map((m) => [m[1], !!m[2]]);
   assert.deepEqual(ticked, [['2', false], ['3', false], ['4', true], ['5', true]]); // already imported and likely duplicates start unticked; the rest start ticked
   const c = conf(buf, { chosen: new Set([4, 5]) });
   const before = Number((await one(`select count(*) n from transactions where voided_at is null`)).n);
@@ -223,4 +223,79 @@ test('H-10 the PDF statement shows the largest amounts in full: no cut-off figur
   const s = await buildStatement(pool, owner(), big, resolveRange('all', '', '')), pdf = (render(s, 'pdf', { running: true, notes: true }).body as Buffer).toString('latin1');
   for (const full of ['9,99,99,999.99', '1,99,99,99,999.98']) assert.ok(pdf.includes(full), `${full} is in the PDF`); // totals and closing are whole
   assert.ok(!/[0-9]~/.test(pdf), 'no figure ends in ~');
+});
+
+// ---- follow-up: opening and closing balance check in the import preview (spec CR-10) ----
+const pv = (t: string, id: string) => new RegExp(`id="${id}">([^<]*)<`).exec(t)?.[1];
+const txCount = async () => Number((await one(`select count(*) n from transactions`)).n);
+const mkAcc = async (name: string, kind: string, opening: number) => (await one(`insert into accounts (name, kind, opening_balance_paise, opening_date) values ($1, $2, $3, '2025-01-01') returning id`, [name, kind, opening])).id as string;
+
+test('H-11 balance helpers: running-balance cells, newest-first files, rows without a balance, ticked and unticked rows', () => {
+  assert.equal(parseBalance('1,25,000.50'), 12500050); assert.equal(parseBalance('250.00 Cr'), 25000); assert.equal(parseBalance('250.00 Dr'), -25000); assert.equal(parseBalance(''), null); assert.equal(parseBalance('abc'), null);
+  assert.equal(detectBalance(['Date', 'Narration', 'Closing Balance']), 2); assert.equal(detectBalance(['Date', 'Amount']), -1);
+  const hdr = ['Date', 'Description', 'Debit', 'Credit', 'Reference', 'Balance'];
+  const asc = [hdr, [D(5), 'Rent', '1000.00', '', '', '9000.00'], [D(6), 'Pay', '', '2500.00', '', '11500.00'], [D(7), 'Shop', '300.00', '', '', '11200.00']];
+  const rows = parseRows(asc, MAP);
+  assert.deepEqual(fileBalances(asc, rows, 5), { open: 10000_00, close: 11200_00, from: `${M}-05`, to: `${M}-07` });
+  const desc = [hdr, asc[3]!, asc[2]!, asc[1]!]; // newest first
+  assert.deepEqual(fileBalances(desc, parseRows(desc, MAP), 5), { open: 10000_00, close: 11200_00, from: `${M}-05`, to: `${M}-07` });
+  const hole = [hdr, asc[1]!, [D(6), 'Pay', '', '2500.00', '', ''], asc[3]!];
+  assert.equal(fileBalances(hole, parseRows(hole, MAP), 5), null); assert.equal(fileBalances(asc, rows, -1), null);
+  const f = fileBalances(asc, rows, 5)!, books = { current: 10000_00, before: 10000_00, atEnd: 10000_00 };
+  const all = reconcile(books, [-1000_00, 2500_00, -300_00], f, false);
+  assert.deepEqual([all.inn, all.out, all.closing, all.openDiff, all.closeDiff], [2500_00, 1300_00, 11200_00, 0, 0]);
+  const some = reconcile(books, [2500_00], f, false); // two rows unticked: the books will not reach the file's closing figure
+  assert.deepEqual([some.inn, some.out, some.closing, some.closeDiff], [2500_00, 0, 12500_00, -1300_00]);
+  const cc = reconcile({ current: -20000_00, before: -20000_00, atEnd: -20000_00 }, [-500_00], f, true); // credit facility: shown as amount used, file not compared
+  assert.deepEqual([cc.current, cc.closing, cc.out, cc.openDiff, cc.closeDiff], [20000_00, 20500_00, 500_00, null, null]);
+});
+
+test('H-12 the preview shows balance, ticked totals and the file comparison, and writes nothing', async () => {
+  const acc = await mkAcc('Recon Bank', 'bank', R(10000));
+  const hdr = ['Date', 'Description', 'Debit', 'Credit', 'Reference', 'Balance'];
+  const file = (close: string) => csvOf([hdr, [D(5), 'Rent', '1000.00', '', 'R-1', '9000.00'], [D(6), 'Pay', '', '2500.00', 'R-2', '11500.00'], [D(7), 'Shop', '300.00', '', 'R-3', close]]);
+  const t0 = await txCount();
+  let t = (await go('owner', (await upload('owner', acc, file('11200.00'))).loc)).text;
+  assert.deepEqual([pv(t, 'r-in'), pv(t, 'r-out'), pv(t, 'r-close')], ['₹2,500.00', '₹1,300.00', '₹11,200.00']);
+  assert.match(t, /Balance in your books now<\/span><b class="num" >?₹10,000\.00/); assert.match(t, /opening balance: matches your books/); assert.match(t, /closing balance: matches your books/);
+  assert.match(t, /data-p="-100000"/); assert.match(t, /<script>\(function\(\)\{var r=document\.getElementById\('recon'\)/); // the live version is only an enhancement of the same numbers
+  t = (await go('owner', (await upload('owner', acc, file('11250.00'))).loc)).text; // the file disagrees with the books by 50.00
+  assert.match(t, /closing balance: the file is ₹50\.00 higher than your books/);
+  assert.equal(await txCount(), t0, 'previews write nothing');
+  // an entry already in the books: that row starts unticked and the totals follow the default ticks; the books already hold it, so the closing comparison still matches
+  await addEntry(pool, owner(), { type: 'expense', date: `${M}-07`, amountPaise: R(300), accountId: acc, categoryId: expCat, note: 'Shop', clientId: randomUUID() });
+  t = (await go('owner', (await upload('owner', acc, file('11200.00'))).loc)).text;
+  assert.deepEqual([pv(t, 'r-in'), pv(t, 'r-out'), pv(t, 'r-close')], ['₹2,500.00', '₹1,000.00', '₹11,200.00']); // 9,700 now, +2,500, -1,000
+  assert.match(t, /closing balance: matches your books/); assert.match(t, /opening balance: matches your books/);
+  // a file without a balance column: no comparison, no error
+  t = (await go('owner', (await upload('owner', acc, csvOf([hdr.slice(0, 5), [D(5), 'Rent', '1000.00', '', 'R-1']]))).loc)).text;
+  assert.ok(!/id="r-fclose"/.test(t)); assert.equal(pv(t, 'r-out'), '₹1,000.00'); // the books hold only the Shop entry, so the Rent row is ticked
+});
+
+test('H-13 a credit facility shows the amount used and never compares the file', async () => {
+  const cc = await mkAcc('Recon CC', 'credit', -R(20000));
+  const t = (await go('owner', (await upload('owner', cc, csvOf([['Date', 'Description', 'Debit', 'Credit', 'Reference', 'Balance'], [D(5), 'Fuel', '500.00', '', 'C-1', '20500.00'], [D(6), 'Refund', '', '100.00', 'C-2', '20400.00']]))).loc)).text;
+  assert.match(t, /Used now<\/span><b class="num" >?₹20,000\.00/); assert.equal(pv(t, 'r-out'), '₹500.00'); assert.equal(pv(t, 'r-close'), '₹20,500.00'); // the money-in row is refused, so it is not counted
+  assert.match(t, /not compared for a credit facility/); assert.ok(!/id="r-fclose"/.test(t));
+});
+
+// ---- follow-up: facility due-date reminder ----
+test('H-14 facility reminder: owner only, private, once per due date, never touches the ledger', async () => {
+  const f = await createFacility(pool, owner(), { name: 'Reminder CC', bank: 'Axis', limit: R(500000), openingUsed: R(100000), ratePct: '10', basis: 'actual', settlement: 'monthly', cycleDays: '', anchor: '', dueDays: '10', start: `${addMonths(M, -2)}-01`, expiry: '', note: '', categoryId: '' });
+  const v = (await facilityView(pool, f))!, due = v.nextDue!.date;
+  const ledger = async () => JSON.stringify([await count('transactions'), await count('ledger_entries'), [...(await balances(pool)).entries()]]);
+  const before = await ledger(), remCount = async () => Number((await one(`select count(*) n from reminders where name like 'Interest due: Reminder CC%'`)).n);
+  const page = (await go('owner', `/facilities/${f}`)).text;
+  assert.match(page, /Remind me before the due date/); assert.match(page, new RegExp(`action="/facilities/${f}/remind"`));
+  assert.equal((await go('asha', `/facilities/${f}`)).status, 403); assert.equal((await go('asha', `/facilities/${f}/remind`, {})).status, 403); assert.equal(await remCount(), 0); // a member cannot see or press it
+  const r = await go('owner', `/facilities/${f}/remind`, {});
+  assert.equal(r.status, 302); assert.match(r.flash, /Reminder set for/);
+  const row = await one(`select * from reminders where name like 'Interest due: Reminder CC%'`);
+  assert.deepEqual([row.frequency, row.share_scope, row.amount_paise, row.start_date.toISOString?.().slice(0, 10) ?? String(row.start_date).slice(0, 10), row.created_by], ['once', 'private', null, due, ids.owner]);
+  await go('owner', `/facilities/${f}/remind`, {}); await go('owner', `/facilities/${f}/remind`, {}); // second and third press, and a double tap
+  assert.equal(await remCount(), 1, 'no duplicate reminders');
+  const after = (await go('owner', `/facilities/${f}`)).text;
+  assert.match(after, new RegExp(`A private reminder is set for ${due.slice(8)}/${due.slice(5, 7)}/${due.slice(0, 4)}`)); assert.ok(!/Remind me before the due date/.test(after));
+  assert.equal(await ledger(), before, 'a reminder never posts money');
+  assert.ok(!(await go('asha', '/reminders')).text.includes('Reminder CC'), 'private to the owner');
 });

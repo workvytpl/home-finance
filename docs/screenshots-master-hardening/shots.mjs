@@ -55,25 +55,32 @@ const shots = [
   { name: 'p5-05-migration-import-wrong-passphrase', who: 'owner', path: '/migration', act: async (p) => { await noRequired(p); await p.setInputFiles('#package', { name: 'x.vpmig', mimeType: 'application/octet-stream', buffer: Buffer.from('not a package') }); await p.fill('#ipass', 'whatever passphrase'); await Promise.all([p.waitForLoadState(), p.click('text=Check the package')]); } },
   // wording change of the pass
   { name: 'h-01-budget-total-commitments', who: 'owner', path: '/budgets' },
+  // follow-ups: balance check in the import preview, facility reminder
+  { name: 'h-02-import-preview-balance-check', who: 'owner', path: `/accounts/${id.bank}/import`, act: upload('with-balance.csv', Buffer.from(['Date,Description,Debit,Credit,Reference,Balance', `${dmy(5)},Rent,1000.00,,B-1,9000.00`, `${dmy(6)},Pay,,2500.00,B-2,11500.00`, `${dmy(7)},Shop,300.00,,B-3,11250.00`].join('\r\n') + '\r\n')) },
+  { name: 'h-03-import-preview-balance-credit', who: 'owner', path: `/accounts/${id.axisAcc}/import`, act: upload('cc.csv', Buffer.from(['Date,Description,Debit,Credit,Reference,Balance', `${dmy(5)},Fuel,500.00,,C-1,500.00`].join('\r\n') + '\r\n')) },
+  { name: 'h-04-facility-reminder', who: 'owner', path: `/facilities/${id.fac_custom}`, act: async (p) => { const b = p.getByRole('button', { name: 'Remind me before the due date' }); if (await b.count()) await Promise.all([p.waitForLoadState(), b.click()]); } },
 ];
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
 const report = [];
 for (const w of sizes) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
+  let errs = []; // console errors and page errors: a blocked inline script or font shows up here as a Content Security Policy message
+  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); }); page.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
   for (const s of shots) {
     if (only && !only.test(s.name)) continue;
+    errs = [];
     await page.goto(`${B}/__login/${s.who}`);
     await page.goto(B + s.path);
     if (s.act) await s.act(page);
     await page.screenshot({ path: `${out}/${s.name}-${w}.jpg`, fullPage: true, type: 'jpeg', quality: 72 });
     const m = await page.evaluate(MEASURE);
-    report.push({ name: s.name, w, url: page.url().replace(B, ''), status: await page.evaluate(() => document.title), ...m });
+    report.push({ name: s.name, w, consoleErrors: errs.filter((e) => !/status of 40[34]|status of 500/.test(e)), url: page.url().replace(B, ''), status: await page.evaluate(() => document.title), ...m });
   }
   await ctx.close();
 }
 await browser.close();
 writeFileSync(`${out}/browser-checks.json`, JSON.stringify(report, null, 1));
 const f = (k) => report.filter(k), fin = (a) => a.filter((x) => Number.isFinite(x));
-console.log('screenshots', report.length, '| horizontal overflow', f((r) => r.overflowX).length, '| content under nav', f((r) => r.contentEndsAboveNav === false).length,
+console.log('screenshots', report.length, '| console or CSP errors', f((r) => r.consoleErrors.length).length, '| horizontal overflow', f((r) => r.overflowX).length, '| content under nav', f((r) => r.contentEndsAboveNav === false).length,
   '| screens with a target under 44px', f((r) => r.small.length).length, '| screens with text contrast fails', f((r) => r.textFailCount).length, '| min text ratio', Math.min(...fin(report.map((r) => r.minTextRatio ?? 99))), '| min gfx', Math.min(...fin(report.map((r) => r.minGfxRatio ?? 99))));
