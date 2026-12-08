@@ -370,3 +370,77 @@ test('P5-18 a version 1 reader refuses future versions and unknown sections, and
   for (const must of ['Package format version 1', 'section registry', 'unknown mandatory', 'Compatibility']) assert.ok(doc.includes(must), must);
   const h = createHash('sha256').update(await one('select 1 x').then(() => 'ok')).digest('hex'); assert.ok(h);
 });
+
+// ---------- final hardening (docs/MASTER_FINAL_HARDENING_PLAN.md): two different email logins in one installation ----------
+test('H-5 a different login (second email) imports the package through the screens: it becomes the owner, the source and its members stay untouched, nothing is emailed, a wrong passphrase and a replay write nothing', async () => {
+  resetThrottle();
+  const PWB = 'bob has his own password';
+  const FB = (await one(`insert into families (name) values ('Bob home') returning id`)).id as string; await pool.owner.query('insert into categories (family_id, type, name, icon) select $1, type, name, icon from starter_categories', [FB]);
+  const bobMember = await createMember(pool.inFamily(FB), 'Bob', true);
+  ids.bobUser = await mkUser('bob@y.test', PWB, FB); await pool.owner.query('update members set user_id = $1 where id = $2', [ids.bobUser, bobMember]); await pool.owner.query('update families set created_by = $1 where id = $2', [ids.bobUser, FB]);
+  await session('bob', ids.bobUser, FB);
+  const src = await snapshot(pool.familyId), mails = Number((await one('select count(*) n from email_log')).n), fams = await famCount();
+  // the exporter (owner@x.test) downloads the package from the screen, with the second passphrase and their own password
+  const dl = await go('owner', '/migration/export', { family: pool.familyId, passphrase: PASS, passphrase2: PASS, password: PW });
+  assert.equal(dl.status, 200); assert.match(dl.headers.get('content-disposition') ?? '', /\.vpmig"$/); assert.match(dl.headers.get('cache-control') ?? '', /no-store/);
+  const pkg = dl.buf, up = (pass: string, bytes = pkg, who = 'bob') => { const fd = new FormData(); fd.set('package', new Blob([new Uint8Array(bytes)]), 'p.vpmig'); fd.set('passphrase', pass); return go(who, '/migration/import', fd); };
+  // a wrong passphrase: refused at the check step, nothing created
+  const wrong = await up('not the passphrase at all'); assert.equal(wrong.status, 302); assert.equal(wrong.loc, '/migration'); assert.match(wrong.flash, /Could not open/); assert.equal(await famCount(), fams);
+  // the right one: preview, then confirm with passphrase and the importer's OWN password (the exporter's password does not work for the second login)
+  const ok = await up(PASS); assert.match(ok.loc, /^\/migration\/import\/[0-9a-f-]{36}$/);
+  const preview = await go('bob', ok.loc); assert.equal(preview.status, 200); assert.match(preview.text, /My Family/); assert.match(preview.text, /Nothing has been created yet/);
+  assert.equal((await go('owner', ok.loc)).status, 302); // the exporter cannot open Bob's waiting upload
+  const bad = await go('bob', ok.loc, { family: '0', passphrase: PASS, password: PW }); assert.match(bad.flash, /password is not right/); assert.equal(await famCount(), fams);
+  const done = await go('bob', ok.loc, { family: '0', passphrase: PASS, password: PWB }); assert.equal(done.status, 302); assert.equal(done.loc, '/families'); assert.equal(await famCount(), fams + 1);
+  const nf = (await one(`select id, created_by, source_family_id from families where source_family_id = $1 and created_by = $2 order by created_at desc limit 1`, [pool.familyId, ids.bobUser])).id as string;
+  const mine = async (u: string) => (await pool.app.query('select family_id, is_admin from my_families($1)', [u])).rows.map((r) => [r.family_id, r.is_admin]);
+  assert.ok((await mine(ids.bobUser!)).some((r) => r[0] === nf && r[1] === true)); assert.ok(!(await mine(ids.u1!)).some((r) => r[0] === nf)); // Bob owns the copy; the exporter has no access to it
+  assert.ok(!(await mine(ids.bobUser!)).some((r) => r[0] === pool.familyId)); // and Bob still cannot reach the source family
+  assert.match((await go('bob', '/families/switch', { id: pool.familyId })).flash, /not a member/);
+  assert.equal(await snapshot(pool.familyId), src); // the source is byte for byte as before
+  assert.equal(Number((await one('select count(*) n from email_log')).n), mails); // no mail went out
+  assert.equal((await all(`select 1 from sessions where family_id = $1`, [nf])).length, 0);
+  const asha = await one(`select m.user_id, (select count(*)::int from invites i where i.member_id = m.id and i.email = 'asha@x.test' and i.accepted_at is null) pending from members m where m.family_id = $1 and m.name = 'Asha'`, [nf]);
+  assert.deepEqual([asha.user_id, asha.pending], [null, 1]); // Asha exists in the old family with her own login, but in the copy she is only invited
+  assert.equal((await pool.app.query('select family_id from my_families($1) where family_id = $2', [ids.u2, nf])).rowCount, 0);
+  // the same package again, by the same login: that family is shown as already imported and cannot be picked
+  const again = await up(PASS); const prev2 = await go('bob', again.loc); assert.match(prev2.text, /name="family" value="0" disabled/);
+  const r2 = await go('bob', again.loc, { family: '0', passphrase: PASS, password: PWB }); assert.match(r2.flash, /already|Choose at least one/); assert.equal(await famCount(), fams + 1);
+});
+
+test('H-6 the raw database pool of registerMigration: it is the app role, so family tables show nothing without a family; every statement it runs by itself names only installation-level tables', async () => {
+  for (const t of Object.keys(REGISTRY)) assert.equal(Number((await pool.app.query(`select count(*) n from ${t}`)).rows[0].n), 0, `${t} readable without a family`);
+  assert.equal((await pool.app.query(`select current_user u, (select rolsuper from pg_roles where rolname = current_user) su`)).rows[0].su, false);
+  const screens = readFileSync(new URL('../src/migration_screens.ts', import.meta.url), 'utf8'), engine = readFileSync(new URL('../src/migration.ts', import.meta.url), 'utf8');
+  const direct = [...screens.matchAll(/raw\.query\((['`])([\s\S]*?)\1/g), ...engine.matchAll(/\braw\.query\((['`])([\s\S]*?)\1/g)].map((m) => m[2]!);
+  assert.ok(direct.length >= 6, 'the scan found the statements');
+  const tables = new Set(direct.flatMap((s) => [...s.matchAll(/\b(?:from|join|into|update)\s+([a-z_]+)/gi)].map((m) => m[1]!.toLowerCase())).filter((t) => !['select', 'lateral'].includes(t)));
+  for (const t of tables) assert.ok(['users', 'migration_exports', 'migration_imports', 'families'].includes(t), `raw statement touches ${t}`);
+  // inside a transaction the engine reads a family only after set_config for an id taken from the caller's own admin list
+  assert.match(engine, /my_families\(\$1\) where is_admin/); assert.match(engine, /ids\.filter\(\(i\) => !owned\.has\(i\)\)/); assert.ok(engine.indexOf("set_config('app.family_id'") > engine.indexOf('my_families($1) where is_admin'));
+  // attack: the owner of one family asks for another family's id, and a family where they are only a member
+  await assert.rejects(exp([F3]), /only export families you own/); await assert.rejects(exp([randomUUID()]), /only export families you own/);
+});
+
+test('H-7 package tampering beyond a flipped byte: a dropped last chunk, swapped chunks, a duplicated chunk, header settings outside range, and the 200 MB limit', async () => {
+  const exCat = (await pool.query(`select id from categories where type = 'expense' limit 1`)).rows[0].id; // two 1.5 MB receipts make the package span several 1 MB chunks, whatever ran before
+  for (let i = 0; i < 2; i++) { const n = `${randomUUID()}.png`; writeFileSync(path.join(dir, n), Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.alloc(1_500_000, i + 7)])); await addEntry(pool, owner(), { type: 'expense', date: T, amountPaise: R(3 + i), accountId: bank, categoryId: exCat, clientId: randomUUID(), receiptPath: n }); }
+  const x = await exp([pool.familyId]), good = readFileSync(x.file), hl = good.readUInt32BE(8), start = 12 + hl;
+  const chunks: [number, number][] = []; for (let p = start; p < good.length;) { const n = good.readUInt32BE(p); chunks.push([p, p + 4 + n + 16]); p += 4 + n + 16; }
+  assert.ok(chunks.length >= 3, `package has ${chunks.length} chunks`);
+  const same = /Could not open this package/, tryFile = (b: Buffer) => { const f = out(); writeFileSync(f, b); return imp(f); }, cut = (i: number) => good.subarray(...chunks[i]!), head = good.subarray(0, start);
+  const before = [await famCount(), await importsCount()];
+  await assert.rejects(tryFile(Buffer.concat([head, ...chunks.slice(0, -1).map((_, i) => cut(i))])), same); // last chunk dropped: the new last chunk was not sealed as final
+  await assert.rejects(tryFile(Buffer.concat([head, cut(1), cut(0), ...chunks.slice(2).map((_, i) => cut(i + 2))])), same); // first two chunks swapped
+  await assert.rejects(tryFile(Buffer.concat([head, cut(0), cut(0), ...chunks.slice(1).map((_, i) => cut(i + 1))])), same); // one chunk repeated
+  await assert.rejects(tryFile(Buffer.concat([head, cut(0), ...chunks.slice(2).map((_, i) => cut(i + 2))])), same); // one chunk removed
+  const withHeader = (edit: (h: Record<string, unknown>) => void) => { const h = JSON.parse(good.subarray(12, start).toString()); edit(h); const hb = Buffer.from(JSON.stringify(h)); return Buffer.concat([good.subarray(0, 8), Buffer.from([0, 0, 0, hb.length]), hb, good.subarray(start)]); };
+  await assert.rejects(tryFile(withHeader((h) => { h.n = 2 ** 10; })), /settings this version does not accept/); // a weak key cost is refused outright
+  await assert.rejects(tryFile(withHeader((h) => { h.n = 2 ** 21; })), /settings this version does not accept/); // an enormous one too (memory)
+  await assert.rejects(tryFile(withHeader((h) => { h.n = 2 ** 15; })), same); // an allowed value that is not the one used: wrong key
+  await assert.rejects(tryFile(withHeader((h) => { h.packageId = randomUUID(); })), same); // the package id is part of what is authenticated
+  const big = out(); writeFileSync(big, good.subarray(0, 8)); const fs = await import('node:fs'); fs.truncateSync(big, LIMITS.file + 1); // a sparse file one byte over 200 MB, refused before anything is read
+  await assert.rejects(imp(big), /larger than the 200 MB limit/);
+  const exact = out(); fs.writeFileSync(exact, good.subarray(0, 8)); fs.truncateSync(exact, LIMITS.file); await assert.rejects(imp(exact), /not a VeeduPay migration package|Could not open/); // exactly 200 MB passes the size gate and then fails as a package
+  assert.deepEqual([await famCount(), await importsCount()], before); assert.equal((await dump(x.file)).manifest.families.length, 1);
+});

@@ -128,7 +128,8 @@ ${a.lines.length || a.unbudgeted.length ? group([...a.lines.map((l) => html`<div
     const area: Area = (AREAS as readonly string[]).includes(String(req.query.area)) ? String(req.query.area) as Area : 'expense';
     const an = await analysis(me, month);
     page(res, 'Budget', html`${picker}${an ? selector(an, month, area) : ''}${an?.sel.pruned ? banner('warn', 'Some accounts you had chosen are no longer available. The list was updated.') : ''}${hero}
-${group([kv('Monthly amounts', formatPaise(t.base)), kv('Carried in', formatPaise(t.carry)), kv('Available this month', formatPaise(t.effective)), kv('Spent or put in (all)', formatPaise(t.totalActual)), kv(t.remaining >= 0 ? 'Left' : 'Over by', formatPaise(Math.abs(t.remaining)), t.remaining < 0 ? 'neg' : '')])}
+${group([kv('Monthly amounts', formatPaise(t.base)), kv('Carried in', formatPaise(t.carry)), kv('Available this month', formatPaise(t.effective)), kv('Total commitments used', formatPaise(t.totalActual)), kv(t.remaining >= 0 ? 'Left' : 'Over by', formatPaise(Math.abs(t.remaining)), t.remaining < 0 ? 'neg' : '')])}
+<p class="hint2">Adds expenses, money put into investments and loan repayments. It is not household spending. A card purchase counts under Expenses and its later repayment under Loans, so both appear.</p>
 ${t.unbudgetedActual ? html`<p class="hint2">Includes ${formatPaise(t.unbudgetedActual)} in categories without a budget.</p>` : ''}
 ${an ? summaryBlock(an, month) : ''}
 ${an ? html`<nav class="seg" aria-label="Show account detail for">${AREAS.map((a) => html`<a href="/budgets?month=${month}&area=${a}#area-${a}" class="${a === area ? 'on' : ''}"${new Raw(a === area ? ' aria-current="true"' : '')}>${AREA_NAME[a]}</a>`)}</nav>` : ''}

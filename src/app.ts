@@ -328,10 +328,11 @@ ${actions('/accounts')}</form>`, { back: { href: '/accounts', label: 'Accounts' 
       `select m.id, m.name, ac.role from members m left join account_access ac on ac.member_id = m.id and ac.account_id = $1
         where not m.is_admin order by m.name`, [acc.id])).rows;
     page(res, acc.name, html`<div class="tags plain">${chip(acc.kind === 'wallet' ? 'Wallet' : acc.kind === 'cash' ? 'Cash' : 'Bank', 'navy')}${acc.status === 'closed' ? chip('Closed') : ''}</div>
-${acc.kind === 'wallet' ? html`<p class="hint2">This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>` : html`
+${acc.kind === 'wallet' ? html`<p class="hint2">This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>
+<div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a></div>` : html`
 <form method="post" action="/accounts/${acc.id}/edit"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="${acc.name}" maxlength="80" required>`)}
 ${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required autocomplete="off">`)}<button class="btn">Save</button></section></form>
-<div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a>${acc.kind === 'wallet' ? '' : html`<a class="btn sec" href="/accounts/${acc.id}/import">Import entries</a>`}</div>
+<div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a><a class="btn sec" href="/accounts/${acc.id}/import">Import entries</a></div>
 <h2>Who can use this account</h2><form method="post" action="/accounts/${acc.id}/access"><section class="sect">
 ${members.length ? members.map((m) => field({ id: `role_${m.id}`, label: m.name }, html`<select id="role_${m.id}" name="role_${m.id}"><option value="">No access</option>${
   Object.entries(ROLES).map(([k, v]) => html`<option value="${k}" ${m.role === k ? new Raw('selected') : ''}>${v}</option>`)}</select>`))

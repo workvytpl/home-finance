@@ -125,7 +125,8 @@ ${me.isAdmin ? html`<section class="wsec"><h3>Monthly allowance</h3>
 <p>${r ? `${formatPaise(r.amount)} on day ${r.day} from ${r.fromName}` : 'No monthly allowance'}${r && !r.active ? html` ${chip('Off', 'g')}` : ''}${r?.due ? html` ${chip('Due this month', 'warn')}` : ''}</p>
 <div class="acts2">${r?.due ? html`<form method="post" action="/wallets/${w.memberId}/confirm"><button class="btn">Pay ${formatPaise(r.amount)} allowance for this month</button></form>` : ''}
 <a class="btn sec" href="/add?type=transfer&to=${w.accountId}">${icon('transfer')}Give money</a>
-<a class="btn sec" href="/wallets/${w.memberId}/allowance">${icon('edit')}${r ? 'Edit allowance' : 'Set allowance'}</a></div></section>` : ''}</article>`;
+<a class="btn sec" href="/wallets/${w.memberId}/allowance">${icon('edit')}${r ? 'Edit allowance' : 'Set allowance'}</a>
+<a class="btn sec" href="/accounts/${w.accountId}/statement">Download statement</a></div></section>` : ''}</article>`;
     }) : empty('No wallets yet', 'Each member gets a wallet when they are added.')}`, { action: { href: '/add', label: 'Add entry' } });
   });
 

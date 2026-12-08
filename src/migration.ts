@@ -21,7 +21,13 @@ export const FORMAT = 1;
 export const MIN_PASSPHRASE = 12;
 const MAGIC = Buffer.from('VPMIG\x01\x00\x00', 'latin1');
 const scryptAsync = promisify(scrypt) as (pw: string, salt: Buffer, len: number, o: { N: number; r: number; p: number; maxmem: number }) => Promise<Buffer>;
-const kdf = (pass: string, salt: Buffer, n: number) => scryptAsync(pass.normalize('NFKC'), salt, 32, { N: n, r: 8, p: 1, maxmem: 512 * MB });
+// One key derivation at a time: each needs about 128 MB of native memory at N = 2^17 (measured), so two at once could push a 512 MB container over its limit.
+let kdfQueue: Promise<unknown> = Promise.resolve();
+const kdf = (pass: string, salt: Buffer, n: number): Promise<Buffer> => {
+  const run = kdfQueue.then(() => scryptAsync(pass.normalize('NFKC'), salt, 32, { N: n, r: 8, p: 1, maxmem: 512 * MB }));
+  kdfQueue = run.catch(() => {});
+  return run;
+};
 export const SCRYPT_N = () => { const n = Number(process.env.HMS_SCRYPT_N); return Number.isInteger(n) && n >= 2 ** 14 && n <= 2 ** 20 && (n & (n - 1)) === 0 ? n : 2 ** 17; };
 
 // ---------- the section registry: every table that belongs to a family is named here, or in EXCLUDED with the reason ----------

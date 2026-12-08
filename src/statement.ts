@@ -91,7 +91,7 @@ export function render(s: Statement, format: Format, opt: { running: boolean; no
   if (format === 'csv') return { body: csvWrite([...lines.map((l) => [l]), [], head, ...body]), type: 'text/csv; charset=utf-8', ext: 'csv' };
   if (format === 'xlsx') return { body: xlsxWrite([...lines.map((l) => [l]), [], head, ...body]), type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ext: 'xlsx' };
   const txt = (c: Cell) => (typeof c === 'number' ? inr(c) : c);
-  const n = head.length, wide = Math.round((842 - 60) / 1), base: Record<string, number> = { Date: 52, 'Transaction ID': 90, Type: 48, Category: 90, Description: 150, Debit: 66, Credit: 66, Balance: 72, 'Balance used (Dr)': 80, 'Recorded by': 70, Notes: 0 };
+  const n = head.length, wide = Math.round((842 - 60) / 1), base: Record<string, number> = { Date: 52, 'Transaction ID': 60, Type: 48, Category: 80, Description: 120, Debit: 92, Credit: 92, Balance: 92, 'Balance used (Dr)': 92, 'Recorded by': 70, Notes: 0 };
   const widths = head.map((h) => base[h] ?? 70), used = widths.reduce((a, b) => a + b, 0);
   if (opt.notes) widths[n - 1] = Math.max(60, wide - (used - 0));
   const right = head.map((h) => ['Debit', 'Credit', 'Balance', 'Balance used (Dr)'].includes(h));

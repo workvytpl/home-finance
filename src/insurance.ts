@@ -503,7 +503,7 @@ ${historyBlock(hist, { name: 'name', provider: 'insurer', kind_label: 'type name
     const d = UUID_RE.test(String(req.params.doc)) && UUID_RE.test(String(req.params.id))
       ? (await pool.query('select stored_name, original_name, content_type from insurance_documents where id = $1 and policy_id = $2', [String(req.params.doc), String(req.params.id)])).rows[0] : null;
     if (!d) return void res.status(404).send('Not found');
-    res.set({ 'Content-Type': d.content_type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store', 'Content-Disposition': `attachment; filename="${d.original_name.replace(/[^\w. -]/g, '_')}"` });
+    res.set({ 'Content-Type': d.content_type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store', 'Content-Security-Policy': "sandbox; default-src 'none'", 'Content-Disposition': `attachment; filename="${d.original_name.replace(/[^\w. -]/g, '_')}"` });
     res.sendFile(path.resolve(receiptsDir, 'policy', path.basename(d.stored_name)));
   });
 }

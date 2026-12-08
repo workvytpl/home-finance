@@ -182,7 +182,7 @@ test('AC19: opening balances, valuations, transfers, income, loan money in, loan
   await topUp(w.db, '2090-10-01');
   assert.equal(await snap(), base, 'reminders'); assert.equal((await w.db.query('select count(*)::int n from transactions')).rows[0].n, tx); // a reminder never writes a transaction
   await reconciles(w, M);
-  assert.match((await w.go('owner', `/budgets?month=${M}`)).text, /Spent or put in \(all\) ₹1,000\.00/);
+  assert.match((await w.go('owner', `/budgets?month=${M}`)).text, /Total commitments used ₹1,000\.00/);
 });
 
 /** What a preference save must never change: money, budgets, accounts, access, loans, investments, and every member field except budget_view. */
@@ -311,11 +311,11 @@ test('AC01/AC21: for every month, category and area, the family figure equals th
   assert.equal((await part('2090-11', ids.slice(0, 3))) + (await part('2090-11', ids.slice(3))), await part('2090-11', ids)); // any split of the accounts adds up
   const fam = JSON.stringify(await budgetMonth(w.db, '2090-11'));
   for (const subset of [[w.acc.HDFC!], [w.acc.CASH!, w.acc.WALLET!], ids]) { await w.go('owner', '/budgets/accounts', { mode: 'custom', acc: subset, month: '2090-11', area: 'loan' }); assert.equal(JSON.stringify(await budgetMonth(w.db, '2090-11')), fam); }
-  const t = (await w.go('owner', '/budgets?month=2090-11&area=expense')).text; // and on the page: "Spent or put in (all)" equals the account-wise total for All accounts
+  const t = (await w.go('owner', '/budgets?month=2090-11&area=expense')).text; // and on the page: "Total commitments used" equals the account-wise total for All accounts
   await w.go('owner', '/budgets/accounts', { op: 'clear', month: '2090-11', area: 'expense' });
   const total = (await budgetMonth(w.db, '2090-11')) as { totals: { totalActual: number } };
   assert.equal((await part('2090-11', ids)), total.totals.totalActual);
-  assert.match(t, /Spent or put in \(all\) ₹[\d,]+\.\d\d/);
+  assert.match(t, /Total commitments used ₹[\d,]+\.\d\d/);
 });
 
 test('H2: the shared stylesheet keeps keyboard focus clear of the sticky bottom navigation (scroll padding at least the bar height)', async () => {

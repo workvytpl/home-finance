@@ -185,7 +185,7 @@ test('P4-08 a retry or double confirm imports once, duplicates are flagged, repe
   const buf = csvOf([['Date', 'Description', 'Debit', 'Credit', 'Reference'], [dmy, 'Tea', '20.00', '', 'r1'], [dmy, 'Tea', '20.00', '', 'r2'], [dmy, 'Bonus', '', '300.00', 'r3']]);
   const cats = await loadCats(pool), acc = { id: bank, name: 'HDFC', kind: 'bank', status: 'active' };
   const plan = await buildPlan(pool, acc, parseRows(readTable(buf), MAP), cats);
-  assert.deepEqual(plan.map((p) => [p.dup, p.repeated]), [[false, true], [false, true], [false, false]]); // two identical lines are not duplicates of each other
+  assert.deepEqual(plan.map((p) => [p.dup, p.repeated]), [[null, true], [null, true], [null, false]]); // two identical lines are not duplicates of each other
   const c = conf(buf), b0 = await bal();
   const res = await Promise.allSettled([confirmImport(pool, owner(), c), confirmImport(pool, owner(), c), confirmImport(pool, owner(), c)]);
   assert.equal(res.filter((r) => r.status === 'fulfilled').length, 1);
@@ -193,7 +193,7 @@ test('P4-08 a retry or double confirm imports once, duplicates are flagged, repe
   assert.equal(await bal(), b0 - R(40) + R(300)); assert.equal((await one('select count(*)::int n from transactions where import_batch_id = $1', [c.batchId])).n, 3);
   assert.deepEqual((await pool.query('select row_no, status from import_rows where batch_id = $1 order by row_no', [c.batchId])).rows.map((r) => r.status), ['imported', 'imported', 'imported']);
   const again = await buildPlan(pool, acc, parseRows(readTable(buf), MAP), cats); // the same file again: everything is already in the books
-  assert.deepEqual(again.map((p) => p.dup), [true, true, true]);
+  assert.deepEqual(again.map((p) => p.dup), ['ref', 'ref', 'ref']);
   const c2 = conf(buf, { chosen: new Set([2]) }); // the owner can still tick a duplicate on purpose
   await confirmImport(pool, owner(), c2); assert.equal(await bal(), b0 - R(40) + R(300) - R(20));
   assert.equal((await one(`select count(*)::int n from transactions where txn_date = $1 and note = 'Tea' and voided_at is null`, [d])).n, 3);

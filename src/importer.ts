@@ -96,7 +96,21 @@ export function parseRows(table: string[][], m: Mapping): Row[] {
 
 // ---------- the plan: what each row would become ----------
 export type Cand = { txnId: string; accountName: string; date: string; note: string };
-export type Planned = Row & { dup: boolean; repeated: boolean; cand: Cand | null; catId: string | null };
+/** How a row matches an entry already in the account. ref: same reference (already imported). likely: same date, amount and a similar description. amount: only date and amount match, which can be a genuine second purchase. */
+export type Dup = 'ref' | 'likely' | 'amount';
+export type Existing = { id: string; date: string; paise: number; note: string; ref: string; cat: string };
+export type Planned = Row & { dup: Dup | null; existing: Existing | null; repeated: boolean; cand: Cand | null; catId: string | null };
+/** Rows that start unticked: the ones that are almost certainly already in the books. The owner can still tick them ("Import anyway"). */
+export const flagged = (p: { dup: Dup | null }) => p.dup === 'ref' || p.dup === 'likely';
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export function similar(a: string, b: string): boolean {
+  const x = norm(a), y = norm(b);
+  if (!x || !y) return false;
+  if (x === y || x.includes(y) || y.includes(x)) return true;
+  const A = new Set(x.split(' ')), B = new Set(y.split(' '));
+  let n = 0; for (const w of A) if (B.has(w)) n++;
+  return n / (A.size + B.size - n) >= 0.5;
+}
 type Account = { id: string; name: string; kind: string; status: string };
 
 async function account(pool: Db, id: string): Promise<Account> {
@@ -112,10 +126,12 @@ export const key = (date: string, paise: number) => `${date}|${paise}`;
 export async function buildPlan(pool: Db, acc: Account, rows: Row[], cats: { expense: Map<string, string>; income: Map<string, string> }): Promise<Planned[]> {
   const ok = rows.filter((r) => !r.error);
   const lo = ok.reduce((m, r) => (r.date! < m ? r.date! : m), '9999-12-31'), hi = ok.reduce((m, r) => (r.date! > m ? r.date! : m), '0000-01-01');
-  const have = new Map<string, number>(); // what the account already holds, so a re-uploaded file is recognised
+  const have = new Map<string, Existing[]>(); // what the account already holds, so a re-uploaded file is recognised
   if (ok.length) for (const r of (await pool.query(
-    `select t.txn_date::text d, e.amount_paise::text a, count(*)::int n from ledger_entries e join transactions t on t.id = e.transaction_id
-      where e.account_id = $1 and t.voided_at is null and t.txn_date between $2 and $3 group by 1, 2`, [acc.id, lo, hi])).rows) have.set(key(r.d, Number(r.a)), r.n);
+    `select t.id, t.txn_date::text d, e.amount_paise::text a, coalesce(t.note, '') note, coalesce(t.source_ref, '') ref, coalesce(c.name, '') cat
+       from ledger_entries e join transactions t on t.id = e.transaction_id left join categories c on c.id = t.category_id
+      where e.account_id = $1 and t.voided_at is null and t.txn_date between $2 and $3 order by t.txn_date, t.created_at, t.id`, [acc.id, lo, hi])).rows)
+    (have.get(key(r.d, Number(r.a))) ?? have.set(key(r.d, Number(r.a)), []).get(key(r.d, Number(r.a)))!).push({ id: r.id, date: r.d, paise: Number(r.a), note: r.note, ref: r.ref, cat: r.cat });
   const seen = new Map<string, number>();
   for (const r of ok) seen.set(key(r.date!, r.paise!), (seen.get(key(r.date!, r.paise!)) ?? 0) + 1);
   // single-entry income/expense on OTHER accounts, within 3 days: a possible other half of a transfer
@@ -124,12 +140,19 @@ export async function buildPlan(pool: Db, acc: Account, rows: Row[], cats: { exp
       where e.account_id <> $1 and a.kind <> 'wallet' and t.voided_at is null and t.type in ('income', 'expense') and t.import_batch_id is null
         and t.txn_date between ($2::date - 3) and ($3::date + 3) order by t.txn_date, t.created_at, t.id`, [acc.id, lo, hi])).rows : [];
   const used = new Set<string>();
-  return rows.map((r) => {
-    const p: Planned = { ...r, dup: false, repeated: false, cand: null, catId: null };
+  const out: Planned[] = rows.map((r) => ({ ...r, dup: null, existing: null, repeated: false, cand: null, catId: null }));
+  // Three passes, strongest first, each existing entry is matched to at most one row: same reference, then similar description, then date and amount only.
+  const tiers: [Dup, (p: Planned, x: Existing) => boolean][] = [['ref', (p, x) => !!p.ref && x.ref === p.ref], ['likely', (p, x) => similar(x.note, p.desc)], ['amount', () => true]];
+  for (const [tier, fits] of tiers) for (const p of out) {
+    if (p.error || p.dup || (acc.kind === 'credit' && p.paise! > 0)) continue;
+    const list = have.get(key(p.date!, p.paise!)), i = list ? list.findIndex((x) => fits(p, x)) : -1;
+    if (list && i >= 0) { p.dup = tier; p.existing = list.splice(i, 1)[0]!; }
+  }
+  return out.map((p) => {
+    const r = p;
     if (r.error) return p;
     if (acc.kind === 'credit' && r.paise! > 0) { p.error = 'Money into a credit facility is a repayment. Import it on the bank account that paid it.'; return p; }
-    const k = key(r.date!, r.paise!), n = have.get(k) ?? 0;
-    if (n > 0) { p.dup = true; have.set(k, n - 1); } else if ((seen.get(k) ?? 0) > 1) p.repeated = true;
+    if (!p.dup && (seen.get(key(r.date!, r.paise!)) ?? 0) > 1) p.repeated = true;
     if (!p.dup) {
       const want = -r.paise!, day = Date.parse(`${r.date}T00:00:00Z`);
       const best = near.filter((x) => !used.has(x.id) && Number(x.a) === want && Math.abs(Date.parse(`${x.d}T00:00:00Z`) - day) <= 3 * 86400000)
@@ -149,7 +172,7 @@ export async function loadCats(pool: Db): Promise<Cats> {
 }
 
 // ---------- confirm ----------
-export type Confirm = { batchId: string; accountId: string; fileName: string; fileHash: string; table: string[][]; mapping: Mapping; chosen: Set<number>; transfers: Set<number>; defaultExpense: string; defaultIncome: string; saveAs?: string };
+export type Confirm = { batchId: string; accountId: string; fileName: string; fileHash: string; table: string[][]; mapping: Mapping; chosen: Set<number>; transfers: Set<number>; defaultExpense: string; defaultIncome: string; rowCats?: Map<number, string>; saveAs?: string };
 export type Hooks = { afterRow?: (index: number) => void | Promise<void> };
 
 export async function confirmImport(pool: Db, actor: Actor, c: Confirm, hooks: Hooks = {}): Promise<{ imported: number; transfers: number; skipped: number }> {
@@ -162,7 +185,9 @@ export async function confirmImport(pool: Db, actor: Actor, c: Confirm, hooks: H
   const pickCat = (id: string, type: string) => (id && cats.list.some((x) => x.id === id && x.type === type) ? id : null);
   const dExp = pickCat(c.defaultExpense, 'expense'), dInc = pickCat(c.defaultIncome, 'income');
   const take = plan.filter((p) => c.chosen.has(p.no) && !p.error);
-  const missing = take.filter((p) => !p.catId && !(c.transfers.has(p.no) && p.cand) && !(p.paise! < 0 ? dExp : dInc));
+  // The category of a row: the one picked for that row, else the one named in the file, else the default for money out or in.
+  const catFor = (p: Planned) => pickCat(c.rowCats?.get(p.no) ?? '', p.paise! < 0 ? 'expense' : 'income') ?? p.catId ?? (p.paise! < 0 ? dExp : dInc);
+  const missing = take.filter((p) => !catFor(p) && !(c.transfers.has(p.no) && p.cand));
   if (missing.length) throw new UserError(`Choose a category for the ${missing.some((p) => p.paise! < 0) ? 'expense' : 'income'} rows that do not name one (${missing.length} row${missing.length === 1 ? '' : 's'}).`);
   if (!take.length) throw new UserError('Choose at least one row to import.');
 
@@ -195,7 +220,7 @@ export async function confirmImport(pool: Db, actor: Actor, c: Confirm, hooks: H
           status = 'transfer'; replaces = cand.txnId; transfers++;
         } else {
           await con.query(`insert into transactions (id, type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, import_batch_id, source_ref) values ($1, $2, $3, $4, $5, $6, $7, $8, $6, $9, $10)`,
-            [txn, out ? 'expense' : 'income', p.date, amt, p.catId ?? (out ? dExp : dInc), actor.memberId, p.desc || null, randomUUID(), c.batchId, ref]);
+            [txn, out ? 'expense' : 'income', p.date, amt, catFor(p), actor.memberId, p.desc || null, randomUUID(), c.batchId, ref]);
           await con.query('insert into ledger_entries (transaction_id, account_id, amount_paise) values ($1, $2, $3)', [txn, acc.id, p.paise]);
           status = 'imported';
         }
@@ -315,28 +340,31 @@ ${sel('date', 'Date')}${sel('description', 'Description')}${sel('debit', 'Debit 
     const back = { back: { href: `/accounts/${accId}/import`, label: 'Upload another file' } };
     if (bad) return void page(res, 'Match your columns', html`${banner('warn', bad)}${mapForm}`, back);
     const plan = await buildPlan(pool, acc, parseRows(table, m), cats);
-    const ok = plan.filter((p) => !p.error), pre = ok.filter((p) => !p.dup);
+    const ok = plan.filter((p) => !p.error), pre = ok.filter((p) => !flagged(p)), nDup = (d: Dup) => plan.filter((p) => p.dup === d).length;
     const inn = pre.filter((p) => p.paise! > 0).reduce((s, p) => s + p.paise!, 0), out = pre.filter((p) => p.paise! < 0).reduce((s, p) => s - p.paise!, 0);
     const catSel = (id: string, type: string, label: string) => field({ id, label, help: 'Used for rows whose own Category column does not match one of your categories.' },
       html`<select id="${id}" name="${id}"><option value="">Choose a category</option>${cats.list.filter((c) => c.type === type).map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`);
     const hidden = FIELDS.map((k) => html`<input type="hidden" name="m_${k}" value="${m[k] >= 0 ? m[k] : ''}">`);
     const reuse = (await pool.query('select 1 from import_batches where file_hash = $1 and status = \'done\' limit 1', [f.hash])).rowCount;
-    page(res, 'Check before importing', html`${reuse ? banner('warn', 'A file with exactly this content was imported before. Rows already in your books are shown as possible duplicates and are not ticked.') : ''}
-${banner('good', `${f.fileName}: ${plan.length} rows. ${pre.length} ready to import (${formatPaise(inn)} in, ${formatPaise(out)} out), ${plan.filter((p) => p.dup).length} possible duplicates, ${plan.filter((p) => p.error).length} with problems.`)}
+    page(res, 'Check before importing', html`${reuse ? banner('warn', 'A file with exactly this content was imported before. Rows that match entries already in your books are flagged below; the likely repeats are not ticked.') : ''}
+${banner('good', `${f.fileName}: ${plan.length} rows. ${pre.length} ready to import (${formatPaise(inn)} in, ${formatPaise(out)} out), ${nDup('ref')} already imported, ${nDup('likely')} likely duplicates, ${nDup('amount')} with the same date and amount as an entry you already have, ${plan.filter((p) => p.error).length} with problems.`)}
 ${mapForm}
 <form method="post" action="/accounts/${accId}/import/${token}"><input type="hidden" name="batch" value="${token}">${hidden}<section class="sect">
 ${catSel('cat_expense', 'expense', 'Category for money out')}${catSel('cat_income', 'income', 'Category for money in')}
 ${field({ id: 'save_as', label: 'Remember this column layout as', optional: true, help: 'For example "HDFC statement". Next time the same columns are matched for you.' }, html`<input id="save_as" name="save_as" maxlength="40" autocomplete="off">`)}</section>
-<h2>Rows</h2><p class="hint2">Untick a row to leave it out. Rows already in your books are unticked. Nothing is saved until you press Import.</p>
-${group(plan.map((p) => html`<div class="lrow"><label class="opt"><input type="checkbox" name="row" value="${p.no}" ${p.error ? new Raw('disabled') : p.dup ? '' : new Raw('checked')}>
-<span class="nm">Row ${p.no}${p.error ? '' : html`: ${formatDate(p.date!)} · ${p.desc || '(no description)'} · ${formatPaise(Math.abs(p.paise!))} ${p.paise! < 0 ? 'out' : 'in'}`}</span></label>
-<div class="t2">${p.error ? html`${chip('Problem', 'red')} ${p.error}` : html`${p.dup ? chip('Possible duplicate', 'warn') : ''}${p.repeated ? chip('Repeated in this file', 'navy') : ''}${p.cat ? html` Category: ${p.cat}${p.catId ? '' : ' (not found, the choice above is used)'}` : ''}`}</div>
+<h2>Rows</h2><p class="hint2">Untick a row to leave it out. Rows that are already imported or very likely repeats start unticked: tick one to import it anyway. Rows that only share a date and amount with an existing entry start ticked, because two real purchases can look alike: check them. Nothing is saved until you press Import.</p>
+${group(plan.map((p) => html`<div class="lrow"><label class="opt"><input type="checkbox" name="row" value="${p.no}" ${p.error ? new Raw('disabled') : flagged(p) ? '' : new Raw('checked')}>
+<span class="nm">Row ${p.no}${p.error ? '' : html`: ${formatDate(p.date!)} · ${p.desc || '(no description)'} · ${formatPaise(Math.abs(p.paise!))} ${p.paise! < 0 ? 'out' : 'in'}`}${p.dup && flagged(p) ? ' · tick to import anyway' : ''}</span></label>
+<div class="t2">${p.error ? html`${chip('Problem', 'red')} ${p.error}` : html`${p.dup === 'ref' ? chip('Already imported', 'warn') : p.dup === 'likely' ? chip('Likely duplicate', 'warn') : p.dup === 'amount' ? chip('Check: same date and amount', 'warn') : ''}${p.repeated ? chip('Repeated in this file', 'navy') : ''}${p.cat ? html` Category: ${p.cat}${p.catId ? '' : ' (not found: pick one below, or the choice above is used)'}` : ''}`}</div>
+${p.existing ? html`<div class="t2">Entry already in your books: ${formatDate(p.existing.date)} · ${p.existing.note || '(no note)'}${p.existing.cat ? ` · ${p.existing.cat}` : ''}${p.existing.ref ? ` · ref ${p.existing.ref}` : ''} · ${formatPaise(Math.abs(p.existing.paise))} ${p.existing.paise < 0 ? 'out' : 'in'}</div>` : ''}
+${!p.error && !p.catId && !p.cand ? field({ id: `cat_row_${p.no}`, label: `Category for row ${p.no}`, optional: true }, html`<select id="cat_row_${p.no}" name="cat_row_${p.no}"><option value="">Use the choice above</option>${cats.list.filter((c) => c.type === (p.paise! < 0 ? 'expense' : 'income')).map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select>`) : ''}
 ${p.cand ? html`<label class="opt"><input type="checkbox" name="xfer" value="${p.no}"> Record as one transfer with the ${p.paise! < 0 ? 'income' : 'expense'} on ${p.cand.accountName} dated ${formatDate(p.cand.date)}${p.cand.note ? ` (${p.cand.note})` : ''}. That entry is replaced by the transfer.</label>` : ''}</div>`))}
 <div class="actions"><a class="btn sec" href="/accounts/${accId}">Cancel</a><button class="btn">Import ticked rows</button></div></form>`, { ...back, form: true });
   });
 
   app.post('/accounts/:id/import/:token', needAdmin, async (req, res) => {
     const accId = String(req.params.id), token = String(req.params.token), b = req.body as Record<string, unknown>;
+    const rowCats = new Map<number, string>(Object.entries(b).flatMap(([k, v]) => { const m = /^cat_row_(\d{1,6})$/.exec(k); return m && typeof v === 'string' && v ? [[Number(m[1]), v] as [number, string]] : []; }));
     const list = (v: unknown) => new Set((Array.isArray(v) ? v : v === undefined ? [] : [v]).map(Number).filter((n) => Number.isInteger(n) && n > 1));
     try {
       const f = await load(res.locals.me.familyId, accId, token);
@@ -344,7 +372,7 @@ ${p.cand ? html`<label class="opt"><input type="checkbox" name="xfer" value="${p
       const table = readTable(f.buf);
       const mapping = Object.fromEntries(FIELDS.map((k) => { const n = Number(b[`m_${k}`]); return [k, b[`m_${k}`] !== '' && Number.isInteger(n) && n >= 0 && n < table[0]!.length ? n : -1]; })) as Mapping;
       const r = await confirmImport(pool, res.locals.me, { batchId: token, accountId: accId, fileName: f.fileName, fileHash: f.hash, table, mapping, chosen: list(b.row), transfers: list(b.xfer),
-        defaultExpense: String(b.cat_expense ?? ''), defaultIncome: String(b.cat_income ?? ''), saveAs: String(b.save_as ?? '') });
+        defaultExpense: String(b.cat_expense ?? ''), defaultIncome: String(b.cat_income ?? ''), rowCats, saveAs: String(b.save_as ?? '') });
       await rm(path.join(tmp, `${token}.json`), { force: true });
       flash(res, 'ok', `Imported ${r.imported + r.transfers} rows${r.transfers ? ` (${r.transfers} as transfers)` : ''}. ${r.skipped} left out.`);
       res.redirect(`/imports/${token}`);
