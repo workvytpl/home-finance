@@ -22,7 +22,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY src ./src
 COPY migrations ./migrations
 # The budget reconciliation SQL is read at run time by the family migration check (Phase 5).
-COPY scripts ./scripts
+COPY scripts/budget_reconcile.sql ./scripts/budget_reconcile.sql
 # Makes the build fail if the typecheck failed (the copied file is just a marker).
 COPY --from=check /app/package.json /tmp/.checked
 RUN mkdir -p /data/receipts && chown -R node:node /data /app

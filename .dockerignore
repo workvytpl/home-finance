@@ -4,7 +4,8 @@ node_modules
 .DS_Store
 receipts
 docs
-scripts
+scripts/*
+!scripts/budget_reconcile.sql
 Dockerfile
 docker-compose.yml
 *.md
