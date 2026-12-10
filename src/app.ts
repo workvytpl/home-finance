@@ -14,7 +14,7 @@ import { registerWallets } from './wallets.ts';
 import { registerProfile } from './profile.ts';
 import { registerSignup } from './signup.ts';
 import { myFamilies, registerFamilies } from './families.ts';
-import { LimitError } from './limits.ts';
+import { failed, LimitError, settings, succeeded, tooManyFails } from './limits.ts';
 import { registerReminders } from './reminder_screens.ts';
 import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
@@ -49,6 +49,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   const secure = appUrl.startsWith('https');
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1); // behind Coolify's proxy: req.ip is the visitor's address (the app port itself is never published)
   app.locals.secure = secure;
   // Browser protections on every response. Pages use inline styles and a few inline scripts, so those two are allowed; nothing is loaded from another site.
   app.use((_req, res, next) => {
@@ -61,6 +62,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   });
   // Inter font files come from the @fontsource/inter package, served by the app itself (no outside requests). File names never change, so cache for a year.
   app.use('/fonts', express.static(fileURLToPath(new URL('../node_modules/@fontsource/inter/files', import.meta.url)), { maxAge: '365d', immutable: true, index: false }));
+  app.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }); // money pages stay out of browser caches; a route may set its own
   app.use(express.urlencoded({ extended: false, limit: '512kb', parameterLimit: 12000 })); // the import preview posts one field per ticked row (5,000 rows at most)
   app.use(csrfGuard(appUrl));
   app.get('/healthz', async (_req, res) => { // for the Docker/Coolify health check: app up and database reachable
@@ -127,12 +129,15 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
 ${field({ id: 'password', label: 'Password' }, html`<input id="password" name="password" type="password" required autocomplete="current-password">`)}<button class="btn">Log in</button></section></form>
 <div class="lnks"><a href="/forgot">Forgot password?</a><a href="/signup">New here? Sign up</a></div>`, { form: true }));
 
+  const unknownHash = hashPassword(newToken()); // checked for unknown emails too, so the answer takes the same time either way
   app.post('/login', async (req, res) => {
+    const email = String(req.body.email ?? '').trim().toLowerCase(), keys = [`email:${email}`, `ip:${req.ip}`];
+    if (tooManyFails(keys)) return bad(res, '/login', `Too many wrong tries. Wait ${settings().loginWaitMinutes} minutes, or use Forgot password.`);
     const row = (await raw.query(
-      `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`,
-      [String(req.body.email ?? '').trim().toLowerCase()],
-    )).rows[0];
-    if (!row || !(await verifyPassword(String(req.body.password ?? ''), row.password_hash))) return bad(res, '/login', 'Wrong email or password.');
+      `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`, [email])).rows[0];
+    const ok = await verifyPassword(String(req.body.password ?? ''), row?.password_hash ?? await unknownHash);
+    if (!row || !ok) { failed(keys); return bad(res, '/login', 'Wrong email or password.'); }
+    succeeded(keys[0]!);
     await startSession(res, row.id, row.family_id);
     res.redirect('/');
   });

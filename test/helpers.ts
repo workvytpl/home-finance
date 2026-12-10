@@ -1,6 +1,8 @@
 // Tests do not wait 60 seconds between links, and the sign-up address limit stays out of the way; tests of those limits set their own.
 process.env.RESEND_SECONDS ||= '0';
 process.env.MAX_SIGNUPS_PER_IP_HOUR ||= '1000';
+process.env.MAX_RESETS_PER_IP_HOUR ||= '1000';
+process.env.MAX_LOGIN_FAILS ||= '1000';
 import { csrfToken } from '../src/csrf.ts';
 /** The unmodified fetch, for the tests that send forged or token-less requests. */
 export const realFetch = globalThis.fetch;

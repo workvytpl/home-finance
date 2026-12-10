@@ -39,6 +39,8 @@ Set these as environment variables. The full list with comments is in `.env.exam
 | `MAX_EMAILS_PER_HOUR` / `MAX_EMAILS_PER_DAY` | 60 / 500 | Caps on all emails the app sends |
 | `MAX_FAMILIES_PER_USER` | 3 | Families one person can create |
 | `MAX_SIGNUPS_PER_IP_HOUR` | 10 | Sign-up attempts per network address per hour |
+| `MAX_RESETS_PER_IP_HOUR` | 10 | "Forgot password" requests per network address per hour |
+| `MAX_LOGIN_FAILS` / `LOGIN_WAIT_MINUTES` | 10 / 15 | Wrong passwords allowed per email and per network address before a wait |
 | `LINK_MINUTES` / `RESEND_SECONDS` | 10 / 60 | How long verification and reset links last; wait before another link |
 | `HMS_MIGRATE_CONFIRMED` | empty | `yes` only for the first start after a backup on a database that already has data |
 | `ZOHO_*` | empty | Real email, see `docs/ZOHO_SETUP.md` |

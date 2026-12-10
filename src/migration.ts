@@ -24,11 +24,13 @@ const scryptAsync = promisify(scrypt) as (pw: string, salt: Buffer, len: number,
 // One key derivation at a time: each needs about 128 MB of native memory at N = 2^17 (measured), so two at once could push a 512 MB container over its limit.
 let kdfQueue: Promise<unknown> = Promise.resolve();
 const kdf = (pass: string, salt: Buffer, n: number): Promise<Buffer> => {
-  const run = kdfQueue.then(() => scryptAsync(pass.normalize('NFKC'), salt, 32, { N: n, r: 8, p: 1, maxmem: 512 * MB }));
+  const run = kdfQueue.then(() => scryptAsync(pass.normalize('NFKC'), salt, 32, { N: n, r: 8, p: 1, maxmem: 160 * MB }));
   kdfQueue = run.catch(() => {});
   return run;
 };
-export const SCRYPT_N = () => { const n = Number(process.env.HMS_SCRYPT_N); return Number.isInteger(n) && n >= 2 ** 14 && n <= 2 ** 20 && (n & (n - 1)) === 0 ? n : 2 ** 17; };
+// The package says how hard its passphrase is to check. A crafted one must not make the server use more memory than it has (about 128 MB at 2^17).
+export const MAX_N = 2 ** 17;
+export const SCRYPT_N = () => { const n = Number(process.env.HMS_SCRYPT_N); return Number.isInteger(n) && n >= 2 ** 14 && n <= MAX_N && (n & (n - 1)) === 0 ? n : MAX_N; };
 
 // ---------- the section registry: every table that belongs to a family is named here, or in EXCLUDED with the reason ----------
 export const REGISTRY: Record<string, string> = {
@@ -151,7 +153,7 @@ async function* records(file: string, pass: string): AsyncGenerator<{ type: numb
     const hb = await read(12, hl);
     let h: Header; try { h = JSON.parse(hb.toString('utf8')); } catch { throw new PackageError(BAD); }
     if (typeof h.format !== 'number' || h.format > FORMAT) throw new PackageError('This package was made by a newer version of VeeduPay and cannot be read by this one.');
-    if (h.format !== FORMAT || h.kdf !== 'scrypt' || h.r !== 8 || h.p !== 1 || !Number.isInteger(h.n) || h.n < 2 ** 14 || h.n > 2 ** 20 || (h.n & (h.n - 1)) !== 0) throw new PackageError('This package uses settings this version does not accept.');
+    if (h.format !== FORMAT || h.kdf !== 'scrypt' || h.r !== 8 || h.p !== 1 || !Number.isInteger(h.n) || h.n < 2 ** 14 || h.n > MAX_N || (h.n & (h.n - 1)) !== 0) throw new PackageError('This package uses settings this version does not accept.');
     const salt = Buffer.from(String(h.salt), 'base64'), prefix = Buffer.from(String(h.prefix), 'base64');
     if (salt.length !== 16 || prefix.length !== 4 || !UUID_RE.test(String(h.packageId))) throw new PackageError(BAD);
     const key = await kdf(pass, salt, h.n), base = createHash('sha256').update(hb).digest();

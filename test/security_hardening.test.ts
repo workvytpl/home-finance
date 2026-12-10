@@ -1,0 +1,149 @@
+// Security audit fixes (docs/SECURITY_AUDIT_2026-12-10.md): login guessing limit, browser headers, real visitor addresses,
+// the email allowance split, the "forgot password" visitor limit, change password, and the migration memory cap.
+import test, { after, before, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import type { Server } from 'node:http';
+import { testPool } from './helpers.ts';
+import type { TestDb } from './helpers.ts';
+import { createApp } from '../src/app.ts';
+import { resetIpLimits } from '../src/limits.ts';
+import { hashPassword } from '../src/auth.ts';
+import { readPackage, sealRecords } from '../src/migration.ts';
+
+let pool: TestDb, server: Server, base: string;
+const mails: { to: string; subject: string }[] = [];
+const send = async (to: string, subject: string) => void mails.push({ to, subject });
+const form = (p: string, body: Record<string, string>, cookie = '', ip?: string) =>
+  fetch(base + p, { method: 'POST', redirect: 'manual', headers: { cookie, 'content-type': 'application/x-www-form-urlencoded', ...(ip ? { 'x-forwarded-for': ip } : {}) }, body: new URLSearchParams(body) });
+const get = (p: string, cookie = '') => fetch(base + p, { redirect: 'manual', headers: { cookie } });
+const sid = (r: Response) => r.headers.getSetCookie().map((c) => c.split(';')[0]!).find((c) => c.startsWith('sid=')) ?? '';
+const flashOf = (r: Response) => decodeURIComponent(r.headers.getSetCookie().find((c) => c.startsWith('flash='))?.split(';')[0] ?? '');
+const setEnv = (k: string, v?: string) => { if (v === undefined) delete process.env[k]; else process.env[k] = v; };
+
+/** A verified login that is a member of the test family. */
+async function user(email: string, pw = 'right-pass-1') {
+  const id = (await pool.owner.query(`insert into users (email, password_hash, email_verified_at) values ($1, $2, now()) returning id`, [email, await hashPassword(pw)])).rows[0].id;
+  await pool.owner.query(`insert into members (family_id, name, user_id, is_admin) values ($1, 'Asha', $2, not exists (select 1 from members where family_id = $1 and is_admin))`, [pool.familyId, id]);
+  return id as string;
+}
+const login = (email: string, password: string, ip?: string) => form('/login', { email, password }, '', ip);
+
+before(async () => {
+  pool = await testPool();
+  server = createApp({ pool: pool.app, send, appUrl: 'http://x.test', receiptsDir: '.' }).listen(0);
+  base = `http://localhost:${(server.address() as { port: number }).port}`;
+});
+after(async () => { server.close(); await pool.end(); });
+beforeEach(() => { mails.length = 0; resetIpLimits(); });
+
+test('login: after too many wrong passwords for one email, even the right one waits; other visitors and emails are not blocked by it', async () => {
+  setEnv('MAX_LOGIN_FAILS', '3');
+  try {
+    await user('lock@x.test');
+    for (let i = 0; i < 3; i++) assert.match(flashOf(await login('lock@x.test', 'wrong', `10.0.0.${i + 1}`)), /Wrong email or password/);
+    const blocked = await login('lock@x.test', 'right-pass-1', '10.0.0.9');
+    assert.equal(sid(blocked), '');
+    assert.match(flashOf(blocked), /Too many wrong tries/);
+    resetIpLimits(); // the wait is over
+    assert.notEqual(sid(await login('lock@x.test', 'right-pass-1', '10.0.0.9')), '');
+  } finally { setEnv('MAX_LOGIN_FAILS', '1000'); }
+});
+
+test('login: one visitor guessing across many emails is stopped too; unknown emails get the same answer', async () => {
+  setEnv('MAX_LOGIN_FAILS', '3');
+  try {
+    await user('ip@x.test');
+    for (const e of ['a@x.test', 'b@x.test', 'c@x.test']) assert.match(flashOf(await login(e, 'guess', '10.1.1.1')), /Wrong email or password/);
+    assert.match(flashOf(await login('ip@x.test', 'right-pass-1', '10.1.1.1')), /Too many wrong tries/);
+    assert.notEqual(sid(await login('ip@x.test', 'right-pass-1', '10.1.1.2')), ''); // another visitor
+  } finally { setEnv('MAX_LOGIN_FAILS', '1000'); }
+});
+
+test('headers: every reply protects against framing, sniffing and caching; fonts keep their long cache; HSTS only on https', async () => {
+  const r = await get('/login');
+  assert.equal(r.headers.get('x-frame-options'), 'DENY');
+  assert.match(r.headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/);
+  assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(r.headers.get('referrer-policy'), 'same-origin');
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.equal(r.headers.get('strict-transport-security'), null); // plain http here
+  assert.equal((await get('/nope')).headers.get('x-frame-options'), 'DENY');
+  const font = await get('/fonts/inter-latin-400-normal.woff2');
+  assert.equal(font.status, 200);
+  assert.match(font.headers.get('cache-control') ?? '', /max-age=31536000/);
+  const s = createApp({ pool: pool.app, send, appUrl: 'https://x.test', receiptsDir: '.' }).listen(0);
+  try {
+    const h = await fetch(`http://localhost:${(s.address() as { port: number }).port}/login`);
+    assert.match(h.headers.get('strict-transport-security') ?? '', /max-age=31536000/);
+  } finally { s.close(); }
+});
+
+test('visitor address: each visitor behind the proxy has their own sign-up allowance', async () => {
+  setEnv('MAX_SIGNUPS_PER_IP_HOUR', '1');
+  try {
+    await form('/signup', { email: 'p1@x.test' }, '', '1.1.1.1');
+    await form('/signup', { email: 'p2@x.test' }, '', '2.2.2.2');
+    await form('/signup', { email: 'p3@x.test' }, '', '1.1.1.1'); // over this visitor's allowance
+    assert.deepEqual(mails.map((m) => m.to), ['p1@x.test', 'p2@x.test']);
+  } finally { setEnv('MAX_SIGNUPS_PER_IP_HOUR', '1000'); }
+});
+
+test('email allowance: sign-up links use at most half of the cap, so a password reset still goes out', async () => {
+  await pool.owner.query('delete from email_log');
+  setEnv('MAX_EMAILS_PER_HOUR', '4');
+  try {
+    await user('reset@x.test');
+    for (const e of ['s1', 's2', 's3', 's4']) await form('/signup', { email: `${e}@x.test` }, '', `3.3.3.${e.slice(1)}`);
+    assert.equal(mails.length, 2);
+    await form('/forgot', { email: 'reset@x.test' });
+    assert.deepEqual(mails.at(-1), { to: 'reset@x.test', subject: 'Password Reset' });
+  } finally { setEnv('MAX_EMAILS_PER_HOUR'); await pool.owner.query('delete from email_log'); }
+});
+
+test('forgot password: one visitor can only ask so often', async () => {
+  setEnv('MAX_RESETS_PER_IP_HOUR', '1');
+  try {
+    await user('f1@x.test'); await user('f2@x.test');
+    await form('/forgot', { email: 'f1@x.test' }, '', '4.4.4.4');
+    await form('/forgot', { email: 'f2@x.test' }, '', '4.4.4.4');
+    await form('/forgot', { email: 'f2@x.test' }, '', '5.5.5.5');
+    assert.deepEqual(mails.map((m) => m.to), ['f1@x.test', 'f2@x.test']);
+  } finally { setEnv('MAX_RESETS_PER_IP_HOUR', '1000'); }
+});
+
+test('change password: needs the current one, keeps this device signed in and logs out the others', async () => {
+  await user('chg@x.test', 'old-pass-11');
+  const here = sid(await login('chg@x.test', 'old-pass-11')), other = sid(await login('chg@x.test', 'old-pass-11'));
+  assert.equal((await get('/profile', here)).status, 200);
+  assert.match(await (await get('/profile', here)).text(), /action="\/profile\/password"/);
+  assert.match(flashOf(await form('/profile/password', { current: 'nope', password: 'new-pass-22', password2: 'new-pass-22' }, here)), /current password is not right/);
+  assert.match(flashOf(await form('/profile/password', { current: 'old-pass-11', password: 'new-pass-22', password2: 'different' }, here)), /do not match/);
+  assert.match(flashOf(await form('/profile/password', { current: 'old-pass-11', password: 'new-pass-22', password2: 'new-pass-22' }, here)), /Password changed/);
+  assert.equal((await get('/profile', here)).status, 200); // still signed in here
+  assert.equal((await get('/profile', other)).headers.get('location'), '/login'); // the other device is logged out
+  assert.equal(sid(await login('chg@x.test', 'old-pass-11')), '');
+  assert.notEqual(sid(await login('chg@x.test', 'new-pass-22')), '');
+});
+
+test('change password: guessing the current password is limited', async () => {
+  setEnv('MAX_LOGIN_FAILS', '2');
+  try {
+    await user('chg2@x.test', 'old-pass-11');
+    const c = sid(await login('chg2@x.test', 'old-pass-11'));
+    for (let i = 0; i < 2; i++) await form('/profile/password', { current: 'nope', password: 'new-pass-22', password2: 'new-pass-22' }, c);
+    assert.match(flashOf(await form('/profile/password', { current: 'old-pass-11', password: 'new-pass-22', password2: 'new-pass-22' }, c)), /Too many wrong tries/);
+  } finally { setEnv('MAX_LOGIN_FAILS', '1000'); }
+});
+
+test('migration: a package asking for more passphrase memory than the server allows is refused before any work', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'vp-')), ok = path.join(dir, 'ok.vpmig'), big = path.join(dir, 'big.vpmig');
+  await sealRecords(ok, 'a passphrase long enough', randomUUID(), [], 2 ** 14);
+  const b = await readFile(ok), len = b.readUInt32BE(8), h = JSON.parse(b.subarray(12, 12 + len).toString());
+  const nh = Buffer.from(JSON.stringify({ ...h, n: 2 ** 19 })), l = Buffer.alloc(4); l.writeUInt32BE(nh.length);
+  await writeFile(big, Buffer.concat([b.subarray(0, 8), l, nh, b.subarray(12 + len)]));
+  await assert.rejects(readPackage(big, 'a passphrase long enough', {}), /settings this version does not accept/);
+});

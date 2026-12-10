@@ -50,7 +50,7 @@ Set these on the app (Configuration → Environment Variables). Mark the secrets
 | `ZOHO_ACCOUNT_ID` | From Zoho setup | No |
 | `ZOHO_FROM` | `info@vteamtech.in` | No |
 | `HMS_MIGRATE_CONFIRMED` | Leave **unset**. See "Updates that change data" below | No |
-| `MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`, `MAX_FAMILIES_PER_USER`, `MAX_SIGNUPS_PER_IP_HOUR`, `LINK_MINUTES`, `RESEND_SECONDS` | Optional. Defaults are 60, 500, 3, 10, 10, 60 | No |
+| `MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`, `MAX_FAMILIES_PER_USER`, `MAX_SIGNUPS_PER_IP_HOUR`, `MAX_RESETS_PER_IP_HOUR`, `MAX_LOGIN_FAILS`, `LOGIN_WAIT_MINUTES`, `LINK_MINUTES`, `RESEND_SECONDS` | Optional. Defaults are 60, 500, 3, 10, 10, 10, 15, 10, 60 | No |
 
 `PORT` is already 3000 in the image; do not set it.
 

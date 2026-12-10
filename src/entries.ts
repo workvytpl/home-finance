@@ -139,7 +139,7 @@ ${type === 'transfer' || type === 'income' ? '' : html`<noscript><p><button clas
     const id = String(req.params.id);
     const file = (await pool.query('select receipt_path from transactions where id = $1', [id]).catch(() => null))?.rows[0]?.receipt_path;
     if (!file || !(await canViewEntry(pool, res.locals.me, id))) return void res.status(404).send('Not found');
-    res.set({ 'Content-Type': MIME[path.extname(file).slice(1) as keyof typeof MIME], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=3600' });
+    res.set({ 'Content-Type': MIME[path.extname(file).slice(1) as keyof typeof MIME], 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store' });
     res.sendFile(path.resolve(receiptsDir, path.basename(file)));
   });
 
