@@ -2,7 +2,7 @@ import type { Db } from './db.ts';
 import { LimitError, locked, reserveEmail, settings, tooSoon } from './limits.ts';
 import { hashToken, newToken } from './auth.ts';
 import type { Mailer } from './mail.ts';
-import { addedEmail, inviteEmail } from './views.ts';
+import { familyInviteEmail, inviteEmail } from './views.ts';
 
 export const today = (now = new Date()): string =>
   now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); // YYYY-MM-DD
@@ -31,7 +31,7 @@ export async function createMember(pool: Db, name: string, isAdmin: boolean): Pr
  *  Refused (LimitError, nothing sent) within the wait of the last link or when the email caps are reached. */
 export async function sendInvite(
   pool: Db, send: Mailer, appUrl: string,
-  memberId: string, email: string, invitedBy: string,
+  memberId: string, email: string, invitedBy: string, familyName?: string, // familyName: the address already has a login, so the email asks to accept
 ): Promise<void> {
   const token = newToken();
   await locked(pool, `invite:${memberId}`, async (tx) => {
@@ -45,7 +45,8 @@ export async function sendInvite(
     );
   });
   const name = (await pool.query('select name from members where id = $1', [memberId])).rows[0].name;
-  await send(email, 'Account Activation', inviteEmail(name, `${appUrl}/invite/${token}`));
+  const link = `${appUrl}/invite/${token}`;
+  await (familyName === undefined ? send(email, 'Account Activation', inviteEmail(name, link)) : send(email, 'Family invitation', familyInviteEmail(name, familyName, link)));
 }
 
 /** Account access chosen on the invite form: one entry per account the person may use. */
@@ -53,24 +54,3 @@ export type Access = { accountId: string; role: string }[];
 export const grant = async (db: { query: Db['query'] }, memberId: string, access: Access): Promise<void> => {
   for (const a of access) await db.query('insert into account_access (member_id, account_id, role) values ($1, $2, $3) on conflict do nothing', [memberId, a.accountId, a.role]);
 };
-
-/** The email already has a login: add that person to this family at once (or bring back one who left), with their
- *  account access and a "you were added" email. No password step. Same wait and caps as invites: when refused
- *  (LimitError) nothing is added. The caller has already checked the person is not an active member here. */
-export async function addExistingUser(
-  pool: Db, send: Mailer, appUrl: string, familyName: string,
-  userId: string, email: string, name: string, access: Access,
-): Promise<void> {
-  await locked(pool, `invite:${email}`, async (tx) => {
-    const recent = await tx.query(`select 1 from email_log where to_email = $1 and kind in ('invite', 'added') and sent_at > now() - make_interval(secs => $2)`, [email, settings().resendSeconds]);
-    if (recent.rowCount) throw new LimitError(`Please wait ${settings().resendSeconds} seconds before sending another email to this address.`);
-    if (!(await reserveEmail(tx, email, 'added'))) throw new LimitError('Too many emails have been sent. Try again later.');
-    let id = (await tx.query('update members set active = true where user_id = $1 returning id', [userId])).rows[0]?.id; // came back after leaving
-    if (!id) {
-      id = (await tx.query('insert into members (name, user_id) values ($1, $2) returning id', [name, userId])).rows[0].id;
-      await tx.query(`insert into accounts (name, kind, member_id, opening_date) values ($1, 'wallet', $2, $3)`, [`${name} wallet`, id, today()]);
-    }
-    await grant(tx, id, access);
-  });
-  await send(email, 'Added to a family', addedEmail(name, familyName, appUrl));
-}

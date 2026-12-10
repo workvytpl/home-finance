@@ -97,7 +97,7 @@ How it works for the user
 - **Creating a family.** Menu, "Create a family": enter a name. The app creates it with you as owner, your wallet, and the starter category list. A person can create at most 3 families (DECIDED; a setting).
 - **Inviting.** Owner enters the member's name and email, as today.
   - New email: the person gets an email, verifies, sets a password, and joins.
-  - Email that already has a login: the person is added to the family at once and gets a "you were added to <family>" email. No password step. The family appears in their Switch family list. (DECIDED: no acceptance step.)
+  - Email that already has a login: the person gets a "Family invitation" email with a link. Signed in with that email, they choose Join or No thanks; nothing changes until they join. (CHANGED 11/12/2026 after the security audit: consent to join, replaces "added at once".)
 - **Names and profile.** The name shown inside a family is set per family (so "Uncle" can be "Ravi" elsewhere). Phone and date of birth belong to the person, not the family, and are edited once on the profile page.
 - **Leaving / removing.** The owner can deactivate a member in their family (history stays, nothing deleted). A member can leave a family themselves (not the owner). Deleting a family and handing over ownership are skipped for now (DECIDED).
 
@@ -300,7 +300,7 @@ Families (v0.4), your answers
 
 | # | Question | Answer |
 |---|---|---|
-| F1 | Invited person who already has a login: added at once, or accept first? | **Added at once**, with an email telling them (DECIDED) |
+| F1 | Invited person who already has a login: added at once, or accept first? | **Accept first** (Join / No thanks on the invite link). Changed 11/12/2026 after the security audit; was "added at once" |
 | F2 | Limit on families one person can create | **3** (DECIDED). Kept as a setting so it can be raised |
 | F3 | Ownership handover and deleting a family | **Skipped** for now (DECIDED). Not in this version |
 | F4 | Member can leave a family themselves | **Yes** (DECIDED). Not available to the owner |

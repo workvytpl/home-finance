@@ -147,3 +147,16 @@ test('migration: a package asking for more passphrase memory than the server all
   await writeFile(big, Buffer.concat([b.subarray(0, 8), l, nh, b.subarray(12 + len)]));
   await assert.rejects(readPackage(big, 'a passphrase long enough', {}), /settings this version does not accept/);
 });
+
+test('common passwords are refused wherever a password is set; the login only goes back to an invite path', async () => {
+  const { weakPassword } = await import('../src/auth.ts');
+  for (const p of ['password123', 'PASSWORD123', '12345678', 'qwertyuiop', 'aaaaaaaaaa', 'short']) assert.ok(weakPassword(p), p);
+  for (const p of ['right-pass-1', 'Tea at 4 on the terrace']) assert.equal(weakPassword(p), null, p);
+  await user('weak@x.test', 'old-pass-11');
+  const c = sid(await login('weak@x.test', 'old-pass-11'));
+  assert.match(flashOf(await form('/profile/password', { current: 'old-pass-11', password: 'password123', password2: 'password123' }, c)), /too common/);
+  // open-redirect guard: only /invite/<token> is honoured after login
+  assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: 'https://evil.test/x' })).headers.get('location'), '/');
+  assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: '//evil.test/invite/aaaaaaaaaaaaaaaaaaaaaaaa' })).headers.get('location'), '/');
+  assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: '/invite/aaaaaaaaaaaaaaaaaaaaaaaa' })).headers.get('location'), '/invite/aaaaaaaaaaaaaaaaaaaaaaaa');
+});

@@ -1,7 +1,7 @@
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
 import type { Mailer } from './mail.ts';
-import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
+import { hashPassword, hashToken, newToken, verifyPassword, weakPassword } from './auth.ts';
 import { formatDate } from './money.ts';
 import { field, html, Raw, wordmark } from './views.ts';
 import type { Ui2 } from './views.ts';
@@ -71,7 +71,8 @@ export const resetValid = async (pool: Db, token: string): Promise<boolean> =>
 
 /** Sets the new password if the link is valid, marking it used in the same statement. Logs the user out everywhere. */
 export async function resetPassword(pool: Db, token: string, pw: string): Promise<boolean> {
-  if (pw.length < 8) throw new ProfileError('Password must be at least 8 characters.');
+  const weak = weakPassword(pw);
+  if (weak) throw new ProfileError(weak);
   const hash = await hashPassword(pw);
   const c = await pool.connect();
   try {
@@ -98,7 +99,8 @@ export async function changePassword(pool: Db, userId: string, sessionHash: stri
   const hash = (await pool.query('select password_hash from users where id = $1', [userId])).rows[0]?.password_hash as string | undefined;
   if (!hash || !(await verifyPassword(current, hash))) { failed([key]); throw new ProfileError('Your current password is not right.'); }
   succeeded(key);
-  if (pw.length < 8) throw new ProfileError('The new password must be at least 8 characters.');
+  const weak = weakPassword(pw);
+  if (weak) throw new ProfileError(weak);
   if (pw !== pw2) throw new ProfileError('The new passwords do not match.');
   const c = await pool.connect();
   try {

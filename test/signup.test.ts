@@ -211,15 +211,17 @@ test('create a family: owner, own wallet, starter categories, cap of 3, and only
   assert.equal((await one(`select count(*)::int n from members where family_id = (select id from families where name = 'Maker Home') and name = 'Owner'`)).n, 0);
 });
 
-test('an invite sent before sign-up is attached when that address verifies, and no family needs creating', async () => {
+test('an invite sent before sign-up is not joined by signing up; the person joins by accepting the link (consent)', async () => {
   const owner = await createMember(pool, 'Boss', true);
   const pending = await createMember(pool, 'Guest', false);
   await sendInvite(pool, send, 'http://x.test', pending, 'guest@x.test', owner);
+  const t = tokenIn('invite');
   mails.length = 0;
   const cookie = await signUp('guest@x.test');
-  const home = await get('/', cookie);
-  assert.equal(home.status, 200); // straight into the family
-  assert.equal((await one(`select user_id is not null linked from members where id = $1`, [pending])).linked, true);
+  assert.equal((await get('/', cookie)).headers.get('location'), '/welcome'); // not joined by itself
+  assert.equal((await one(`select user_id is null open from members where id = $1`, [pending])).open, true);
+  assert.equal((await form(`/invite/${t}`, { answer: 'join' }, cookie)).headers.get('location'), '/');
+  assert.equal((await get('/', cookie)).status, 200);
   assert.equal((await one(`select accepted_at is not null a from invites where member_id = $1`, [pending])).a, true);
 });
 

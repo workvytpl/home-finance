@@ -4,8 +4,8 @@ import type { NextFunction, Request, Response } from 'express';
 import { familyDb, inFamily, requestDb } from './db.ts';
 import type { Pool } from './db.ts';
 import type { Mailer } from './mail.ts';
-import { hashPassword, hashToken, newToken, verifyPassword } from './auth.ts';
-import { addExistingUser, createMember, grant, sendInvite, today } from './people.ts';
+import { hashPassword, hashToken, newToken, verifyPassword, weakPassword } from './auth.ts';
+import { createMember, grant, sendInvite, today } from './people.ts';
 import { formatPaise, parseRupees } from './money.ts';
 import { balances, canSee, dashboard, myAccounts } from './ledger.ts';
 import { bars, COLORS, donut } from './charts.ts';
@@ -123,23 +123,26 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
       : void res.status(403).send(layout(res.locals.me, 'Not allowed', empty('Only the owner can open this page.', undefined, { href: '/', label: 'Go to Home' })));
 
   // ---------- login / invite ----------
+  // After logging in, go back to the invite that sent the person here (only an invite path, so this can never send anyone to another site).
+  const backTo = (v: unknown) => (/^\/invite\/[\w-]{20,100}$/.test(String(v ?? '')) ? String(v) : '/');
   app.get('/login', (req, res) =>
-    res.locals.user ? res.redirect('/') : page(res, 'Log in', html`
-<form method="post" action="/login"><section class="sect">${field({ id: 'email', label: 'Email' }, html`<input id="email" name="email" type="email" required autocomplete="username">`)}
+    res.locals.user ? res.redirect(backTo(req.query.next)) : page(res, 'Log in', html`
+<form method="post" action="/login">${backTo(req.query.next) !== '/' ? html`<input type="hidden" name="next" value="${backTo(req.query.next)}">` : ''}<section class="sect">${field({ id: 'email', label: 'Email' }, html`<input id="email" name="email" type="email" required autocomplete="username">`)}
 ${field({ id: 'password', label: 'Password' }, html`<input id="password" name="password" type="password" required autocomplete="current-password">`)}<button class="btn">Log in</button></section></form>
 <div class="lnks"><a href="/forgot">Forgot password?</a><a href="/signup">New here? Sign up</a></div>`, { form: true }));
 
   const unknownHash = hashPassword(newToken()); // checked for unknown emails too, so the answer takes the same time either way
   app.post('/login', async (req, res) => {
     const email = String(req.body.email ?? '').trim().toLowerCase(), keys = [`email:${email}`, `ip:${req.ip}`];
-    if (tooManyFails(keys)) return bad(res, '/login', `Too many wrong tries. Wait ${settings().loginWaitMinutes} minutes, or use Forgot password.`);
+    const login = backTo(req.body.next) === '/' ? '/login' : `/login?next=${backTo(req.body.next)}`;
+    if (tooManyFails(keys)) return bad(res, login, `Too many wrong tries. Wait ${settings().loginWaitMinutes} minutes, or use Forgot password.`);
     const row = (await raw.query(
       `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`, [email])).rows[0];
     const ok = await verifyPassword(String(req.body.password ?? ''), row?.password_hash ?? await unknownHash);
-    if (!row || !ok) { failed(keys); return bad(res, '/login', 'Wrong email or password.'); }
+    if (!row || !ok) { failed(keys); return bad(res, login, 'Wrong email or password.'); }
     succeeded(keys[0]!);
     await startSession(res, row.id, row.family_id);
-    res.redirect('/');
+    res.redirect(backTo(req.body.next));
   });
 
   app.post('/logout', async (req, res) => {
@@ -152,28 +155,73 @@ ${field({ id: 'password', label: 'Password' }, html`<input id="password" name="p
   const findInvite = async (token: string) =>
     (await raw.query('select * from find_invite($1)', [hashToken(token)])).rows[0];
 
+  const inviteGone = (res: Response) => void res.status(404).send(layout(res.locals.me, 'Invite not valid', empty('This invite link is invalid, used or expired.', 'Ask the owner to send a new one.', { href: '/login', label: 'Log in' })));
+  // An invite to an address that already has a login is accepted (or declined) by that login only: nobody joins a family without agreeing.
+  const loginFor = async (email: string) => (await raw.query('select id from users where email = $1 and email_verified_at is not null', [String(email).toLowerCase()])).rows[0]?.id as string | undefined;
+
   app.get('/invite/:token', async (req, res) => {
-    const inv = await findInvite(String(req.params.token));
-    if (!inv) return void res.status(404).send(layout(undefined, 'Invite not valid', empty('This invite link is invalid, used or expired.', 'Ask the owner to send a new one.', { href: '/login', label: 'Log in' })));
+    const token = String(req.params.token), inv = await findInvite(token);
+    if (!inv) return inviteGone(res);
+    const owner = await loginFor(inv.email);
+    if (owner) {
+      const family = (await familyDb(raw, inv.family_id).query('select name from families')).rows[0]?.name ?? '';
+      if (res.locals.user?.userId !== owner) return page(res, 'Family invitation', html`<p class="hint2">This invitation to <b>${family}</b> is for <b class="brk">${inv.email}</b>. ${res.locals.user ? 'You are logged in with a different email. Log out, then log in with that email to answer it.' : 'Log in with that email to accept or decline it.'}</p>
+${res.locals.user ? html`<form method="post" action="/logout"><button class="btn">Log out</button></form>` : html`<a class="btn" href="/login?next=/invite/${encodeURIComponent(token)}">Log in</a>`}`);
+      return page(res, `Join ${family}?`, html`<p class="hint2">You were invited to join <b>${family}</b> as <b>${inv.name}</b>. If you join, the owner of that family can see the entries you add there, and you get your own wallet in it. Your other families do not change.</p>
+<form method="post"><input type="hidden" name="answer" value="join"><button class="btn">Join ${family}</button></form>
+<form method="post" class="inl8"><input type="hidden" name="answer" value="decline"><button class="btn sec">No thanks</button></form>`);
+    }
     page(res, 'Set your password', html`<p class="hint2">Welcome ${inv.name}. Your email <b class="brk">${inv.email}</b> is confirmed by opening this link.</p>
-<form method="post"><section class="sect">${field({ id: 'password', label: 'Password', help: 'At least 8 characters.' }, html`<input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">`)}
+<form method="post"><section class="sect">${field({ id: 'password', label: 'Password', help: 'At least 8 characters. Avoid common passwords.' }, html`<input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">`)}
 ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2" name="password2" type="password" minlength="8" required autocomplete="new-password">`)}<button class="btn">Create my login</button></section></form>`, { form: true });
   });
 
   app.post('/invite/:token', async (req, res) => {
-    const back = `/invite/${encodeURIComponent(String(req.params.token))}`;
-    const pw = String(req.body.password ?? '');
-    if (pw.length < 8 || pw !== req.body.password2) return bad(res, back, 'Passwords must match and be at least 8 characters.');
-    const hash = await hashPassword(pw);
-    const found = await findInvite(String(req.params.token));
+    const token = String(req.params.token), back = `/invite/${encodeURIComponent(token)}`;
+    const found = await findInvite(token);
     if (!found) return bad(res, back, 'This invite is no longer valid.');
+    const owner = await loginFor(found.email);
+    if (owner) { // an existing login answers the invitation
+      if (res.locals.user?.userId !== owner) return res.redirect(back);
+      const c = await familyDb(raw, found.family_id).connect();
+      try {
+        await c.query('begin');
+        const inv = (await c.query('select id, member_id from invites where token_hash = $1 and accepted_at is null and expires_at > now() for update', [hashToken(token)])).rows[0];
+        if (!inv) { await c.query('rollback'); return bad(res, '/', 'This invite is no longer valid.'); }
+        if (req.body.answer !== 'join') {
+          await c.query('update invites set expires_at = now() where id = $1', [inv.id]);
+          await c.query('commit');
+          flash(res, 'ok', 'Invitation declined. Nothing was changed.');
+          return res.redirect('/');
+        }
+        // the member row is new (user_id empty) or this person's own row from before they left
+        const m = await c.query('update members set user_id = $1, active = true where id = $2 and (user_id is null or user_id = $1) returning id', [owner, inv.member_id]);
+        if (!m.rowCount) { await c.query('rollback'); return bad(res, '/', 'This invite is no longer valid.'); }
+        await c.query('update invites set accepted_at = now() where id = $1', [inv.id]);
+        await c.query('commit');
+      } catch (e) {
+        await c.query('rollback');
+        if ((e as { code?: string }).code === '23505') return bad(res, '/', 'You are already a member of that family.');
+        throw e;
+      } finally {
+        c.release();
+      }
+      await raw.query('update sessions set family_id = $1 where token_hash = $2', [found.family_id, res.locals.sessionHash]);
+      await raw.query('update users set last_family_id = $1 where id = $2', [found.family_id, owner]);
+      flash(res, 'ok', 'You joined the family.');
+      return res.redirect('/');
+    }
+    const pw = String(req.body.password ?? '');
+    const weak = pw !== req.body.password2 ? 'Passwords must match.' : weakPassword(pw);
+    if (weak) return bad(res, back, weak);
+    const hash = await hashPassword(pw);
     const c = await familyDb(raw, found.family_id).connect();
     let userId: string;
     try {
       await c.query('begin');
       const inv = (await c.query(
         `select id, email, member_id from invites where token_hash = $1 and accepted_at is null and expires_at > now() for update`,
-        [hashToken(String(req.params.token))],
+        [hashToken(token)],
       )).rows[0];
       if (!inv) { await c.query('rollback'); return bad(res, back, 'This invite is no longer valid.'); }
       // an abandoned, unverified sign-up for this address is taken over; a verified login is not (that person logs in instead)
@@ -245,19 +293,19 @@ ${await loanSection(me, month)}
   // ---------- members (owner) ----------
   app.get('/members', needAdmin, async (_req, res) => {
     const rows = (await pool.query(
-      `select m.id, m.name, m.is_admin, m.user_id, u.email,
+      `select m.id, m.name, m.is_admin, m.user_id, m.active, u.email,
               (select email from invites i where i.member_id = m.id and i.accepted_at is null order by expires_at desc limit 1) pending_email
          from members m left join users u on u.id = m.user_id order by m.is_admin desc, m.name`,
     )).rows;
     const accs = (await pool.query(`select id, name from accounts where kind <> 'wallet' and status = 'active' order by name`)).rows;
-    page(res, 'Members', html`${group(rows.map((m) => html`<div class="lrow"><div class="top"><span class="t1">${m.name}</span><span class="tags">${m.is_admin ? chip('Owner', 'navy') : ''}${m.user_id ? chip('Active') : chip('Invite pending', 'warn')}</span></div>
+    page(res, 'Members', html`${group(rows.map((m) => html`<div class="lrow"><div class="top"><span class="t1">${m.name}</span><span class="tags">${m.is_admin ? chip('Owner', 'navy') : ''}${m.user_id && m.active ? chip('Active') : m.pending_email ? chip('Invite pending', 'warn') : chip('Not in the family')}</span></div>
 ${m.email ?? m.pending_email ? html`<div class="t2 brk">${m.email ?? m.pending_email}</div>` : ''}
-${m.user_id ? '' : html`<form class="inl8" method="post" action="/members/${m.id}/resend"><button class="btn sec sm">Resend invite</button></form>`}</div>`))}
+${m.user_id && m.active ? '' : html`<form class="inl8" method="post" action="/members/${m.id}/resend"><button class="btn sec sm">Resend invite</button></form>`}</div>`))}
 <h2>Invite a member</h2><form method="post" action="/members/invite"><section class="sect">${field({ id: 'iname', label: 'Name', help: 'Shown in this family only.' }, html`<input id="iname" name="name" maxlength="80" required autocomplete="off">`)}
 ${field({ id: 'iemail', label: 'Email' }, html`<input id="iemail" name="email" type="email" required autocomplete="off">`)}
 ${accs.length ? html`<h3 class="sub">Accounts they can use</h3>${accs.map((a) => field({ id: `role_${a.id}`, label: a.name }, html`<select id="role_${a.id}" name="role_${a.id}"><option value="">No access</option>${
   Object.entries(ROLES).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select>`))}` : ''}</section>
-<p class="hint2">If the email already has a login, the person is added at once and gets an email. Otherwise they get a link to set a password. Each member also gets their own wallet.</p>
+<p class="hint2">The person gets an email link and joins only when they accept it. Someone new also sets a password. Each member gets their own wallet.</p>
 <button class="btn">Send invite</button></form>`, { form: true });
   });
 
@@ -269,25 +317,16 @@ ${accs.length ? html`<h3 class="sub">Accounts they can use</h3>${accs.map((a) =>
     const access = (await pool.query(`select id from accounts where kind <> 'wallet' and status = 'active'`)).rows
       .filter((a) => req.body[`role_${a.id}`] in ROLES).map((a) => ({ accountId: a.id as string, role: String(req.body[`role_${a.id}`]) }));
     const user = (await raw.query('select id from users where email = $1 and email_verified_at is not null', [email])).rows[0];
-    if (user) {
-      if ((await pool.query('select 1 from members where user_id = $1 and active', [user.id])).rowCount) return bad(res, '/members', 'That person is already in this family.');
-      try {
-        await addExistingUser(pool, send, appUrl, res.locals.me.familyName, user.id, email, name, access);
-      } catch (e) {
-        if (e instanceof LimitError) return bad(res, '/members', `${email} was not added (${e.message})`);
-        return bad(res, '/members', `${name} was added, but the email could not be sent.`);
-      }
-      flash(res, 'ok', `${name} was added to the family and has been emailed.`);
-      return res.redirect('/members');
-    }
+    if (user && (await pool.query('select 1 from members where user_id = $1 and active', [user.id])).rowCount) return bad(res, '/members', 'That person is already in this family.');
     if ((await pool.query(`select 1 from invites where email = $1 and accepted_at is null and expires_at > now()`, [email])).rowCount)
       return bad(res, '/members', 'That email already has a pending invite.');
-    const id = await createMember(pool, name, false);
+    // Everyone gets a link and joins only by accepting it. Someone who left before gets their old member row (and wallet) back when they accept.
+    const id = (user && (await pool.query('select id from members where user_id = $1', [user.id])).rows[0]?.id) || await createMember(pool, name, false);
     await grant(pool, id, access);
     try {
-      await sendInvite(pool, send, appUrl, id, email, res.locals.me.memberId);
+      await sendInvite(pool, send, appUrl, id, email, res.locals.me.memberId, user ? res.locals.me.familyName : undefined);
     } catch (e) {
-      return bad(res, '/members', `${name} was added but the email was not sent${e instanceof LimitError ? ` (${e.message})` : ''}. Use "Resend invite".`);
+      return bad(res, '/members', `The invite for ${name} was saved but the email was not sent${e instanceof LimitError ? ` (${e.message})` : ''}. Use "Resend invite".`);
     }
     flash(res, 'ok', `Invite sent to ${email}.`);
     res.redirect('/members');
@@ -296,7 +335,7 @@ ${accs.length ? html`<h3 class="sub">Accounts they can use</h3>${accs.map((a) =>
   app.post('/members/:id/resend', needAdmin, async (req, res) => {
     const email = (await pool.query(
       `select i.email from invites i join members m on m.id = i.member_id
-        where m.id = $1 and m.user_id is null and i.accepted_at is null order by i.expires_at desc limit 1`, [String(req.params.id)])).rows[0]?.email;
+        where m.id = $1 and (m.user_id is null or not m.active) and i.accepted_at is null order by i.expires_at desc limit 1`, [String(req.params.id)])).rows[0]?.email;
     if (!email) return bad(res, '/members', 'Nothing to resend.');
     try {
       await sendInvite(pool, send, appUrl, String(req.params.id), email, res.locals.me.memberId);

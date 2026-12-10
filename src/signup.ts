@@ -1,7 +1,7 @@
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
 import type { Mailer } from './mail.ts';
-import { hashPassword, hashToken, newToken } from './auth.ts';
+import { hashPassword, hashToken, newToken, weakPassword } from './auth.ts';
 import { ipAllowed, locked, reserveEmail, settings, tooSoon } from './limits.ts';
 import { field, html, Raw, wordmark } from './views.ts';
 import type { Ui2 } from './views.ts';
@@ -52,7 +52,7 @@ export async function completeSignup(db: Db, token: string, password: string): P
     if (!r.rowCount) { await c.query('rollback'); return null; }
     const uid: string = r.rows[0].user_id;
     await c.query('update users set password_hash = $2, email_verified_at = now() where id = $1 and email_verified_at is null', [uid, hash]);
-    await c.query('select link_pending($1)', [uid]);
+    // Invites sent to this address are not joined here: the person joins a family only by accepting its invite link.
     await c.query('commit');
     return uid;
   } catch (e) {
@@ -110,11 +110,11 @@ ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2
 
   app.post('/verify/:token', async (req, res) => {
     const token = String(req.params.token), pw = String(req.body.password ?? '');
-    if (pw.length < 8 || pw !== req.body.password2) return bad(res, `/verify/${encodeURIComponent(token)}`, 'Passwords must match and be at least 8 characters.');
+    const weak = pw !== req.body.password2 ? 'Passwords must match.' : weakPassword(pw);
+    if (weak) return bad(res, `/verify/${encodeURIComponent(token)}`, weak);
     const uid = await completeSignup(pool, token, pw);
     if (!uid) return bad(res, '/signup', 'This link is invalid, used or expired. Sign up again to get a new one.');
-    const fam = (await pool.query('select login_family($1) id', [uid])).rows[0].id; // set if an invite was waiting for this address
-    await startSession(res, uid, fam);
+    await startSession(res, uid, null); // a new login has no family yet: the welcome page offers to create one
     res.redirect('/');
   });
 
@@ -123,7 +123,7 @@ ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2
     res.locals.me ? res.redirect('/') : page(res, 'Welcome', html`<h2>Create a family</h2>
 <form method="post" action="/family"><section class="sect">${field({ id: 'family', label: 'Family name' }, html`<input id="family" name="family" maxlength="80" required placeholder="Our Family" autocomplete="off">`)}
 ${field({ id: 'fname', label: 'Your first name' }, html`<input id="fname" name="name" maxlength="80" required>`)}<button class="btn">Create family</button></section></form>
-<h2>Or wait for an invite</h2><p class="hint2">If someone invites this email address, the family appears here after you log in again.</p>
+<h2>Or join by invitation</h2><p class="hint2">If someone invites this email address, open the link in their email to join.</p>
 <form method="post" action="/logout"><button class="btn sec">Log out</button></form>`, { form: true }));
 
   app.post('/family', needUser, async (req, res) => {

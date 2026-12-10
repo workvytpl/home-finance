@@ -190,11 +190,11 @@ ${nav}${me ? new Raw(MENU_JS) : ''}
 </body></html>`.s;
 }
 
-export function addedEmail(name: string, family: string, link: string): string {
+export function familyInviteEmail(name: string, family: string, link: string): string {
   return html`<div style="font-family:Inter,'Segoe UI',Arial,sans-serif;color:#1F2937;max-width:480px">
 <p>${new Raw(wordmark)}</p><p>Hi ${name},</p>
-<p>You were added to the family <b>${family}</b>. You can already use it with your usual login. Open the menu and choose Switch family.</p>
-<p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Open the app</a></p>
+<p>You are invited to join the family <b>${family}</b> on VeeduPay. Open the link and log in with your usual login to accept or decline. Nothing changes until you accept. The link works for 7 days.</p>
+<p><a href="${link}" style="background:#0B2A55;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">See the invitation</a></p>
 <p>Rgds,<br>VeeduPay Team</p></div>`.s;
 }
 
