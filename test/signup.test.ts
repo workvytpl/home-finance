@@ -146,7 +146,7 @@ test('password reset: link lasts 10 minutes, works once, and the old 60-minute r
 });
 
 test('email caps: the hourly and the daily limit stop sending, without telling the person', async () => {
-  setEnv('MAX_EMAILS_PER_HOUR', '2');
+  setEnv('MAX_EMAILS_PER_HOUR', '4'); // sign-up links may use half of each cap (security audit fix), so 2 here
   try {
     await pool.owner.query('delete from email_log');
     for (const e of ['c1@x.test', 'c2@x.test', 'c3@x.test']) assert.equal((await form('/signup', { email: e })).headers.get('location'), '/login');
@@ -156,7 +156,7 @@ test('email caps: the hourly and the daily limit stop sending, without telling t
     await form('/signup', { email: 'c3@x.test' });
     assert.equal(mails.length, 3); // the hour passed
     setEnv('MAX_EMAILS_PER_HOUR', '1000');
-    setEnv('MAX_EMAILS_PER_DAY', '3'); // c1, c2 (2h ago) and c3 already count for the day
+    setEnv('MAX_EMAILS_PER_DAY', '6'); // half is 3: c1, c2 (2h ago) and c3 already count for the day
     await form('/signup', { email: 'c4@x.test' });
     assert.equal(mails.length, 3);
     await pool.owner.query(`update email_log set sent_at = now() - interval '2 days'`);

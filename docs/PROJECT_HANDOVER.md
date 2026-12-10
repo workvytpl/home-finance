@@ -241,8 +241,12 @@ Database helper functions run as the owner role because they must read across fa
 | Verification and reset links | Valid 10 minutes, one use, newer link voids older (`LINK_MINUTES`) |
 | Invite links | 7 days, one use |
 | Resend wait | 60 seconds per person or invited email; too soon = no email sent (`RESEND_SECONDS`) |
-| Email caps | 60 per hour, 500 per day, all kinds (`MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`). Past a cap: nothing sent; sign-up and reset stay silent, invites tell the owner |
-| Sign-up per network address | 10 per hour, kept in memory (`MAX_SIGNUPS_PER_IP_HOUR`) |
+| Email caps | 60 per hour, 500 per day, all kinds (`MAX_EMAILS_PER_HOUR`, `MAX_EMAILS_PER_DAY`). Sign-up links may use only half of each cap. Past a cap: nothing sent; sign-up and reset stay silent, invites tell the owner |
+| Sign-up and reset per network address | 10 per hour each, kept in memory (`MAX_SIGNUPS_PER_IP_HOUR`, `MAX_RESETS_PER_IP_HOUR`). The app trusts one proxy hop for the visitor address |
+| Login guessing | 10 wrong passwords per email or per address, then a 15-minute wait, kept in memory (`MAX_LOGIN_FAILS`, `LOGIN_WAIT_MINUTES`). Unknown emails take the same time to answer |
+| Browser headers | HSTS (https), X-Frame-Options DENY, CSP frame-ancestors none, nosniff, Referrer-Policy same-origin, Cache-Control no-store (fonts excepted) |
+| Change password | On My profile; needs the current password and logs out every other device |
+| Migration packages | Passphrase memory setting capped at 2^17 (about 128 MB); one export or import at a time |
 | Families per person | 3 (`MAX_FAMILIES_PER_USER`) |
 | Unverified accounts | Purged after 7 days. Email log rows purged after 30 days |
 | Passwords | scrypt; session token and link tokens stored only as hashes |
@@ -279,6 +283,8 @@ Needs Docker Desktop. `node_modules` and the database live in Docker, not in the
 | `MAX_EMAILS_PER_HOUR` / `MAX_EMAILS_PER_DAY` | 60 / 500 | Email caps |
 | `MAX_FAMILIES_PER_USER` | 3 | Families one person may create |
 | `MAX_SIGNUPS_PER_IP_HOUR` | 10 | Sign-up attempts per address per hour |
+| `MAX_RESETS_PER_IP_HOUR` | 10 | "Forgot password" requests per address per hour |
+| `MAX_LOGIN_FAILS` / `LOGIN_WAIT_MINUTES` | 10 / 15 | Wrong passwords per email and per address before a wait |
 | `LINK_MINUTES` / `RESEND_SECONDS` | 10 / 60 | Link life and resend wait |
 | `HMS_MIGRATE_CONFIRMED` | empty | `yes` only once, after a backup, for `requires-backup` migrations on a database with data |
 | `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_ACCOUNT_ID`, `ZOHO_FROM` | empty / `info@vteamtech.in` | Real email (see `docs/ZOHO_SETUP.md`). Secrets never go in git or chat |

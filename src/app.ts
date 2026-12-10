@@ -14,7 +14,7 @@ import { registerWallets } from './wallets.ts';
 import { registerProfile } from './profile.ts';
 import { registerSignup } from './signup.ts';
 import { myFamilies, registerFamilies } from './families.ts';
-import { LimitError } from './limits.ts';
+import { failed, LimitError, settings, succeeded, tooManyFails } from './limits.ts';
 import { registerReminders } from './reminder_screens.ts';
 import { refresh } from './reminders.ts';
 import { registerSummary } from './summary.ts';
@@ -49,8 +49,20 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   const secure = appUrl.startsWith('https');
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1); // behind Coolify's proxy: req.ip is the visitor's address (the app port itself is never published)
+  app.locals.secure = secure;
+  // Browser protections on every response. Pages use inline styles and a few inline scripts, so those two are allowed; nothing is loaded from another site.
+  app.use((_req, res, next) => {
+    res.set({
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+      'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin',
+      ...(secure ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}), // https only: on plain http a browser would ignore it, and a wrong one is hard to undo
+    });
+    next();
+  });
   // Inter font files come from the @fontsource/inter package, served by the app itself (no outside requests). File names never change, so cache for a year.
   app.use('/fonts', express.static(fileURLToPath(new URL('../node_modules/@fontsource/inter/files', import.meta.url)), { maxAge: '365d', immutable: true, index: false }));
+  app.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }); // money pages stay out of browser caches; a route may set its own
   app.use(express.urlencoded({ extended: false, limit: '512kb', parameterLimit: 12000 })); // the import preview posts one field per ticked row (5,000 rows at most)
   app.use(csrfGuard(appUrl));
   app.get('/healthz', async (_req, res) => { // for the Docker/Coolify health check: app up and database reachable
@@ -117,12 +129,15 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
 ${field({ id: 'password', label: 'Password' }, html`<input id="password" name="password" type="password" required autocomplete="current-password">`)}<button class="btn">Log in</button></section></form>
 <div class="lnks"><a href="/forgot">Forgot password?</a><a href="/signup">New here? Sign up</a></div>`, { form: true }));
 
+  const unknownHash = hashPassword(newToken()); // checked for unknown emails too, so the answer takes the same time either way
   app.post('/login', async (req, res) => {
+    const email = String(req.body.email ?? '').trim().toLowerCase(), keys = [`email:${email}`, `ip:${req.ip}`];
+    if (tooManyFails(keys)) return bad(res, '/login', `Too many wrong tries. Wait ${settings().loginWaitMinutes} minutes, or use Forgot password.`);
     const row = (await raw.query(
-      `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`,
-      [String(req.body.email ?? '').trim().toLowerCase()],
-    )).rows[0];
-    if (!row || !(await verifyPassword(String(req.body.password ?? ''), row.password_hash))) return bad(res, '/login', 'Wrong email or password.');
+      `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`, [email])).rows[0];
+    const ok = await verifyPassword(String(req.body.password ?? ''), row?.password_hash ?? await unknownHash);
+    if (!row || !ok) { failed(keys); return bad(res, '/login', 'Wrong email or password.'); }
+    succeeded(keys[0]!);
     await startSession(res, row.id, row.family_id);
     res.redirect('/');
   });
@@ -328,10 +343,11 @@ ${actions('/accounts')}</form>`, { back: { href: '/accounts', label: 'Accounts' 
       `select m.id, m.name, ac.role from members m left join account_access ac on ac.member_id = m.id and ac.account_id = $1
         where not m.is_admin order by m.name`, [acc.id])).rows;
     page(res, acc.name, html`<div class="tags plain">${chip(acc.kind === 'wallet' ? 'Wallet' : acc.kind === 'cash' ? 'Cash' : 'Bank', 'navy')}${acc.status === 'closed' ? chip('Closed') : ''}</div>
-${acc.kind === 'wallet' ? html`<p class="hint2">This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>` : html`
+${acc.kind === 'wallet' ? html`<p class="hint2">This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>
+<div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a></div>` : html`
 <form method="post" action="/accounts/${acc.id}/edit"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="${acc.name}" maxlength="80" required>`)}
 ${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required autocomplete="off">`)}<button class="btn">Save</button></section></form>
-<div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a>${acc.kind === 'wallet' ? '' : html`<a class="btn sec" href="/accounts/${acc.id}/import">Import entries</a>`}</div>
+<div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a><a class="btn sec" href="/accounts/${acc.id}/import">Import entries</a></div>
 <h2>Who can use this account</h2><form method="post" action="/accounts/${acc.id}/access"><section class="sect">
 ${members.length ? members.map((m) => field({ id: `role_${m.id}`, label: m.name }, html`<select id="role_${m.id}" name="role_${m.id}"><option value="">No access</option>${
   Object.entries(ROLES).map(([k, v]) => html`<option value="${k}" ${m.role === k ? new Raw('selected') : ''}>${v}</option>`)}</select>`))

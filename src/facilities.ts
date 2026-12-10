@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import type { Express, RequestHandler, Response } from 'express';
 import type { Db } from './db.ts';
 import { change } from './budgets.ts';
@@ -7,6 +7,7 @@ import { balances, UserError } from './ledger.ts';
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
+import { createReminder, ReminderError } from './reminders.ts';
 import { parsePct, showPct } from './investments.ts';
 import { cleanNote, editHistory, historyBlock, recordEdit, STALE, UUID_RE, validDate } from './record_edit.ts';
 import { banner, chip, empty, field, group, html, Raw } from './views.ts';
@@ -61,21 +62,26 @@ const FAC_SQL = `select f.*, f.updated_at::text ver, f.start_date::text start_da
 
 /** Estimated interest for [start, end] from the ledger as it is now (voids and backdated entries included). Days before the facility starts count nothing. */
 export async function estimate(q: Q, f: Fac, start: string, end: string): Promise<number> {
+  return estimateInterest(await dailyBalances(q, f, start, end), f.basis);
+}
+
+/** One row per day of [start, end] (not before the facility starts): the amount used at the end of that day and the annual rate in force. Read-only, from the ledger as it is now. */
+export async function dailyBalances(q: Q, f: Fac, start: string, end: string): Promise<(Day & { date: string })[]> {
   const s = start < f.start_date ? f.start_date : start;
-  if (s > end) return 0;
+  if (s > end) return [];
   const before = Number((await q(`select coalesce(sum(e.amount_paise), 0) s from ledger_entries e join transactions t on t.id = e.transaction_id
     where e.account_id = $1 and t.voided_at is null and t.txn_date < $2`, [f.account_id, s])).rows[0].s);
   const delta = new Map<string, number>((await q(`select t.txn_date::text d, sum(e.amount_paise) s from ledger_entries e join transactions t on t.id = e.transaction_id
     where e.account_id = $1 and t.voided_at is null and t.txn_date >= $2 and t.txn_date <= $3 group by 1`, [f.account_id, s, end])).rows.map((r: { d: string; s: string }) => [r.d, Number(r.s)]));
   const rates = (await q('select effective_from::text d, rate_bp from credit_facility_rates where facility_id = $1 order by effective_from', [f.id])).rows as { d: string; rate_bp: number }[];
   let bal = f.opening + before;
-  const days: Day[] = [];
+  const days: (Day & { date: string })[] = [];
   for (let d = s; d <= end; d = addDays(d, 1)) {
     bal += delta.get(d) ?? 0;
     const r = [...rates].reverse().find((x) => x.d <= d);
-    days.push({ util: -bal, rateBp: r?.rate_bp ?? 0, year: Number(d.slice(0, 4)) });
+    days.push({ date: d, util: -bal, rateBp: r?.rate_bp ?? 0, year: Number(d.slice(0, 4)) });
   }
-  return estimateInterest(days, f.basis);
+  return days;
 }
 
 export type Charge = { id: string; periodStart: string; periodEnd: string; estimate: number; actual: number; variance: number; chargeDate: string; reference: string | null };
@@ -278,6 +284,22 @@ type Ctx = {
 const status = (v: FacilityView) => v.over ? ['Over limit', 'red'] as const : v.pctBp >= 9000 ? ['Near limit', 'warn'] as const : ['Within limit', 'g'] as const;
 const pct = (bp: number) => `${(bp / 100).toFixed(1)}%`;
 
+// ---------- reminder for the next interest due date: an ordinary private reminder, never touches the ledger ----------
+/** One reminder per facility and due date: the client id is derived from both, so a second press (or a double tap) finds the first instead of adding another. */
+const reminderKey = (facilityId: string, due: string) => { const h = createHash('sha256').update(`facility-due:${facilityId}:${due}`).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`; };
+export async function dueReminder(pool: Db, a: Actor, id: string): Promise<{ due: string; id: string | null }> {
+  const v = await facilityView(pool, id);
+  if (!v || !v.nextDue || v.closed) throw new UserError('This facility has no interest due date to remind you about.');
+  const r = (await pool.query(`select id from reminders where client_id = $1 and created_by = $2 and status <> 'archived'`, [reminderKey(v.id, v.nextDue.date), a.memberId])).rows[0];
+  return { due: v.nextDue.date, id: r?.id ?? null };
+}
+export async function remindDue(pool: Db, a: Actor, id: string): Promise<string> {
+  if (!a.isAdmin) throw new UserError('Only the owner can set this reminder.');
+  const v = await facilityView(pool, id);
+  if (!v || !v.nextDue || v.closed) throw new UserError('This facility has no interest due date to remind you about.');
+  return createReminder(pool, { memberId: a.memberId }, { name: `Interest due: ${v.name.slice(0, 60)}`, frequency: 'once', start: v.nextDue.date, scope: 'private', clientId: reminderKey(v.id, v.nextDue.date) }, today());
+}
+
 export function registerFacilities(app: Express, { pool, page, flash, needAdmin }: Ctx) {
   const missing = (res: Response) => { res.status(404); return void page(res, 'Not found', empty('We could not find this facility.', undefined, { href: '/facilities', label: 'All facilities' })); };
   const cats = async () => (await pool.query(`select id, name from categories where type = 'loan' and active order by name`)).rows;
@@ -335,6 +357,9 @@ ${field({ id: 'note', label: 'Notes', optional: true }, html`<textarea id="note"
     if (!v) return missing(res);
     const [st, tone] = status(v);
     const hist = await editHistory(pool, v.id);
+    const due = v.nextDue && !v.closed ? await dueReminder(pool, res.locals.me, v.id) : null;
+    const reminder = due ? html`<h2>Reminder</h2>${due.id ? html`<p class="hint2">A private reminder is set for ${formatDate(due.due)}. <a href="/reminders/${due.id}">Open it</a>.</p>`
+      : html`<form method="post" action="/facilities/${v.id}/remind"><section class="sect"><p class="hint2">Adds a private reminder for the interest due on ${formatDate(due.due)}. It shows in your Reminders about two weeks before. It only reminds you: nothing is posted.</p><button class="btn sec">Remind me before the due date</button></section></form>`}` : '';
     const kv = (k: string, val: unknown) => html`<div class="kv"><span>${k}</span><b class="num">${val}</b></div>`;
     const accs = (await pool.query(`select id, name from accounts where kind in ('bank', 'cash') and status = 'active' order by name`)).rows;
     const confirmForm = (p: PeriodRow) => html`<details class="acc"><summary>Confirm what the bank charged for ${formatDate(p.start)} to ${formatDate(p.end)}</summary>
@@ -355,16 +380,28 @@ ${group([kv('Sanctioned limit', formatPaise(v.limit)), kv('Available', v.over ? 
   kv('Started', formatDate(v.start)), kv('Expires', v.expiry ? formatDate(v.expiry) : 'Not specified')])}
 <h2>Interest</h2>${group([kv('Estimated this period so far (not posted)', v.current ? formatPaise(v.current.estimate) : formatPaise(0)), kv('Actual interest recorded', formatPaise(v.recorded))])}
 <p class="hint2">Estimates are worked out from each day's amount used and the rate. They change if an earlier entry is added or voided, and are never posted by themselves. Only the bank's actual charge that you confirm is recorded.</p>
-${v.periods.length ? group(v.periods.map((p) => html`<div class="lrow"><div class="top"><span class="t1">${formatDate(p.start)} to ${formatDate(p.end)}</span><span class="num">${formatPaise(p.charge ? p.charge.actual : p.estimate)}</span></div>
-<div class="t2">${p.charge ? `Confirmed ${formatDate(p.charge.chargeDate)}: estimate was ${formatPaise(p.charge.estimate)}, difference ${p.charge.variance >= 0 ? '+' : '-'}${formatPaise(Math.abs(p.charge.variance))}${p.charge.reference ? `, ref ${p.charge.reference}` : ''}` : p.ended ? `Estimated, not posted. Due ${formatDate(p.due)}.` : `Estimated so far, period not finished. Due ${formatDate(p.due)}.`}</div></div>${!p.charge && p.ended ? confirmForm(p) : ''}`)) : html`<p class="muted plain">No periods yet.</p>`}
+${v.periods.length ? group(v.periods.map((p) => html`<a class="lrow" href="/facilities/${v.id}/days?period=${p.start}"><div class="top"><span class="t1">${formatDate(p.start)} to ${formatDate(p.end)}</span><span class="num">${formatPaise(p.charge ? p.charge.actual : p.estimate)}</span></div>
+<div class="t2">${p.charge ? `Confirmed ${formatDate(p.charge.chargeDate)}: estimate was ${formatPaise(p.charge.estimate)}, difference ${p.charge.variance >= 0 ? '+' : '-'}${formatPaise(Math.abs(p.charge.variance))}${p.charge.reference ? `, ref ${p.charge.reference}` : ''}` : p.ended ? `Estimated, not posted. Due ${formatDate(p.due)}.` : `Estimated so far, period not finished. Due ${formatDate(p.due)}.`} Day by day ›</div></a>${!p.charge && p.ended ? confirmForm(p) : ''}`)) : html`<p class="muted plain">No periods yet.</p>`}
 <div class="acts2"><a class="btn sec" href="/add?type=expense&account=${v.accountId}">Spend from facility</a><a class="btn sec" href="/add?type=transfer&account=${v.accountId}">Draw or repay</a><a class="btn sec" href="/entries?account=${v.accountId}">Entries</a><a class="btn sec" href="/accounts/${v.accountId}/statement">Statement</a></div>
 <p class="hint2">Draw: a transfer from this facility to a bank account. Repay: a transfer from a bank account to this facility. Neither is income or an expense. A purchase paid from the facility is an expense in its own category; the later repayment counts as a loan repayment in the budget.</p>
 <h2>Interest rates</h2>${group(v.rates.map((r) => kv(`From ${formatDate(r.from)}`, showPct(r.rateBp))))}
 <form method="post" action="/facilities/${v.id}/rate"><section class="sect">${field({ id: 'rfrom', label: 'New rate from' }, html`<input id="rfrom" name="from" type="date" required value="${today()}">`)}
 ${field({ id: 'rpct', label: 'Annual rate (%)' }, html`<input id="rpct" name="rate" inputmode="decimal" required autocomplete="off">`)}<button class="btn">Add rate</button></section></form>
 ${v.note ? html`<h2>Notes</h2><div class="sect"><p class="note">${v.note}</p></div>` : ''}
-<div class="acts2"><a class="btn sec" href="/facilities/${v.id}/edit">Edit terms</a></div>
+${reminder}<div class="acts2"><a class="btn sec" href="/facilities/${v.id}/edit">Edit terms</a></div>
 ${historyBlock(hist, { bank: 'bank', limit: 'limit', basis: 'day count', settlement: 'settlement', cycle_days: 'cycle length', anchor: 'cycle start', due_days: 'due days', expiry: 'expiry', note: 'notes', category: 'budget category' })}`, { back: { href: '/facilities', label: 'Facilities' } });
+  });
+
+  app.get('/facilities/:id/days', needAdmin, async (req, res) => {
+    const id = String(req.params.id), v = await facilityView(pool, id);
+    if (!v) return missing(res);
+    const f = (await pool.query(`${FAC_SQL} where f.id = $1`, [id])).rows[0] as Fac, now = today();
+    const per = periodFor(cycle(f), validDate(String(req.query.period ?? '')) ? String(req.query.period) : now), end = per.end > now ? now : per.end;
+    const days = await dailyBalances((sql, p) => pool.query(sql, p), f, per.start, end);
+    page(res, `Day by day: ${formatDate(per.start)} to ${formatDate(per.end)}`, html`<div class="sect"><p class="hint2">${v.name}. The amount used at the end of each day and the annual rate that applied. The estimate adds up each day's amount used × rate ÷ the day count and is not posted. ${per.end > now ? 'The period has not finished, so days after today are not shown. ' : ''}${per.start < f.start_date ? `The facility started on ${formatDate(f.start_date)}; earlier days count nothing. ` : ''}A credit balance counts as nothing used.</p></div>
+${days.length ? group([...days.map((d) => html`<div class="kv"><span>${formatDate(d.date)}</span><b class="num ${d.util < 0 ? 'pos' : ''}">${d.util < 0 ? `${formatPaise(-d.util)} credit` : formatPaise(d.util)} · ${showPct(d.rateBp)}</b></div>`),
+      html`<div class="kv"><span>Estimated interest for these ${days.length} days</span><b class="num">${formatPaise(estimateInterest(days, f.basis))}</b></div>`]) : html`<p class="muted plain">No days to show yet.</p>`}`,
+      { back: { href: `/facilities/${id}`, label: v.name } });
   });
 
   app.get('/facilities/:id/edit', needAdmin, async (req, res) => {
@@ -385,6 +422,13 @@ ${historyBlock(hist, { bank: 'bank', limit: 'limit', basis: 'day count', settlem
       flash(res, 'err', e.message);
       res.redirect(`/facilities/${id}/edit`);
     }
+  });
+
+  app.post('/facilities/:id/remind', needAdmin, async (req, res) => {
+    const id = String(req.params.id);
+    try { const due = (await dueReminder(pool, res.locals.me, id)).due; await remindDue(pool, res.locals.me, id); flash(res, 'ok', `Reminder set for ${formatDate(due)}.`); }
+    catch (e) { if (!(e instanceof UserError) && !(e instanceof ReminderError)) throw e; flash(res, 'err', e.message); }
+    res.redirect(`/facilities/${id}`);
   });
 
   app.post('/facilities/:id/rate', needAdmin, async (req, res) => {
