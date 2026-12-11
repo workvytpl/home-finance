@@ -177,3 +177,29 @@ test('the app database user keeps only what the code uses (audit item 8)', async
   await app.query('delete from users where false');
   await app.query('delete from sessions where false');
 });
+
+test('the app starts as hms_owner, not the master database login (audit item 8, second half)', async () => {
+  await pool.owner.query(`alter role hms_owner password 'owner-test-pw'`);
+  const url = new URL(process.env.DATABASE_URL ?? 'postgres://hms:hms@localhost:5432/hms');
+  url.pathname = '/hms_test'; url.username = 'hms_owner'; url.password = 'owner-test-pw';
+  const { makePool, migrate } = await import('../src/db.ts');
+  const owner = makePool(url.toString());
+  try {
+    assert.equal((await owner.query('select rolsuper from pg_roles where rolname = current_user')).rows[0].rolsuper, false);
+    const notOurs = await owner.query(`select c.relname from pg_class c join pg_namespace s on s.oid = c.relnamespace
+      where s.nspname = 'public' and c.relkind in ('r', 'p', 'S') and pg_get_userbyid(c.relowner) <> 'hms_owner'
+      union all select p.proname from pg_proc p join pg_namespace s on s.oid = p.pronamespace
+      where s.nspname = 'public' and pg_get_userbyid(p.proowner) <> 'hms_owner'`);
+    assert.deepEqual(notOurs.rows, []);
+    await migrate(owner); // start-up runs migrations as hms_owner: nothing left to do, no error
+    await owner.query(`alter role hms_app password 'hms_app'`); // start-up sets the app user's password
+    assert.ok((await owner.query('select count(*)::int as n from families')).rows[0].n > 0); // sees past the family lock, like the lookups need
+    await owner.query('create table t_future (x int)'); // a later migration's new table is usable by the app
+    assert.equal((await owner.query(`select has_table_privilege('hms_app', 't_future', 'select') as ok`)).rows[0].ok, true);
+    await owner.query('drop table t_future');
+    await assert.rejects(owner.query(`copy (select 1) to program 'true'`), /permission denied|must be superuser|privileges/i);
+    await assert.rejects(owner.query('create role t_super superuser'), /permission denied|must be superuser|privilege/i);
+  } finally {
+    await owner.end();
+  }
+});

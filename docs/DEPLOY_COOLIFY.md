@@ -42,6 +42,7 @@ Set these on the app (Configuration → Environment Variables). Mark the secrets
 |---|---|---|
 | `DATABASE_URL` | The internal Postgres URL from step 1 | **Yes** |
 | `APP_URL` | `https://hms.vteamtech.in` (used in email links and to turn on secure cookies) | No |
+| `OWNER_DB_PASSWORD` | A strong password you invent (letters and digits only). The app gives it to the owner login `hms_owner`. See "Leaving the master database login" | **Yes** |
 | `APP_DB_PASSWORD` | A strong password you invent. The app sets it on its own limited database user `hms_app` at every start, so it is safe to change later | **Yes** |
 | `RECEIPTS_DIR` | `/data/receipts` (already the default in the image) | No |
 | `ZOHO_CLIENT_ID` | From Zoho setup | No |
@@ -56,9 +57,18 @@ Set these on the app (Configuration → Environment Variables). Mark the secrets
 
 ## How the two database users work
 
-* `DATABASE_URL` is the **owner** connection (the superuser). The app uses it only at start-up, to create/upgrade tables and to create the limited user.
+* `DATABASE_URL` is the **owner** connection (`hms_owner`, or the superuser before the switch below). The app uses it only at start-up, to create/upgrade tables and to create the limited user.
 * The app then creates (first start) or updates the user **`hms_app`** with the password `APP_DB_PASSWORD`, closes the owner connection, and reconnects as `hms_app` (same host and database as `DATABASE_URL`). All normal traffic uses `hms_app`, which can only see its own family's data.
 * So you never create `hms_app` yourself. You only supply `APP_DB_PASSWORD`.
+* Since migration 025 there is a third login, **`hms_owner`**. It owns the tables like the master login did, but it is not a superuser, so it cannot run programs on the database server or touch other databases. Production should start with `hms_owner`, not the master login.
+
+## Leaving the master database login (once)
+
+1. In Coolify, add `OWNER_DB_PASSWORD` (a new random password, letters and digits only) and deploy a version that has migration 025. While the app still starts with the master login it creates `hms_owner` and gives it this password. The log shows a warning that the master login is still in use; that is expected for this step.
+2. Change the app's `DATABASE_URL` in `docker-compose.coolify.yml` to `postgres://hms_owner:${OWNER_DB_PASSWORD}@db:5432/postgres` (this is a change in git: merge it on GitHub) and redeploy. The warning is gone.
+3. To undo step 2, revert that change and redeploy: the master login still works. `docs/OWNER_ROLE_ROLLBACK.sql` removes `hms_owner` completely, but it is never required.
+
+To change `OWNER_DB_PASSWORD` later, do step 1 again: put the master login back, deploy with the new password, then switch back.
 
 ## First deploy on an empty database
 

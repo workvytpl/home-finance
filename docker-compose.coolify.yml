@@ -11,6 +11,7 @@ services:
       DATABASE_URL: postgres://postgres:${DB_PASSWORD}@db:5432/postgres
       APP_URL: ${APP_URL}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      OWNER_DB_PASSWORD: ${OWNER_DB_PASSWORD:-} # password the app gives the owner login hms_owner (docs/DEPLOY_COOLIFY.md)
       ZOHO_CLIENT_ID: ${ZOHO_CLIENT_ID:-}
       ZOHO_CLIENT_SECRET: ${ZOHO_CLIENT_SECRET:-}
       ZOHO_REFRESH_TOKEN: ${ZOHO_REFRESH_TOKEN:-}
