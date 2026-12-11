@@ -160,3 +160,20 @@ test('common passwords are refused wherever a password is set; the login only go
   assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: '//evil.test/invite/aaaaaaaaaaaaaaaaaaaaaaaa' })).headers.get('location'), '/');
   assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: '/invite/aaaaaaaaaaaaaaaaaaaaaaaa' })).headers.get('location'), '/invite/aaaaaaaaaaaaaaaaaaaaaaaa');
 });
+
+test('the app database user keeps only what the code uses (audit item 8)', async () => {
+  const app = pool.app, denied = (sql: string) => assert.rejects(app.query(sql), /permission denied/, sql);
+  await denied(`update users set email = 'x@x.test' where false`); // a login's address can never be moved by the app
+  await denied(`insert into users (id, email, password_hash) values (gen_random_uuid(), 'y@x.test', '!')`);
+  await denied('delete from password_resets where false');
+  await denied('delete from email_verifications where false');
+  await denied('update email_log set kind = kind where false');
+  await denied('select 1 from starter_categories');
+  await denied(`insert into migration_imports (package_id, source_family_id, user_id, new_family_id) select gen_random_uuid(), gen_random_uuid(), id, $$00000000-0000-0000-0000-000000000000$$ from users where false`);
+  await denied('create table t_should_not_exist (x int)');
+  // what the code needs still works
+  await app.query(`update users set password_hash = password_hash, email_verified_at = email_verified_at, last_family_id = last_family_id, phone = phone, date_of_birth = date_of_birth where false`);
+  await app.query('select id, email, password_hash, created_at from users where false');
+  await app.query('delete from users where false');
+  await app.query('delete from sessions where false');
+});
