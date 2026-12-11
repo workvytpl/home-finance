@@ -147,3 +147,33 @@ test('migration: a package asking for more passphrase memory than the server all
   await writeFile(big, Buffer.concat([b.subarray(0, 8), l, nh, b.subarray(12 + len)]));
   await assert.rejects(readPackage(big, 'a passphrase long enough', {}), /settings this version does not accept/);
 });
+
+test('common passwords are refused wherever a password is set; the login only goes back to an invite path', async () => {
+  const { weakPassword } = await import('../src/auth.ts');
+  for (const p of ['password123', 'PASSWORD123', '12345678', 'qwertyuiop', 'aaaaaaaaaa', 'short']) assert.ok(weakPassword(p), p);
+  for (const p of ['right-pass-1', 'Tea at 4 on the terrace']) assert.equal(weakPassword(p), null, p);
+  await user('weak@x.test', 'old-pass-11');
+  const c = sid(await login('weak@x.test', 'old-pass-11'));
+  assert.match(flashOf(await form('/profile/password', { current: 'old-pass-11', password: 'password123', password2: 'password123' }, c)), /too common/);
+  // open-redirect guard: only /invite/<token> is honoured after login
+  assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: 'https://evil.test/x' })).headers.get('location'), '/');
+  assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: '//evil.test/invite/aaaaaaaaaaaaaaaaaaaaaaaa' })).headers.get('location'), '/');
+  assert.equal((await form('/login', { email: 'weak@x.test', password: 'old-pass-11', next: '/invite/aaaaaaaaaaaaaaaaaaaaaaaa' })).headers.get('location'), '/invite/aaaaaaaaaaaaaaaaaaaaaaaa');
+});
+
+test('the app database user keeps only what the code uses (audit item 8)', async () => {
+  const app = pool.app, denied = (sql: string) => assert.rejects(app.query(sql), /permission denied/, sql);
+  await denied(`update users set email = 'x@x.test' where false`); // a login's address can never be moved by the app
+  await denied(`insert into users (id, email, password_hash) values (gen_random_uuid(), 'y@x.test', '!')`);
+  await denied('delete from password_resets where false');
+  await denied('delete from email_verifications where false');
+  await denied('update email_log set kind = kind where false');
+  await denied('select 1 from starter_categories');
+  await denied(`insert into migration_imports (package_id, source_family_id, user_id, new_family_id) select gen_random_uuid(), gen_random_uuid(), id, $$00000000-0000-0000-0000-000000000000$$ from users where false`);
+  await denied('create table t_should_not_exist (x int)');
+  // what the code needs still works
+  await app.query(`update users set password_hash = password_hash, email_verified_at = email_verified_at, last_family_id = last_family_id, phone = phone, date_of_birth = date_of_birth where false`);
+  await app.query('select id, email, password_hash, created_at from users where false');
+  await app.query('delete from users where false');
+  await app.query('delete from sessions where false');
+});

@@ -8,7 +8,8 @@ const env = (k: string, d?: string): string => {
   if (v === undefined) throw new Error(`Missing env ${k}`);
   return v;
 };
-const owner = makePool(env('DATABASE_URL')); // owns the tables: migrations and first start only
+const ownerUrl = env('DATABASE_URL');
+const owner = makePool(ownerUrl); // owns the tables: migrations and first start only
 const send = chooseMailer(process.env);
 const appUrl = env('APP_URL', 'http://localhost:3000');
 
@@ -18,7 +19,8 @@ await migrate(owner);
 const appPassword = env('APP_DB_PASSWORD', 'hms_app'); // set a real one in production
 await owner.query(`alter role hms_app password ${pg.escapeLiteral(appPassword)}`);
 await owner.end();
-const appDb = new URL(env('DATABASE_URL'));
+const appDb = new URL(ownerUrl);
+delete process.env.DATABASE_URL; // the owner login is not needed after start-up: keep it out of the environment of the running app
 appDb.username = 'hms_app';
 appDb.password = appPassword;
 const pool = makePool(appDb.toString());

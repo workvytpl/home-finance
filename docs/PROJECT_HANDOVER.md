@@ -133,7 +133,7 @@ Purpose: lets an outside AI that has never seen this project write a precise, sa
 | Create family | Name only. In one transaction: the family, the creator as owner, their wallet, a copy of the starter categories. Max 3 per person (`MAX_FAMILIES_PER_USER`) |
 | Switch family | Top-right menu lists the person's families with role. Header always shows the active family name. App reopens the last family used |
 | My families page | Owner renames; a member can leave (owner cannot). Leaving sets the member inactive, history stays. Deleting a family and handing over ownership are **not built** |
-| Invite | Owner enters name + email and picks account access. New email: member row + invite email, link valid 7 days, one use. Existing login: person is added at once, gets an "Added to a family" email, no password step. Re-sending is allowed (older links stop working) |
+| Invite | Owner enters name + email and picks account access. New email: member row + invite email, link valid 7 days, one use. Existing login: gets a "Family invitation" email; on the link, signed in with that email, Join or No thanks (nothing changes until Join). Sign-up never joins a family by itself |
 | Profile | Name is per family; phone and date of birth are per person (on `users`) |
 
 ### Setup (owner only)

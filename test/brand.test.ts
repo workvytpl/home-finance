@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.ts';
 import { testPool } from './helpers.ts';
-import { addedEmail, inviteEmail } from '../src/views.ts';
+import { familyInviteEmail, inviteEmail } from '../src/views.ts';
 
 test('the app is called VeeduPay on the login page and in email subjects and bodies', async () => {
   const pool = await testPool();
@@ -19,7 +19,7 @@ test('the app is called VeeduPay on the login page and in email subjects and bod
     assert.match(inviteEmail('A', 'http://x'), /VeeduPay/);
     assert.match(sent[0]!.html, /Rgds,<br>VeeduPay Team<\/p><\/div>$/); // every email ends with the sign-off
     assert.match(inviteEmail('A', 'http://x'), /Rgds,<br>VeeduPay Team<\/p><\/div>$/);
-    assert.match(addedEmail('A', 'F', 'http://x'), /Rgds,<br>VeeduPay Team<\/p><\/div>$/);
+    assert.match(familyInviteEmail('A', 'F', 'http://x'), /Rgds,<br>VeeduPay Team<\/p><\/div>$/);
     assert.doesNotMatch(login + sent[0]!.html, /HMS|Houseer|Home Management/);
   } finally {
     server.close();

@@ -4,8 +4,7 @@ import type { Server } from 'node:http';
 import { testPool } from './helpers.ts';
 import type { TestDb } from './helpers.ts';
 import { createApp } from '../src/app.ts';
-import { addExistingUser } from '../src/people.ts';
-import { LimitError, resetIpLimits } from '../src/limits.ts';
+import { resetIpLimits } from '../src/limits.ts';
 
 let pool: TestDb, server: Server, base: string;
 const mails: { to: string; subject: string; html: string }[] = [];
@@ -31,9 +30,11 @@ async function signUp(email: string) {
 }
 const famId = async (name: string) => (await one('select id from families where name = $1', [name])).id as string;
 const userId = async (email: string) => (await one('select id from users where email = $1', [email])).id as string;
+const inviteLink = () => /\/invite\/([^"]+)"/.exec(mails.at(-1)!.html)![1]!;
+const answer = (token: string, a: 'join' | 'decline', cookie: string) => form(`/invite/${token}`, { answer: a }, cookie);
 const bank = async (fam: string, name: string) => (await one(`insert into accounts (family_id, name, kind, opening_date) values ($1, $2, 'bank', '2026-01-01') returning id`, [fam, name])).id as string;
 
-test('existing login invited: added at once with chosen access, no password step, emailed, shows in Switch family', async () => {
+test('existing login invited: nothing changes until they accept; then they join with the chosen access, no password step', async () => {
   const a = await signUp('a@x.test'), b = await signUp('b@x.test');
   await form('/family', { family: 'Alpha', name: 'Anil' }, a);
   await form('/family', { family: 'Beta', name: 'Bela' }, b);
@@ -45,28 +46,61 @@ test('existing login invited: added at once with chosen access, no password step
   const r = await form('/members/invite', { name: 'Bela in Alpha', email: 'b@x.test', [`role_${hdfc}`]: 'add' }, a);
   assert.equal(r.headers.get('location'), '/members');
   assert.equal(mails.length, 1);
-  assert.equal(mails[0]!.to, 'b@x.test');
-  assert.match(mails[0]!.html, /added to the family <b>Alpha<\/b>/);
-  assert.ok(!mails[0]!.html.includes('/invite/')); // no invite link, no password step
-  assert.equal((await one('select count(*)::int n from invites where email = $1', ['b@x.test'])).n, 0);
+  assert.deepEqual([mails[0]!.to, mails[0]!.subject], ['b@x.test', 'Family invitation']);
+  assert.match(mails[0]!.html, /invited to join the family <b>Alpha<\/b>/);
+  const t = inviteLink();
+  // not a member yet: not in Switch family, no access, Members page says pending
+  const bId = await userId('b@x.test');
+  assert.equal((await one(`select count(*)::int n from members where family_id = $1 and user_id = $2`, [alpha, bId])).n, 0);
+  assert.ok(!(await (await get('/families', b)).text()).includes('Alpha'));
+  assert.match(await (await get('/members', a)).text(), /Invite pending/);
+  // signed out, the link asks to log in with that email and comes back to the invite afterwards
+  assert.match(await (await get(`/invite/${t}`)).text(), new RegExp(`href="/login\\?next=/invite/${t}"`));
+  const login = await form('/login', { email: 'b@x.test', password: 'secret-pass-1', next: `/invite/${t}` });
+  assert.equal(login.headers.get('location'), `/invite/${t}`);
+  // signed in as someone else: cannot answer
+  assert.match(await (await get(`/invite/${t}`, a)).text(), /different email/);
+  assert.equal((await answer(t, 'join', a)).headers.get('location'), `/invite/${t}`);
+  assert.equal((await one(`select count(*)::int n from members where family_id = $1 and user_id = $2`, [alpha, bId])).n, 0);
+  // the right person sees Join / No thanks, and joins
+  assert.match(await (await get(`/invite/${t}`, b)).text(), /Join Alpha/);
+  assert.equal((await answer(t, 'join', b)).headers.get('location'), '/');
   assert.equal((await one('select password_hash h from users where email = $1', ['b@x.test'])).h, before);
-  // membership, own wallet, and the access chosen, only in Alpha
-  const m = await one(`select id, name, active from members where family_id = $1 and user_id = $2`, [alpha, await userId('b@x.test')]);
+  const m = await one(`select id, name, active from members where family_id = $1 and user_id = $2`, [alpha, bId]);
   assert.deepEqual([m.name, m.active], ['Bela in Alpha', true]);
   assert.equal((await one(`select count(*)::int n from accounts where member_id = $1 and kind = 'wallet'`, [m.id])).n, 1);
   assert.deepEqual((await pool.owner.query('select account_id, role from account_access where member_id = $1', [m.id])).rows, [{ account_id: hdfc, role: 'add' }]);
-  // B's own family is untouched and B now sees Alpha in the Switch family list
+  assert.match(await (await get('/', b)).text(), /HDFC/); // the session moved to Alpha
+  // B's own family is untouched and both families are in the list
   assert.equal((await one('select count(*)::int n from members where family_id = $1', [beta])).n, 1);
   assert.equal((await one('select count(*)::int n from account_access where account_id = $1', [betaBank])).n, 0);
   const fams = await (await get('/families', b)).text();
   assert.ok(fams.includes('Alpha') && fams.includes('Beta'));
-  assert.equal((await form('/families/switch', { id: alpha }, b)).headers.get('location'), '/');
-  assert.match(await (await get('/', b)).text(), /HDFC/);
-  // inviting the same person again: already in
+  // the link works once; inviting the same person again: already in
+  assert.equal((await get(`/invite/${t}`, b)).status, 404);
   const again = await form('/members/invite', { name: 'X', email: 'b@x.test' }, a);
   assert.equal(again.headers.get('location'), '/members');
   assert.equal(mails.length, 1);
   assert.equal((await one('select count(*)::int n from members where family_id = $1', [alpha])).n, 2);
+});
+
+test('No thanks: the invitation ends and nothing is joined; signing up never joins an inviting family by itself', async () => {
+  const k = await signUp('k@x.test');
+  await form('/family', { family: 'Kilo', name: 'Kiran' }, k);
+  const l = await signUp('l@x.test');
+  await form('/members/invite', { name: 'Lata', email: 'l@x.test' }, k);
+  const t = inviteLink();
+  assert.equal((await answer(t, 'decline', l)).headers.get('location'), '/');
+  assert.equal((await one(`select count(*)::int n from members where user_id = $1`, [await userId('l@x.test')])).n, 0);
+  assert.equal((await get(`/invite/${t}`, l)).status, 404);
+  // an invite to an address with no login yet: signing up separately does not join; the invite link still works afterwards
+  await form('/members/invite', { name: 'Mira', email: 'm@x.test' }, k);
+  const tm = inviteLink();
+  const m = await signUp('m@x.test');
+  assert.equal((await get('/', m)).headers.get('location'), '/welcome');
+  assert.match(await (await get(`/invite/${tm}`, m)).text(), /Join Kilo/);
+  await answer(tm, 'join', m);
+  assert.equal((await get('/', m)).status, 200);
 });
 
 test('an email with no login still gets the 7-day invite link, with access', async () => {
@@ -105,6 +139,7 @@ test('phone and date of birth are one value for the person across families; firs
   await form('/family', { family: 'Fam F', name: 'Farah' }, f);
   await form('/family', { family: 'Fam G', name: 'Gita' }, g);
   await form('/members/invite', { name: 'Gita at F', email: 'g@x.test' }, f);
+  await answer(inviteLink(), 'join', g);
   const famF = await famId('Fam F'), famG = await famId('Fam G');
   await form('/families/switch', { id: famF }, g);
   await form('/profile', { name: 'Gitu', phone: '98765 43210', dob: '01/02/1980' }, g);
@@ -117,24 +152,33 @@ test('phone and date of birth are one value for the person across families; firs
   assert.deepEqual(names.map((r) => r.name), ['Gita', 'Gitu']);
 });
 
-test('the 60-second wait and the email caps still apply to adding an existing login', async () => {
-  const h = await signUp('h@x.test'), i = await signUp('i@x.test'), j = await signUp('j@x.test');
+test('the 60-second wait and the email caps still apply to inviting an existing login, and someone who left comes back only by accepting', async () => {
+  const h = await signUp('h@x.test'), i = await signUp('i@x.test');
+  await signUp('j@x.test');
   await form('/family', { family: 'Hotel', name: 'Hari' }, h);
-  const hotel = await famId('Hotel');
-  const db = pool.inFamily(hotel), iId = await userId('i@x.test'), jId = await userId('j@x.test');
-  const members = async () => (await one('select count(*)::int n from members where family_id = $1', [hotel])).n;
-  // wait: a second email to the same address inside 60 seconds is refused and changes nothing
+  const hotel = await famId('Hotel'), iId = await userId('i@x.test');
+  await form('/members/invite', { name: 'Ila', email: 'i@x.test' }, h);
+  await answer(inviteLink(), 'join', i);
+  const ila = (await one('select id from members where family_id = $1 and user_id = $2', [hotel, iId])).id;
+  await form('/families/leave', {}, i);
+  assert.equal((await one('select active from members where id = $1', [ila])).active, false);
+  // invited back: the same member row, still inactive until accepted
+  mails.length = 0;
+  await form('/members/invite', { name: 'Ila', email: 'i@x.test' }, h);
+  assert.equal(mails.length, 1);
   process.env.RESEND_SECONDS = '60';
-  await addExistingUser(db, send, 'http://x.test', 'Hotel', iId, 'i@x.test', 'Ila', []);
-  await pool.owner.query(`update members set active = false where user_id = $1`, [iId]);
-  await assert.rejects(addExistingUser(db, send, 'http://x.test', 'Hotel', iId, 'i@x.test', 'Ila', []), LimitError);
-  assert.equal((await one('select active from members where user_id = $1', [iId])).active, false);
-  // hourly cap: nothing is added once reached
+  assert.equal((await one('select active from members where id = $1', [ila])).active, false);
+  const again = await form(`/members/${ila}/resend`, {}, h); // inside the 60-second wait
+  assert.match(decodeURIComponent(again.headers.getSetCookie().join(';')), /Please wait 60 seconds/);
+  assert.equal(mails.length, 1);
+  await answer(inviteLink(), 'join', i);
+  assert.equal((await one('select active from members where id = $1', [ila])).active, true);
+  assert.equal((await one('select count(*)::int n from members where family_id = $1 and user_id = $2', [hotel, iId])).n, 1);
+  // hourly cap: no email; the owner is told
   process.env.RESEND_SECONDS = '0';
   const sent = (await one(`select count(*)::int n from email_log where sent_at > now() - interval '1 hour'`)).n;
   process.env.MAX_EMAILS_PER_HOUR = String(sent);
-  const n = await members();
-  await assert.rejects(addExistingUser(db, send, 'http://x.test', 'Hotel', jId, 'j@x.test', 'Jai', []), LimitError);
-  assert.equal(await members(), n);
-  void j;
+  const capped = await form('/members/invite', { name: 'Jai', email: 'j@x.test' }, h);
+  assert.match(decodeURIComponent(capped.headers.getSetCookie().join(';')), /Too many emails/);
+  assert.equal(mails.length, 1);
 });
