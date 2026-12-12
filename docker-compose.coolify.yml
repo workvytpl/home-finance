@@ -8,7 +8,7 @@ services:
     init: true
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://postgres:${DB_PASSWORD}@db:5432/postgres
+      DATABASE_URL: postgres://hms_owner:${OWNER_DB_PASSWORD}@db:5432/postgres # not the master login (docs/DEPLOY_COOLIFY.md); to undo, revert this line
       APP_URL: ${APP_URL}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD}
       OWNER_DB_PASSWORD: ${OWNER_DB_PASSWORD:-} # password the app gives the owner login hms_owner (docs/DEPLOY_COOLIFY.md)
