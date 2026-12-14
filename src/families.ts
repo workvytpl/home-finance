@@ -12,7 +12,7 @@ export const myFamilies = async (raw: Db | Pool, userId: string): Promise<Family
 /** Makes `familyId` the active family of this login, only if the person is an active member there. */
 export async function switchFamily(raw: Db | Pool, userId: string, sessionHash: string, familyId: string): Promise<boolean> {
   if (!UUID.test(familyId) || !(await myFamilies(raw, userId)).some((f) => f.family_id === familyId)) return false;
-  await raw.query('update sessions set family_id = $1 where token_hash = $2', [familyId, sessionHash]);
+  await raw.query('select session_set_family($2, $1)', [familyId, sessionHash]);
   await raw.query('update users set last_family_id = $1 where id = $2', [familyId, userId]);
   return true;
 }

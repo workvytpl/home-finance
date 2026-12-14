@@ -129,7 +129,7 @@ ${field({ id: 'fname', label: 'Your first name' }, html`<input id="fname" name="
   app.post('/family', needUser, async (req, res) => {
     try {
       const fid = await createFamily(pool, res.locals.user.userId, String(req.body.family ?? ''), String(req.body.name ?? ''));
-      await pool.query('update sessions set family_id = $1 where token_hash = $2', [fid, res.locals.sessionHash]);
+      await pool.query('select session_set_family($2, $1)', [fid, res.locals.sessionHash]);
       flash(res, 'ok', 'Family created.');
       res.redirect('/');
     } catch (e) {
