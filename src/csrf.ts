@@ -49,5 +49,14 @@ export function csrfGuard(appUrl: string) {
   };
 }
 
+/** The form token for this browser, for a page that must send it in the address (a multipart form is checked before its body is read). */
+export const tokenFor = (req: Request) => { const k = keyOf(req); return k ? csrfToken(k) : ''; };
+/** For the multipart route, before any of the body is stored: the token in the address (?_csrf=). */
+export const checkQueryToken = (req: Request, res: Response, next: NextFunction) => {
+  const key = keyOf(req), got = typeof req.query?._csrf === 'string' ? req.query._csrf : '';
+  const a = Buffer.from(key ? csrfToken(key) : ''), b = Buffer.from(got);
+  return key && a.length === b.length && timingSafeEqual(a, b) ? next() : refuse(res);
+};
+
 /** For the multipart route: run after the upload has been read. */
 export const checkToken = (req: Request, res: Response, next: NextFunction) => (tokenOk(req) ? next() : refuse(res));

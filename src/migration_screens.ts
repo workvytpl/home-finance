@@ -4,7 +4,7 @@ import { createReadStream } from 'node:fs';
 import path from 'node:path';
 import multer from 'multer';
 import type { Express, RequestHandler, Response } from 'express';
-import { checkToken } from './csrf.ts';
+import { checkQueryToken, checkToken, tokenFor } from './csrf.ts';
 import { verifyPassword } from './auth.ts';
 import type { Pool } from './db.ts';
 import { myFamilies } from './families.ts';
@@ -59,7 +59,7 @@ ${field({ id: 'passphrase2', label: 'Passphrase again' }, html`<input id="passph
 ${field({ id: 'password', label: 'Your password', help: 'Asked again because this copies all of the family\'s data.' }, html`<input id="password" name="password" type="password" required autocomplete="current-password">`)}
 <p class="hint2">Included: members and roles, accounts, categories, all entries including voided ones, loans, investments, insurance, budgets, reminders, receipts and notes. Not included: passwords, logins, sessions and tokens.</p>
 <button class="btn">Download encrypted package</button></section></form>
-<h2>Import</h2><form method="post" action="/migration/import" enctype="multipart/form-data"><section class="sect">
+<h2>Import</h2><form method="post" action="/migration/import?_csrf=${tokenFor(req)}" enctype="multipart/form-data"><section class="sect">
 ${field({ id: 'package', label: 'Package file (.vpmig)' }, html`<input id="package" name="package" type="file" accept=".vpmig" required>`)}
 ${field({ id: 'ipass', label: 'Passphrase' }, html`<input id="ipass" name="passphrase" type="password" required autocomplete="off">`)}
 <p class="hint2">You see what is inside and choose before anything is created.</p><button class="btn">Check the package</button></section></form>
@@ -85,7 +85,20 @@ ${exps.length || imps.length ? html`<h2>History</h2>${group([...exps.map((e) => 
     }
   });
 
-  app.post('/migration/import', needLogin, (req, res, next) =>
+  // The owner check, the form token and a one-upload-at-a-time limit all run BEFORE multer stores any of the body (up to 200 MB).
+  // Whatever happens afterwards (refused, failed, finished, or the browser went away) the stored file is removed when the request ends.
+  const uploading = new Set<string>();
+  const beforeUpload: RequestHandler = async (req, res, next) => {
+    try {
+      if (!(await gate(req, res))) return;
+      const me = res.locals.me.userId as string;
+      if (uploading.has(me)) { flash(res, 'err', 'Another upload is still being checked. Wait for it to finish.'); return void res.redirect('/migration'); }
+      uploading.add(me);
+      res.once('close', () => { uploading.delete(me); if (req.file?.path) rm(req.file.path, { force: true }).catch(() => {}); });
+      next();
+    } catch (e) { next(e); }
+  };
+  app.post('/migration/import', needLogin, checkQueryToken, beforeUpload, (req, res, next) =>
     upload(req, res, (err) => {
       if (err) { flash(res, 'err', err.code === 'LIMIT_FILE_SIZE' ? 'The package is larger than 200 MB.' : 'Could not read the upload.'); return res.redirect('/migration'); }
       checkToken(req, res, next);
@@ -93,7 +106,6 @@ ${exps.length || imps.length ? html`<h2>History</h2>${group([...exps.map((e) => 
   async (req, res) => {
     const me = res.locals.me, file = req.file?.path;
     try {
-      if (!(await gate(req, res))) { if (file) await rm(file, { force: true }); return; }
       if (!file) throw new UserError('Choose a package file.');
       await sweep();
       const { manifest } = await readPackage(file, String(req.body.passphrase ?? ''), {}); // opens everything, writes nothing
