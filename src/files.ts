@@ -123,40 +123,116 @@ function zipRead(buf: Buffer, want: (name: string) => boolean): Map<string, Buff
   return out;
 }
 
+// The sheet and shared-strings XML are read by a linear tokenizer: indexOf only moves forward, so each character is looked at a bounded number of times
+// and no input can make the scan slow (security fix VTT-11, H1). Each parsed part is also capped at MAX_XLSX_XML.
+export const MAX_XLSX_XML = 1024 * 1024, MAX_XLSX_COLS = 100;
+const DAMAGED = 'This workbook is damaged (XML does not close properly).';
+const TOO_WIDE = `This sheet uses more than ${MAX_XLSX_COLS} columns, so it is not a bank statement.`;
+
+type Tok = { k: 'open' | 'close' | 'empty'; name: string; attrs: string } | { k: 'text'; text: string };
+/** Splits XML into tags and raw text (entities left as written). Comments and <?...?> are skipped. A '<' without its '>' is refused. */
+function* xmlTokens(s: string): Generator<Tok> {
+  const until = (end: string, from: number) => { const e = s.indexOf(end, from); if (e < 0) throw new FileError(DAMAGED); return e; };
+  let i = 0;
+  while (i < s.length) {
+    const lt = s.indexOf('<', i);
+    if (lt < 0) { yield { k: 'text', text: s.slice(i) }; return; }
+    if (lt > i) yield { k: 'text', text: s.slice(i, lt) };
+    if (s.startsWith('<?', lt)) { i = until('?>', lt + 2) + 2; continue; }
+    if (s.startsWith('<!--', lt)) { i = until('-->', lt + 4) + 3; continue; }
+    if (s.startsWith('<![CDATA[', lt)) { const e = until(']]>', lt + 9); yield { k: 'text', text: s.slice(lt + 9, e).replace(/&/g, '&amp;').replace(/</g, '&lt;') }; i = e + 3; continue; }
+    const gt = until('>', lt + 1);
+    let inner = s.slice(lt + 1, gt);
+    i = gt + 1;
+    if (inner.includes('<')) throw new FileError(DAMAGED);
+    const close = inner.startsWith('/'), empty = !close && inner.endsWith('/');
+    if (close) inner = inner.slice(1); else if (empty) inner = inner.slice(0, -1);
+    const name = /^[A-Za-z_][\w:.-]*/.exec(inner)?.[0];
+    if (!name) throw new FileError(DAMAGED);
+    yield { k: close ? 'close' : empty ? 'empty' : 'open', name, attrs: inner.slice(name.length) };
+  }
+}
+/** The attributes of one tag, read left to right in a single pass. */
+function xmlAttrs(a: string): Map<string, string> {
+  const out = new Map<string, string>();
+  let i = 0;
+  const ws = () => { while (i < a.length && ' \t\r\n'.includes(a[i]!)) i++; };
+  for (ws(); i < a.length; ws()) {
+    const eq = a.indexOf('=', i), name = eq < 0 ? '' : a.slice(i, eq).trim();
+    if (!name) throw new FileError(DAMAGED);
+    i = eq + 1; ws();
+    const q = a[i], end = q === '"' || q === "'" ? a.indexOf(q, i + 1) : -1;
+    if (end < 0) throw new FileError(DAMAGED);
+    out.set(name, a.slice(i + 1, end)); i = end + 1;
+  }
+  return out;
+}
+
 /** Cheap well-formedness check: tags balance, no DOCTYPE or entity declarations (so nothing can expand). */
 function checkXml(s: string): void {
   if (/<!DOCTYPE|<!ENTITY/i.test(s)) throw new FileError('This workbook contains unsafe XML and was refused.');
   const stack: string[] = [];
-  for (const m of s.matchAll(/<(\/?)([A-Za-z_][\w:.-]*)[^>]*?(\/?)>/g)) {
-    if (m[3]) continue;
-    if (m[1]) { if (stack.pop() !== m[2]) throw new FileError('This workbook is damaged (XML does not close properly).'); } else stack.push(m[2]!);
+  for (const t of xmlTokens(s)) {
+    if (t.k === 'open') stack.push(t.name);
+    else if (t.k === 'close' && stack.pop() !== t.name) throw new FileError(DAMAGED);
   }
-  if (stack.length) throw new FileError('This workbook is damaged (XML does not close properly).');
+  if (stack.length) throw new FileError(DAMAGED);
 }
 const unxml = (s: string) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-const colIndex = (ref: string) => [...(/^[A-Z]+/.exec(ref)?.[0] ?? 'A')].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+/** Zero-based column of a reference such as "B7". More than 3 letters gives Infinity, so the index is never computed from a long run of letters (H2). */
+const colIndex = (ref: string): number => {
+  const letters = /^[A-Z]+/.exec(ref)![0];
+  return letters.length > 3 ? Infinity : [...letters].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+};
 
 /** First worksheet of an .xlsx as rows of text. Formula cells are read as their stored value only. */
 export function xlsxRead(buf: Buffer): string[][] {
   const parts = zipRead(buf, (n) => n === 'xl/sharedStrings.xml' || /^xl\/worksheets\/[\w-]+\.xml$/.test(n));
   const sheetName = [...parts.keys()].filter((n) => n.startsWith('xl/worksheets/')).sort()[0];
   if (!sheetName) throw new FileError('This workbook has no sheet to read.');
-  const sheet = parts.get(sheetName)!.toString('utf8'), ss = parts.get('xl/sharedStrings.xml')?.toString('utf8') ?? '';
+  const sheetBuf = parts.get(sheetName)!, ssBuf = parts.get('xl/sharedStrings.xml');
+  if (sheetBuf.length > MAX_XLSX_XML || (ssBuf?.length ?? 0) > MAX_XLSX_XML)
+    throw new FileError(`This workbook holds more than ${MAX_XLSX_XML / 1024 / 1024} MB of sheet data. Split it and import in parts.`);
+  const sheet = sheetBuf.toString('utf8'), ss = ssBuf?.toString('utf8') ?? '';
   checkXml(sheet); if (ss) checkXml(ss);
-  const strings = [...ss.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map((m) => unxml([...m[1]!.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => t[1]).join('')));
+
+  // Shared strings: each <si> is the text of all its <t> elements (plain text or rich-text runs).
+  const strings: string[] = [];
+  let si: string | null = null, inT = false;
+  for (const t of xmlTokens(ss)) {
+    if (t.k === 'text') { if (si !== null && inT) si += t.text; }
+    else if (t.name === 'si') { if (t.k === 'open') si = ''; else { strings.push(unxml(si ?? '')); si = null; } }
+    else if (t.name === 't' && si !== null) inT = t.k === 'open';
+  }
+
+  // Sheet: <row> holds <c> cells; a cell's value is its first <v>, or the text of its <t> elements for inline strings.
   const rows: string[][] = [];
-  for (const rm of sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
-    const row: string[] = [];
-    for (const cm of rm[1]!.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const attrs = cm[1]!, body = cm[2] ?? '', ref = /\br="([A-Z]+\d+)"/.exec(attrs)?.[1] ?? '', t = /\bt="(\w+)"/.exec(attrs)?.[1] ?? 'n';
-      const v = /<v>([\s\S]*?)<\/v>/.exec(body)?.[1], inl = [...body.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((x) => x[1]).join('');
-      const val = t === 's' ? strings[Number(v)] ?? '' : t === 'inlineStr' ? unxml(inl) : v === undefined ? '' : unxml(v);
-      row[ref ? colIndex(ref) : row.length] = val.slice(0, MAX_CELL + 1);
-    }
-    for (let i = 0; i < row.length; i++) row[i] ??= '';
-    if (row.some((c) => c.trim() !== '')) rows.push(row);
-    if (rows.length > MAX_ROWS + 1) throw new FileError(`This file has more than ${MAX_ROWS} rows. Split it and import in parts.`);
+  let row: string[] | null = null, cell: Map<string, string> | null = null, v: string | undefined, inl = '', inV = false;
+  const endCell = () => {
+    const r = cell!.get('r') ?? '', t = cell!.get('t') ?? 'n';
+    const val = t === 's' ? strings[Number(v)] ?? '' : t === 'inlineStr' ? unxml(inl) : v === undefined ? '' : unxml(v);
+    const at = /^[A-Z]+\d+$/.test(r) ? colIndex(r) : row!.length;
+    if (at >= MAX_XLSX_COLS) throw new FileError(TOO_WIDE);
+    row![at] = val.slice(0, MAX_CELL + 1);
+    cell = null;
+  };
+  for (const t of xmlTokens(sheet)) {
+    if (t.k === 'text') { if (cell && inV) v += t.text; else if (cell && inT) inl += t.text; }
+    else if (t.name === 'row') {
+      if (t.k === 'open') row = [];
+      else if (row) {
+        const r = row; row = null;
+        for (let i = 0; i < r.length; i++) r[i] ??= '';
+        if (r.some((c) => c.trim() !== '')) rows.push(r);
+        if (rows.length > MAX_ROWS + 1) throw new FileError(`This file has more than ${MAX_ROWS} rows. Split it and import in parts.`);
+      }
+    } else if (t.name === 'c' && row) {
+      if (t.k === 'close') { if (cell) endCell(); }
+      else { cell = xmlAttrs(t.attrs); v = undefined; inl = ''; inV = inT = false; if (t.k === 'empty') endCell(); }
+    } else if (cell && t.name === 'v' && t.attrs === '') {
+      if (t.k === 'close') inV = false; else if (t.k === 'open' && v === undefined) { v = ''; inV = true; }
+    } else if (cell && t.name === 't') inT = t.k === 'open';
   }
   if (rows.some((r) => r.some((c) => c.length > MAX_CELL))) throw new FileError('A value in this file is far too long to be a bank statement.');
   return rows;
