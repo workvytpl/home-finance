@@ -79,12 +79,12 @@ test('P3-01 a health premium and a term premium are each one expense, debited on
 });
 
 test('P3-02 a savings-type policy cannot be paid until its split is documented; then protection is an expense and savings an investment, adding up exactly', async () => {
-  const id = await createPolicy(pool, owner(), pin({ name: 'LIC Jeevan', provider: 'LIC', kind: 'endowment', premium: R(50000), nextDue: T, savings: '' }));
+  const id = await createPolicy(pool, owner(), pin({ name: 'LIC Jeevan', provider: 'LIC', kind: 'other', kindLabel: 'Savings plan', premium: R(50000), nextDue: T, savings: '' }));
   assert.equal((await getPolicy(pool, owner(), id))!.savings, null);
   await assert.rejects(payPremium(pool, owner(), id, { accountId: bank, paidDate: T }), /Set how this premium splits/);
   assert.equal((await one(`select count(*)::int n from transactions where note = 'Premium: LIC Jeevan'`)).n, 0); // nothing guessed, nothing posted
   const v = (await getPolicy(pool, owner(), id))!.ver;
-  assert.equal(await updatePolicy(pool, owner(), id, v, pin({ name: 'LIC Jeevan', provider: 'LIC', kind: 'endowment', premium: R(50000), nextDue: T, savings: '30,000' })), true);
+  assert.equal(await updatePolicy(pool, owner(), id, v, pin({ name: 'LIC Jeevan', provider: 'LIC', kind: 'other', kindLabel: 'Savings plan', premium: R(50000), nextDue: T, savings: '30,000' })), true);
   const [b0, ex0, in0] = [await bal(), await used('expense', 'Insurance premium'), await used('investment', 'Insurance policy (maturity)')];
   await payPremium(pool, owner(), id, { accountId: bank, paidDate: T });
   assert.equal(await bal(), b0 - R(50000)); // the bank is debited once for the whole premium
@@ -97,12 +97,12 @@ test('P3-02 a savings-type policy cannot be paid until its split is documented; 
   const inv = (await getPolicy(pool, owner(), id))!.investmentId!;
   assert.equal((await one('select kind, status from investments where id = $1', [inv])).kind, 'insurance');
   assert.equal((await one(`select coalesce(sum(case subtype when 'put_in' then amount_paise else -amount_paise end), 0)::int s from transactions where investment_id = $1 and voided_at is null`, [inv])).s, R(30000));
-  await assert.rejects(updatePolicy(pool, owner(), id, (await getPolicy(pool, owner(), id))!.ver, pin({ premium: R(1000), savings: '2,000', kind: 'endowment' })), /between 0 and the premium/);
+  await assert.rejects(updatePolicy(pool, owner(), id, (await getPolicy(pool, owner(), id))!.ver, pin({ premium: R(1000), savings: '2,000', kind: 'other', kindLabel: 'Savings plan' })), /between 0 and the premium/);
   assert.deepEqual(await exceptions(), [0, 0, 0, 0]);
 });
 
 test('P3-03 a premium is recorded once even for three simultaneous taps; a void of either half voids both and releases the due date', async () => {
-  const id = await createPolicy(pool, owner(), pin({ name: 'Race policy', kind: 'endowment', premium: R(10000), savings: '4,000', nextDue: T }));
+  const id = await createPolicy(pool, owner(), pin({ name: 'Race policy', kind: 'other', kindLabel: 'Savings plan', premium: R(10000), savings: '4,000', nextDue: T }));
   const b0 = await bal();
   const res = await Promise.allSettled([payPremium(pool, owner(), id, { accountId: bank, paidDate: T }), payPremium(pool, owner(), id, { accountId: bank, paidDate: T }), payPremium(pool, owner(), id, { accountId: bank, paidDate: T })]);
   // the first wins; the others see the due date already moved on and pay the NEXT due date at worst. Exactly one payment per due date, never two for the same one.
@@ -186,9 +186,11 @@ test('P3-07 a claim and a maturity receipt each need an explicit kind and confir
   const inv = (await getPolicy(pool, owner(), id))!.investmentId!;
   await recordReceipt(pool, owner(), id, { ...base, kind: 'maturity', amount: R(45000), close: true });
   assert.equal(await bal(), b0 + R(12000) + R(45000));
-  assert.equal((await one(`select type, subtype from transactions where investment_id = $1 and subtype = 'take_out'`, [inv])).type, 'investment');
+  assert.equal((await one(`select count(*)::int n from transactions where investment_id = $1 and subtype = 'take_out'`, [inv])).n, 0); // not an investment withdrawal: it is income linked to the policy
+  assert.equal((await one(`select t.type from insurance_receipts r join transactions t on t.id = r.transaction_id where r.policy_id = $1 and r.kind = 'maturity'`, [id])).type, 'income');
   assert.deepEqual([(await getPolicy(pool, owner(), id))!.status, (await one('select status from investments where id = $1', [inv])).status], ['matured', 'closed']);
-  assert.equal((await dashboard(pool, owner(), M)).income - inc0, R(12000)); // maturity is not income
+  assert.equal((await dashboard(pool, owner(), M)).income - inc0, R(12000) + R(45000)); // maturity is income received, once
+  assert.equal(await monthIncome(pool, M) - cov0, 0); // and, like a claim, not regular income coverage (assumption flagged to the owner)
   assert.deepEqual(await exceptions(), [0, 0, 0, 0]);
   await assert.rejects(payPremium(pool, owner(), id, { accountId: bank, paidDate: T }), /matured/);
 });

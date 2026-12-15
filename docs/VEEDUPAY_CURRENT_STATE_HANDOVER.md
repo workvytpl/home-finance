@@ -166,3 +166,55 @@ Already built: loan/investment edit with owner-only and audit, void, receivables
 | A | EMI fields and reminders approved earlier | unchanged |
 
 Still open (section 5): LIC premium rule (1), reason required on every master edit (4), what to do with investment forecast fields (5), more than one admin (8), interest on money lent (9), existing production data (10). Phase 0 test run is not yet approved. **No development has started.**
+
+## 10. Completion handover (Phases 1 to 3 built on `dev`, 15/12/2026)
+
+**Not merged to `main`, not deployed, no production data touched.** Branch `dev`. Typecheck exit 0. Full suite against PostgreSQL 16: 388 run, 387 pass; the one failure ("double submit of the same save", `budget_hardening`) fails identically on `main` and was not touched.
+
+### Correction to section 2
+Section 2 said an insurance claim "counts toward income coverage". That was wrong for the budget: `monthIncome` already excluded claim receipts. Claims did still count in the Home income total, and the old claim record had no claim, member, amount or status detail. The matrix rows for claims, reimbursement and maturity are superseded by the table below.
+
+### What was built
+| Area | Change | Files | Migration |
+|---|---|---|---|
+| Loan amount revision | Owner can change the original amount; refused below principal repaid (incl. repaid before the app) or below loan money already recorded; ledger untouched | `src/loans.ts` | none |
+| Reason on master edits | Required on every loan and investment edit; shown with old/new values in history | `src/record_edit.ts`, `loans.ts`, `investments.ts` | 027 |
+| Investment target | Optional target amount; existing return/maturity fields kept as informational | `src/investments.ts` | 027 |
+| EMI (decision A) | Optional EMI amount and due day on loans taken; a button creates a private monthly reminder; nothing is posted | `src/loans.ts` | 028 |
+| Credit card | New account type `card`: optional limit, optional due day and reminder, outstanding and available credit, over-limit warning; purchases are expenses, repayment is a transfer from bank/cash and is never counted again; income, investments, loans and transfers out are refused | `src/ledger.ts`, `src/app.ts`, `src/cards.ts` | 029 |
+| OD purchases first (decision B) | A repayment into a CC/OD facility counts as Loan Repayment only for the part that settles cash draws and opening use; purchases and interest settle first. Worked out live | `src/budgets.ts` | 030 (`od_repay_counted`) |
+| LIC / maturity-bearing | Whole premium is an investment put-in for endowment, money-back, ULIP and pension kinds | `src/insurance.ts` | none |
+| Maturity receipt | Now income ("Insurance maturity") linked to the policy; policy matures, investment closes at zero value, once only; a void reopens | `src/insurance.ts`, `src/ledger.ts`, `src/investments.ts` | 031 |
+| Claims | Many per policy; cashless or reimbursement; reference, member, claimed/approved/settled amounts, dates, six statuses, notes, documents; edit history | `src/claims.ts` | 031 |
+| Reimbursements | One income entry in "Insurance claim" per receipt, linked to the claim; total cannot exceed approved (or claimed) so a settlement cannot be recorded twice; not regular income coverage; earlier medical budget use unchanged | `src/claims.ts` | 031 |
+| Old income entries | Owner can convert an existing income entry to a reimbursement: classification and audit row only, bank balance and entry unchanged | `src/claims.ts` | 031 |
+| Medical report | Gross family-paid, reimbursements received (in the month received), net out-of-pocket, cashless settlements shown apart, per-claim all-time table | `src/claims.ts` | none |
+| Family export | New tables registered in the export/import section list | `src/migration.ts` | none |
+
+Rollback scripts: `docs/MASTER_REASON_TARGET_ROLLBACK.sql` (027), `LOAN_EMI_ROLLBACK.sql` (028), `CREDIT_CARD_ROLLBACK.sql` (029), `OD_REPAY_COUNTED_ROLLBACK.sql` (030, also revert the `LINES` change in `budgets.ts`), `INSURANCE_CLAIMS_ROLLBACK.sql` (031).
+
+### Acceptance scenarios (all automated, `test/vtt26_phase1.test.ts` to `vtt26_phase3.test.ts`)
+Loan 100,000 / principal 10,000 / interest 2,000 and its void; amount below principal rejected; lend 20,000 and receive 5,000 (existing tests); card purchase 3,000 and repay 3,000; LIC 5,000 monthly; LIC maturity 100,000; health premium 12,000; hospital 100,000 with 80,000 reimbursed next month (net out-of-pocket 20,000); cashless claim with no bank movement; unauthorized member and other-family owner denied on claim, report and conversion pages; OD purchase, draw and repayment (examples 1 to 3 plus interest, opening use, void and back-dated entry).
+
+### Existing tests changed (and why)
+- Edit tests now send a reason (new rule).
+- The loan "crafted post" test now expects a rejected total instead of a silent ignore.
+- `P2-11` (facility): the repayment now counts 20,000 instead of 31,000; the old documented double-count is gone.
+- `P3-02`/`P3-03`/`P3-07` (insurance): split tests use an "other" policy; maturity is now income, not an investment take-out.
+- Starter category counts 20 to 21 (new "Insurance maturity" category); migration tests updated for 4 new starter categories.
+
+### Assumptions to confirm
+1. **Maturity income is excluded from regular budget income coverage**, like claim reimbursements. Your brief said "income coverage follows the agreed income classification" and I did not find that classification written down. It appears in the Home income total. Changing this is one predicate in `monthIncome` (`src/budgets.ts`).
+2. A repayment paid beyond what is used on an OD counts for nothing extra.
+3. Cards and OD stay separate; existing accounts are not converted to cards. A card's opening balance is entered as a negative number.
+4. Reimbursement claim statuses are owner-set, except that recording the last of the approved money sets "Settled".
+5. Claims are visible to the owner only; an insured member sees only the policy summary (as before).
+
+### Not done / not verified
+- **No screenshots, mobile-width, keyboard, zoom or contrast checks** for any new or changed screen. Your UI standard requires them before the screens are accepted. All new screens reuse existing shared components, but this is unverified in a browser.
+- Creating a new loan category from the loan form (Phase 1 item) is not built.
+- Staging, backup, restore rehearsal and rollback rehearsal for migrations 027 to 031 have not been done; migrations have only run on empty test databases and the existing migration tests.
+- No change was made to Home dashboard income totals; reimbursements and maturity still appear there.
+- The pre-existing double-submit audit defect in budget settings is unfixed.
+- Importing a statement for a credit card uses the same rules as a CC/OD account; not separately tested.
+- CSRF, security audit items and deployment state were not re-reviewed.

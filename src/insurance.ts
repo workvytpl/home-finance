@@ -15,6 +15,7 @@ import { today } from './people.ts';
 import { cleanNote, editHistory, historyBlock, recordEdit, STALE, UUID_RE, validDate } from './record_edit.ts';
 import { addMonths } from './recurrence.ts';
 import { createReminder, setStatus } from './reminders.ts';
+import { claimsBlock } from './claims.ts';
 import { banner, chip, empty, field, group, html, Raw } from './views.ts';
 import type { Ui2 } from './views.ts';
 
@@ -28,6 +29,7 @@ export type Freq = keyof typeof FREQ;
 const MONTHS: Record<Exclude<Freq, 'single'>, number> = { monthly: 1, quarterly: 3, half_yearly: 6, yearly: 12 };
 const PER_YEAR: Record<Exclude<Freq, 'single'>, number> = { monthly: 12, quarterly: 4, half_yearly: 2, yearly: 1 };
 const PURE: Kind[] = ['health', 'term', 'vehicle']; // protection only: the whole premium is an expense
+const WHOLE: Kind[] = ['endowment', 'money_back', 'ulip', 'pension']; // maturity-bearing (LIC type): the whole premium is an investment put-in (owner decision, VTT-26)
 const STATUS = { active: 'Active', lapsed: 'Lapsed', cancelled: 'Cancelled', matured: 'Matured' } as const;
 
 /** What a recurring premium costs over a year. Single premiums have no annual figure. */
@@ -47,6 +49,7 @@ export type PolicyIn = { name: string; provider: string; kind: string; kindLabel
 const opt = (s: string, max: number) => s.trim().slice(0, max) || null;
 
 function parseSavings(f: PolicyIn, premium: number): number | null {
+  if (WHOLE.includes(f.kind as Kind)) return premium; // the whole premium counts in the Investment budget; any split typed in is ignored
   const s = f.savings.trim();
   if (!s) return PURE.includes(f.kind as Kind) ? 0 : null; // not documented yet: payment is refused until it is
   const v = parseRupees(s);
@@ -249,7 +252,7 @@ export async function payPremium(pool: Db, a: Actor, id: string, f: { accountId:
 
 /**
  * A claim or maturity receipt. The kind is chosen explicitly (no default) and confirmed: a claim reimbursement is income in "Insurance claim" (never counted as
- * income coverage or budget use); a maturity or surrender receipt is an investment take-out on the policy's investment. Nothing is assumed.
+ * income coverage or budget use); a maturity receipt is income in "Insurance maturity" linked to the policy: it matures the policy, closes its investment at zero value, and can be recorded once. Nothing is assumed.
  */
 export async function recordReceipt(pool: Db, a: Actor, id: string, f: { kind: string; amount: number | null; date: string; accountId: string; note: string; confirm: boolean; close: boolean }): Promise<string> {
   onlyOwner(a);
@@ -273,17 +276,18 @@ export async function recordReceipt(pool: Db, a: Actor, id: string, f: { kind: s
       if (!cat) throw new UserError('Add an income category called Insurance claim first.');
       tx = (await q(`insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by) values ('income', $1, $2, $3, $4, $5, $6, $4) returning id`, [f.date, f.amount, cat, a.memberId, note, randomUUID()])).rows[0].id;
     } else {
-      if (!p.investment_id) throw new UserError('This policy has no linked investment, so a maturity receipt cannot be recorded. Pay a savings premium first, or record the money as a claim if it is a reimbursement.');
-      const iv = (await q('select category_id from investments where id = $1', [p.investment_id])).rows[0];
-      const cat = iv.category_id ?? (await q(`select id from categories where type = 'investment' and active order by (name = 'Insurance policy (maturity)') desc, name limit 1`)).rows[0]?.id;
-      tx = (await q(`insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by, subtype, investment_id) values ('investment', $1, $2, $3, $4, $5, $6, $4, 'take_out', $7) returning id`,
-        [f.date, f.amount, cat, a.memberId, note, randomUUID(), p.investment_id])).rows[0].id;
+      if (!p.investment_id) throw new UserError('This policy has no linked investment, so a maturity receipt cannot be recorded. Pay a premium first, or record the money as a claim if it is a reimbursement.');
+      if ((await q(`select 1 from insurance_receipts r join transactions t on t.id = r.transaction_id where r.policy_id = $1 and r.kind = 'maturity' and t.voided_at is null`, [id])).rowCount) throw new UserError('The maturity receipt for this policy is already recorded. Void it first if it was a mistake.');
+      const cat = (await q(`select id from categories where type = 'income' and active and name = 'Insurance maturity'`)).rows[0]?.id;
+      if (!cat) throw new UserError('Add an income category called Insurance maturity first.');
+      tx = (await q(`insert into transactions (type, txn_date, amount_paise, category_id, member_id, note, client_id, created_by) values ('income', $1, $2, $3, $4, $5, $6, $4) returning id`, [f.date, f.amount, cat, a.memberId, note, randomUUID()])).rows[0].id;
     }
     await q('insert into ledger_entries (transaction_id, account_id, amount_paise) values ($1, $2, $3)', [tx, acc.id, f.amount]);
-    await q('insert into insurance_receipts (policy_id, kind, received_date, amount_paise, transaction_id, note, created_by) values ($1, $2, $3, $4, $5, $6, $7)', [id, f.kind, f.date, f.amount, tx, opt(f.note, 200), a.memberId]);
-    if (f.kind === 'maturity' && f.close) {
-      await q(`update insurance_policies set status = 'matured', updated_at = clock_timestamp() where id = $1`, [id]);
+    await q('insert into insurance_receipts (policy_id, kind, received_date, amount_paise, transaction_id, note, created_by, zeroed_value) values ($1, $2, $3, $4, $5, $6, $7, $8)', [id, f.kind, f.date, f.amount, tx, opt(f.note, 200), a.memberId, f.kind === 'maturity']);
+    if (f.kind === 'maturity') { // the receipt is the one place the money is recognised: the policy matures, its investment closes and is valued at zero, so the asset is not counted again
+      await q(`update insurance_policies set status = 'matured', next_due = null, updated_at = clock_timestamp() where id = $1`, [id]);
       await q(`update investments set status = 'closed' where id = $1`, [p.investment_id]);
+      await q(`insert into investment_values (investment_id, as_of, value_paise, created_by) values ($1, $2, 0, $3) on conflict (investment_id, as_of) do update set value_paise = 0, created_by = $3, created_at = now()`, [p.investment_id, f.date, a.memberId]);
     }
     await c.query('commit');
     return tx;
@@ -305,8 +309,9 @@ export function sniffDoc(b: Buffer): keyof typeof DOC_TYPES | null {
 }
 const safeName = (n: string) => n.replace(/[\u0000-\u001f\u007f/\\]/g, '').replace(/[^\p{L}\p{N} ._()-]/gu, '_').trim().slice(0, 100) || 'document';
 
-export async function addDocument(pool: Db, a: Actor, dir: string, id: string, file: { buffer: Buffer; originalname: string }): Promise<void> {
+export async function addDocument(pool: Db, a: Actor, dir: string, id: string, file: { buffer: Buffer; originalname: string }, claimId: string | null = null): Promise<void> {
   onlyOwner(a);
+  if (claimId !== null && (!UUID_RE.test(claimId) || !(await pool.query('select 1 from insurance_claims where id = $1 and policy_id = $2', [claimId, id])).rowCount)) throw new UserError('Claim not found.');
   if (!UUID_RE.test(id) || !(await pool.query('select 1 from insurance_policies where id = $1', [id])).rowCount) throw new UserError('Policy not found.');
   const kind = sniffDoc(file.buffer);
   if (!kind) throw new UserError('The document must be a PDF, JPEG or PNG file.');
@@ -315,8 +320,8 @@ export async function addDocument(pool: Db, a: Actor, dir: string, id: string, f
   const stored = `${randomUUID()}.${kind}`;
   await mkdir(path.join(dir, 'policy'), { recursive: true });
   await writeFile(path.join(dir, 'policy', stored), file.buffer);
-  await pool.query('insert into insurance_documents (policy_id, stored_name, original_name, content_type, size_bytes, created_by) values ($1, $2, $3, $4, $5, $6)',
-    [id, stored, safeName(file.originalname), DOC_TYPES[kind], file.buffer.length, a.memberId]);
+  await pool.query('insert into insurance_documents (policy_id, stored_name, original_name, content_type, size_bytes, created_by, claim_id) values ($1, $2, $3, $4, $5, $6, $7)',
+    [id, stored, safeName(file.originalname), DOC_TYPES[kind], file.buffer.length, a.memberId, claimId]);
 }
 
 // ---------- screens ----------
@@ -412,7 +417,7 @@ ${creating ? html`<label class="ck"><input type="checkbox" name="remind" value="
 <p class="hint2">Other details are visible to the owner only.</p>`, { back: { href: '/insurance', label: 'Insurance' } });
     const pays = (await pool.query(`select i.paid_date::text d, i.due_date::text due, i.total_paise t, i.protection_paise pr, i.savings_paise sv, a.name acc from insurance_payments i join accounts a on a.id = i.account_id where i.policy_id = $1 and i.voided_at is null order by i.paid_date desc, i.created_at desc`, [p.id])).rows;
     const recs = (await pool.query(`select r.kind, r.received_date::text d, r.amount_paise a from insurance_receipts r join transactions t on t.id = r.transaction_id where r.policy_id = $1 and t.voided_at is null order by r.received_date desc`, [p.id])).rows;
-    const docs = (await pool.query('select id, original_name, size_bytes from insurance_documents where policy_id = $1 order by created_at', [p.id])).rows;
+    const docs = (await pool.query('select id, original_name, size_bytes from insurance_documents where policy_id = $1 and claim_id is null order by created_at', [p.id])).rows;
     const accs = (await pool.query(`select id, name from accounts where kind in ('bank', 'cash') and status = 'active' order by name`)).rows;
     const cc = (await pool.query(`select id, name from accounts where kind = 'credit' and status = 'active' order by name`)).rows;
     const hist = await editHistory(pool, p.id);
@@ -430,15 +435,15 @@ ${field({ id: 'payacc', label: 'Paid from' }, html`<select id="payacc" name="acc
 ${field({ id: 'paydate', label: 'Paid on' }, html`<input id="paydate" name="date" type="date" required value="${today()}">`)}
 <p class="hint2">${formatPaise(p.premium)} in full, recorded as: ${split}. Two taps record it once.</p><button class="btn">Record premium</button></section></form>` : ''}
 ${pays.length ? html`<h2>Payment history</h2>${group(pays.map((x) => html`<div class="lrow"><div class="top"><span class="t1">Due ${formatDate(x.due)}</span><span class="num">${formatPaise(x.t)}</span></div><div class="t2">Paid ${formatDate(x.d)} from ${x.acc}${x.sv > 0 ? ` · ${formatPaise(x.pr)} expense, ${formatPaise(x.sv)} investment` : ' · expense'}</div></div>`))}` : ''}
-<h2>Claims and maturity</h2>${recs.length ? group(recs.map((r) => html`<div class="lrow"><div class="top"><span class="t1">${r.kind === 'claim' ? 'Claim reimbursement' : 'Maturity or surrender'}</span><span class="num">${formatPaise(r.a)}</span></div><div class="t2">${formatDate(r.d)}</div></div>`)) : html`<p class="muted plain">Nothing received yet.</p>`}
+${await claimsBlock(pool, p.id)}
+<h2>Money received</h2>${recs.length ? group(recs.map((r) => html`<div class="lrow"><div class="top"><span class="t1">${r.kind === 'claim' ? 'Claim reimbursement' : 'Maturity'}</span><span class="num">${formatPaise(r.a)}</span></div><div class="t2">${formatDate(r.d)}</div></div>`)) : html`<p class="muted plain">Nothing received yet.</p>`}
 <details class="acc"><summary>Record money received</summary><form method="post" action="/insurance/${p.id}/receipt"><section class="sect">
 <fieldset class="chk"><legend>What is this money?</legend><label class="ck"><input type="radio" name="kind" value="claim" required> A claim reimbursement (income; not counted as income coverage or budget use)</label>
-<label class="ck"><input type="radio" name="kind" value="maturity"> A maturity or surrender payment (taken out of the policy's investment)</label></fieldset>
+<label class="ck"><input type="radio" name="kind" value="maturity"> A maturity payment (income linked to this policy; the policy matures and its investment closes)</label></fieldset>
 ${field({ id: 'ramt', label: 'Amount received (₹)' }, html`<input id="ramt" name="amount" inputmode="decimal" required autocomplete="off">`)}
 ${field({ id: 'rdate', label: 'Received on' }, html`<input id="rdate" name="date" type="date" required value="${today()}">`)}
 ${field({ id: 'racc', label: 'Into account' }, html`<select id="racc" name="account">${accs.map((a) => html`<option value="${a.id}">${a.name}</option>`)}</select>`)}
 ${field({ id: 'rnote', label: 'Note', optional: true }, html`<input id="rnote" name="note" maxlength="200">`)}
-<label class="ck"><input type="checkbox" name="close" value="1"> Also mark the policy as matured and close its investment (maturity only)</label>
 <label class="ck"><input type="checkbox" name="confirm" value="1" required> I confirm this is how the money should be recorded</label><button class="btn">Record</button></section></form></details>
 <h2>Documents</h2>${docs.length ? group(docs.map((d) => html`<div class="lrow"><div class="top"><a class="t1" href="/insurance/${p.id}/docs/${d.id}">${d.original_name}</a><span class="num">${Math.max(1, Math.round(d.size_bytes / 1024))} KB</span></div></div>`)) : html`<p class="muted plain">No documents.</p>`}
 <form method="post" action="/insurance/${p.id}/docs" enctype="multipart/form-data"><section class="sect">${field({ id: 'doc', label: 'Add a document', help: 'PDF, JPEG or PNG, up to 5 MB. Only the owner can open it.' }, html`<input id="doc" name="doc" type="file" accept="application/pdf,image/jpeg,image/png" required>`)}<button class="btn sec">Upload</button></section></form>
@@ -493,8 +498,10 @@ ${historyBlock(hist, { name: 'name', provider: 'insurer', kind_label: 'type name
     const id = String(req.params.id);
     try {
       if (!req.file) throw new UserError('Choose a file.');
-      await addDocument(pool, res.locals.me, receiptsDir, id, req.file);
+      const claim = typeof req.query.claim === 'string' && req.query.claim ? req.query.claim : null;
+      await addDocument(pool, res.locals.me, receiptsDir, id, req.file, claim);
       flash(res, 'ok', 'Document added.');
+      if (claim) return void res.redirect(`/insurance/${id}/claims/${claim}`);
     } catch (e) { if (!(e instanceof UserError)) throw e; flash(res, 'err', e.message); }
     res.redirect(`/insurance/${id}`);
   });

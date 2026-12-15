@@ -24,6 +24,7 @@ import { listInvestments, registerInvestments, totalReturns } from './investment
 import { listLoans, loanOverview, outstanding, registerLoans } from './loans.ts';
 import { facilityUsed, registerFacilities } from './facilities.ts';
 import { registerInsurance } from './insurance.ts';
+import { registerClaims } from './claims.ts';
 import { registerStatement } from './statement.ts';
 import { registerImport } from './importer.ts';
 import { registerMigration } from './migration_screens.ts';
@@ -524,6 +525,7 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerProfile(app, { pool, send, appUrl, page, flash, bad, needLogin });
   registerLoans(app, { pool, page, flash, needLogin });
   registerFacilities(app, { pool, page, flash, needAdmin });
+  registerClaims(app, { pool, page, flash, needAdmin }); // before the insurance routes: /insurance/medical and /insurance/convert are not policy ids
   registerInsurance(app, { pool, page, flash, needLogin, needAdmin, receiptsDir: deps.receiptsDir });
   registerStatement(app, { pool, page, flash, needAdmin });
   registerImport(app, { pool, page, flash, needAdmin, receiptsDir: deps.receiptsDir });

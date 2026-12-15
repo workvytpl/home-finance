@@ -198,7 +198,11 @@ export async function voidEntry(pool: Db, actor: Actor, id: string, reason?: str
           v as (update transactions set voided_at = now(), voided_by = $2, void_reason = $3
                  where voided_at is null and (id = $1 or id in (select e from p) or id in (select i from p)) returning id),
           ip as (update insurance_payments set voided_at = now() where id in (select id from p) returning id),
-          cc as (update credit_facility_charges set voided_at = now() where transaction_id in (select id from v) and voided_at is null returning id)
+          cc as (update credit_facility_charges set voided_at = now() where transaction_id in (select id from v) and voided_at is null returning id),
+          mr as (select r.policy_id, r.received_date, r.zeroed_value from insurance_receipts r where r.kind = 'maturity' and r.transaction_id in (select id from v)),
+          up as (update insurance_policies set status = 'active', updated_at = clock_timestamp() where id in (select policy_id from mr) and status = 'matured' returning investment_id),
+          ui as (update investments set status = 'active' where id in (select investment_id from up) returning id),
+          dv as (delete from investment_values iv using mr, insurance_policies ip where mr.zeroed_value and ip.id = mr.policy_id and iv.investment_id = ip.investment_id and iv.as_of = mr.received_date and iv.value_paise = 0 returning iv.investment_id)
      select 1`, [id, actor.memberId, reason?.slice(0, 200) || null]);
 }
 

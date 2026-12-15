@@ -146,7 +146,7 @@ export async function budgetMonth(pool: Db, month: string): Promise<BudgetMonth>
 export async function monthIncome(pool: Db, month: string): Promise<number> {
   return safe(Number((await pool.query(
     `${FLOWS} select coalesce(sum(amount_paise), 0)::text s from flows where type = 'income' and voided_at is null and txn_date >= $1 and txn_date < $2
-       and not exists (select 1 from insurance_receipts r where r.transaction_id = flows.id and r.kind = 'claim')`,
+       and not exists (select 1 from insurance_receipts r where r.transaction_id = flows.id and r.kind in ('claim', 'maturity'))`,
     [`${month}-01`, `${addMonths(month, 1)}-01`])).rows[0].s));
 }
 

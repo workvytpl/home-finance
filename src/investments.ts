@@ -39,7 +39,9 @@ export async function listInvestments(pool: Db, a: Actor, id: string | null = nu
   const rows = (await pool.query(
     `select i.id, i.name, i.kind, i.status, i.note, i.institution, i.start_date, i.maturity_date, i.expected_return_bp, i.maturity_paise, i.target_paise, i.reference, i.category_id, i.updated_at::text ver, v.as_of, v.value_paise, ${INV_MINE} mine,
             coalesce(sum(t.amount_paise) filter (where t.subtype = 'put_in'), 0) invested,
-            coalesce(sum(t.amount_paise) filter (where t.subtype = 'take_out'), 0) withdrawn,
+            coalesce(sum(t.amount_paise) filter (where t.subtype = 'take_out'), 0)
+              + coalesce((select sum(r.amount_paise) from insurance_receipts r join insurance_policies ip on ip.id = r.policy_id join transactions rt on rt.id = r.transaction_id
+                           where ip.investment_id = i.id and r.kind = 'maturity' and rt.voided_at is null), 0) withdrawn,
             coalesce(sum(case t.subtype when 'put_in' then t.amount_paise else -t.amount_paise end) filter (where t.txn_date > v.as_of), 0) net_after
        from investments i
        left join lateral (select as_of, value_paise from investment_values where investment_id = i.id order by as_of desc limit 1) v on true
