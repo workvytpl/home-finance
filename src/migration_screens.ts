@@ -32,7 +32,7 @@ export function registerMigration(app: Express, { raw, page, flash, needLogin, r
   const fresh = async (userId: string, password: string) => { // password again, for every export and import
     const t = fails.get(userId);
     if (t && t.n >= 5 && t.until > Date.now()) throw new UserError('Too many wrong passwords. Try again in 10 minutes.');
-    const hash = (await raw.query('select password_hash from users where id = $1', [userId])).rows[0]?.password_hash as string | undefined;
+    const hash = (await raw.query('select password_hash_of($1) h', [userId])).rows[0]?.h as string | undefined;
     if (!hash || !(await verifyPassword(password, hash))) { fails.set(userId, { n: (t && t.until > Date.now() ? t.n : 0) + 1, until: Date.now() + 600_000 }); throw new UserError('That password is not right.'); }
     fails.delete(userId);
   };

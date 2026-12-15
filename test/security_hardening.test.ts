@@ -172,10 +172,43 @@ test('the app database user keeps only what the code uses (audit item 8)', async
   await denied(`insert into migration_imports (package_id, source_family_id, user_id, new_family_id) select gen_random_uuid(), gen_random_uuid(), id, $$00000000-0000-0000-0000-000000000000$$ from users where false`);
   await denied('create table t_should_not_exist (x int)');
   // what the code needs still works
-  await app.query(`update users set password_hash = password_hash, email_verified_at = email_verified_at, last_family_id = last_family_id, phone = phone, date_of_birth = date_of_birth where false`);
-  await app.query('select id, email, password_hash, created_at from users where false');
+  await app.query(`update users set password_hash = $$x$$, email_verified_at = email_verified_at, last_family_id = last_family_id, phone = phone, date_of_birth = date_of_birth where false`);
+  await app.query('select id, email, email_verified_at, last_family_id, phone, date_of_birth, created_at from users where false');
   await app.query('delete from users where false');
-  await app.query('delete from sessions where false');
+});
+
+test('hms_app cannot read password hashes or session tokens, only use the lookups (VTT-12 M2)', async () => {
+  const app = pool.app, denied = (sql: string) => assert.rejects(app.query(sql), /permission denied/, sql);
+  const fid = pool.familyId, token = 'tok-' + Math.random();
+  const uid = (await pool.owner.query(`insert into users (email, password_hash, email_verified_at) values ('m2@x.test', 'secret-hash', now()) returning id`)).rows[0].id;
+  await pool.owner.query(`insert into members (family_id, name, user_id, is_admin) values ($1, 'M2', $2, false)`, [fid, uid]);
+  await denied('select password_hash from users');
+  await denied('select * from users');
+  await denied('select u.password_hash from users u join members m on m.user_id = u.id');
+  await denied('select * from sessions');
+  await denied('select token_hash from sessions');
+  await denied('insert into sessions (token_hash, user_id, expires_at) select $$x$$, id, now() from users limit 0');
+  await denied('update sessions set family_id = family_id where false');
+  await denied('delete from sessions where false');
+  // the lookups still work, and only for the one person asked about
+  const login = (await app.query('select * from login_lookup($1)', ['m2@x.test'])).rows;
+  assert.equal(login.length, 1); assert.equal(login[0].password_hash, 'secret-hash'); assert.equal(login[0].family_id, fid);
+  assert.equal((await app.query('select * from login_lookup($1)', ['nobody@x.test'])).rowCount, 0);
+  assert.equal((await app.query('select password_hash_of($1) h', [uid])).rows[0].h, 'secret-hash');
+  await app.query('select session_start($1, $2, $3)', [token, uid, fid]);
+  assert.equal((await app.query('select * from session_lookup($1)', [token])).rows[0].user_id, uid);
+  assert.equal((await app.query('select * from session_lookup($1)', ['wrong'])).rowCount, 0);
+  await app.query('select session_set_family($1, null)', [token]);
+  assert.equal((await app.query('select family_id from session_lookup($1)', [token])).rows[0].family_id, null);
+  await app.query('select sessions_end_for($1, $2)', [uid, token]); // keeps the named one
+  assert.equal((await app.query('select * from session_lookup($1)', [token])).rowCount, 1);
+  await app.query('select session_end($1)', [token]);
+  assert.equal((await app.query('select * from session_lookup($1)', [token])).rowCount, 0);
+  // the functions are not open to everyone, and have a fixed search path
+  assert.equal((await pool.owner.query(`select has_function_privilege('public', 'login_lookup(text)', 'execute') p`)).rows[0].p, false);
+  const fn = await pool.owner.query(`select proname from pg_proc where proname in ('login_lookup','password_hash_of','session_start','session_lookup','session_set_family','session_end','sessions_end_for')
+    and (not prosecdef or proconfig is null or not proconfig::text like '%search_path%')`);
+  assert.deepEqual(fn.rows, []);
 });
 
 test('the app starts as hms_owner, not the master database login (audit item 8, second half)', async () => {

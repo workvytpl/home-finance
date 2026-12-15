@@ -80,7 +80,7 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
   };
   const startSession = async (res: Response, userId: string, familyId: string | null) => {
     const token = newToken();
-    await raw.query(`insert into sessions (token_hash, user_id, family_id, expires_at) values ($1, $2, $3, now() + interval '30 days')`, [hashToken(token), userId, familyId]);
+    await raw.query('select session_start($1, $2, $3)', [hashToken(token), userId, familyId]);
     res.cookie('sid', token, { ...cookieOpts, maxAge: 30 * 86400_000 });
   };
 
@@ -93,13 +93,13 @@ export function createApp(deps: { pool: Pool; send: Mailer; appUrl: string; rece
     }
     if (c.sid) {
       // The session says which family is active. The member row is read inside that family only.
-      const s = (await raw.query('select user_id, family_id from sessions where token_hash = $1 and expires_at > now()', [hashToken(c.sid)])).rows[0];
+      const s = (await raw.query('select user_id, family_id from session_lookup($1)', [hashToken(c.sid)])).rows[0];
       if (s) {
         const member = async (f: string | null) => f ? (await familyDb(raw, f).query('select id, name, is_admin from members where user_id = $1 and active', [s.user_id])).rows[0] : undefined;
         let fid: string | null = s.family_id, r = await member(fid);
         // No family yet, or no longer a member of it (left, removed): fall back to the last family used, else the welcome page.
         if (!r) { fid = (await raw.query('select login_family($1) id', [s.user_id])).rows[0].id; r = await member(fid); }
-        if (r && fid !== s.family_id) await raw.query('update sessions set family_id = $1 where token_hash = $2', [fid, hashToken(c.sid)]);
+        if (r && fid !== s.family_id) await raw.query('select session_set_family($2, $1)', [fid, hashToken(c.sid)]);
         res.locals.user = { userId: s.user_id };
         res.locals.sessionHash = hashToken(c.sid);
         if (r) {
@@ -137,7 +137,7 @@ ${field({ id: 'password', label: 'Password' }, html`<input id="password" name="p
     const login = backTo(req.body.next) === '/' ? '/login' : `/login?next=${backTo(req.body.next)}`;
     if (tooManyFails(keys)) return bad(res, login, `Too many wrong tries. Wait ${settings().loginWaitMinutes} minutes, or use Forgot password.`);
     const row = (await raw.query(
-      `select u.id, u.password_hash, login_family(u.id) family_id from users u where u.email = $1 and u.email_verified_at is not null`, [email])).rows[0];
+      `select id, password_hash, family_id from login_lookup($1)`, [email])).rows[0];
     const ok = await verifyPassword(String(req.body.password ?? ''), row?.password_hash ?? await unknownHash);
     if (!row || !ok) { failed(keys); return bad(res, login, 'Wrong email or password.'); }
     succeeded(keys[0]!);
@@ -147,7 +147,7 @@ ${field({ id: 'password', label: 'Password' }, html`<input id="password" name="p
 
   app.post('/logout', async (req, res) => {
     const sid = cookies(req).sid;
-    if (sid) await pool.query('delete from sessions where token_hash = $1', [hashToken(sid)]);
+    if (sid) await pool.query('select session_end($1)', [hashToken(sid)]);
     res.clearCookie('sid');
     res.redirect('/login');
   });
@@ -206,7 +206,7 @@ ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2
       } finally {
         c.release();
       }
-      await raw.query('update sessions set family_id = $1 where token_hash = $2', [found.family_id, res.locals.sessionHash]);
+      await raw.query('select session_set_family($2, $1)', [found.family_id, res.locals.sessionHash]);
       await raw.query('update users set last_family_id = $1 where id = $2', [found.family_id, owner]);
       flash(res, 'ok', 'You joined the family.');
       return res.redirect('/');
@@ -225,8 +225,9 @@ ${field({ id: 'password2', label: 'Repeat password' }, html`<input id="password2
       )).rows[0];
       if (!inv) { await c.query('rollback'); return bad(res, back, 'This invite is no longer valid.'); }
       // an abandoned, unverified sign-up for this address is taken over; a verified login is not (that person logs in instead)
-      const u = await c.query(`insert into users (email, password_hash, email_verified_at) values ($1, $2, now())
-        on conflict (email) do update set password_hash = excluded.password_hash, email_verified_at = now() where users.email_verified_at is null returning id`, [inv.email, hash]);
+      // (two plain statements instead of one upsert: an upsert reads EXCLUDED.password_hash, and hms_app may not read that column)
+      let u = await c.query(`update users set password_hash = $2, email_verified_at = now() where email = $1 and email_verified_at is null returning id`, [inv.email, hash]);
+      if (!u.rowCount) u = await c.query(`insert into users (email, password_hash, email_verified_at) values ($1, $2, now()) on conflict (email) do nothing returning id`, [inv.email, hash]);
       if (!u.rowCount) { await c.query('rollback'); return bad(res, back, 'This email already has a login.'); }
       userId = u.rows[0].id;
       await c.query('update members set user_id = $1 where id = $2', [userId, inv.member_id]);
