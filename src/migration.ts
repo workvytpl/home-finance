@@ -40,7 +40,7 @@ export const REGISTRY: Record<string, string> = {
   import_batches: 'imports', import_mappings: 'imports', import_rows: 'imports',
   transactions: 'ledger', ledger_entries: 'ledger', credit_facility_charges: 'ledger', allowance_rules: 'allowances', allowance_confirmations: 'allowances', cash_counts: 'allowances',
   reminders: 'reminders', reminder_members: 'reminders', reminder_occurrences: 'reminders', reminder_notifications: 'reminders', reminder_actions: 'reminders',
-  insurance_policies: 'insurance', insurance_policy_members: 'insurance', insurance_payments: 'insurance', insurance_receipts: 'insurance', insurance_documents: 'insurance',
+  insurance_policies: 'insurance', insurance_policy_members: 'insurance', insurance_payments: 'insurance', insurance_receipts: 'insurance', insurance_documents: 'insurance', insurance_claims: 'insurance', insurance_claim_expenses: 'insurance',
   budget_periods: 'budgets', budget_allocations: 'budgets', budget_audit: 'budgets', record_audit: 'audit',
 };
 /** Tables with a family_id that are deliberately NOT carried over. */

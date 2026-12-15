@@ -7,7 +7,8 @@ import type { Mailer } from './mail.ts';
 import { hashPassword, hashToken, newToken, verifyPassword, weakPassword } from './auth.ts';
 import { createMember, grant, sendInvite, today } from './people.ts';
 import { formatPaise, parseRupees } from './money.ts';
-import { balances, canSee, dashboard, myAccounts } from './ledger.ts';
+import { balances, canSee, dashboard, myAccounts, UserError } from './ledger.ts';
+import { createCardReminder } from './cards.ts';
 import { bars, COLORS, donut } from './charts.ts';
 import { registerEntries } from './entries.ts';
 import { registerWallets } from './wallets.ts';
@@ -23,6 +24,7 @@ import { listInvestments, registerInvestments, totalReturns } from './investment
 import { listLoans, loanOverview, outstanding, registerLoans } from './loans.ts';
 import { facilityUsed, registerFacilities } from './facilities.ts';
 import { registerInsurance } from './insurance.ts';
+import { registerClaims } from './claims.ts';
 import { registerStatement } from './statement.ts';
 import { registerImport } from './importer.ts';
 import { registerMigration } from './migration_screens.ts';
@@ -286,7 +288,7 @@ ${await loanSection(me, month)}
 <section><h2>Accounts</h2>${group(accs.map((a) => {
       const b = bal.get(a.id) ?? 0;
       return html`<div class="lrow acc"><div class="lead">${icon(a.kind as 'bank')}<div class="who2"><span class="t1">${a.name}</span>
-<div class="t2">${a.kind === 'credit' ? 'CC / OD' : a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
+<div class="t2">${a.kind === 'credit' ? 'CC / OD' : a.kind === 'card' ? 'Credit card' : a.kind}${a.role && a.role in ROLES ? ` · ${ROLES[a.role as keyof typeof ROLES]}` : ''}</div></div></div>
 <span class="num ${canSee(a.role) && b < 0 ? 'neg' : ''}">${canSee(a.role) ? formatPaise(b) : '—'}</span></div>`;
     }))}</section></div>`, { action: { href: '/add', label: 'Add entry' }, wide: true });
   });
@@ -349,7 +351,7 @@ ${accs.length ? html`<h3 class="sub">Accounts they can use</h3>${accs.map((a) =>
 
   // ---------- accounts (owner) ----------
   const actions = (cancel: string) => html`<div class="actions"><a class="btn sec" href="${cancel}">Cancel</a><button class="btn">Save</button></div>`;
-  const KIND_H: Record<string, string> = { bank: 'Bank accounts', cash: 'Cash', wallet: 'Member wallets', credit: 'CC / OD facilities' };
+  const KIND_H: Record<string, string> = { bank: 'Bank accounts', cash: 'Cash', wallet: 'Member wallets', credit: 'CC / OD facilities', card: 'Credit cards' };
   app.get('/accounts', needAdmin, async (_req, res) => {
     const rows = (await pool.query('select id, name, kind, status from accounts order by kind, name')).rows;
     const bal = await balances(pool);
@@ -357,21 +359,35 @@ ${accs.length ? html`<h3 class="sub">Accounts they can use</h3>${accs.map((a) =>
     const facIds = new Map<string, string>((await pool.query('select account_id, id from credit_facilities')).rows.map((r) => [r.account_id, r.id]));
     const kinds = [...new Set(rows.map((r) => r.kind as string))];
     page(res, 'Accounts', html`${kinds.map((k) => html`<h2>${KIND_H[k] ?? k}</h2>${group(rows.filter((a) => a.kind === k).map((a) => html`<a class="lrow acc" href="${a.kind === 'credit' ? '/facilities/' + facIds.get(a.id) : '/accounts/' + a.id}"><div class="lead">${icon(a.kind === 'credit' ? 'bank' : a.kind)}<div class="who2"><span class="t1">${a.name}</span>
-<div class="t2">${a.kind === 'wallet' ? 'Wallet' : a.kind === 'cash' ? 'Cash' : a.kind === 'credit' ? 'CC / OD (negative = used)' : 'Bank'}${a.status === 'closed' ? html` ${chip('Closed')}` : ''}</div></div></div><span class="num ${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span></a>`))}`)}`, { action: { href: '/accounts/new', label: 'New account' } });
+<div class="t2">${a.kind === 'wallet' ? 'Wallet' : a.kind === 'cash' ? 'Cash' : a.kind === 'credit' ? 'CC / OD (negative = used)' : a.kind === 'card' ? 'Credit card (negative = owed)' : 'Bank'}${a.status === 'closed' ? html` ${chip('Closed')}` : ''}</div></div></div><span class="num ${a.p < 0 ? 'neg' : ''}">${formatPaise(a.p)}</span></a>`))}`)}`, { action: { href: '/accounts/new', label: 'New account' } });
   });
+
+  /** Credit card only: an optional limit and an optional payment due day. Anything else must be blank. */
+  const cardFields = (b: Record<string, unknown>, isCard: boolean): { limit: number | null; dueDay: number | null } | string => {
+    const l = String(b.limit ?? '').trim(), d = String(b.dueDay ?? '').trim();
+    if (!isCard) return l || d ? 'A credit limit and due day apply to a credit card only.' : { limit: null, dueDay: null };
+    const limit = l ? parseRupees(l) : null, dueDay = d ? (/^\d{1,2}$/.test(d) ? Number(d) : NaN) : null;
+    if (l && (limit === null || limit <= 0)) return 'Enter the credit limit as an amount above zero, like 1,00,000, or leave it blank.';
+    if (d && !(dueDay! >= 1 && dueDay! <= 31)) return 'Enter the due day of the month, from 1 to 31.';
+    return { limit, dueDay };
+  };
 
   app.get('/accounts/new', needAdmin, (_req, res) =>
     page(res, 'New account', html`<form method="post" action="/accounts"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" maxlength="80" required autofocus>`)}
-${field({ id: 'kind', label: 'Type' }, html`<select id="kind" name="kind"><option value="bank">Bank account</option><option value="cash">Cash</option></select>`)}
-${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="0" required autocomplete="off">`)}</section>
+${field({ id: 'kind', label: 'Type' }, html`<select id="kind" name="kind"><option value="bank">Bank account</option><option value="cash">Cash</option><option value="card">Credit card</option></select>`)}
+${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative. For a credit card, enter the amount already owed as a negative number, like -5000.' }, html`<input id="opening" name="opening" inputmode="decimal" value="0" required autocomplete="off">`)}
+${field({ id: 'limit', label: 'Credit limit (₹)', optional: true, help: 'Credit card only. Leave blank if you do not want to track it.' }, html`<input id="limit" name="limit" inputmode="decimal" autocomplete="off">`)}
+${field({ id: 'dueDay', label: 'Payment due day of the month', optional: true, help: 'Credit card only. 1 to 31; used for a monthly reminder.' }, html`<input id="dueDay" name="dueDay" inputmode="numeric" maxlength="2">`)}</section>
 ${actions('/accounts')}</form>`, { back: { href: '/accounts', label: 'Accounts' }, form: true }));
 
   app.post('/accounts', needAdmin, async (req, res) => {
     const name = String(req.body.name ?? '').trim().slice(0, 80);
     const opening = parseRupees(String(req.body.opening ?? ''));
-    if (!name || !['bank', 'cash'].includes(req.body.kind) || opening === null)
+    if (!name || !['bank', 'cash', 'card'].includes(req.body.kind) || opening === null)
       return bad(res, '/accounts/new', 'Enter a name and an amount like 1,25,000.50.');
-    await pool.query('insert into accounts (name, kind, opening_balance_paise, opening_date) values ($1, $2, $3, $4)', [name, req.body.kind, opening, today()]);
+    const card = cardFields(req.body, req.body.kind === 'card');
+    if (typeof card === 'string') return bad(res, '/accounts/new', card);
+    await pool.query('insert into accounts (name, kind, opening_balance_paise, opening_date, credit_limit_paise, due_day) values ($1, $2, $3, $4, $5, $6)', [name, req.body.kind, opening, today(), card.limit, card.dueDay]);
     flash(res, 'ok', 'Account created.');
     res.redirect('/accounts');
   });
@@ -382,11 +398,18 @@ ${actions('/accounts')}</form>`, { back: { href: '/accounts', label: 'Accounts' 
     const members = (await pool.query(
       `select m.id, m.name, ac.role from members m left join account_access ac on ac.member_id = m.id and ac.account_id = $1
         where not m.is_admin order by m.name`, [acc.id])).rows;
-    page(res, acc.name, html`<div class="tags plain">${chip(acc.kind === 'wallet' ? 'Wallet' : acc.kind === 'cash' ? 'Cash' : 'Bank', 'navy')}${acc.status === 'closed' ? chip('Closed') : ''}</div>
+    const cardBal = acc.kind === 'card' ? (await balances(pool, [acc.id])).get(acc.id) ?? 0 : 0;
+    page(res, acc.name, html`<div class="tags plain">${chip(acc.kind === 'wallet' ? 'Wallet' : acc.kind === 'cash' ? 'Cash' : acc.kind === 'card' ? 'Credit card' : 'Bank', 'navy')}${acc.status === 'closed' ? chip('Closed') : ''}</div>
 ${acc.kind === 'wallet' ? html`<p class="hint2">This is a member's own wallet (${formatPaise(acc.opening_balance_paise)} opening). Only that member and you can use it.</p>
 <div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a></div>` : html`
+${acc.kind === 'card' ? html`<section class="sect hero"><small>Outstanding</small><b class="big num">${formatPaise(Math.max(0, -cardBal))}</b></section>
+<div class="group">${acc.credit_limit_paise === null ? html`<div class="kv"><span>Credit limit</span><b>Not set</b></div>` : html`<div class="kv"><span>Credit limit</span><b class="num">${formatPaise(Number(acc.credit_limit_paise))}</b></div><div class="kv"><span>Available credit</span><b class="num ${Number(acc.credit_limit_paise) + cardBal < 0 ? 'neg' : ''}">${formatPaise(Number(acc.credit_limit_paise) + cardBal)}</b></div>`}
+<div class="kv"><span>Payment due day</span><b>${acc.due_day ?? 'Not set'}</b></div></div>
+${acc.due_day !== null && acc.status === 'active' ? html`<form method="post" action="/accounts/${acc.id}/due-reminder"><div class="acts2"><button class="btn sec">Remind me to pay each month</button></div></form>` : ''}
+<p class="hint2">Purchases are entered as expenses from this card and count in their category once. Pay the card with a transfer from a bank or cash account: it reduces what you owe and is not counted again. Enter interest and fees as expenses on the card.</p>` : ''}
 <form method="post" action="/accounts/${acc.id}/edit"><section class="sect">${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="${acc.name}" maxlength="80" required>`)}
-${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required autocomplete="off">`)}<button class="btn">Save</button></section></form>
+${field({ id: 'opening', label: 'Opening balance (₹)', help: 'Can be negative.' }, html`<input id="opening" name="opening" inputmode="decimal" value="${(acc.opening_balance_paise / 100).toFixed(2)}" required autocomplete="off">`)}
+${acc.kind === 'card' ? html`${field({ id: 'limit', label: 'Credit limit (₹)', optional: true }, html`<input id="limit" name="limit" inputmode="decimal" autocomplete="off" value="${acc.credit_limit_paise === null ? '' : Number(acc.credit_limit_paise) / 100}">`)}${field({ id: 'dueDay', label: 'Payment due day of the month', optional: true, help: '1 to 31.' }, html`<input id="dueDay" name="dueDay" inputmode="numeric" maxlength="2" value="${acc.due_day ?? ''}">`)}` : ''}<button class="btn">Save</button></section></form>
 <div class="acts2"><a class="btn sec" href="/accounts/${acc.id}/statement">Download statement</a><a class="btn sec" href="/accounts/${acc.id}/import">Import entries</a></div>
 <h2>Who can use this account</h2><form method="post" action="/accounts/${acc.id}/access"><section class="sect">
 ${members.length ? members.map((m) => field({ id: `role_${m.id}`, label: m.name }, html`<select id="role_${m.id}" name="role_${m.id}"><option value="">No access</option>${
@@ -401,13 +424,25 @@ ${members.length ? members.map((m) => field({ id: `role_${m.id}`, label: m.name 
     const name = String(req.body.name ?? '').trim().slice(0, 80);
     const opening = parseRupees(String(req.body.opening ?? ''));
     if (!(await walletGuard(id)) || !name || opening === null) return bad(res, `/accounts/${id}`, 'Enter a name and an amount like 1,25,000.50.');
-    await pool.query('update accounts set name = $1, opening_balance_paise = $2 where id = $3', [name, opening, id]);
+    const isCard = (await pool.query(`select 1 from accounts where id = $1 and kind = 'card'`, [id])).rowCount === 1;
+    const card = cardFields(req.body, isCard);
+    if (typeof card === 'string') return bad(res, `/accounts/${id}`, card);
+    await pool.query('update accounts set name = $1, opening_balance_paise = $2, credit_limit_paise = $4, due_day = $5 where id = $3', [name, opening, id, card.limit, card.dueDay]);
     flash(res, 'ok', 'Account saved.');
     res.redirect(`/accounts/${id}`);
   });
 
   const walletGuard = async (id: string) =>
     (await pool.query(`select 1 from accounts where id = $1 and kind <> 'wallet'`, [id]).catch(() => null))?.rowCount === 1;
+
+  app.post('/accounts/:id/due-reminder', needAdmin, async (req, res) => {
+    const id = String(req.params.id);
+    try { await createCardReminder(pool, res.locals.me, id); flash(res, 'ok', 'Reminder set. You will be reminded each month; the payment is still entered by hand.'); } catch (e) {
+      if (!(e instanceof UserError)) throw e;
+      flash(res, 'err', e.message);
+    }
+    res.redirect(`/accounts/${id}`);
+  });
 
   app.post('/accounts/:id/access', needAdmin, async (req, res) => {
     const id = String(req.params.id);
@@ -490,6 +525,7 @@ ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" value="
   registerProfile(app, { pool, send, appUrl, page, flash, bad, needLogin });
   registerLoans(app, { pool, page, flash, needLogin });
   registerFacilities(app, { pool, page, flash, needAdmin });
+  registerClaims(app, { pool, page, flash, needAdmin }); // before the insurance routes: /insurance/medical and /insurance/convert are not policy ids
   registerInsurance(app, { pool, page, flash, needLogin, needAdmin, receiptsDir: deps.receiptsDir });
   registerStatement(app, { pool, page, flash, needAdmin });
   registerImport(app, { pool, page, flash, needAdmin, receiptsDir: deps.receiptsDir });

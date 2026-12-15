@@ -70,9 +70,9 @@ export async function buildStatement(pool: Db, actor: Actor, accountId: string, 
 
 /** The file as a table of cells plus header lines. A credit facility shows its balance as the amount used (positive = used). */
 function layout(s: Statement, opt: { running: boolean; notes: boolean }, generated: string) {
-  const cc = s.kind === 'credit', sign = cc ? -1 : 1;
+  const cc = s.kind === 'credit' || s.kind === 'card', sign = cc ? -1 : 1;
   const span = s.range.from || s.range.to ? `${s.range.from ? formatDate(s.range.from) : 'start'} to ${s.range.to ? formatDate(s.range.to) : 'today'}` : 'All history';
-  const lines = ['Account statement', `Account: ${s.name} (${cc ? 'CC / OD facility' : s.kind})`, `Period: ${s.range.label}, ${span}`, `Generated: ${formatDate(generated)} (amounts in INR)`,
+  const lines = ['Account statement', `Account: ${s.name} (${s.kind === 'card' ? 'Credit card' : cc ? 'CC / OD facility' : s.kind})`, `Period: ${s.range.label}, ${span}`, `Generated: ${formatDate(generated)} (amounts in INR)`,
     cc ? 'Debit = amount used goes up. Credit = repayment. Balance = amount used (Dr); a negative balance is a credit balance.' : 'Debit = money out. Credit = money in. Transfers are shown on both accounts.'];
   const head = ['Date', 'Transaction ID', 'Type', 'Category', 'Description', 'Debit', 'Credit', ...(opt.running ? [cc ? 'Balance used (Dr)' : 'Balance'] : []), 'Recorded by', ...(opt.notes ? ['Notes'] : [])];
   const row = (date: string, id: string, type: string, cat: string, desc: string, d: Cell, c: Cell, bal: number | null, by: string, note: string): Cell[] =>
