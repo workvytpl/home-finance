@@ -144,14 +144,14 @@ export async function buildPlan(pool: Db, acc: Account, rows: Row[], cats: { exp
   // Three passes, strongest first, each existing entry is matched to at most one row: same reference, then similar description, then date and amount only.
   const tiers: [Dup, (p: Planned, x: Existing) => boolean][] = [['ref', (p, x) => !!p.ref && x.ref === p.ref], ['likely', (p, x) => similar(x.note, p.desc)], ['amount', () => true]];
   for (const [tier, fits] of tiers) for (const p of out) {
-    if (p.error || p.dup || (acc.kind === 'credit' && p.paise! > 0)) continue;
+    if (p.error || p.dup || ((acc.kind === 'credit' || acc.kind === 'card') && p.paise! > 0)) continue;
     const list = have.get(key(p.date!, p.paise!)), i = list ? list.findIndex((x) => fits(p, x)) : -1;
     if (list && i >= 0) { p.dup = tier; p.existing = list.splice(i, 1)[0]!; }
   }
   return out.map((p) => {
     const r = p;
     if (r.error) return p;
-    if (acc.kind === 'credit' && r.paise! > 0) { p.error = 'Money into a credit facility is a repayment. Import it on the bank account that paid it.'; return p; }
+    if ((acc.kind === 'credit' || acc.kind === 'card') && r.paise! > 0) { p.error = 'Money into a credit facility is a repayment. Import it on the bank account that paid it.'; return p; }
     if (!p.dup && (seen.get(key(r.date!, r.paise!)) ?? 0) > 1) p.repeated = true;
     if (!p.dup) {
       const want = -r.paise!, day = Date.parse(`${r.date}T00:00:00Z`);
@@ -390,7 +390,7 @@ ${sel('date', 'Date')}${sel('description', 'Description')}${sel('debit', 'Debit 
     const plan = await buildPlan(pool, acc, parseRows(table, m), cats);
     const ok = plan.filter((p) => !p.error), pre = ok.filter((p) => !flagged(p)), nDup = (d: Dup) => plan.filter((p) => p.dup === d).length;
     const inn = pre.filter((p) => p.paise! > 0).reduce((s, p) => s + p.paise!, 0), out = pre.filter((p) => p.paise! < 0).reduce((s, p) => s - p.paise!, 0);
-    const rows = parseRows(table, m), fb = fileBalances(table, rows, bcol), books = await loadBooks(pool, accId, fb), credit = acc.kind === 'credit';
+    const rows = parseRows(table, m), fb = fileBalances(table, rows, bcol), books = await loadBooks(pool, accId, fb), credit = acc.kind === 'credit' || acc.kind === 'card';
     const rc = reconcile(books, pre.map((p) => p.paise!), fb, credit), kv = (k: string, v: unknown, id = '') => html`<div class="kv"><span>${k}</span><b class="num" ${id ? new Raw(`id="${id}"`) : ''}>${v}</b></div>`;
     const noBal = bcol >= 0 && !fb ? 'Some rows have no running balance, so the file was not compared with your books.' : '';
     const recon = html`<h2>Balance check</h2><div id="recon" data-credit="${credit ? 1 : 0}" data-cur="${books.current}" data-end="${books.atEnd}" data-open="${fb ? rc.openDiff ?? '' : ''}" data-fclose="${fb ? fb.close : ''}">${group([

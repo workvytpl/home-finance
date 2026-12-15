@@ -197,16 +197,15 @@ test('P2-11 interest charged to the facility and later settled is one expense; t
   const d = await dashboard(pool, owner(), M);
   assert.equal(d.expense - exp0, R(11000)); // purchase + interest, each once; the transfers are never expenses
   assert.equal(await used('expense', intCat), before[1]! + R(1000)); // interest is an expense in the budget, once
-  assert.equal(await used('loan', loanCat), before[2]! + R(31000)); // decision 17: the repayment counts as a loan commitment
+  assert.equal(await used('loan', loanCat), before[2]! + R(20000)); // VTT-26 decision B (purchases first): only the part of the repayment that settles the cash draw counts as a loan commitment
   assert.equal((await facilityView(pool, f))!.utilized, 0);
   assert.deepEqual(await exceptions(), [0, 0, 0, 0]);
-  // THE DOCUMENTED DOUBLE-COUNTING RISK of decision 17, as numbers: the household spent ₹10,000 and paid ₹1,000 interest, yet the budget
-  // shows ₹11,000 of expenses plus ₹31,000 of loan commitments. The ₹20,000 draw was cash moved, not spending; ₹10,000 of the repayment settles the
-  // purchase already counted as an expense and ₹1,000 of it settles interest already counted. Combined budget coverage is therefore planned commitments, not unique consumption.
+  // Before VTT-26 the repayment counted in full (₹31,000), so ₹11,000 already counted as expense was counted again. With purchases first the
+  // ₹11,000 (purchase + interest) settles first and is not counted again; only the ₹20,000 draw counts as a loan commitment.
   const expenses = (await used('expense', groceries)) - before[0]! + ((await used('expense', intCat)) - before[1]!);
   const commitments = (await used('loan', loanCat)) - before[2]!;
-  assert.equal(expenses + commitments, R(42000));
-  assert.equal(commitments - R(20000), R(11000)); // the part of the repayment that settles what is already an expense
+  assert.equal(expenses + commitments, R(31000)); // each rupee once
+  assert.equal(commitments - R(20000), 0);
 });
 
 test('P2-12 a backdated entry and a void change the estimate; a confirmed charge is never rewritten', async () => {

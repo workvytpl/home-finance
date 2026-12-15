@@ -188,7 +188,7 @@ export async function setPolicyStatus(pool: Db, a: Actor, id: string, to: string
   if (p.reminder_id) await setStatus(pool, { memberId: a.memberId }, p.reminder_id, to === 'active' ? 'resume' : 'pause', today()).catch(() => {});
 }
 
-const ACCOUNT_KINDS = ['bank', 'cash', 'credit'];
+const ACCOUNT_KINDS = ['bank', 'cash', 'credit', 'card'];
 
 /**
  * Pays the policy's next premium from a chosen account, exactly as documented: the protection part is an expense, the savings part an investment put-in on the

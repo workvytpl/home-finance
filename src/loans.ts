@@ -4,6 +4,8 @@ import { addMonths, canAdd, LOAN_MINE, LOAN_SEE, myAccounts, UserError } from '.
 import type { Actor } from './ledger.ts';
 import { formatDate, formatPaise, MAX_PAISE, parseRupees } from './money.ts';
 import { today } from './people.ts';
+import { randomUUID } from 'node:crypto';
+import { createReminder, ReminderError } from './reminders.ts';
 import { audit, change } from './budgets.ts';
 import { cleanNote, editHistory, hidden, historyBlock, noteBlock, onlyOwner, recordEdit, STALE, UUID_RE, validDate } from './record_edit.ts';
 import { banner, chip, empty, field, group, html, Raw, seg } from './views.ts';
@@ -12,6 +14,7 @@ import type { Ui2 } from './views.ts';
 export type Loan = {
   id: string; direction: 'taken' | 'given'; counterparty: string; total: number; paidBefore: number; repaid: number;
   interestPaid: number; paid: number; remaining: number; startDate: string; endDate: string | null; status: string; note: string | null; overdue: boolean; mine: boolean; ver: string;
+  emi: number | null; emiDay: number | null; emiReminderId: string | null;
 };
 
 /** Paid = repaid before the app + the principal part of non-voided repayments (interest never reduces the loan). Remaining = total − paid. Overdue = open loan past its end date with money left (no end date = never overdue). */
@@ -31,6 +34,7 @@ export async function listLoans(pool: Db, a: Actor, id: string | null = null): P
   return rows.map((r) => ({
     id: r.id, direction: r.direction, counterparty: r.counterparty, total: Number(r.total_paise), paidBefore: Number(r.paid_before_paise), repaid: Number(r.repaid), interestPaid: Number(r.interest),
     startDate: r.start_date, endDate: r.end_date, status: r.status, note: r.note, mine: r.mine, ver: r.ver,
+    emi: r.emi_paise === null ? null : Number(r.emi_paise), emiDay: r.emi_day, emiReminderId: r.emi_reminder_id,
     ...position(Number(r.total_paise), Number(r.paid_before_paise), Number(r.repaid), r.end_date, r.status, today()),
   }));
 }
@@ -41,7 +45,7 @@ export const outstanding = (list: Loan[]) => ({
   given: list.filter((l) => l.direction === 'given' && l.status === 'active').reduce((s, l) => s + l.remaining, 0),
 });
 
-export async function createLoan(pool: Db, a: Actor, f: { direction: string; who: string; total: number | null; paidBefore: number | null; start: string; end: string; note: string; categoryId?: string }): Promise<string> {
+export async function createLoan(pool: Db, a: Actor, f: { direction: string; who: string; total: number | null; paidBefore: number | null; start: string; end: string; note: string; categoryId?: string; emi?: number | null; emiDay?: number | null }): Promise<string> {
   if (f.direction !== 'taken' && f.direction !== 'given') throw new UserError('Choose taken or given.');
   if (!f.who.trim()) throw new UserError('Enter who the loan is with.');
   if (f.total === null || f.total <= 0 || f.total > MAX_PAISE) throw new UserError('Enter the total amount, like 1,00,000.');
@@ -51,11 +55,47 @@ export async function createLoan(pool: Db, a: Actor, f: { direction: string; who
   if (f.end && !validDate(f.end)) throw new UserError('Enter a valid end date, or leave it blank.');
   if (f.end && f.end < f.start) throw new UserError('The end date cannot be before the start date.');
   if (!a.isAdmin && !(await myAccounts(pool, a)).some((x) => canAdd(x.role) && x.kind !== 'wallet')) throw new UserError('You need a bank or cash account you can add entries to.');
+  const emi = f.emi ?? null, emiDay = f.emiDay ?? null;
+  checkEmi(f.direction, emi, emiDay);
   const cat = f.categoryId || null; // optional budget category for the repayments (a loan category of this family)
   if (cat && !(await pool.query(`select 1 from categories where id = $1 and type = 'loan' and active`, [cat]).catch(() => null))?.rowCount) throw new UserError('Choose a loan category.');
   return (await pool.query(
-    `insert into loans (direction, counterparty, total_paise, paid_before_paise, start_date, end_date, note, created_by, category_id) values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning id`,
-    [f.direction, f.who.trim().slice(0, 80), f.total, before, f.start, f.end || null, cleanNote(f.note), a.memberId, cat])).rows[0].id;
+    `insert into loans (direction, counterparty, total_paise, paid_before_paise, start_date, end_date, note, created_by, category_id, emi_paise, emi_day) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) returning id`,
+    [f.direction, f.who.trim().slice(0, 80), f.total, before, f.start, f.end || null, cleanNote(f.note), a.memberId, cat, emi, emiDay])).rows[0].id;
+}
+
+/** The optional monthly EMI (decision A): only for a loan taken, amount above zero, a due day 1 to 31. Either may be left out; they only feed a reminder. */
+export function checkEmi(direction: string, emi: number | null, day: number | null): void {
+  if (emi === null && day === null) return;
+  if (direction !== 'taken') throw new UserError('A monthly EMI applies to a loan you took.');
+  if (emi !== null && (!Number.isInteger(emi) || emi <= 0 || emi > MAX_PAISE)) throw new UserError('Enter the monthly EMI as an amount above zero, like 12,500, or leave it blank.');
+  if (day !== null && (!Number.isInteger(day) || day < 1 || day > 31)) throw new UserError('Enter the due day of the month, from 1 to 31.');
+}
+
+/** The first date on or after `now` that falls on the due day (a short month uses its last day). */
+export function nextEmiDate(day: number, now: string): string {
+  const at = (ym: string) => { const [y, m] = ym.split('-').map(Number) as [number, number]; return `${ym}-${String(Math.min(day, new Date(Date.UTC(y, m, 0)).getUTCDate())).padStart(2, '0')}`; };
+  const here = at(now.slice(0, 7));
+  return here >= now ? here : at(addMonths(now.slice(0, 7), 1));
+}
+
+/** An ordinary private monthly reminder for the EMI. It never posts money. One live reminder per loan. */
+export async function createEmiReminder(pool: Db, a: Actor, id: string): Promise<string> {
+  onlyOwner(a, 'a loan');
+  if (!UUID_RE.test(id)) throw new UserError('Loan not found.');
+  const l = (await pool.query('select counterparty, direction, status, emi_paise, emi_day, emi_reminder_id from loans where id = $1', [id])).rows[0];
+  if (!l) throw new UserError('Loan not found.');
+  if (l.direction !== 'taken' || l.emi_day === null) throw new UserError('Set the EMI due day on the loan first.');
+  if (l.status !== 'active') throw new UserError('That loan is closed.');
+  if (l.emi_reminder_id) {
+    const live = (await pool.query(`select 1 from reminders where id = $1 and status = 'active'`, [l.emi_reminder_id])).rowCount;
+    if (live) throw new UserError('This loan already has an EMI reminder.');
+  }
+  const now = today();
+  const rid = await createReminder(pool, { memberId: a.memberId }, { name: `EMI: ${String(l.counterparty).slice(0, 70)}`, amountPaise: l.emi_paise === null ? null : Number(l.emi_paise), frequency: 'monthly',
+    start: nextEmiDate(l.emi_day, now), dayOfMonth: l.emi_day, scope: 'private', clientId: randomUUID() }, now).catch((e) => { if (e instanceof ReminderError) throw new UserError(e.message); throw e; });
+  await pool.query('update loans set emi_reminder_id = $2 where id = $1', [id, rid]);
+  return rid;
 }
 
 export async function setLoanStatus(pool: Db, a: Actor, id: string, status: 'active' | 'closed'): Promise<void> {
@@ -63,8 +103,8 @@ export async function setLoanStatus(pool: Db, a: Actor, id: string, status: 'act
   await pool.query('update loans set status = $2 where id = $1', [id, status]);
 }
 
-export type LoanEdit = { who?: string; start?: string; end?: string; note?: string; categoryId?: string; total?: number; reason?: string };
-const LOAN_LABELS = { total: 'original amount', who: 'who with', start: 'start date', end: 'end date', note: 'notes', category: 'budget category' };
+export type LoanEdit = { who?: string; start?: string; end?: string; note?: string; categoryId?: string; total?: number; reason?: string; emi?: number | null; emiDay?: number | null };
+const LOAN_LABELS = { emi: 'monthly EMI', emiDay: 'EMI due day', total: 'original amount', who: 'who with', start: 'start date', end: 'end date', note: 'notes', category: 'budget category' };
 
 /** Months of repayments that move when a loan's budget category changes (only loans taken are counted by the budget). */
 export async function loanCategoryImpact(pool: Db, id: string): Promise<{ month: string; n: number; paise: number }[]> {
@@ -108,14 +148,16 @@ export async function updateLoan(pool: Db, a: Actor, id: string, ver: string, f:
       if (total < paid) throw new UserError(`The original amount cannot be less than the principal already repaid (${formatPaise(paid)}). Void the wrong repayment first if it was a mistake.`);
       if (total < Number(m.moved)) throw new UserError(`The original amount cannot be less than the loan money already recorded (${formatPaise(Number(m.moved))}). Void or correct that entry first.`);
     }
+    const emi = f.emi === undefined ? (cur.emi_paise === null ? null : Number(cur.emi_paise)) : f.emi, emiDay = f.emiDay === undefined ? cur.emi_day : f.emiDay;
+    checkEmi(cur.direction, emi, emiDay);
     const catChanged = (cat ?? null) !== (cur.category_id ?? null);
     if (catChanged && cur.direction === 'taken' && !confirmed
       && (await q(`select 1 from transactions where loan_id = $1 and subtype = 'repayment' and voided_at is null`, [id])).rowCount) throw new UserError('Confirm the budget category change first.');
     const changed = await recordEdit(q, a, 'loan', id,
-      { total: Number(cur.total_paise), who: cur.counterparty, start: cur.start_date, end: cur.end_date, note: cur.note, category: cur.category_id },
-      { total, who, start, end, note, category: cat }, f.reason);
+      { emi: cur.emi_paise === null ? null : Number(cur.emi_paise), emiDay: cur.emi_day, total: Number(cur.total_paise), who: cur.counterparty, start: cur.start_date, end: cur.end_date, note: cur.note, category: cur.category_id },
+      { emi, emiDay, total, who, start, end, note, category: cat }, f.reason);
     if (!changed) return false;
-    await q('update loans set counterparty = $2, start_date = $3, end_date = $4, note = $5, category_id = $6, total_paise = $7, updated_at = clock_timestamp() where id = $1', [id, who, start, end, note, cat, total]);
+    await q('update loans set counterparty = $2, start_date = $3, end_date = $4, note = $5, category_id = $6, total_paise = $7, emi_paise = $8, emi_day = $9, updated_at = clock_timestamp() where id = $1', [id, who, start, end, note, cat, total, emi, emiDay]);
     if (catChanged) await audit(q, a, 'set_loan_category', cat ?? cur.category_id, null, { loanId: id, category: cur.category_id }, { loanId: id, category: cat });
     return true;
   });
@@ -161,15 +203,18 @@ ${field({ id: 'total', label: 'Total amount (₹)' }, html`<input id="total" nam
 ${field({ id: 'before', label: 'Already repaid before using this app (₹)', optional: true }, html`<input id="before" name="before" inputmode="decimal" autocomplete="off">`)}
 ${field({ id: 'start', label: 'Start date' }, html`<input id="start" name="start" type="date" value="${today()}" required>`)}
 ${field({ id: 'end', label: 'End date', optional: true, help: 'Leave blank if there is no fixed end date. It is then shown as Not specified and the loan is never overdue.' }, html`<input id="end" name="end" type="date">`)}
-${noteField()}${catField(await loanCats())}</section>
-<p class="hint2">Money received or given out, and each repayment, are recorded from Add entry (Loan). Interest is recorded as the interest part of a repayment. EMI schedules are not tracked.</p>
+${noteField()}${catField(await loanCats())}
+${field({ id: 'emi', label: 'Monthly EMI (₹)', optional: true, help: 'Only for a loan you took. It is a reminder amount; nothing is posted from it.' }, html`<input id="emi" name="emi" inputmode="decimal" autocomplete="off" value="">`)}
+${field({ id: 'emiDay', label: 'EMI due day of the month', optional: true, help: '1 to 31. A short month uses its last day.' }, html`<input id="emiDay" name="emiDay" inputmode="numeric" maxlength="2" value="">`)}</section>
+<p class="hint2">Money received or given out, and each repayment, are recorded from Add entry (Loan). Interest is recorded as the interest part of a repayment. An EMI amount and due day only drive a reminder; repayments are always entered by hand.</p>
 <div class="actions"><a class="btn sec" href="/loans">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/loans', label: 'Loans' }, form: true }));
 
+  const emiIn = (b: Record<string, unknown>) => ({ emi: String(b.emi ?? '').trim() ? parseRupees(String(b.emi)) ?? -1 : null, emiDay: String(b.emiDay ?? '').trim() ? (/^\d{1,2}$/.test(String(b.emiDay).trim()) ? Number(String(b.emiDay).trim()) : -1) : null });
   app.post('/loans', needLogin, async (req, res) => {
     const b = req.body, rupees = (k: string) => (String(b[k] ?? '').trim() ? parseRupees(String(b[k])) : 0);
     try {
       const id = await createLoan(pool, res.locals.me, { direction: String(b.direction ?? ''), who: String(b.who ?? ''), total: rupees('total'), paidBefore: rupees('before'),
-        start: String(b.start ?? ''), end: String(b.end ?? ''), note: String(b.note ?? ''), categoryId: String(b.category ?? '') });
+        start: String(b.start ?? ''), end: String(b.end ?? ''), note: String(b.note ?? ''), categoryId: String(b.category ?? ''), ...emiIn(b) });
       flash(res, 'ok', 'Loan added.');
       res.redirect(`/loans/${id}`);
     } catch (e) {
@@ -197,6 +242,8 @@ ${l.interestPaid ? html`<div class="kv"><span>Interest ${l.direction === 'taken'
 <div class="kv"><span>Start date</span><b>${formatDate(l.startDate)}</b></div><div class="kv"><span>End date</span><b>${endTxt(l)}</b></div></div>
 ${l.overdue ? banner('bad', 'The end date has passed and money is still left.') : ''}
 ${l.direction === 'taken' ? html`<div class="group"><div class="kv"><span>Budget category</span><b>${loanCat?.name ?? 'None'}</b></div></div>` : ''}
+${l.emi !== null || l.emiDay !== null ? html`<div class="group"><div class="kv"><span>Monthly EMI</span><b class="num">${l.emi === null ? 'Not set' : formatPaise(l.emi)}</b></div><div class="kv"><span>Due day</span><b>${l.emiDay ?? 'Not set'}</b></div></div>` : ''}
+${admin && l.direction === 'taken' && l.emiDay !== null && l.status === 'active' ? html`<form method="post" action="/loans/${l.id}/emi-reminder"><div class="acts2"><button class="btn sec">Remind me of the EMI each month</button></div></form>` : ''}
 ${admin ? html`<div class="acts2"><a class="btn sec" href="/loans/${l.id}/edit">Edit loan</a></div>` : ''}
 ${l.mine && l.status === 'active' ? html`<div class="acts2"><a class="btn sec" href="/add?type=loan&loan=${l.id}&sub=disburse">${l.direction === 'taken' ? 'Loan received' : 'Loan given out'}</a><a class="btn sec" href="/add?type=loan&loan=${l.id}&sub=repayment">Repayment</a></div>` : ''}
 ${noteBlock(l.note, l.mine)}
@@ -220,6 +267,8 @@ ${field({ id: 'start', label: 'Start date', help: 'It cannot be after the first 
 ${field({ id: 'end', label: 'End date', optional: true, help: 'Leave blank for no fixed end date (shown as Not specified).' }, html`<input id="end" name="end" type="date" value="${l.endDate ?? ''}">`)}
 ${field({ id: 'total', label: 'Original amount (₹)', help: `It cannot be less than the principal already repaid (${formatPaise(l.paid)}). Entries and balances are not changed.` }, html`<input id="total" name="total" inputmode="decimal" autocomplete="off" required value="${l.total / 100}">`)}
 ${noteField(l.note ?? '')}${l.direction === 'taken' ? catField(await loanCats(), cat) : ''}
+${l.direction === 'taken' ? html`${field({ id: 'emi', label: 'Monthly EMI (₹)', optional: true, help: 'Only for a loan you took. It is a reminder amount; nothing is posted from it.' }, html`<input id="emi" name="emi" inputmode="decimal" autocomplete="off" value="${l.emi === null ? '' : l.emi / 100}">`)}
+${field({ id: 'emiDay', label: 'EMI due day of the month', optional: true, help: '1 to 31. A short month uses its last day.' }, html`<input id="emiDay" name="emiDay" inputmode="numeric" maxlength="2" value="${l.emiDay ?? ''}">`)}` : ''}
 ${field({ id: 'reason', label: 'Reason for this change', help: 'Kept in the edit history. Up to 300 characters.' }, html`<input id="reason" name="reason" maxlength="300" required>`)}</section>
 <h2>Cannot be changed here</h2><div class="group"><div class="kv"><span>Direction</span><b>${dirTxt(l)}</b></div><div class="kv"><span>Total</span><b class="num">${formatPaise(l.total)}</b></div><div class="kv"><span>Repaid before the app</span><b class="num">${formatPaise(l.paidBefore)}</b></div></div>
 <p class="hint2">Money already recorded stays as it is. If the direction is wrong, close this loan and add a new one. To change the original amount, edit it above; a loan-received entry that is wrong is voided first. A wrong entry is corrected by voiding it.</p>
@@ -239,7 +288,7 @@ ${field({ id: 'reason', label: 'Reason for this change', help: 'Kept in the edit
         const names = new Map((await pool.query(`select id, name from categories where type = 'loan'`)).rows.map((c) => [c.id, c.name]));
         const total = impact.reduce((s, x) => s + x.paise, 0), n = impact.reduce((s, x) => s + x.n, 0);
         const post: Record<string, string> = { v, confirm: '1' };
-        for (const [k, x] of Object.entries(req.body)) if (['who', 'start', 'end', 'note', 'category', 'total', 'reason'].includes(k)) post[k] = String(x);
+        for (const [k, x] of Object.entries(req.body)) if (['who', 'start', 'end', 'note', 'category', 'total', 'reason', 'emi', 'emiDay'].includes(k)) post[k] = String(x);
         return void page(res, 'Confirm category change', html`<p class="hint2">${l.counterparty}: the budget category changes from <b>${names.get(curCat) ?? 'No category'}</b> to <b>${names.get(fields.categoryId!) ?? 'No category'}</b>.</p>
 ${banner('warn', `${n} repayment${n === 1 ? '' : 's'} (${formatPaise(total)}) already made will count under the new category in every month, past ones included. Carry-over for both categories is recalculated. No transaction is changed.`)}
 ${group(impact.map((x) => html`<div class="kv"><span>${x.month.split('-').reverse().join('/')} · ${x.n} repayment${x.n === 1 ? '' : 's'}</span><b class="num">${formatPaise(x.paise)}</b></div>`))}
@@ -257,10 +306,19 @@ ${group(impact.map((x) => html`<div class="kv"><span>${x.month.split('-').revers
 
   app.post('/loans/:id/edit', needLogin, (req, res) => {
     const b = req.body, id = String(req.params.id);
-    return save(req, res, { who: String(b.who ?? ''), start: String(b.start ?? ''), end: String(b.end ?? ''), note: String(b.note ?? ''), reason: String(b.reason ?? ''), ...(b.total !== undefined ? { total: parseRupees(String(b.total)) ?? -1 } : {}), ...(b.category !== undefined ? { categoryId: String(b.category) } : {}) }, `/loans/${id}/edit`);
+    return save(req, res, { who: String(b.who ?? ''), start: String(b.start ?? ''), end: String(b.end ?? ''), note: String(b.note ?? ''), reason: String(b.reason ?? ''), ...(b.emi !== undefined || b.emiDay !== undefined ? emiIn(b) : {}), ...(b.total !== undefined ? { total: parseRupees(String(b.total)) ?? -1 } : {}), ...(b.category !== undefined ? { categoryId: String(b.category) } : {}) }, `/loans/${id}/edit`);
   });
 
   app.post('/loans/:id/category', needLogin, (req, res) => save(req, res, { categoryId: String(req.body.category ?? ''), reason: String(req.body.reason ?? '') }, `/loans/${String(req.params.id)}/category`));
+
+  app.post('/loans/:id/emi-reminder', needLogin, async (req, res) => {
+    const id = String(req.params.id);
+    try { await createEmiReminder(pool, res.locals.me, id); flash(res, 'ok', 'Reminder set. You will be reminded each month; the repayment is still entered by hand.'); } catch (e) {
+      if (!(e instanceof UserError)) throw e;
+      flash(res, 'err', e.message);
+    }
+    res.redirect(`/loans/${id}`);
+  });
 
   app.post('/loans/:id/status', needLogin, async (req, res) => {
     const id = String(req.params.id);

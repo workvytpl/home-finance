@@ -100,19 +100,22 @@ export async function addEntry(pool: Db, actor: Actor, e: NewEntry): Promise<{ i
   if (e.type === 'transfer') {
     const to = use(e.toAccountId);
     if (to.id === from.id) throw new UserError('Choose two different accounts.');
+    if (from.kind === 'card') throw new UserError('Money cannot be moved out of a credit card. Record a cash advance or fee as an expense on the card.');
+    if (to.kind === 'card' && (from.kind === 'credit' || from.kind === 'wallet')) throw new UserError('A credit card is repaid from a bank or cash account.');
     lines.push([from.id, -e.amountPaise], [to.id, e.amountPaise]);
   } else {
     if (e.type === 'income' && from.kind === 'wallet') throw new UserError('Income cannot go into a wallet. Transfer it there instead.');
     if (e.type === 'income' && from.kind === 'credit') throw new UserError('Income cannot go into a credit facility. Transfer money in to repay it.');
+    if (e.type === 'income' && from.kind === 'card') throw new UserError('Income cannot go into a credit card. Transfer money in to repay it.');
     if (e.type === 'investment') {
-      if (from.kind === 'wallet' || from.kind === 'credit') throw new UserError('Investments are paid from a bank or cash account.');
+      if (from.kind === 'wallet' || from.kind === 'credit' || from.kind === 'card') throw new UserError('Investments are paid from a bank or cash account.');
       if (e.subtype !== 'put_in' && e.subtype !== 'take_out') throw new UserError('Choose put in or take out.');
       const inv = (await pool.query(`select i.status from investments i where i.id = $1 and ${INV_MINE}`, [e.investmentId ?? null, actor.isAdmin, actor.memberId]).catch(() => null))?.rows[0];
       if (!inv) throw new UserError('Choose an investment.');
       if (inv.status !== 'active' && e.subtype === 'put_in') throw new UserError('That investment is closed.');
     }
     if (e.type === 'loan') {
-      if (from.kind === 'wallet' || from.kind === 'credit') throw new UserError('Loan money goes through a bank or cash account.');
+      if (from.kind === 'wallet' || from.kind === 'credit' || from.kind === 'card') throw new UserError('Loan money goes through a bank or cash account.');
       if (e.subtype !== 'disburse' && e.subtype !== 'repayment') throw new UserError('Choose loan money or repayment.');
       const l = (await pool.query(
         `select l.direction, l.status, l.total_paise - l.paid_before_paise as open,
@@ -171,7 +174,10 @@ export async function addEntry(pool: Db, actor: Actor, e: NewEntry): Promise<{ i
 
   const out = lines.filter(([, amt]) => amt < 0).map(([acc]) => acc);
   const bal = await balances(pool, out);
-  const warnings = out.filter((a) => accs.get(a)!.kind !== 'credit' && (bal.get(a) ?? 0) < 0).map((a) => `${accs.get(a)!.name} balance is now ${formatPaise(bal.get(a)!)}.`);
+  const warnings = out.filter((a) => accs.get(a)!.kind !== 'credit' && accs.get(a)!.kind !== 'card' && (bal.get(a) ?? 0) < 0).map((a) => `${accs.get(a)!.name} balance is now ${formatPaise(bal.get(a)!)}.`);
+  const cards = (await pool.query(`select id, name, credit_limit_paise from accounts where kind = 'card' and credit_limit_paise is not null and id = any($1::uuid[])`, [lines.map(([a]) => a)])).rows;
+  const nowBal = cards.length ? await balances(pool, cards.map((c) => c.id)) : new Map<string, number>();
+  for (const c of cards) if (-(nowBal.get(c.id) ?? 0) > Number(c.credit_limit_paise)) warnings.push(`${c.name} is now over its limit of ${formatPaise(Number(c.credit_limit_paise))}.`);
   return { id, duplicate: false, warnings };
 }
 

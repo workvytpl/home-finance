@@ -61,7 +61,7 @@ export type BudgetMonth =
  * The one rule for what the budget counts (aliases: t = transactions, l = loans joined on t.loan_id): non-voided expenses, investment put-ins and
  * repayments of loans taken. Budget V1, the per-account analysis and the Entries drill-down all use this same text.
  */
-/** A transfer that pays money into a credit (CC/OD) account: a principal repayment of the facility (decision 17: counted as a loan commitment, never as an expense). */
+/** A transfer that pays money into a credit (CC/OD) account: a principal repayment of the facility (decision 17: counted as a loan commitment, never as an expense). Only the part that reduces cash draws counts, not the part that reduces direct purchases (VTT-26 decision B, od_repay_counted). A credit CARD (kind 'card') is never counted here. */
 export const CC_REPAY = `(t.type = 'transfer' and exists (select 1 from ledger_entries ce join accounts ca on ca.id = ce.account_id where ce.transaction_id = t.id and ca.kind = 'credit' and ce.amount_paise > 0))`;
 export const COUNTED = `t.voided_at is null and (t.type = 'expense' or (t.type = 'investment' and t.subtype = 'put_in') or (t.type = 'loan' and t.subtype = 'repayment' and l.direction = 'taken') or ${CC_REPAY})`;
 /** The budget category an entry counts under: its own; for a loan repayment the loan's category; for a credit-account repayment the facility's category; for an investment put-in the investment's category when one is set (aliases: l = loans, iv = investments). */
@@ -71,7 +71,7 @@ export const CAT_EXPR = `case t.type when 'loan' then l.category_id when 'transf
  * the loan area and whose interest counts as an expense (never both for the same paise). Correlated to t, l, iv. Use as `cross join lateral ${LINES} x`
  * and add `x.amt > 0`; or as `exists (select 1 from ${LINES} x where ...)`.
  */
-export const LINES = `(select case when t.type = 'transfer' then 'loan' else t.type end area, ${CAT_EXPR} cat, case when t.type = 'loan' then t.amount_paise - t.interest_paise else t.amount_paise end amt
+export const LINES = `(select case when t.type = 'transfer' then 'loan' else t.type end area, ${CAT_EXPR} cat, case when t.type = 'loan' then t.amount_paise - t.interest_paise when t.type = 'transfer' then od_repay_counted(t.id) else t.amount_paise end amt
   union all select 'expense', t.category_id, t.interest_paise where t.type = 'loan' and l.direction = 'taken' and t.interest_paise > 0)`;
 
 const ym = (d: string) => d.slice(0, 7);
