@@ -13,6 +13,8 @@ globalThis.fetch = ((url: string | URL, init: RequestInit = {}) => {
   let key = /(?:^|;\s*)sid=([^;]+)/.exec(headers.cookie ?? '')?.[1] ?? /(?:^|;\s*)csrf=([^;]+)/.exec(headers.cookie ?? '')?.[1];
   if (!key) { key = 'test-csrf-cookie'; headers.cookie = `${headers.cookie ? headers.cookie + '; ' : ''}csrf=${key}`; }
   const body = init.body instanceof FormData ? init.body : new URLSearchParams(init.body); body.set('_csrf', csrfToken(key));
+  // A multipart form (the migration upload) is checked before its body is read, so a real page also puts the token in the form's address.
+  if (init.body instanceof FormData && !String(url).includes('_csrf=')) url = `${url}${String(url).includes('?') ? '&' : '?'}_csrf=${encodeURIComponent(csrfToken(key))}`;
   return realFetch(url, { ...init, headers, body });
 }) as typeof fetch;
 import { familyDb, makePool, migrate } from '../src/db.ts';

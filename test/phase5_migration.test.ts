@@ -359,6 +359,41 @@ test('P5-17 there is no merge, replace or delete route, and every route is guard
   assert.equal((await realFetch(`${base}/migration`, { redirect: 'manual' })).status, 302);
 });
 
+test('VTT-12 M1 a refused upload never reaches the disk, a started one is always cleaned up, and one upload at a time per person', async () => {
+  const tmp = path.join(dir, 'migrate-tmp'), leftovers = () => files(tmp).filter((f) => f.endsWith('.vpmig') && !existsSync(path.join(tmp, f.replace(/\.vpmig$/, '.json'))));
+  const big = new Uint8Array(3 * 1024 * 1024).fill(7);
+  const send = async (sidCookie: string, url: string, tokenKey: string | null) => {
+    const fd = new FormData(); fd.set('package', new Blob([big]), 'p.vpmig'); fd.set('passphrase', PASS);
+    const { csrfToken } = await import('../src/csrf.ts');
+    const u = tokenKey === null ? url : `${url}?_csrf=${encodeURIComponent(csrfToken(tokenKey))}`;
+    try { return (await realFetch(base + u, { method: 'POST', redirect: 'manual', headers: { cookie: `sid=${sidCookie}` }, body: fd })).status; } catch { return 0; } // the server may close the connection before the whole body is sent
+  };
+  const before = leftovers(), allBefore = files(tmp).filter((f) => f.endsWith('.vpmig')).length;
+  assert.ok([403, 0].includes(await send(sid.asha!, '/migration/import', sid.asha!)), 'a person who owns no family is refused'); // asha owns nothing
+  assert.ok([403, 0].includes(await send(sid.owner!, '/migration/import', null)), 'no token in the address: refused');
+  assert.ok([403, 0].includes(await send(sid.owner!, '/migration/import', 'some-other-session-key')), 'wrong token: refused');
+  await new Promise((r) => setTimeout(r, 300));
+  assert.deepEqual(leftovers(), before); // none of the refused bodies was stored
+  // a token that only appears in the body (not the address) is refused before the body is stored too
+  const fd = new FormData(); fd.set('_csrf', 'wrong'); fd.set('package', new Blob([big]), 'p.vpmig');
+  try { await realFetch(`${base}/migration/import?_csrf=wrong`, { method: 'POST', redirect: 'manual', headers: { cookie: `sid=${sid.owner}` }, body: fd }); } catch { /* connection closed early */ }
+  await new Promise((r) => setTimeout(r, 300)); assert.deepEqual(leftovers(), before);
+  // one upload at a time: a second upload from the same person is refused while the first is still arriving; the first's partial file goes when it drops
+  const { csrfToken } = await import('../src/csrf.ts'), http = await import('node:http'), u = new URL(base);
+  const boundary = 'xBOUNDARYx', head = `--${boundary}\r\nContent-Disposition: form-data; name="package"; filename="p.vpmig"\r\nContent-Type: application/octet-stream\r\n\r\n`;
+  const slow = http.request({ host: u.hostname, port: u.port, method: 'POST', path: `/migration/import?_csrf=${encodeURIComponent(csrfToken(sid.owner!))}`, headers: { cookie: `sid=${sid.owner}`, 'content-type': `multipart/form-data; boundary=${boundary}`, 'transfer-encoding': 'chunked' } });
+  slow.on('error', () => {}); slow.write(head); slow.write(Buffer.alloc(64 * 1024, 1));
+  await new Promise((r) => setTimeout(r, 300));
+  try {
+    assert.equal(files(tmp).filter((f) => f.endsWith('.vpmig')).length, allBefore + 1); // the first upload is being stored
+    const second = await send(sid.owner!, '/migration/import', sid.owner!);
+    assert.ok([302, 0].includes(second)); // refused with a message (or the connection closed early)
+  } finally { slow.destroy(); } // the browser goes away
+  await new Promise((r) => setTimeout(r, 500));
+  assert.deepEqual(leftovers(), before); // nothing survives
+  assert.match((await go('owner', '/migration')).text, /migration\/import\?_csrf=/); // the real page puts the token in the form's address
+});
+
 test('P5-18 a version 1 reader refuses future versions and unknown sections, and the compatibility rules are written down', async () => {
   const c = pool.owner;
   assert.deepEqual(await undeclaredTables(c), []); // every table with a family_id is carried over or deliberately excluded
