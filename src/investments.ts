@@ -31,13 +31,13 @@ export const formatPct = (bp: number | null): string => (bp === null ? '—' : `
 
 /** Kinds that have a maturity date and amount. */
 export const MATURITY_KINDS = ['fd', 'ppf', 'insurance', 'other'];
-export type Details = { institution: string | null; startDate: string | null; maturityDate: string | null; expectedBp: number | null; maturityPaise: number | null; reference: string | null };
+export type Details = { institution: string | null; startDate: string | null; maturityDate: string | null; expectedBp: number | null; maturityPaise: number | null; targetPaise: number | null; reference: string | null };
 export type Investment = Returns & Details & { id: string; name: string; kind: keyof typeof KINDS; status: string; note: string | null; invested: number; withdrawn: number; valueOn: string | null; mine: boolean; ver: string; categoryId: string | null };
 
 /** Investments this person may see (owner all), each with totals derived from non-voided entries. */
 export async function listInvestments(pool: Db, a: Actor, id: string | null = null): Promise<Investment[]> {
   const rows = (await pool.query(
-    `select i.id, i.name, i.kind, i.status, i.note, i.institution, i.start_date, i.maturity_date, i.expected_return_bp, i.maturity_paise, i.reference, i.category_id, i.updated_at::text ver, v.as_of, v.value_paise, ${INV_MINE} mine,
+    `select i.id, i.name, i.kind, i.status, i.note, i.institution, i.start_date, i.maturity_date, i.expected_return_bp, i.maturity_paise, i.target_paise, i.reference, i.category_id, i.updated_at::text ver, v.as_of, v.value_paise, ${INV_MINE} mine,
             coalesce(sum(t.amount_paise) filter (where t.subtype = 'put_in'), 0) invested,
             coalesce(sum(t.amount_paise) filter (where t.subtype = 'take_out'), 0) withdrawn,
             coalesce(sum(case t.subtype when 'put_in' then t.amount_paise else -t.amount_paise end) filter (where t.txn_date > v.as_of), 0) net_after
@@ -50,7 +50,7 @@ export async function listInvestments(pool: Db, a: Actor, id: string | null = nu
   )).rows;
   return rows.map((r) => ({
     id: r.id, name: r.name, kind: r.kind, status: r.status, note: r.note, mine: r.mine, valueOn: r.as_of, ver: r.ver, categoryId: r.category_id,
-    institution: r.institution, startDate: r.start_date, maturityDate: r.maturity_date, expectedBp: r.expected_return_bp, maturityPaise: r.maturity_paise === null ? null : Number(r.maturity_paise), reference: r.reference,
+    institution: r.institution, startDate: r.start_date, maturityDate: r.maturity_date, expectedBp: r.expected_return_bp, maturityPaise: r.maturity_paise === null ? null : Number(r.maturity_paise), targetPaise: r.target_paise === null ? null : Number(r.target_paise), reference: r.reference,
     invested: Number(r.invested), withdrawn: Number(r.withdrawn),
     ...returns(Number(r.invested), Number(r.withdrawn), r.as_of ? { paise: Number(r.value_paise), netAfter: Number(r.net_after) } : null),
   }));
@@ -63,7 +63,7 @@ export function totalReturns(list: Investment[]): Returns & { invested: number; 
   return { invested, withdrawn, ...returns(invested, withdrawn, { paise: current, netAfter: 0 }) };
 }
 
-export type DetailsIn = { institution?: string; start?: string; maturity?: string; ret?: string; maturityAmt?: string; reference?: string };
+export type DetailsIn = { institution?: string; start?: string; maturity?: string; ret?: string; maturityAmt?: string; target?: string; reference?: string };
 /** "7.25" -> 725 (hundredths of a percent), whole integers only. */
 export function parsePct(s: string): number | null {
   const m = /^(\d{1,3})(?:\.(\d{1,2}))?$/.exec(s.trim());
@@ -82,8 +82,10 @@ export function parseDetails(kind: string, d: DetailsIn): Details {
   if (d.ret?.trim()) { expectedBp = parsePct(d.ret); if (expectedBp === null || expectedBp > 100000) throw new UserError('Enter the expected return as a percentage, like 7.25.'); }
   let maturityPaise: number | null = null;
   if (d.maturityAmt?.trim()) { maturityPaise = parseRupees(d.maturityAmt); if (maturityPaise === null || maturityPaise < 0 || maturityPaise > MAX_PAISE) throw new UserError('Enter the maturity amount, like 1,25,000.'); }
+  let targetPaise: number | null = null;
+  if (d.target?.trim()) { targetPaise = parseRupees(d.target); if (targetPaise === null || targetPaise <= 0 || targetPaise > MAX_PAISE) throw new UserError('Enter the target amount, like 5,00,000, or leave it blank.'); }
   if ((maturityDate || maturityPaise !== null) && !MATURITY_KINDS.includes(kind)) throw new UserError('Maturity details apply to a fixed deposit, PPF / NPS, insurance policy or other. Clear them or change the type.');
-  return { institution: t(d.institution), startDate, maturityDate, expectedBp, maturityPaise, reference: t(d.reference) };
+  return { institution: t(d.institution), startDate, maturityDate, expectedBp, maturityPaise, targetPaise, reference: t(d.reference) };
 }
 
 export async function createInvestment(pool: Db, a: Actor, name: string, kind: string, note: string, extra: DetailsIn & { categoryId?: string } = {}): Promise<string> {
@@ -94,12 +96,12 @@ export async function createInvestment(pool: Db, a: Actor, name: string, kind: s
   const cat = a.isAdmin && extra.categoryId ? extra.categoryId : null; // the budget category is the owner's to set
   if (cat && !(await pool.query(`select 1 from categories where id = $1 and type = 'investment' and active`, [cat]).catch(() => null))?.rowCount) throw new UserError('Choose an investment category.');
   return (await pool.query(
-    `insert into investments (name, kind, note, created_by, institution, start_date, maturity_date, expected_return_bp, maturity_paise, reference, category_id) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) returning id`,
-    [name.trim().slice(0, 80), kind, cleanNote(note), a.memberId, d.institution, d.startDate, d.maturityDate, d.expectedBp, d.maturityPaise, d.reference, cat])).rows[0].id;
+    `insert into investments (name, kind, note, created_by, institution, start_date, maturity_date, expected_return_bp, maturity_paise, reference, category_id, target_paise) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning id`,
+    [name.trim().slice(0, 80), kind, cleanNote(note), a.memberId, d.institution, d.startDate, d.maturityDate, d.expectedBp, d.maturityPaise, d.reference, cat, d.targetPaise])).rows[0].id;
 }
 
-export type InvEdit = DetailsIn & { name?: string; kind?: string; note?: string; categoryId?: string };
-const INV_LABELS = { name: 'name', kind: 'type', institution: 'institution', start: 'start date', maturity: 'maturity date', ret: 'expected return', maturityAmt: 'maturity amount', reference: 'reference', note: 'notes', category: 'budget category' };
+export type InvEdit = DetailsIn & { name?: string; kind?: string; note?: string; categoryId?: string; reason?: string };
+const INV_LABELS = { target: 'target amount', name: 'name', kind: 'type', institution: 'institution', start: 'start date', maturity: 'maturity date', ret: 'expected return', maturityAmt: 'maturity amount', reference: 'reference', note: 'notes', category: 'budget category' };
 
 /** Months of put-ins whose budget category would change if the investment's category became `cat`. */
 export async function investmentCategoryImpact(pool: Db, id: string, cat: string | null): Promise<{ month: string; n: number; paise: number }[]> {
@@ -127,7 +129,7 @@ export async function updateInvestment(pool: Db, a: Actor, id: string, ver: stri
     if (kind !== cur.kind && cur.status === 'closed') throw new UserError('A closed investment keeps its type. Reopen it first.');
     const d = parseDetails(kind, {
       institution: f.institution ?? cur.institution ?? '', start: f.start ?? cur.start_date ?? '', maturity: f.maturity ?? cur.maturity_date ?? '', reference: f.reference ?? cur.reference ?? '',
-      ret: f.ret ?? (cur.expected_return_bp === null ? '' : (cur.expected_return_bp / 100).toFixed(2)), maturityAmt: f.maturityAmt ?? (cur.maturity_paise === null ? '' : String(Number(cur.maturity_paise) / 100)) });
+      ret: f.ret ?? (cur.expected_return_bp === null ? '' : (cur.expected_return_bp / 100).toFixed(2)), maturityAmt: f.maturityAmt ?? (cur.maturity_paise === null ? '' : String(Number(cur.maturity_paise) / 100)), target: f.target ?? (cur.target_paise === null ? '' : String(Number(cur.target_paise) / 100)) });
     const note = f.note === undefined ? cur.note : cleanNote(f.note);
     const cat = f.categoryId === undefined ? cur.category_id : f.categoryId || null;
     const catChanged = (cat ?? null) !== (cur.category_id ?? null);
@@ -138,11 +140,11 @@ export async function updateInvestment(pool: Db, a: Actor, id: string, ver: stri
     }
     const rn = (v: unknown) => (v === undefined ? null : v);
     const changed = await recordEdit(q, a, 'investment', id,
-      { name: cur.name, kind: cur.kind, institution: cur.institution, start: cur.start_date, maturity: cur.maturity_date, ret: cur.expected_return_bp, maturityAmt: rn(cur.maturity_paise) === null ? null : Number(cur.maturity_paise), reference: cur.reference, note: cur.note, category: cur.category_id },
-      { name, kind, institution: d.institution, start: d.startDate, maturity: d.maturityDate, ret: d.expectedBp, maturityAmt: d.maturityPaise, reference: d.reference, note, category: cat });
+      { name: cur.name, kind: cur.kind, institution: cur.institution, start: cur.start_date, maturity: cur.maturity_date, ret: cur.expected_return_bp, maturityAmt: rn(cur.maturity_paise) === null ? null : Number(cur.maturity_paise), target: cur.target_paise === null ? null : Number(cur.target_paise), reference: cur.reference, note: cur.note, category: cur.category_id },
+      { name, kind, institution: d.institution, start: d.startDate, maturity: d.maturityDate, ret: d.expectedBp, maturityAmt: d.maturityPaise, target: d.targetPaise, reference: d.reference, note, category: cat }, f.reason);
     if (!changed) return false;
-    await q(`update investments set name = $2, kind = $3, institution = $4, start_date = $5, maturity_date = $6, expected_return_bp = $7, maturity_paise = $8, reference = $9, note = $10, category_id = $11, updated_at = clock_timestamp() where id = $1`,
-      [id, name, kind, d.institution, d.startDate, d.maturityDate, d.expectedBp, d.maturityPaise, d.reference, note, cat]);
+    await q(`update investments set name = $2, kind = $3, institution = $4, start_date = $5, maturity_date = $6, expected_return_bp = $7, maturity_paise = $8, reference = $9, note = $10, category_id = $11, target_paise = $12, updated_at = clock_timestamp() where id = $1`,
+      [id, name, kind, d.institution, d.startDate, d.maturityDate, d.expectedBp, d.maturityPaise, d.reference, note, cat, d.targetPaise]);
     return true;
   });
 }
@@ -196,11 +198,13 @@ ${i.status === 'closed' || !i.valued ? html`<div class="tags">${i.status === 'cl
   });
 
   const invCats = async () => (await pool.query(`select id, name from categories where type = 'investment' and active order by name`)).rows;
+  const reasonField = () => field({ id: 'reason', label: 'Reason for this change', help: 'Kept in the edit history. Up to 300 characters.' }, html`<input id="reason" name="reason" maxlength="300" required>`);
   const sel = (on: boolean) => new Raw(on ? 'selected' : '');
   const detailFields = (v: Partial<Details> & { note?: string | null } = {}) => html`${field({ id: 'institution', label: 'Institution', optional: true }, html`<input id="institution" name="institution" maxlength="120" value="${v.institution ?? ''}" placeholder="Bank, AMC or insurer">`)}
 ${field({ id: 'start', label: 'Start date', optional: true }, html`<input id="start" name="start" type="date" value="${v.startDate ?? ''}">`)}
 ${field({ id: 'maturity', label: 'Maturity date', optional: true, help: 'For a fixed deposit, PPF / NPS, insurance policy or other.' }, html`<input id="maturity" name="maturity" type="date" value="${v.maturityDate ?? ''}">`)}
 ${field({ id: 'ret', label: 'Expected return (% a year)', optional: true }, html`<input id="ret" name="ret" inputmode="decimal" autocomplete="off" value="${v.expectedBp == null ? '' : (v.expectedBp / 100).toFixed(2)}" placeholder="7.25">`)}
+${field({ id: 'target', label: 'Target amount (₹)', optional: true, help: 'Your own goal. Nothing is calculated from it.' }, html`<input id="target" name="target" inputmode="decimal" autocomplete="off" value="${v.targetPaise == null ? '' : v.targetPaise / 100}">`)}
 ${field({ id: 'maturityAmt', label: 'Maturity amount (₹)', optional: true }, html`<input id="maturityAmt" name="maturityAmt" inputmode="decimal" autocomplete="off" value="${v.maturityPaise == null ? '' : v.maturityPaise / 100}">`)}
 ${field({ id: 'reference', label: 'Policy, folio or reference number', optional: true }, html`<input id="reference" name="reference" maxlength="120" value="${v.reference ?? ''}">`)}
 ${field({ id: 'note', label: 'Notes', optional: true, help: 'Up to 1,000 characters.' }, html`<textarea id="note" name="note" maxlength="1000" rows="3">${v.note ?? ''}</textarea>`)}`;
@@ -214,7 +218,7 @@ ${kindField()}${detailFields()}${res.locals.me.isAdmin ? catField(await invCats(
 <p class="hint2">Money you put in comes from Add entry (Invest). Interest or dividends you receive: record them as Take out, so they count as the return and not as income.</p>
 <div class="actions"><a class="btn sec" href="/investments">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: '/investments', label: 'Investments' }, form: true }));
 
-  const extras = (b: Record<string, unknown>) => ({ institution: String(b.institution ?? ''), start: String(b.start ?? ''), maturity: String(b.maturity ?? ''), ret: String(b.ret ?? ''), maturityAmt: String(b.maturityAmt ?? ''), reference: String(b.reference ?? '') });
+  const extras = (b: Record<string, unknown>) => ({ institution: String(b.institution ?? ''), start: String(b.start ?? ''), maturity: String(b.maturity ?? ''), ret: String(b.ret ?? ''), maturityAmt: String(b.maturityAmt ?? ''), target: String(b.target ?? ''), reference: String(b.reference ?? '') });
 
   app.post('/investments', needLogin, async (req, res) => {
     try {
@@ -244,8 +248,8 @@ ${kindField()}${detailFields()}${res.locals.me.isAdmin ? catField(await invCats(
 <div class="group"><div class="kv"><span>Invested</span><b class="num">${formatPaise(i.invested)}</b></div>
 <div class="kv"><span>Taken out (incl. interest)</span><b class="num">${formatPaise(i.withdrawn)}</b></div>
 <div class="kv"><span>Gain or loss</span>${gainTxt(i)}</div></div>
-${i.institution || i.startDate || i.maturityDate || i.expectedBp !== null || i.maturityPaise !== null || i.reference || catName ? group([kv('Institution', i.institution), kv('Reference', i.reference), kv('Start date', i.startDate && formatDate(i.startDate)), kv('Maturity date', i.maturityDate && formatDate(i.maturityDate)),
-  kv('Expected return', i.expectedBp !== null && showPct(i.expectedBp)), kv('Maturity amount', i.maturityPaise !== null && formatPaise(i.maturityPaise)), kv('Budget category', catName)]) : ''}
+${i.institution || i.startDate || i.maturityDate || i.expectedBp !== null || i.maturityPaise !== null || i.targetPaise !== null || i.reference || catName ? group([kv('Institution', i.institution), kv('Reference', i.reference), kv('Start date', i.startDate && formatDate(i.startDate)), kv('Maturity date', i.maturityDate && formatDate(i.maturityDate)),
+  kv('Expected return', i.expectedBp !== null && showPct(i.expectedBp)), kv('Maturity amount', i.maturityPaise !== null && formatPaise(i.maturityPaise)), kv('Target amount', i.targetPaise !== null && formatPaise(i.targetPaise)), kv('Budget category', catName)]) : ''}
 ${admin ? html`<div class="acts2"><a class="btn sec" href="/investments/${i.id}/edit">Edit investment</a></div>` : ''}
 ${noteBlock(i.note, i.mine)}
 ${i.mine ? html`<div class="acts2">${i.status === 'active' ? html`<a class="btn sec" href="/add?type=investment&inv=${i.id}&sub=put_in">Put in</a>` : ''}<a class="btn sec" href="/add?type=investment&inv=${i.id}&sub=take_out">Take out</a></div>
@@ -268,7 +272,7 @@ ${i.mine ? html`<div class="zone"><form method="post" action="/investments/${i.i
     page(res, 'Edit investment', html`<form method="post" action="/investments/${i.id}/edit"><input type="hidden" name="v" value="${i.ver}"><section class="sect">
 ${field({ id: 'name', label: 'Name' }, html`<input id="name" name="name" maxlength="80" required value="${i.name}">`)}
 ${i.status === 'closed' ? field({ id: 'kind', label: 'Type', help: 'A closed investment keeps its type.' }, html`<input id="kind" value="${KINDS[i.kind]}" readonly><input type="hidden" name="kind" value="${i.kind}">`) : kindField(i.kind)}
-${detailFields(i)}${catField(await invCats(), i.categoryId ?? '')}</section>
+${detailFields(i)}${catField(await invCats(), i.categoryId ?? '')}${reasonField()}</section>
 <h2>Cannot be changed here</h2><div class="group"><div class="kv"><span>Invested so far</span><b class="num">${formatPaise(i.invested)}</b></div><div class="kv"><span>Taken out</span><b class="num">${formatPaise(i.withdrawn)}</b></div></div>
 <p class="hint2">Money put in and taken out, the accounts used and the value history stay as recorded. A wrong entry is corrected by voiding it.</p>
 <div class="actions"><a class="btn sec" href="/investments/${i.id}">Cancel</a><button class="btn">Save</button></div></form>`, { back: { href: `/investments/${i.id}`, label: i.name }, form: true });
@@ -277,7 +281,7 @@ ${detailFields(i)}${catField(await invCats(), i.categoryId ?? '')}</section>
   app.post('/investments/:id/edit', needLogin, async (req, res) => {
     const id = String(req.params.id), b = req.body, v = String(b.v ?? ''), me = res.locals.me;
     if (!me.isAdmin) return ownerOnly(res, id);
-    const fields: InvEdit = { name: String(b.name ?? ''), kind: String(b.kind ?? ''), note: String(b.note ?? ''), ...extras(b), ...(b.category !== undefined ? { categoryId: String(b.category) } : {}) };
+    const fields: InvEdit = { name: String(b.name ?? ''), kind: String(b.kind ?? ''), note: String(b.note ?? ''), reason: String(b.reason ?? ''), ...extras(b), ...(b.category !== undefined ? { categoryId: String(b.category) } : {}) };
     try {
       const i = (await listInvestments(pool, me, UUID_RE.test(id) ? id : null))[0];
       if (!i) return notFound(res);
@@ -287,7 +291,7 @@ ${detailFields(i)}${catField(await invCats(), i.categoryId ?? '')}</section>
         const names = new Map((await pool.query(`select id, name from categories where type = 'investment'`)).rows.map((c) => [c.id, c.name]));
         const total = impact.reduce((s, x) => s + x.paise, 0), n = impact.reduce((s, x) => s + x.n, 0);
         const post: Record<string, string> = { v, confirm: '1' };
-        for (const [k, x] of Object.entries(b)) if (['name', 'kind', 'note', 'institution', 'start', 'maturity', 'ret', 'maturityAmt', 'reference', 'category'].includes(k)) post[k] = String(x);
+        for (const [k, x] of Object.entries(b)) if (['name', 'kind', 'note', 'institution', 'start', 'maturity', 'ret', 'maturityAmt', 'target', 'reference', 'category', 'reason'].includes(k)) post[k] = String(x);
         return void page(res, 'Confirm category change', html`<p class="hint2">${i.name}: the budget category changes from <b>${i.categoryId ? names.get(i.categoryId) : "each entry's own category"}</b> to <b>${newCat ? names.get(newCat) : "each entry's own category"}</b>.</p>
 ${banner('warn', `${n} amount${n === 1 ? '' : 's'} put in (${formatPaise(total)}) will count under a different category in every month, past ones included. Carry-over for the categories involved is recalculated. No transaction is changed.`)}
 ${group(impact.map((x) => html`<div class="kv"><span>${x.month.split('-').reverse().join('/')} · ${x.n} put-in${x.n === 1 ? '' : 's'}</span><b class="num">${formatPaise(x.paise)}</b></div>`))}

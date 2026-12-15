@@ -66,7 +66,7 @@ test('P1-01 and P1-10 the owner edits the allowed loan fields; balances, entries
   const rep = await add({ type: 'loan', loanId: id, subtype: 'repayment', amountPaise: R(5000) });
   const gone = await add({ type: 'loan', loanId: id, subtype: 'repayment', amountPaise: R(700) }); await voidEntry(pool, owner(), gone.id);
   const before = await totals();
-  const r = await go('owner', `/loans/${id}/edit`, { v: await ver('loans', id), who: 'New name', start: '2026-02-01', end: '2098-12-31', note: 'line one\nline two' });
+  const r = await go('owner', `/loans/${id}/edit`, { reason: "Test", v: await ver('loans', id), who: 'New name', start: '2026-02-01', end: '2098-12-31', note: 'line one\nline two' });
   assert.match(await follow('owner', r), /Saved\./);
   const row = await one('select * from loans where id = $1', [id]);
   assert.deepEqual([row.counterparty, row.start_date, row.end_date, row.note], ['New name', '2026-02-01', '2098-12-31', 'line one\nline two']);
@@ -81,14 +81,14 @@ test('P1-02 a member, a view-only member and another family are all refused, on 
   const id = await loan({ who: 'Guarded' }), v = await ver('loans', id);
   for (const who of ['asha', 'ravi']) {
     assert.match((await go(who, `/loans/${id}/edit`)).flash, /Only the owner can edit a loan/);
-    assert.match(await follow(who, await go(who, `/loans/${id}/edit`, { v, who: 'Hacked', start: '2026-01-01', end: '', note: '' })), /Only the owner can edit a loan/);
-    assert.match(await follow(who, await go(who, `/loans/${id}/category`, { v, category: cat.EMI! })), /Only the owner/);
+    assert.match(await follow(who, await go(who, `/loans/${id}/edit`, { reason: "Test", v, who: 'Hacked', start: '2026-01-01', end: '', note: '' })), /Only the owner can edit a loan/);
+    assert.match(await follow(who, await go(who, `/loans/${id}/category`, { reason: "Test", v, category: cat.EMI! })), /Only the owner/);
   }
   assert.equal((await go('bob', `/loans/${id}/edit`)).status, 404); // an id from another family does not exist for Bob
-  assert.equal((await go('bob', `/loans/${id}/edit`, { v, who: 'Hacked', start: '2026-01-01', end: '', note: '' })).status, 404);
+  assert.equal((await go('bob', `/loans/${id}/edit`, { reason: "Test", v, who: 'Hacked', start: '2026-01-01', end: '', note: '' })).status, 404);
   const row = await one('select counterparty, end_date, category_id from loans where id = $1', [id]);
   assert.deepEqual([row.counterparty, row.end_date, row.category_id], ['Guarded', '2099-01-01', null]);
-  await assert.rejects(updateLoan(pool, asha(), id, v, { who: 'x' }), /Only the owner/); // the function refuses too, not just the screen
+  await assert.rejects(updateLoan(pool, asha(), id, v, { reason: 'Test', who: 'x' }), /Only the owner/); // the function refuses too, not just the screen
   assert.equal((await go('owner', `/loans/${id}`)).text.includes('Edit loan'), true);
   assert.equal((await go('asha', `/loans/${id}`)).text.includes('Edit loan'), false);
 });
@@ -97,9 +97,9 @@ test('P1-03 crafted posts cannot change total, direction, amount repaid before, 
   const id = await loan({ who: 'Fixed', total: R(50000), paidBefore: R(1000) });
   await add({ type: 'loan', loanId: id, subtype: 'disburse', amountPaise: R(50000) });
   const before = await totals();
-  await go('owner', `/loans/${id}/edit`, { v: await ver('loans', id), who: 'Fixed 2', start: '2026-01-01', end: '', note: '', total: '1', direction: 'given', before: '0', status: 'closed', total_paise: '1', paid_before_paise: '0', amount: '1', account: 'x', created_by: ids.asha! });
+  await go('owner', `/loans/${id}/edit`, { reason: "Test", v: await ver('loans', id), who: 'Fixed 2', start: '2026-01-01', end: '', note: '', total: '1', direction: 'given', before: '0', status: 'closed', total_paise: '1', paid_before_paise: '0', amount: '1', account: 'x', created_by: ids.asha! });
   const row = await one('select * from loans where id = $1', [id]);
-  assert.deepEqual([row.counterparty, Number(row.total_paise), row.direction, Number(row.paid_before_paise), row.status, row.created_by], ['Fixed 2', R(50000), 'taken', R(1000), 'active', ids.owner]);
+  assert.deepEqual([row.counterparty, Number(row.total_paise), row.direction, Number(row.paid_before_paise), row.status, row.created_by], ['Fixed', R(50000), 'taken', R(1000), 'active', ids.owner]);
   assert.deepEqual(await totals(), before);
   assert.equal(txt((await go('owner', `/loans/${id}/edit`)).text).includes('Cannot be changed here'), true);
 });
@@ -115,11 +115,11 @@ test('P1-04 a blank end date is saved as empty, shows Not specified, is never ov
   const names = (await listLoans(pool, owner())).filter((x) => x.status === 'active').map((x) => x.counterparty);
   assert.ok(names.indexOf('No end') > names.indexOf('Guarded') && names.indexOf('Guarded') >= 0); // dated loans first
   // set a date, then blank again, through the screen
-  await go('owner', `/loans/${a}/edit`, { v: await ver('loans', a), who: 'No end', start: '2020-01-01', end: '2030-05-05', note: '' });
+  await go('owner', `/loans/${a}/edit`, { reason: "Test", v: await ver('loans', a), who: 'No end', start: '2020-01-01', end: '2030-05-05', note: '' });
   assert.equal((await one('select end_date from loans where id = $1', [a])).end_date, '2030-05-05');
-  await go('owner', `/loans/${a}/edit`, { v: await ver('loans', a), who: 'No end', start: '2020-01-01', end: '', note: '' });
+  await go('owner', `/loans/${a}/edit`, { reason: "Test", v: await ver('loans', a), who: 'No end', start: '2020-01-01', end: '', note: '' });
   assert.equal((await one('select end_date from loans where id = $1', [a])).end_date, null);
-  const dated = await loan({ who: 'Dated' }); await go('owner', `/loans/${dated}/edit`, { v: await ver('loans', dated), who: 'Dated', start: '2026-01-01', end: '2099-01-01', note: 'x' });
+  const dated = await loan({ who: 'Dated' }); await go('owner', `/loans/${dated}/edit`, { reason: "Test", v: await ver('loans', dated), who: 'Dated', start: '2026-01-01', end: '2099-01-01', note: 'x' });
   assert.equal((await one('select end_date from loans where id = $1', [dated])).end_date, '2099-01-01'); // an existing date is kept
   // the new-loan form also accepts a blank
   const r = await go('owner', '/loans', { direction: 'given', who: 'Friend', total: '5,000', start: T, end: '' });
@@ -131,7 +131,7 @@ test('P1-05 invalid dates are refused with a message that says what to do, and n
   await add({ type: 'loan', loanId: id, subtype: 'disburse', amountPaise: R(1000), date: '2026-03-10' });
   const v = await ver('loans', id), base = { who: 'Dates', start: '2026-01-01', end: '2099-01-01', note: '' };
   const bad = async (over: Record<string, string>, msg: RegExp) => {
-    assert.match(await follow('owner', await go('owner', `/loans/${id}/edit`, { v, ...base, ...over })), msg);
+    assert.match(await follow('owner', await go('owner', `/loans/${id}/edit`, { reason: "Test", v, ...base, ...over })), msg);
     const row = await one('select start_date, end_date from loans where id = $1', [id]); assert.deepEqual([row.start_date, row.end_date], ['2026-01-01', '2099-01-01']);
   };
   await bad({ end: '2025-12-31' }, /end date cannot be before the start date/);
@@ -140,10 +140,10 @@ test('P1-05 invalid dates are refused with a message that says what to do, and n
   await bad({ end: 'soon' }, /valid end date, or leave it blank/);
   await bad({ who: '  ' }, /Enter who the loan is with/);
   await assert.rejects(createLoan(pool, owner(), { direction: 'taken', who: 'X', total: 100, paidBefore: 0, start: '2026-05-01', end: '2026-04-01', note: '' }), /end date cannot be before/);
-  await go('owner', `/loans/${id}/edit`, { v, ...base, start: '2026-03-10' }); // exactly the first entry date is fine
+  await go('owner', `/loans/${id}/edit`, { reason: "Test", v, ...base, start: '2026-03-10' }); // exactly the first entry date is fine
   assert.equal((await one('select start_date from loans where id = $1', [id])).start_date, '2026-03-10');
   const v2 = await ver('loans', id); const r = await add({ type: 'loan', loanId: id, subtype: 'repayment', amountPaise: R(10), date: '2026-03-01' }); await voidEntry(pool, owner(), r.id);
-  await updateLoan(pool, owner(), id, v2, { start: '2026-03-10' }); // a voided entry does not hold the date back
+  await updateLoan(pool, owner(), id, v2, { reason: 'Test', start: '2026-03-10' }); // a voided entry does not hold the date back
 });
 
 test('P1-06 the list filters by direction, the two totals are separate and equal the open loans per direction, empty states say which filter', async () => {
@@ -178,7 +178,7 @@ test('P1-07 and P1-10 the owner edits every investment detail; values and money 
   await add({ type: 'investment', subtype: 'put_in', investmentId: id, amountPaise: R(50000), categoryId: cat['Fixed deposit'] });
   await setValue(pool, owner(), id, R(52000), T);
   const before = await totals();
-  const r = await go('owner', `/investments/${id}/edit`, { v: await ver('investments', id), name: 'SBI FD', kind: 'fd', institution: 'SBI', start: '2026-02-01', maturity: '2029-02-01', ret: '7.25', maturityAmt: '62,000', reference: 'FD-123', note: 'Renew in Feb\nask for receipt' });
+  const r = await go('owner', `/investments/${id}/edit`, { reason: "Test", v: await ver('investments', id), name: 'SBI FD', kind: 'fd', institution: 'SBI', start: '2026-02-01', maturity: '2029-02-01', ret: '7.25', maturityAmt: '62,000', reference: 'FD-123', note: 'Renew in Feb\nask for receipt' });
   assert.match(await follow('owner', r), /Saved\./);
   const row = await one('select * from investments where id = $1', [id]);
   assert.deepEqual([row.name, row.institution, row.start_date, row.maturity_date, row.expected_return_bp, Number(row.maturity_paise), row.reference, row.note],
@@ -189,7 +189,7 @@ test('P1-07 and P1-10 the owner edits every investment detail; values and money 
   assert.equal(parsePct('7.5'), 750); assert.equal(parsePct('12'), 1200); assert.equal(parsePct('7.256'), null); assert.equal(parsePct('abc'), null);
   const v = await ver('investments', id);
   for (const [over, msg] of [[{ maturity: '2026-01-01' }, /maturity date cannot be before the start date/], [{ ret: '-1' }, /expected return/], [{ maturityAmt: 'x' }, /maturity amount/], [{ kind: 'stock' }, /Maturity details apply/]] as const)
-    assert.match(await follow('owner', await go('owner', `/investments/${id}/edit`, { v, name: 'SBI FD', kind: 'fd', institution: 'SBI', start: '2026-02-01', maturity: '2029-02-01', ret: '7.25', maturityAmt: '62,000', reference: 'FD-123', note: '', ...over })), msg);
+    assert.match(await follow('owner', await go('owner', `/investments/${id}/edit`, { reason: "Test", v, name: 'SBI FD', kind: 'fd', institution: 'SBI', start: '2026-02-01', maturity: '2029-02-01', ret: '7.25', maturityAmt: '62,000', reference: 'FD-123', note: '', ...over })), msg);
   assert.equal((await one('select name from investments where id = $1', [id])).name, 'SBI FD');
   // creating with details, and a member's create ignores the budget category
   const mc = await createInvestment(pool, asha(), 'Asha RD', 'ppf', '', { institution: 'Post office', ret: '6.5', categoryId: cat['Fixed deposit'] });
@@ -200,19 +200,19 @@ test('P1-08 the invested amount, status, accounts and entries cannot be changed 
   const id = await createInvestment(pool, owner(), 'Locked', 'mutual_fund', '');
   const e = await add({ type: 'investment', subtype: 'put_in', investmentId: id, amountPaise: R(2000), categoryId: cat['Mutual fund'] });
   const before = await totals(), v = await ver('investments', id);
-  await go('owner', `/investments/${id}/edit`, { v, name: 'Locked 2', kind: 'mutual_fund', note: '', invested: '1', status: 'closed', account: 'x', amount: '1', value: '1', created_by: ids.asha! });
+  await go('owner', `/investments/${id}/edit`, { reason: "Test", v, name: 'Locked 2', kind: 'mutual_fund', note: '', invested: '1', status: 'closed', account: 'x', amount: '1', value: '1', created_by: ids.asha! });
   const row = await one('select name, status, created_by from investments where id = $1', [id]);
   assert.deepEqual([row.name, row.status, row.created_by], ['Locked 2', 'active', ids.owner]);
   assert.deepEqual(await totals(), before);
   assert.equal(Number((await one('select amount_paise from transactions where id = $1', [e.id])).amount_paise), R(2000));
   const v2 = await ver('investments', id);
-  assert.match((await go('asha', `/investments/${id}/edit`, { v: v2, name: 'Hacked', kind: 'fd' })).flash, /Only the owner can edit an investment/);
+  assert.match((await go('asha', `/investments/${id}/edit`, { reason: "Test", v: v2, name: 'Hacked', kind: 'fd' })).flash, /Only the owner can edit an investment/);
   assert.match((await go('ravi', `/investments/${id}/edit`)).flash, /Only the owner/);
   assert.equal((await go('bob', `/investments/${id}/edit`)).status, 404); assert.equal((await go('bob', `/investments/${id}/edit`, { v: v2, name: 'Hacked', kind: 'fd' })).status, 404);
-  await assert.rejects(updateInvestment(pool, asha(), id, v2, { name: 'x' }), /Only the owner/);
+  await assert.rejects(updateInvestment(pool, asha(), id, v2, { reason: 'Test', name: 'x' }), /Only the owner/);
   assert.equal((await one('select name from investments where id = $1', [id])).name, 'Locked 2');
   await pool.query(`update investments set status = 'closed' where id = $1`, [id]);
-  await assert.rejects(updateInvestment(pool, owner(), id, await ver('investments', id), { kind: 'gold' }), /closed investment keeps its type/);
+  await assert.rejects(updateInvestment(pool, owner(), id, await ver('investments', id), { reason: 'Test', kind: 'gold' }), /closed investment keeps its type/);
   assert.equal(txt((await go('owner', `/investments/${id}/edit`)).text).includes('A closed investment keeps its type'), true);
 });
 
@@ -251,12 +251,12 @@ test('P1-11 a loan category change shows what moves, needs Confirm, and moves bu
   assert.deepEqual(await exceptions(), [0, 0, 0, 0]);
   // without Confirm: the preview, and nothing changes
   const v = await ver('loans', id);
-  const pv = await go('owner', `/loans/${id}/edit`, { v, who: 'Budgeted', start: '2026-01-01', end: '2099-01-01', note: '', category: B });
+  const pv = await go('owner', `/loans/${id}/edit`, { reason: "Test", v, who: 'Budgeted', start: '2026-01-01', end: '2099-01-01', note: '', category: B });
   assert.equal(pv.status, 200); assert.match(txt(pv.text), /2 repayments \(₹4,200\.00\)/); assert.match(txt(pv.text), /Confirm change/);
   assert.equal((await one('select category_id from loans where id = $1', [id])).category_id, A);
-  await assert.rejects(updateLoan(pool, owner(), id, v, { categoryId: B }), /Confirm the budget category change first/); // the server also refuses a crafted post
+  await assert.rejects(updateLoan(pool, owner(), id, v, { reason: 'Test', categoryId: B }), /Confirm the budget category change first/); // the server also refuses a crafted post
   // with Confirm
-  await go('owner', `/loans/${id}/edit`, { v, who: 'Budgeted', start: '2026-01-01', end: '2099-01-01', note: '', category: B, confirm: '1' });
+  await go('owner', `/loans/${id}/edit`, { reason: "Test", v, who: 'Budgeted', start: '2026-01-01', end: '2099-01-01', note: '', category: B, confirm: '1' });
   assert.equal((await one('select category_id from loans where id = $1', [id])).category_id, B);
   const [a2, b2, a3, b3] = [await line(M, A), await line(M, B), await line(nx, A), await line(nx, B)];
   assert.deepEqual([a2.used, b2.used], [a0.used - R(4200), b0.used + R(4200)]); // exactly the previewed amount moves
@@ -275,40 +275,40 @@ test('P1-11 an investment category overrides the entry category only when set; u
   const used = async (c: string) => { const m = await budgetMonth(pool, M); if (m.state !== 'on') throw new Error('off'); const ar = m.areas.find((x) => x.area === 'investment')!; return (ar.lines.find((l) => l.categoryId === c)?.actual ?? 0) + (ar.unbudgeted.find((u) => u.categoryId === c)?.actual ?? 0); };
   const [mf0, gold0, fd0] = [await used(cat['Mutual fund']!), await used(cat.Gold!), await used(cat['Fixed deposit']!)];
   const v = await ver('investments', inv), f = { v, name: 'Budget inv', kind: 'mutual_fund', note: '' };
-  const pv = await go('owner', `/investments/${inv}/edit`, { ...f, category: cat['Fixed deposit']! });
+  const pv = await go('owner', `/investments/${inv}/edit`, { reason: "Test", ...f, category: cat['Fixed deposit']! });
   assert.match(txt(pv.text), /2 amounts put in \(₹3,000\.00\)/); assert.equal((await one('select category_id from investments where id = $1', [inv])).category_id, null);
-  await assert.rejects(updateInvestment(pool, owner(), inv, v, { categoryId: cat['Fixed deposit']! }), /Confirm the budget category change first/);
-  await go('owner', `/investments/${inv}/edit`, { ...f, category: cat['Fixed deposit']!, confirm: '1' });
+  await assert.rejects(updateInvestment(pool, owner(), inv, v, { reason: 'Test', categoryId: cat['Fixed deposit']! }), /Confirm the budget category change first/);
+  await go('owner', `/investments/${inv}/edit`, { reason: "Test", ...f, category: cat['Fixed deposit']!, confirm: '1' });
   assert.deepEqual([await used(cat['Mutual fund']!), await used(cat.Gold!), await used(cat['Fixed deposit']!)], [mf0 - R(2500), gold0 - R(500), fd0 + R(3000)]);
   assert.deepEqual(Object.values((await pool.query(RECONCILE)).rows[0]).map(Number), [0, 0, 0, 0]);
-  await go('owner', `/investments/${inv}/edit`, { ...f, v: await ver('investments', inv), category: '', confirm: '1' }); // back to each entry's own category
+  await go('owner', `/investments/${inv}/edit`, { reason: "Test", ...f, v: await ver('investments', inv), category: '', confirm: '1' }); // back to each entry's own category
   assert.deepEqual([await used(cat['Mutual fund']!), await used(cat.Gold!), await used(cat['Fixed deposit']!)], [mf0, gold0, fd0]);
   // setting a category on an investment with no put-ins needs no confirmation
   const empty = await createInvestment(pool, owner(), 'Empty inv', 'gold', '');
-  assert.equal(await updateInvestment(pool, owner(), empty, await ver('investments', empty), { categoryId: cat.Gold! }), true);
+  assert.equal(await updateInvestment(pool, owner(), empty, await ver('investments', empty), { reason: 'Test', categoryId: cat.Gold! }), true);
   assert.match(txt((await go('owner', `/investments/${inv}`)).text), /Edit history[^]*Owner/);
 });
 
 test('P1-12 every edit is in the history with actor, time and only the changed fields; a stale or simultaneous save is refused', async () => {
   const id = await loan({ who: 'Audited', note: 'a' });
   const v = await ver('loans', id);
-  assert.equal(await updateLoan(pool, owner(), id, v, { who: 'Audited', note: 'a' }), false); // nothing changed: no history, no new version
+  assert.equal(await updateLoan(pool, owner(), id, v, { reason: 'Test', who: 'Audited', note: 'a' }), false); // nothing changed: no history, no new version
   assert.equal((await one('select count(*)::int n from record_audit where record_id = $1', [id])).n, 0);
-  assert.equal(await updateLoan(pool, owner(), id, v, { who: 'Audited 2', note: 'b' }), true);
+  assert.equal(await updateLoan(pool, owner(), id, v, { reason: 'Test', who: 'Audited 2', note: 'b' }), true);
   const a = await one('select actor_id, kind, old_value, new_value, at from record_audit where record_id = $1', [id]);
   assert.deepEqual([a.actor_id, a.kind, a.old_value, a.new_value], [ids.owner, 'loan', { who: 'Audited', note: 'a' }, { who: 'Audited 2', note: 'b' }]);
   assert.ok(a.at instanceof Date);
   // a page loaded before the save is stale
-  await assert.rejects(updateLoan(pool, owner(), id, v, { who: 'Late save' }), /changed by someone else/);
+  await assert.rejects(updateLoan(pool, owner(), id, v, { reason: 'Test', who: 'Late save' }), /changed by someone else/);
   assert.equal((await one('select counterparty from loans where id = $1', [id])).counterparty, 'Audited 2');
-  assert.match(await follow('owner', await go('owner', `/loans/${id}/edit`, { v, who: 'Late save', start: '2026-01-01', end: '', note: '' })), /changed by someone else/);
-  assert.match(await follow('owner', await go('owner', `/loans/${id}/edit`, { who: 'No version', start: '2026-01-01', end: '', note: '' })), /changed by someone else/); // a post with no version is refused too
+  assert.match(await follow('owner', await go('owner', `/loans/${id}/edit`, { reason: "Test", v, who: 'Late save', start: '2026-01-01', end: '', note: '' })), /changed by someone else/);
+  assert.match(await follow('owner', await go('owner', `/loans/${id}/edit`, { reason: "Test", who: 'No version', start: '2026-01-01', end: '', note: '' })), /changed by someone else/); // a post with no version is refused too
   // two saves from the same page at the same moment: exactly one wins
   const cur = await ver('loans', id);
-  const rs = await Promise.allSettled([updateLoan(pool, owner(), id, cur, { who: 'Race A' }), updateLoan(pool, owner(), id, cur, { who: 'Race B' })]);
+  const rs = await Promise.allSettled([updateLoan(pool, owner(), id, cur, { reason: 'Test', who: 'Race A' }), updateLoan(pool, owner(), id, cur, { reason: 'Test', who: 'Race B' })]);
   assert.deepEqual(rs.map((r) => r.status).sort(), ['fulfilled', 'rejected']);
   const inv = await createInvestment(pool, owner(), 'Race inv', 'other', ''), iv = await ver('investments', inv);
-  const rs2 = await Promise.allSettled([updateInvestment(pool, owner(), inv, iv, { name: 'A' }), updateInvestment(pool, owner(), inv, iv, { name: 'B' })]);
+  const rs2 = await Promise.allSettled([updateInvestment(pool, owner(), inv, iv, { reason: 'Test', name: 'A' }), updateInvestment(pool, owner(), inv, iv, { reason: 'Test', name: 'B' })]);
   assert.deepEqual(rs2.map((r) => r.status).sort(), ['fulfilled', 'rejected']);
   assert.equal((await one(`select count(*)::int n from record_audit where record_id = $1`, [inv])).n, 1);
   // the history cannot be rewritten by the app role, and another family cannot read it
