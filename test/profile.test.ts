@@ -70,7 +70,7 @@ test('forgot password: same answer for unknown email, token stored hashed, singl
   const oldSession = await login('asha@x.test');
   assert.equal(await resetPassword(pool, token, 'new-pass-22'), true);
   assert.equal(await resetPassword(pool, token, 'other-pass-3'), false); // single use
-  assert.ok(await verifyPassword('new-pass-22', (await pool.query(`select password_hash from users where email = 'asha@x.test'`)).rows[0].password_hash));
+  assert.ok(await verifyPassword('new-pass-22', (await pool.owner.query(`select password_hash from users where email = 'asha@x.test'`)).rows[0].password_hash));
   assert.equal((await fetch(base + '/', { redirect: 'manual', headers: { cookie: oldSession } })).headers.get('location'), '/login'); // old sessions ended
 
   await requestReset(pool, send, 'http://x.test', 'asha@x.test');

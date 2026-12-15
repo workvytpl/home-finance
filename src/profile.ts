@@ -81,7 +81,7 @@ export async function resetPassword(pool: Db, token: string, pw: string): Promis
       `update password_resets set used_at = now() where token_hash = $1 and used_at is null and expires_at > now() returning user_id`, [hashToken(token)]);
     if (!r.rowCount) { await c.query('rollback'); return false; }
     await c.query('update users set password_hash = $2 where id = $1', [r.rows[0].user_id, hash]);
-    await c.query('delete from sessions where user_id = $1', [r.rows[0].user_id]);
+    await c.query('select sessions_end_for($1)', [r.rows[0].user_id]);
     await c.query('commit');
     return true;
   } catch (e) {
@@ -96,7 +96,7 @@ export async function resetPassword(pool: Db, token: string, pw: string): Promis
 export async function changePassword(pool: Db, userId: string, sessionHash: string, current: string, pw: string, pw2: string): Promise<void> {
   const key = `user:${userId}`;
   if (tooManyFails([key])) throw new ProfileError(`Too many wrong tries. Wait ${settings().loginWaitMinutes} minutes.`);
-  const hash = (await pool.query('select password_hash from users where id = $1', [userId])).rows[0]?.password_hash as string | undefined;
+  const hash = (await pool.query('select password_hash_of($1) h', [userId])).rows[0]?.h as string | undefined;
   if (!hash || !(await verifyPassword(current, hash))) { failed([key]); throw new ProfileError('Your current password is not right.'); }
   succeeded(key);
   const weak = weakPassword(pw);
@@ -106,7 +106,7 @@ export async function changePassword(pool: Db, userId: string, sessionHash: stri
   try {
     await c.query('begin');
     await c.query('update users set password_hash = $2 where id = $1', [userId, await hashPassword(pw)]);
-    await c.query('delete from sessions where user_id = $1 and token_hash <> $2', [userId, sessionHash]);
+    await c.query('select sessions_end_for($1, $2)', [userId, sessionHash]);
     await c.query('commit');
   } catch (e) {
     await c.query('rollback');
