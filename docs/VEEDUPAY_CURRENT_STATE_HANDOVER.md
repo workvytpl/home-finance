@@ -155,3 +155,14 @@ Acceptance: the 12 scenarios in the requirement table become named automated tes
 2. Approve Phase 0 (run all tests on a real database) so the baseline is evidenced.
 3. Then start Phase 1, which is mostly small additions to existing code.
 Already built: loan/investment edit with owner-only and audit, void, receivables, interest split, CC/OD facilities, insurance policies/premiums/documents, V1.1 budget analysis, CSRF. To build: amount revision, audit reason, EMI, card/OD double-count fix, insurance claims workflow and reimbursement classification and reports.
+
+## 9. Owner decisions recorded 15/12/2026 (VTT-26 comment)
+
+| # | Decision | Effect on the plan |
+|---|---|---|
+| B | **Purchases first.** A repayment into an overdraft reduces the purchase bucket first (already counted as expense, so not counted again); only the part beyond the purchase bucket reduces the draw bucket and counts as Loan Repayment | Example: purchase 30,000, draw 50,000, repay 40,000 gives Loan Repayment budget 10,000; remaining purchase 0, draw 50,000 |
+| 2 | **Existing claims:** the admin may convert existing income entries into insurance reimbursements **without changing the bank balance** | Needs an admin-only, audited "reclassify" action that changes the classification only; the ledger entry and account balance stay as they are. Income coverage then drops by that amount; the budget effect must be shown to the admin before confirming |
+| 3 | **Credit cards:** a separate Credit Card account type (expenses, outstanding, optional limit, repayments), no double counting | Card repayments are transfers that are never counted again; CC/OD facilities keep their own behaviour. Existing accounts are not auto-converted |
+| A | EMI fields and reminders approved earlier | unchanged |
+
+Still open (section 5): LIC premium rule (1), reason required on every master edit (4), what to do with investment forecast fields (5), more than one admin (8), interest on money lent (9), existing production data (10). Phase 0 test run is not yet approved. **No development has started.**
